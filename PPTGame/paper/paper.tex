@@ -1,0 +1,1492 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage{qipreprint}
+\preprintinfo{Quantum Pseudo-Telepathy with Bound Entanglement}
+  {Quantum Pseudo-Telepathy with Bound Entanglement}
+  {Finite nonlocal games and partial-transpose-invariant entanglement}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\id}{I}
+\newcommand{\T}{\mathsf T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1,#2\rangle}
+\newcommand{\rankone}[1]{\mathcal R(#1)}
+\newcommand{\arr}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\op}[2]{\vert #1\rangle\langle #2\vert}
+\newcommand{\suc}{\succeq}
+\newcommand{\pre}{\preceq}
+\newcommand{\ra}{\rho_{\mathrm T}}
+\newcommand{\res}{\varrho}
+\newcommand{\board}{\mathcal B}
+\newcommand{\ques}{\mathcal Q}
+\newcommand{\ans}{\mathcal A}
+\newcommand{\bb}[1]{\{0,\ldots,#1-1\}}
+\newcommand{\idx}[1]{[#1]}
+\newcommand{\pt}{\Gamma}
+\newcommand{\tp}{\otimes}
+\newcommand{\Lcode}[1]{{\small\ttfamily #1}}
+\newcommand{\refpaper}[2]{\href{https://arxiv.org/abs/#1}{arXiv:#1}#2}
+\newcommand{\guide}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\captext}[2]{\par{\small\textbf{\color{teal}Figure #1.}\enspace #2\par}}
+\begin{document}
+\preprinttitle{Quantum Pseudo-Telepathy\\[1pt]with Bound Entanglement}
+\begin{abstract}
+We construct a finite two-player nonlocal game in which bound
+entanglement permits perfect play. Two players sharing 964 copies of
+the two-qutrit Tiles state win on every question pair with probability
+one, without communication or filtering. Every classical strategy loses
+with positive probability, even with shared randomness.
+Each player receives a list and selects one position on it. The players
+win if their selections differ. With independent uniform questions,
+the optimal classical winning probability is \(1-N^{-2}\), where
+\(N\) is the number of lists per player.
+We arrange the copies in blocks of four so that a collision would require
+a product outcome of probability zero. A bound on two inverse frame
+operators yields explicit local measurements with rational entries.
+Lean proofs establish the separation, the optimal classical value and
+a bound on singlet overlap after local filtering.
+\end{abstract}
+
+\section{The separation}\label{sec:result}
+V\'ertesi and Brunner \cite{VB} showed that a bipartite bound entangled
+state can violate a Bell inequality. Perfect play asks for a stronger
+separation. Every losing event must have probability zero, although no
+classical strategy can avoid them all. We construct a game with this
+property in which the referee need only compare the two selected positions.
+
+\begin{theorem}[Main separation]\label{thm:main}
+Let
+\[
+       N=\binom{241}{121}10^{4840},\qquad d=3^{964}.
+\]
+The one-round bipartite game of Section~\ref{sec:game} has \(N\) questions and
+\(9801\) answers per player. For independent uniform questions its classical and
+finite-dimensional quantum values satisfy
+\[
+       \omega_{\rm c}=1-N^{-2}<1,\qquad \omega_{\rm q}=1.
+\]
+The latter value is attained on \(\C^d\tp\C^d\) by the unfiltered state
+\(\res=\ra^{\tp 964}\) of Section~\ref{sec:tiles}, with the tensor factors grouped by
+party. It is entangled and invariant under either partial transpose,
+hence undistillable by the Horodecki criterion \cite{HHH}.
+The local measurements have rational real entries. Conditional on \emph{every}
+question pair the players win with probability one, without communication or
+postselection.
+\end{theorem}
+
+Here \(N\approx 1.81\times 10^{4911}\) and the classical loss is
+\(N^{-2}\approx 3.05\times 10^{-9823}\). For any prescribed question
+to Alice, a deterministic strategy can confine its only loss to a
+single pair containing that question. Removing any one question from
+either player's menu therefore permits perfect classical play.
+
+The count of 964 copies is a sufficient bound.
+Lean establishes both partial-transpose identities and bounds the
+singlet overlap by \(1/2\) for the filter outputs of
+Section~\ref{sec:bound}. The argument there relates these filters to
+local operations and classical communication.
+
+\newpage
+\section{The game and the classical obstruction}\label{sec:game}
+\subsection{A referee defined by finite sets}
+Write \(\idx n=\bb n\). The board of \(150625\) positions is
+\(\board=\idx{241}\times\idx5^4\). A position specifies a block and a word of four
+letters. Each player receives a question \(q\in\ques\) constructed as follows.
+\begin{enumerate}
+\item Choose a subset of \(121\) distinct blocks from \(\idx{241}\). List the blocks in
+increasing order.
+\item At each chosen block choose a rooted tree of depth four. At every internal
+node choose a three-element subset of \(\idx5\) and put its labels on the outgoing
+edges in increasing order. The child labels may depend on the entire prefix.
+\end{enumerate}
+The leaves in a block are the \(3^4=81\) words read along paths. There are
+\(1+3+9+27=40\) internal nodes, and \(\binom53=10\) choices at each. Thus there
+are \(10^{40}\) trees per chosen block and exactly \(N\) questions. Choices attached
+to nodes that do not belong to the tree are not part of the data.
+
+An answer \(a=(i,d_0,d_1,d_2,d_3)\) belongs to the common alphabet
+\(\ans=\idx{121}\times\idx3^4\). Follow block rank \(i\) and then child ranks
+\(d_0,\ldots,d_3\), all counted from zero. Let \(z(q,a)\) be the resulting board
+point. The map \(a\mapsto z(q,a)\) is injective because distinct block ranks give
+different blocks and two paths first diverge at differently labelled edges.
+In particular each list \(Z(q)=z(q,\ans)\) has \(121\cdot81=9801\) members.
+The fixed binary payoff is
+\begin{equation}\label{eq:win}
+       V(q,r,a,b)={\bf1}\{z(q,a)\ne z(r,b)\}.
+\end{equation}
+The referee draws \(q,r\) independently and uniformly. Alice sees only \(q\) and
+Bob sees only \(r\). Equal answer \emph{ranks} on different questions need not
+denote the same position.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{question.pdf}
+\end{center}
+\captext{1}{An example with block rank \(1\) and path ranks \((2,0,1,1)\).
+The upper row at each slot gives its three available letters. The lower row gives
+their ranks. The selected word is \(4032\).}
+
+\subsection{Why a deterministic strategy must collide}
+\begin{lemma}[Monochromatic question]\label{lem:mono}
+Every two-coloring of \(\board\) is constant on \(Z(q)\) for some question \(q\).
+\end{lemma}
+\begin{proof}
+In each block color the leaves of the full five-branching depth-four tree by the
+given colors of the words. Color each parent by the majority color of its five
+children, working up to the root. Retain three children of the parent's color at
+every retained node. Descending from the root now gives an allowed question tree
+with all leaves of the root color. At least \(121\) of the \(241\) roots have the
+same color. Choose any \(121\) of them with the retained trees.
+\end{proof}
+
+\begin{proposition}\label{prop:classical}
+For every pair of functions \(f,g:\ques\to\ans\),
+\(\sum_{q,r} V(q,r,f(q),g(r))\le N^2-1\). Shared randomness and independent
+local coins cannot improve the uniform success bound \(1-N^{-2}\).
+\end{proposition}
+\begin{proof}
+Mark a board point red exactly when it equals \(z(r,g(r))\) for some \(r\).
+By Lemma~\ref{lem:mono} a question is monochromatic. It cannot be entirely
+blue, since Bob selects a red member on that very question. On an entirely red
+question \(q\), Alice's position \(z(q,f(q))\) is Bob's position on some question
+\(r\). The pair \((q,r)\) loses. Every such pair has probability \(N^{-2}\).
+
+For completeness, take any probability space \((\Omega,\mu)\) for a shared seed,
+independent of the questions. Conditional on seed \(s\), let the responses have
+local distributions \(p_s(a\mid q)\), \(h_s(b\mid r)\). Assume their entries
+are measurable, nonnegative and sum to one on each input. For fixed \(s\) the
+product distribution is a mixture of deterministic table pairs with weights
+\[
+  \lambda_s(f,g)=\prod_q p_s(f(q)\mid q)\prod_r h_s(g(r)\mid r).
+\]
+Their sum is one by expanding products of sums. Restricting to
+\(f(q)=a,\ g(r)=b\) in the sum gives \(p_s(a\mid q)h_s(b\mid r)\). Average
+the deterministic inequality with these weights, divide by \(N^2\), and integrate
+over \(\mu\). Every integrand is bounded and all response sums are finite.
+This covers arbitrary pre-shared correlations by including them in the seed.
+\end{proof}
+
+The choice of a monochromatic question in the proof can depend on the tables.
+The family of questions, their sampling law and the payoff \eqref{eq:win} are
+fixed first. This order of quantifiers will also matter in the support game.
+
+\subsection{A strategy that loses only once}\label{sec:sharp}
+The preceding upper bound is exact. In fact, prescribe any one question \(q\) for Alice.
+There are a question \(r\) for Bob and deterministic tables \(f,g\) such that
+\[
+  z(x,f(x))=z(y,g(y))\quad\Longleftrightarrow\quad (x,y)=(q,r).
+\]
+In particular the classical value is \(1-N^{-2}\). Removing \emph{any one} question
+from either player's domain permits a perfect deterministic strategy. For Bob's side
+exchange the roles of the players. This minimality concerns deletion from the fixed
+game, with the answers and rule left unchanged.
+
+\begin{proof}
+We work up from single subsets to the whole tree. A node uses \(m\) of \(2m-1\)
+labels. At a bottom node fix Alice's exceptional subset \(S\), choose \(c\in S\)
+and put \(T=S^{\rm c}\cup\{c\}\). This is an allowed subset of size \(m\).
+On input \(X\ne S\) Alice chooses a label of \(X\setminus S\). Such a label
+exists by equal cardinality. On \(S\) she chooses \(c\). Bob does the same with
+\(T\) in place of \(S\). Since \(S\cup T\) contains all labels, any label chosen by
+both players must be \(c\), which they choose only on \(S,T\), respectively.
+
+For the induction, a question consists of a subset and one child question at each
+of its labels. Fix Alice's exceptional question \((S,(u_k)_{k\in S})\) and form
+\(c,T\) as above. Extend \(u_k\) to all labels using arbitrary allowed questions.
+For each label \(k\), the induction hypothesis gives Bob's exceptional child
+question \(v_k\) and a pair of local child tables. Their outputs coincide exactly
+on inputs \(u_k,v_k\). Bob's exceptional parent question is
+\((T,(v_k)_{k\in T})\). These choices and the following rules are fixed in advance.
+
+On input \((X,(x_k)_{k\in X})\), Alice first looks for a label \(k\in X\) with
+\(x_k\ne u_k\). If there is one she uses it. Otherwise she uses the bottom-node
+rule for \(X,S,c\). In either case she follows her child table at the chosen
+label. Bob applies the same prescription with \(T,v\). All ties may be broken
+by the fixed label order. Each choice is reported by its rank in the input list.
+
+A collision requires the same label \(k\) and a child collision. Thus the chosen
+child inputs were exactly \(u_k,v_k\), so neither player used the first option.
+The bottom-node argument forces \(X=S\), Bob's subset \(T\), and \(k=c\).
+Because the first option was unavailable, \emph{all} child inputs on both
+subsets were the prescribed ones. Conversely the exceptional questions lead
+both players to \(c\) and to the exceptional child pair there. This proves the
+induction. Apply it at four levels with \(m=3\), then once with \(m=121\).
+\end{proof}
+
+\subsection{Quantum conventions}
+A density matrix on finite-dimensional complex Hilbert spaces is positive
+semidefinite with trace one. We write \(X\pre Y\) if \(Y-X\) is positive
+semidefinite, \(X^*\) for the adjoint and \(\rankone x=xx^*\) for a column \(x\).
+A positive operator valued measure (POVM) is a finite family of positive
+semidefinite effects summing to the identity. Given a shared state \(R\), local
+POVMs \((E_{q,a})_a,(H_{r,b})_b\) yield
+\begin{equation}\label{eq:born}
+  p(a,b\mid q,r)=\tr\bigl((E_{q,a}\tp H_{r,b})R\bigr).
+\end{equation}
+For \(X,Y\suc0\), cyclicity gives
+\(\tr(XY)=\tr(X^{1/2}YX^{1/2})\ge0\), a real number even if \(X,Y\) do
+not commute. Positivity of tensor products follows by factoring each positive
+matrix as \(B^*B\). Completeness and trace one give normalization. Summing over
+Bob replaces \(H_{r,b}\) by \(\id\), removing \(r\). The other marginal is
+analogous. Thus these are nonsignaling distributions. The uniform score of any
+behavior \(p\) is
+\[
+   \mathcal S_V(p)=\frac1{N^2}\sum_{q,r}\sum_{a,b}
+      V(q,r,a,b)p(a,b\mid q,r).
+\]
+Classical and quantum values are the suprema of this score over the respective
+strategies. A perfect strategy has score one. Under this full-support sampling law
+that is equivalent to winning with certainty on each question pair.
+
+
+\section{The two-qutrit resource}\label{sec:tiles}
+Use the standard real coordinate vectors \(e_0,e_1,e_2\) in \(\C^3\).
+For words the letters always range over \(J=\idx5\). The local columns of
+the Tiles unextendible product basis of Bennett et al.\ \cite{Tiles} are given
+here before normalization.
+\begin{equation}\label{eq:u}
+\begin{array}{c|ccccc}
+ j&0&1&2&3&4\\ \hline
+ u_j&e_0&e_0-e_1&e_2&e_1-e_2&e_0+e_1+e_2\\
+ v_j&e_0-e_1&e_2&e_1-e_2&e_0&e_0+e_1+e_2
+\end{array}
+\end{equation}
+Write \(z_j=u_j\tp v_j\), \(m_j=\|z_j\|^2\). The first four columns are
+differences of coordinate vectors on disjoint dominoes of the \(3\)-by-\(3\)
+array. The last is the all-ones column. Thus they are orthogonal, with
+\((m_0,\ldots,m_4)=(2,2,2,2,9)\). Define
+\begin{equation}\label{eq:rho}
+       \ra=\frac14\left(\id_9-\sum_{j=0}^4\frac{\rankone{z_j}}{m_j}\right).
+\end{equation}
+
+\begin{lemma}\label{lem:tiles}
+The matrix \(\ra\) is a rational rank-four density operator, with
+\(\ra z_j=0\) for all five letters. Both partial transposes fix it in the stated
+bases. These invariances persist under all tensor powers grouped by party.
+\end{lemma}
+\begin{proof}
+The parenthesis in \eqref{eq:rho} is an orthogonal projector of rank \(9-5=4\).
+In the product basis, partial transposition on Bob sends the entry of \(R\) at
+\(((i,j),(k,l))\) to the entry \(R_{(i,l),(k,j)}\). We write this map as
+\(\pt_B\). Define \(\pt_A\) by swapping \(i,k\) instead. Each
+\(\rankone{z_j}=\rankone{u_j}\tp\rankone{v_j}\) is a product of real symmetric
+matrices, so it is fixed by both maps. The identity is fixed, too. With party
+indices grouped, a matrix entry of a tensor power is a product of the
+corresponding one-pair entries. The swap is coordinatewise.
+\end{proof}
+
+A state is PPT if its partial transpose is positive semidefinite. The fixed-point
+property in Lemma~\ref{lem:tiles} implies PPT. It refers to these particular product
+bases. The proof of the game will use the individual kernel equations
+\(\ra z_j=0\). The entanglement of the resulting state will follow from the
+score separation alone.
+
+\subsection{A rational description with no square roots}
+Arrange the components of a bipartite column by Alice row and Bob column.
+For a matrix \(S_t\), write \(s_t=\sum_{i,j}(S_t)_{ij}\ket{i,j}\).
+Use the four matrices
+\begin{equation}\label{eq:S}
+\begin{aligned}
+ S_0&=\arr{1&1&1\\1&-8&1\\1&1&1},&
+ S_1&=\arr{3&3&3\\-3&0&3\\-3&-3&-3},\\[3pt]
+ S_2&=\arr{3&3&-3\\-3&0&-3\\-3&3&3},&
+ S_3&=\arr{3&3&-3\\3&0&-3\\3&-3&-3}.
+\end{aligned}
+\end{equation}
+Each matrix is constant on the four dominoes and has zero total. This puts
+\(s_t\) in the orthogonal complement in \eqref{eq:rho}. The four domino
+values of the last three matrices are three times the sign rows
+\((++--),(+-+-),(+--+)\), in domino order \(0,1,2,3\).
+They have vanishing sums and are mutually orthogonal. The first matrix
+has value one on all the dominoes. These facts give orthogonality, and
+\(8+8^2=8\cdot3^2=72\) gives the common squared norm. Hence
+\begin{equation}\label{eq:ensemble}
+  \ra=\frac{1}{288}\sum_{t=0}^3\rankone{s_t},\qquad
+  u_j^\T S_t v_j=0\quad\text{for every }j,t.
+\end{equation}
+This derivation identifies precisely the integer arrays used in the rational
+Lean proof. The formula can also be tested entrywise against \eqref{eq:rho}.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{geometry.pdf}
+\end{center}
+\captext{2}{The left array indexes coordinates on \emph{one} pair. Equal labels
+mark the two coordinates of a domino. The star denotes the central coordinate.
+On the right, each cell is a \emph{different pair}. Prescribing an Alice row and
+a Bob column singles out a cell in which their product is a known kernel vector.}
+
+\subsection{The four-copy meeting rule}\label{sec:meet}
+Put \(K=\{0,1\}^2\), ordered \(00,01,10,11\). One block uses four pairs in
+these slots. For a word \(w\in J^4\) write \(w_{st}\) for its letter at slot
+\((s,t)\). Let Alice's two simple tensors \(x_0,x_1\) and Bob's two simple
+tensors \(y_0,y_1\) obey the following prescriptions.
+\[
+ \begin{array}{ll}
+   \text{In }x_s,&\text{the factor at each }(s,t)\text{ equals }u_{w_{st}}.\\
+   \text{In }y_t,&\text{the factor at each }(s,t)\text{ equals }v_{w_{st}}.
+ \end{array}
+\]
+Other factors are arbitrary. For fixed \(w\), use \(\mathcal U_w\) for the
+set of all \(a x_0+b x_1\) obtained this way, and \(\mathcal V_w\) for the
+analogous Bob set, with scalar coefficients. Rational coefficients and factors
+suffice in the construction. The two simple tensors may vary from one element
+to the next. We require no closure of these sets under addition.
+
+\begin{lemma}[Meeting rule]\label{lem:meet}
+For \(x\in\mathcal U_w,\ y\in\mathcal V_w\),
+\(\ra^{\tp4}(x\tp y)=0\), in the grouped product basis. Equivalently every
+four-copy amplitude of \eqref{eq:ensemble} vanishes at this product.
+\end{lemma}
+\begin{proof}
+The product \(x_s\tp y_t\) contains \(u_{w_{st}}\tp v_{w_{st}}\) on
+slot \((s,t)\) after the factors are put back in pair order. The tensor product
+operator kills this vector there. All four terms therefore vanish after
+expansion of \(x\tp y\). Alternatively the amplitude on simple tensors is a
+product of four local amplitudes, one of which is zero by \eqref{eq:ensemble}.
+A sum of nonnegative squared moduli is zero exactly when all the amplitudes
+are zero.
+\end{proof}
+
+It suffices now to construct, for each question, a complete measurement such that
+a reported position \((k,w)\) uses vectors in the prescribed set at block \(k\).
+Alice and Bob need only their own question. No compatibility of their two trees
+away from the reported position will be required.
+
+\section{Dual bases on a question tree}\label{sec:dual}
+All columns in this section are real. We use rational entries and rational positive
+weights, while comparing symmetric matrices in the real positive semidefinite order.
+A useful point is that a tree supplies a \emph{square} basis, even though consecutive
+slots may use different bases on different branches.
+
+\subsection{The local bound}
+At any internal node choose the three columns \(f_i\) given by its increasing labels
+from the list \(u\) on Alice or \(v\) on Bob. Index the chosen columns by \(i\in\idx3\).
+The following table provides determinants in increasing order, together with
+\(r^2\), the sum over the three unordered pairs of
+\(\langle f_i,f_j\rangle^2/(\|f_i\|^2\|f_j\|^2)\).
+\begin{center}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{ccccc}
+\toprule
+Labels & \(\det U\) & \(\det V\) & \(r^2_U\) & \(r^2_V\)\\
+\midrule
+012 & \(-1\)& \(-1\)& \(1/2\)& \(3/4\)\\
+013 & \(1\)& \(-1\)& \(3/4\)& \(1/2\)\\
+014 & \(-1\)& \(-2\)& \(5/6\)& \(1/3\)\\
+023 & \(-1\)& \(1\)& \(1/2\)& \(3/4\)\\
+024 & \(-1\)& \(3\)& \(2/3\)& \(1/4\)\\
+034 & \(2\)& \(1\)& \(1/3\)& \(5/6\)\\
+123 & \(-1\)& \(-1\)& \(3/4\)& \(1/2\)\\
+124 & \(-2\)& \(-1\)& \(1/3\)& \(5/6\)\\
+134 & \(3\)& \(1\)& \(1/4\)& \(2/3\)\\
+234 & \(-1\)& \(-2\)& \(5/6\)& \(1/3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(U,V\) are the three-column matrices for the indicated triple. Entries follow
+by substituting \eqref{eq:u} in the determinant and dot products. For example,
+\(014\) on Alice has squared overlaps \(1/2,1/3,0\), and the determinant of
+\((e_0,e_0-e_1,e_0+e_1+e_2)\) is \(-1\).
+An independent shortcut for the overlap bound is that the nonorthogonality graph
+of \(u\) is the cycle \(0,1,3,2,4,0\) with squared edge weights
+\(1/2,1/4,1/2,1/3,1/3\). The \(v\) list is a permutation. Any triple
+has an orthogonal pair and at most two edges meeting at a vertex.
+
+Thus any three local columns span on either side. This also checks
+unextendibility directly. A product orthogonal to all five \(z_j\) would have
+one of its two factors orthogonal to at least three of the corresponding local
+columns. That factor would be zero.
+
+Let \(d_i\) be the dual columns, \(f_i^\T d_j=\delta_{ij}\), and let
+\(w_i=\|f_i\|^{-2}\). In particular, these data are rational. With
+\(X=(f_0,f_1,f_2)\), the matrix of dual columns is \(X^{-\T}\).
+Define \(\alpha=1+\sqrt{30}/6\).
+\begin{lemma}\label{lem:local}
+With \(F=\sum_i w_i\rankone{f_i}\) and \(G=\sum_i w_i^{-1}\rankone{d_i}\),
+\[
+    \sum_i f_i d_i^\T=\id,\qquad G=F^{-1},\qquad
+    F\pre\alpha\id,\qquad G\pre6\alpha\id.
+\]
+Exchanging \(f_i,d_i\) and replacing \(w_i\) by its reciprocal preserves the
+cross identity and interchanges the two bounds.
+\end{lemma}
+\begin{proof}
+The identities follow by matrix multiplication with
+\(F=X\operatorname{diag}(w_i)X^\T\).
+If \(B\) has the unit columns \(f_i/\|f_i\|\), then \(F=BB^\T\) is similar to
+\(B^\T B\). The latter Gram matrix has diagonal one. At least one off-diagonal
+pair vanishes, so expansion of its characteristic polynomial gives
+\((\lambda-1)((\lambda-1)^2-r^2)\).
+As \(r^2\le5/6\), the eigenvalues are in
+\([1-\sqrt{30}/6,\,1+\sqrt{30}/6]\). Inverting the lower endpoint gives
+\(6+\sqrt{30}=6\alpha\). The exchanged cross identity is the transpose of the first.
+\end{proof}
+
+
+\subsection{A basis that can change with the prefix}
+At slot \((s,t)\), start with the columns \((f_i,d_i,w_i)\) of the current
+node. For Alice put \(b=s\) and use the \(u\) list. For Bob put \(b=t\)
+and use the \(v\) list. The ordered local data are
+\begin{equation}\label{eq:swap}
+ (x_i,y_i,\lambda_i)=
+ \begin{cases}
+    (f_i,d_i,w_i)& b=0,\\
+    (d_i,f_i,w_i^{-1})& b=1.
+ \end{cases}
+\end{equation}
+Here \(x_i,y_i\) are the two columns on the \emph{same} player's side.
+The local weighted frame sums for them are bounded, respectively, by
+\((\alpha,6\alpha)\) times the identity if \(b=0\), with the bounds
+interchanged if \(b=1\).
+
+On a path \(\ell\) tensor the successive \(x_i\)'s into \(X_\ell\) and
+the \(y_i\)'s into \(Y_\ell\). Multiply the four \(\lambda_i\)'s to obtain
+\(\lambda_\ell\). The factor at a given depth uses the node reached by the
+previous letters. This construction yields 81 column pairs in dimension 81.
+For a leaf word \(w\), every linear combination of \(X_\ell,Y_\ell\)
+belongs to \(\mathcal U_w\) for Alice, or \(\mathcal V_w\) for Bob.
+In fact \(X_\ell\) has the prescribed factors in row zero and \(Y_\ell\)
+in row one for Alice. Bob has the corresponding two columns.
+
+\begin{lemma}[Adaptive tensoring]\label{lem:tensor}
+For either side and any allowed tree,
+\begin{align}
+ \sum_\ell X_\ell Y_\ell^\T&=\id,\label{eq:cross}\\
+ F_*=\sum_\ell\lambda_\ell\rankone{X_\ell}&\pre M\id,\qquad
+ G_*=\sum_\ell\lambda_\ell^{-1}\rankone{Y_\ell}\pre M\id,\label{eq:bounds}\\
+ F_*G_*&=G_*F_*=\id,\qquad M=36\alpha^4=241+44\sqrt{30}.\label{eq:inverse}
+\end{align}
+\end{lemma}
+\begin{proof}
+Use induction from the leaves toward the root. For the empty path the three
+sums are the scalar 1. Suppose that after choosing child \(i\), the rest of
+the tree has cross sum \(\id'\) and first weighted frame sum \(F'_i\pre c\id'\).
+Write \(F=\sum_i\lambda_i\rankone{x_i}\pre a\id\) for the parent.
+The combined cross sum is
+\(\sum_i(x_i y_i^\T)\tp\id'=\id\tp\id'\) by Lemma~\ref{lem:local}.
+The residual for the proposed first frame bound has the decomposition
+\begin{align*}
+ ac\,\id\tp\id'-\sum_i\lambda_i\rankone{x_i}\tp F'_i
+   &=(a\id-F)\tp(c\id')\\
+   &\quad+\sum_i\lambda_i\rankone{x_i}\tp(c\id'-F'_i).
+\end{align*}
+Each term is positive. The same computation with \(y_i,\lambda_i^{-1}\)
+gives the second frame bound. Only the bounds for the subtrees must agree.
+The subtrees themselves can differ. Each side uses exactly two slots of each
+orientation, giving the common bound \(\alpha^2(6\alpha)^2=M\).
+
+Finally let \(X,Y\) have the full columns \(X_\ell,Y_\ell\), and put
+\(W=\operatorname{diag}(\lambda_\ell)\). Equation~\eqref{eq:cross} says
+\(XY^\T=\id\). Since both matrices are square, \(Y^\T=X^{-1}\),
+so \(XWX^\T\) and \(YW^{-1}Y^\T\) are inverses. Expanding \(36\alpha^4\)
+gives the stated value of \(M\).
+\end{proof}
+
+\subsection{Polarization and the number 121}
+The reciprocal relation saves a factor in the next estimate. Adding the two
+individual bounds in \eqref{eq:bounds} would obscure this saving.
+\begin{lemma}\label{lem:split}
+Define, for each selected block and each of its leaves,
+\[
+  P_\ell^\pm=\frac{\lambda_\ell}{4}
+     \rankone{X_\ell\pm\lambda_\ell^{-1}Y_\ell},
+  \qquad P=\sum_\ell P_\ell^+,\qquad B=\sum_\ell P_\ell^- .
+\]
+Then \(P-B=\id\) and \(P\pre121\id\). In particular the rational matrices
+\begin{equation}\label{eq:split}
+ A_\ell=P_\ell^+/121,\qquad C_\ell=P_\ell^-/120,\qquad
+ D=(121\id-P)/120
+\end{equation}
+are positive semidefinite and satisfy, for \(A=\sum_\ell A_\ell\),
+\(C=\sum_\ell C_\ell\),
+\begin{equation}\label{eq:relations}
+       C+D=\id,\qquad A=C+D/121 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand the two squares and use the cross sum and its transpose. This gives
+\(4P=F_*+G_*+2\id\) and \(4B=F_*+G_*-2\id\). By
+\eqref{eq:inverse}, \(F_*,G_*\) commute. Their positive residuals commute as
+well, so their product is positive by simultaneous orthogonal diagonalization.
+The identity \((241+44\sqrt{30})(241-44\sqrt{30})=1\) now gives
+\[
+  0\pre(M\id-F_*)(M\id-G_*)
+     =(M^2+1)\id-M(F_*+G_*)
+     = M\bigl(482\id-F_*-G_*\bigr).
+\]
+Consequently \(P\pre(482+2)\id/4=121\id\).
+The definitions imply \eqref{eq:relations} by substituting \(B=P-\id\).
+All square roots entered only in the estimates. The effects in
+\eqref{eq:split} use rational columns and weights.
+\end{proof}
+
+The factor \(121\) dictates how many blocks to include in a question.
+Requiring \(121\) blocks on one side of a binary coloring then leads to the
+choice \(2\cdot121-1=241\) available blocks. The order of these choices is
+important. The estimate is proved uniformly over all trees, including trees
+that depend on every prefix.
+
+\section{Complete local measurements and perfect play}\label{sec:strategy}
+\subsection{An explicit effect for every answer}
+Fix a question. Work in the order of its 121 chosen blocks, placing identities
+on all 120 unchosen ones. Use the construction of Section~\ref{sec:dual}
+on each chosen block, with the appropriate player's convention.
+Let \(D_{<i}=\bigotimes_{j<i}D_j\) and \(D_{>i}=\bigotimes_{j>i}D_j\),
+where \(i,j\) are ranks among the chosen blocks. Use scalar one for empty
+tensor products, and let \(\id_{>i}\) denote the corresponding identity.
+For answer \((i,\ell)\) define the reported effect
+\begin{equation}\label{eq:strategy}
+ \boxed{\,
+  D_{<i}\tp
+    \left(A_{i,\ell}\tp D_{>i}
+       + C_{i,\ell}\tp(\id_{>i}-D_{>i})\right).
+ \,}
+\end{equation}
+Reinsert the unused factors and permute to the common block order.
+Denote the result by \(E_{q,a}\) for Alice and \(H_{r,b}\) for Bob.
+The subscript \(\ell\) refers to the path of four answer ranks on the
+chosen tree. Thus the formula is local to the input and answer of one party.
+
+\begin{proposition}[Completeness]\label{prop:povm}
+Formula~\eqref{eq:strategy} gives rational positive semidefinite matrices
+summing to the identity on each question. They can be refined into a finite
+sum of weighted rank-at-most-one effects, each a product over four-pair blocks.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:relations}, \(0\pre D_j\pre\id\), so the same holds on
+every product of these factors. For instance expand
+\(\bigotimes_{j>i}(C_j+D_j)\) and remove the all-\(D\) term to obtain a
+positive expansion of \(\id_{>i}-D_{>i}\). This proves positivity of
+\eqref{eq:strategy} even when the tail is empty. Rationality is immediate.
+
+Summing over \(\ell\) at fixed \(i\) and substituting
+\(A_i=C_i+D_i/121\) gives
+\[
+     D_{<i}\tp C_i\tp\id_{>i}
+       +\frac1{121}\bigotimes_j D_j .
+\]
+The first terms sum to \(\id-\bigotimes_jD_j\), by partitioning the
+terms of \(\bigotimes_j(C_j+D_j)\) according to the first occurrence of
+\(C\). The other 121 terms supply exactly \(\bigotimes_j D_j\).
+
+Each factor in the expansion can be split into finitely many positive
+rank-at-most-one terms. To keep rational entries and weights, let \(T\)
+be a rational symmetric positive semidefinite matrix. If a diagonal entry
+\(T_{ii}\) vanishes, positivity on \(e_i+t e_j\) for both signs of small
+real \(t\) implies \(T_{ij}=0\) for every \(j\). Otherwise, at a positive
+pivot \(p=T_{ii}\), put \(v=T e_i\). Then
+\[
+  T=\frac1p\rankone v+T',\qquad
+  x^\T T'x=
+   \left(x-\frac{v^\T x}{p}e_i\right)^{\!\T} T
+   \left(x-\frac{v^\T x}{p}e_i\right)\ge0 .
+\]
+The residual \(T'\) has row and column \(i\) zero. Recursing on the
+remaining coordinates proves the claim, including the zero matrix.
+When expanding each reported effect leave the distinguished
+\(A_{i,\ell}\) or \(C_{i,\ell}\) as given in \eqref{eq:split}.
+\end{proof}
+
+\subsection{Eliminating the losing events}
+\begin{proposition}\label{prop:perfect}
+With resource \(\res=\ra^{\tp964}\), the measurements
+\eqref{eq:strategy} win \eqref{eq:win} with certainty for each input pair.
+\end{proposition}
+\begin{proof}
+If \(z(q,a)=z(r,b)=(k,w)\), both reported effects have a distinguished
+factor at the same physical block \(k\), even if its two ranks differ.
+In the positive expansion of Alice's effect, that factor is a nonnegative
+multiple of \(\rankone x\) with \(x\in\mathcal U_w\).
+For Bob it is a multiple of \(\rankone y\) with
+\(y\in\mathcal V_w\). This holds for both signs in the polarization.
+Each pair of summands therefore has a zero factor in its Born trace at
+\(k\), by Lemma~\ref{lem:meet}. Indeed the trace of the tensor product is
+the product of the traces after regrouping by block. Summing gives
+\[
+         z(q,a)=z(r,b)\ \Longrightarrow\
+           \tr\bigl((E_{q,a}\tp H_{r,b})\res\bigr)=0 .
+\]
+The converse is unnecessary. The normalized distribution of
+\eqref{eq:born} now gives score one conditionally on \((q,r)\).
+There is no step that discards an outcome.
+\end{proof}
+
+\guide{How to evaluate one event.}Expanding just the two parentheses in
+\eqref{eq:strategy} gives a sum of three signed tensor products for each
+reported effect. There are at most nine products of block traces to evaluate.
+The negative coefficient appears only in this arithmetic expansion.
+For a block effect pair \(U,V\), the local trace can be computed by contracting
+four copies of the matrix with entries
+\[
+    T_{(i,k),(j,l)}
+      =\frac1{288}\sum_t (S_t)_{ij}(S_t)_{kl}
+\]
+against \(U_{ki}\) and \(V_{lj}\) with multi-indices in the four slots.
+The effects \(U,V\) are rational symmetric. The rearrangement \(T\) is
+rational but need not be symmetric. For instance
+\(288 T_{(0,0),(0,1)}=28\) whereas \(288 T_{(0,1),(0,0)}=-8\).
+The accompanying evaluator uses this contraction. The referee
+\eqref{eq:win} performs no matrix computation.
+
+
+\section{Entanglement and the obstruction to distillation}\label{sec:bound}
+\subsection{Separation from all separable states}
+Call a state separable when it belongs to the closed real convex hull of
+\(\{X\tp Y:X,Y\suc0,\ \tr X=\tr Y=1\}\). In finite dimension this agrees with
+the finite-mixture definition. Indeed in a real vector space of dimension \(m\)
+any convex combination with more than \(m+1\) terms can be shortened. An
+affine dependence of the points gives a nonzero perturbation of their weights
+with zero sum and zero weighted vector. Move until the first weight vanishes.
+The product states form a compact set, so the image of \(m+1\) such points and
+the compact coefficient simplex is compact. The closed-hull formulation
+also allows a direct separation argument.
+
+\begin{lemma}\label{lem:ent}
+Any state attaining a score strictly above the classical bound with fixed local
+POVMs is entangled.
+\end{lemma}
+\begin{proof}
+On a product state \(X\tp Y\) the trace in \eqref{eq:born} factors into
+\(\tr(E_{q,a} X)\tr(H_{r,b}Y)\). These factors are normalized local distributions.
+The score therefore obeys the classical bound. Replacing the trace by its real
+part extends the score to a continuous real-linear functional on all matrices.
+The same inequality holds on the closed convex hull, since the corresponding
+half-space is closed and convex.
+\end{proof}
+In particular \(\res\) is entangled by Propositions~\ref{prop:classical}
+and~\ref{prop:perfect}. This reasoning includes local states and measurements
+with complex entries, regardless of the real structure used to find the example.
+
+\subsection{A quantitative obstruction for all powers}
+Let \(R\) be any PPT state on finite-dimensional spaces. For arbitrary
+nonnegative integers \(m,k\), consider the two-qubit outputs
+\begin{equation}\label{eq:kraus}
+     T=\sum_{j=1}^k(A_j\tp B_j)R^{\tp m}(A_j\tp B_j)^* .
+\end{equation}
+Each local matrix is a complex linear map from its \(m\)-copy input space to
+\(\C^2\). We impose no contraction or trace constraint. Denote the set of
+all such outputs, as all the parameters vary, by \(\mathcal F(R)\).
+Let \(S_-=\rankone{\psi^-}\) for
+\(\psi^-=(\ket{01}-\ket{10})/\sqrt 2\), and \(v=\ket{00}+\ket{11}\).
+
+\begin{proposition}\label{prop:ppt}
+For every \(T\in\overline{\mathcal F(R)}\),
+\[
+      \tr(S_- T)\le \tfrac12\tr T .
+\]
+Thus \(S_-\notin\overline{\mathcal F(R)}\).
+Each positive-trace branch has normalized singlet overlap at most \(1/2\).
+\end{proposition}
+\begin{proof}
+For rectangular \(A,B\), entrywise conjugation denoted by a bar, and any
+matrix \(X\) on the input product, one has
+\begin{equation}\label{eq:pt}
+ \pt_B\bigl((A\tp B)X(A\tp B)^*\bigr)
+    =(A\tp\overline B)\pt_B(X)(A\tp\overline B)^*.
+\end{equation}
+It suffices to take \(X=U\tp W\), since products of matrix units span.
+The identity is then \((BWB^*)^\T=\overline B W^\T B^\T\) on Bob's factor.
+In particular \(\pt_B(R^{\tp m})=(\pt_B R)^{\tp m}\suc0\), and
+\(\pt_B(T)\suc0\) by summing the positive congruences. The same is true of
+\(T\) itself. Partial transposition is self-adjoint for the trace pairing,
+as one sees by relabeling the two Bob indices. Direct expansion gives
+\(\pt_B(\rankone v)=\id-2S_-\). Hence
+\[
+  0\le\tr(\rankone v\,\pt_B(T))=\tr T-2\tr(S_- T).
+\]
+This linear inequality persists under all limits in the fixed output matrix
+space, including sequences with varying input power and number of terms.
+Since \(S_-^2=S_-\) and \(\tr S_-=1\), it violates the inequality.
+\end{proof}
+
+For each \(m\) the trace-one input has some strictly positive diagonal entry
+in a product basis. Taking the two local row selectors for that entry and
+sending their respective basis vectors to \(\ket0\) gives a positive-trace
+branch. Normalizing a success branch is also covered by \eqref{eq:kraus}.
+Scale all \(A_j\) by \((\tr T)^{-1/2}\). This works even for a sequence of
+success probabilities tending to zero, with the scaling performed separately
+on each member.
+
+\subsection{Operational meaning}
+Distillation by local operations and classical communication (LOCC) would allow
+singlet extraction with fidelity tending to one from finitely many input copies
+per trial. We use overlap with the pure target, the squared-fidelity convention.
+A protocol producing many accurate singlets would yield a single accurate one
+by discarding the others. For example, the projector testing the first singlet
+tensored with identity dominates the projector testing all of them.
+
+In a finite protocol refine each local instrument outcome into its Kraus labels.
+Along a fixed transcript, the product of all Alice maps and the product of all
+Bob maps act on separate factors. Choices of later maps can depend on earlier
+messages because the transcript has been fixed. Summing accepted transcripts
+gives \eqref{eq:kraus}. Pure local ancillas can be incorporated into the local
+input maps. Mixtures can be refined into branches, and discarding a local
+register is a sum over its basis bras. Thus no finite protocol or limit of
+such output states can approach the singlet. For the general operational
+convention we also invoke the established theorem that a distillable bipartite
+state must have a partial transpose with a negative
+eigenvalue \cite{HHH}. The inclusion of LOCC in separable operations is
+discussed in \cite{LOCC}. Lean treats the matrix family and its closure
+directly. The identification with protocols is made here.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The counts and the classical bound were established in Section~\ref{sec:game}.
+The state uses \(4\cdot241=964\) pairs, so its local dimension is \(3^{964}\).
+Lemma~\ref{lem:tiles} gives invariance and positivity. The complete measurements
+of Proposition~\ref{prop:povm} give probability one of winning by
+Proposition~\ref{prop:perfect}. A binary payoff is bounded by one.
+Lemma~\ref{lem:ent} and Proposition~\ref{prop:ppt}, with the operational
+argument above, give bound entanglement.
+\end{proof}
+
+\subsection{What perfect play can certify here}
+The observed correlation has zero local fraction. Indeed, if it were a convex
+mixture with positive local weight, the mixture would lose with positive
+probability even if the remaining component won with certainty. This is one
+form of the equivalence studied in \cite{Liu}.
+
+Conversely the game does not force bound entanglement as a property of every
+realization. With fixed measurements and a perfect mixed state, every positive
+eigenvalue component of that state wins perfectly, since each losing
+probability is a nonnegative sum. More strongly, for a positive losing effect
+\(Z\), the equation \(\tr(ZR)=0\) implies \(Z^{1/2}R^{1/2}=0\) by the
+squared Hilbert--Schmidt norm. Thus every unit vector in the support also wins.
+None can be a product by Lemma~\ref{lem:ent}. This observation explains why
+the use of a PPT resource is an attainment statement and why no self-testing
+conclusion follows.
+
+
+\section{A distinct support game and its rational certificate}\label{sec:support}
+The proof in \Lcode{BoundGame.lean} uses a different game.
+It quantifies over weighted rational frames and uses the support of the resulting
+probability table as its payoff. We reconstruct the argument both to identify
+what that proof establishes and to give a second construction of a game.
+Throughout this section we keep the support game separate from \eqref{eq:win}.
+
+\subsection{From arrays to complex operators}\label{sec:arrays}
+For finite sets \(I,T\) let \(S=(S_{tij})\) be a rational array on
+\(T\times I\times I\). Set \(s_t=\sum_{i,j}S_{tij}\ket{i,j}\) and write
+\(L\) for the complex matrix with these columns. Put
+\[
+      Z=\sum_{t,i,j} S_{tij}^{\,2},\qquad \rho(S)=LL^*/Z .
+\]
+The property \Lcode{Alive} is existence of at least one nonzero entry.
+It is equivalent to \(Z>0\) and forces both index sets to be inhabited.
+Only for such arrays do we interpret the quotient as a density. Indeed
+\(\tr(LL^*)=Z\) and \(LL^*\suc0\). The checked condition \Lcode{PT} is
+\[
+      \sum_t S_{tij}S_{tkl}=\sum_t S_{til}S_{tkj}
+                       \quad(i,j,k,l\in I).
+\]
+These are exactly the entries of the numerator compared with their
+Bob-transposed entries. Dividing by \(Z>0\) gives an equivalence with
+\(\pt_B(\rho(S))=\rho(S)\). The matrix is real symmetric, so transposing
+the whole matrix gives the corresponding Alice equality.
+
+A frame has a finite label set and columns \(x_a\in\Q^I\) of weights
+\(w_a\in\Q_{\ge0}\). Its completeness equation is
+\(\sum_a w_a x_{ai}x_{aj}=\delta_{ij}\).
+As complex matrices the effects \(w_a\rankone{x_a}\) are positive and
+sum to the identity. In nonzero dimension the equation at \(i=j\)
+rules out the empty frame and the all-zero measurement.
+For a Bob frame \((h_b,y_b)\), the trace calculation is
+\begin{align}
+ \tr\bigl((w_a\rankone{x_a}\tp h_b\rankone{y_b})\rho(S)\bigr)
+    &=\frac{1}{Z}\sum_t
+       s_t^*(w_a\rankone{x_a}\tp h_b\rankone{y_b})s_t \notag\\
+    &=\frac{w_a h_b}{Z}\sum_t
+       \left(\sum_{i,j}x_{ai}y_{bj}S_{tij}\right)^2 .\label{eq:prob}
+\end{align}
+The first equality cycles \(L^*\) under the trace. The second uses reality of
+the columns and arrays. This is a full complex trace equality with a rational
+right side. Summing each frame once gives one. Equivalently, the weighted
+Parseval identity \(\sum_a w_a(x_a^\T v)^2=v^\T v\) follows by expanding
+completeness, and applying it twice recovers \(Z/Z\).
+The probability vanishes precisely when \(w_a=0\), \(h_b=0\), or all the
+displayed inner amplitudes vanish. The last condition alone is
+\Lcode{blocked}. It suffices for rejection for every choice of the weights.
+
+The tensor array on positions \(k\in K'\) is defined entrywise by
+\(\prod_{k\in K'} S_{t(k),i(k),j(k)}\).
+Summing its squared entries separates into \(Z^{|K'|}\), by distributivity
+over all three function spaces. The normalized Gram entries consequently
+multiply as well. For \(S\) from \eqref{eq:S}, the formal object
+\Lcode{tilesPower} \(n\) groups \(n\) blocks of four copies. Its local basis
+is indexed by functions \(\idx n\to(K\to\idx3)\). In particular \(n=241\)
+has exactly the resource of Theorem~\ref{thm:main}. At \(n=0\) the function
+space is a singleton. Every trace-one state there is a product state, which
+excludes a gap by Lemma~\ref{lem:ent}.
+
+\newpage
+\subsection{The coloring condition}\label{sec:signed}
+For a set \(\mathcal E\) of rational columns let
+\[
+ \mathcal C(\mathcal E)=
+    \left\{\sum_{j=1}^r c_j\rankone{v_j}:r\ge0,\ c_j\in\Q_{\ge0},
+                              \ v_j\in\mathcal E\right\}.
+\]
+The empty sum is permitted. Membership of \(\id\) provides a complete
+frame on the required columns. The signed span is the difference
+\(\mathcal C(\mathcal E)-\mathcal C(\mathcal E)\), a rational vector
+space by separating positive and negative coefficients.
+
+Color the \(5^4\) words of one block red or blue. Set
+\(\mathcal E_A=\bigcup_{w\ {\rm red}}\mathcal U_w\) and
+\(\mathcal E_B=\bigcup_{w\ {\rm blue}}\mathcal V_w\), using rational
+choices only. On at least one side the signed span contains the identity.
+Here is a proof that does not estimate any condition number.
+
+Choose a monochromatic ternary subtree by the five-child majority argument.
+Use the side of its color. For simplicity call the two simple tensors of that
+side \(x,y\), subject to the appropriate row or column constraints for a word.
+The symmetric cross term
+\[
+     xy^\T+yx^\T=\tfrac12\bigl(\rankone{x+y}-\rankone{x-y}\bigr)
+\]
+is in the signed span at each leaf. We claim that at any node it remains in
+the signed span when only the prescriptions in the node's prefix are imposed.
+At a parent, keep all factors fixed except the one prescribed by the next
+letter. Exactly one of \(x,y\) has such a prescribed factor in that slot.
+The cross term depends linearly on that one factor. The three child values
+span \(\Q^3\) by the determinant table. Expand an arbitrary replacement in
+them and apply the child claims linearly. Induction up to the root frees all
+slots. Taking \(x=y\) to be a product basis column and summing half the
+cross terms now gives the identity. In the Lean induction one can free any
+chosen set of slots, with the same multilinear argument.
+
+\subsection{From a signed identity to a complete frame}\label{sec:cover}
+Suppose \(X-Y=\id\), with \(X,Y\in\mathcal C(\mathcal E)\).
+Take a nonnegative rational \(d_0\) for which \(d_0\id-Y\) has an
+unrestricted rational positive expansion. One choice is the sum of the
+weighted squared column norms in \(Y\), because
+\[
+   \|v\|^2\id-\rankone v
+    =\tfrac12\sum_{a,b}\rankone{v_a e_b-v_b e_a}
+\]
+by expansion. The choices
+\[
+ C=Y/(d_0+1),\qquad D=\id-C,\qquad p=1/(d_0+2)
+\]
+give \(D\suc0\) with an unrestricted rational expansion,
+\(C\in\mathcal C(\mathcal E)\), and
+\(C+pD=X/(d_0+2)\in\mathcal C(\mathcal E)\).
+For a side with no such identity take \(C=0,D=\id,p=0\). This zero
+choice alone makes no assertion of a complete measurement on assigned rays.
+
+\newpage
+\begin{lemma}[Covering identity]\label{lem:cover}
+Suppose in block \(i\) one has \(C_i+D_i=\id\), \(p_i\ge0\), and
+both \(C_i\) and \(C_i+p_iD_i\) in a prescribed cone
+\(\mathcal C(\mathcal E_i)\). Assume \(D_i\) has an unrestricted rational
+positive expansion and all data are rational. If \(\sum_i p_i\ge1\),
+there is a complete product frame in which every column has some factor in
+the corresponding \(\mathcal E_i\).
+\end{lemma}
+\begin{proof}
+Let \(c_i=p_i/\sum_j p_j\). Expand the identity as
+\(\bigotimes_i(C_i+D_i)\). Partition by the set of \(C\) factors.
+Assign fraction \(c_i\) of the empty-set term to the singleton \(i\).
+The result for that singleton is
+\[
+ (C_i+c_iD_i)\tp\bigotimes_{j\ne i}D_j
+\]
+in the original order. The first factor is in the prescribed cone by convexity
+between \(C_i\) and \(C_i+p_iD_i\), with common interpolation parameter
+\(1/\sum_jp_j\). Each untouched term has at least two prescribed factors.
+Expand all factors into positive rational sums. Zero matrix terms may be
+omitted. This proves the assertion, including the threshold case of equality.
+\end{proof}
+When exactly 121 blocks have gain \(1/121\), this expansion specializes to
+the one used in Proposition~\ref{prop:povm}. Reporting the first chosen
+factor of each nonempty subset recovers \eqref{eq:strategy}.
+
+\subsection{Fixing the menu and testing all tables}\label{sec:menu}
+Take one split on each side for each block coloring as above. There are
+finitely many colorings and the sum of the two gains is positive for each,
+so its minimum \(\varepsilon\) is positive. Choose an integer \(n>2/\varepsilon\).
+For every coloring of all \(n\) blocks the total gain across the two sides
+exceeds two. One side reaches one and has the complete frame of
+Lemma~\ref{lem:cover}. Give the other side any fixed complete frame.
+Choose and freeze these two frames for \emph{every} coloring. They determine
+a menu with the same question alphabet on both sides. The question to
+one player selects just that player's local frame.
+
+For each pair of frames let the payoff be the indicator of nonzero
+\eqref{eq:prob}. This is the usual support game. Normalization immediately
+gives perfect play for those frames. The essential step is to rule out a pair
+of deterministic tables supported everywhere. Given tables, color \((k,w)\)
+red if no selected Alice column on any question has a product representation
+with factor in \(\mathcal U_w\) at \(k\). Color it blue otherwise. The
+condition is existential on the blue side, so nonuniqueness of product
+representations causes no problem. Apply the menu property to this coloring.
+If Alice has the prescribed frame, her selected column supplies exactly the
+red occurrence declared absent. Otherwise Bob's selected column meets a blue
+word. By definition there is an Alice question with the matching factor.
+Lemma~\ref{lem:meet} makes this question pair lose. This proves the
+deterministic bound, including responses that choose zero-weight labels.
+
+If frame labels depend on the question, use their disjoint union over all
+questions as a fixed alphabet on each side. At question \(q\), give zero
+weight to labels bearing another tag. A wrong tag loses automatically.
+If all tags match, the dependent-table argument applies. Each alphabet is
+nonempty by completeness. This also explains why the support game cannot
+be made vacuous by empty label sets.
+
+\newpage
+\begin{corollary}[Quantitative support game]\label{cor:support}
+On the same 964-pair state there is also a game with \(2^{150625}\)
+questions per player, rational effects of rank at most one, perfect play,
+and uniform classical loss at least \(2^{-301250}\).
+\end{corollary}
+\begin{proof}
+For each block coloring retain a monochromatic ternary tree. Apply
+Lemma~\ref{lem:split} on the side of that color and use gain \(1/121\).
+Among 241 blocks at least 121 have the same side. Thus Lemma~\ref{lem:cover}
+applies without taking a minimum. The preceding menu and padding construction
+works with all \(2^{241\cdot625}\) colorings as questions. The quantitative
+Lean proof uses the equivalent convention of marking a position red when Bob
+ever selects a matching factor. A forced red Alice selection then meets such
+a Bob answer, while a forced blue Bob selection contradicts the mark.
+Proposition~\ref{prop:classical}'s averaging argument gives the stated loss.
+\end{proof}
+This corollary has a different question count and a finer measurement
+description than Theorem~\ref{thm:main}. A winning event of the selection
+game need not be in the support of its displayed quantum strategy.
+
+
+\section{Which other resources does the argument cover?}\label{sec:general}
+The kernel criterion and the majority construction extend to other
+states. Square local bases give a smaller copy bound. The results
+of this section are proved on paper.
+
+\subsection{A finite family of product zeros}
+Let \(R\) be any state on \(\C^{d_A}\tp\C^{d_B}\), in positive finite
+dimensions. Call a finite family of nonzero kernel products
+\(u_j\tp v_j\), \(j\in J\), \emph{unextendible} if there is no nonzero
+product perpendicular to the entire family. The family need not be
+orthogonal. Equivalently, in every red--blue coloring of \(J\), either
+the red \(u_j\)'s span Alice's space or the blue \(v_j\)'s span Bob's.
+If neither spans, a nonzero vector orthogonal to each local span gives
+the prohibited product. In the opposite direction a prohibited product
+lets us color each index by a side where the inner product vanishes.
+This is the spanning test used for product bases in \cite{Tiles}.
+
+For each side permit a collection of index subsets giving bases of that
+side's space, sufficient that every coloring contains a red Alice basis
+or a blue Bob basis. Taking all such bases always works. Normalize
+the local columns in each basis and let \(\kappa\) be an upper bound
+on the ratios of largest to smallest eigenvalue of their frame operators.
+The number of bases is finite, so one can take \(1\le\kappa<\infty\).
+Positive rescaling before calculating the frame operators is also
+permitted if fixed separately for each basis.
+
+\begin{theorem}[Square-basis bound]\label{thm:general}
+Under these hypotheses put
+\[
+ L=\left\lceil\frac{(\kappa+\kappa^{-1})^2}{4}\right\rceil,
+ \qquad n=2L-1 .
+\]
+There is a finite bipartite selection game with no perfect classical
+strategy and a perfect strategy on \(R^{\tp 4n}\). Side \(i\) with \(b_i\) allowed bases has \(Ld_i^4\) answers and
+\(\binom nL b_i^{L(1+d_i+d_i^2+d_i^3)}\) questions.
+\end{theorem}
+\begin{proof}
+Fix an ordering of \(J\). Use the board \(\idx n\times J^4\).
+A party chooses \(L\) blocks, then on each selected block chooses at
+every internal node a permitted basis of its own side in increasing index
+order. Both parties report one position by ranks. Counting nodes gives
+the asserted counts, with \(b_i>0\) by the constant colorings. The rule
+still rejects equality of the two positions.
+
+Color the full word sets by Bob's table image as in
+Proposition~\ref{prop:classical}. At each parent color it red if its
+red children contain an Alice basis. Otherwise give it blue, since its
+blue children contain a Bob basis. Retain the corresponding children.
+If \(L\) roots are blue there is an all-blue Bob question, impossible
+by his table. Otherwise \(L\) roots are red and Alice must select a
+point attained by Bob. This handles different question families. The
+uniform loss bound is the reciprocal of the product of their sizes,
+by the same averaging proof.
+
+For a chosen local basis let \(X\) have its columns \(f_i\) and let
+\(d_i'\) be the dual columns of \((X^{-1})^*\). Write \(l,h\) for
+the extreme eigenvalues of \(XX^*\), and use the same weight
+\(\lambda=(lh)^{-1/2}\) on all its columns. The cross sum is
+\(X X^{-1}=\id\). The paired frame operators
+\[
+             \lambda XX^*,\qquad \lambda^{-1}(XX^*)^{-1}
+\]
+are mutual inverses, both bounded by \(\sqrt{h/l}\,\id\).
+Apply \eqref{eq:swap} with \(d_i'\) and this weight, replacing transposes
+by adjoints throughout Lemma~\ref{lem:tensor}. Its induction uses only
+cross sums, positive tensor products and scalar bounds. There are
+\(d_i^4\) leaves in dimension \(d_i^4\) on side \(i\), so again the
+full weighted frame operators are inverses. The common upper bound
+is \(M=\kappa^2\). The residual product in Lemma~\ref{lem:split} now
+gives
+\[
+         F_*+G_*\pre (M+M^{-1})\id,\qquad
+         P\pre\frac{M+M^{-1}+2}{4}\id\pre L\id .
+\]
+As before \(P-B=\id\). For \(L>1\) use \eqref{eq:split}
+and \eqref{eq:strategy} with \(121,120\) replaced by \(L,L-1\).
+For \(L=1\) we already have \(P=\id\), so use just the positive-sign
+effects. In either case the distinguished local factor is a combination
+of the two prescribed rows or columns, allowing scalar multiples on
+the prescribed lines. At a collision each pair of simple terms has
+a factor proportional to one of the given kernel products. Thus
+Lemma~\ref{lem:meet} and the trace calculation of
+Proposition~\ref{prop:perfect} apply verbatim over \(\C\).
+\end{proof}
+
+\begin{corollary}[An existential criterion for tensor powers]\label{cor:powers}
+Some finite positive power of \(R\) admits a perfect strategy in a finite
+game with a strict classical gap if and only if, for some finite positive
+integer \(k\), the kernel products of \(R^{\tp k}\) have no common nonzero
+orthogonal product.
+\end{corollary}
+\begin{proof}
+For sufficiency choose a finite basis of the span of all those products
+from among them. It has the same orthogonal complement. Apply
+Theorem~\ref{thm:general} to the \(k\)-copy state.
+
+Conversely suppose a power admits such a game. If \(x\tp y\ne0\) were
+orthogonal to all its kernel products, spectrally refine each local POVM
+into positive multiples of rank-one effects. For each question, select
+one refined ray having nonzero overlap with the corresponding factor
+\(x\) or \(y\). Completeness guarantees existence. Every pair of selected
+rays has product with nonzero overlap with \(x\tp y\) and hence lies
+outside the kernel. Its probability is positive by positivity of the state.
+The original answers containing those rays also have positive probability,
+so they win on every tested input pair. This yields a perfect deterministic
+table pair, a contradiction.
+\end{proof}
+
+This criterion has existential quantifiers on both sides. In the sufficient
+direction the power used in the game can exceed \(k\). It gives no procedure
+for deciding the unbounded search over \(k\). The spanning condition concerns kernel products. Absence of a product
+in the support would test orthogonality against the \emph{whole} kernel.
+These tests coincide if product vectors span the kernel, as they do for
+the five orthogonal Tiles products on one pair.
+
+\newpage
+\subsection{Rank-four PPT states of two qutrits}
+Chen and Djokovi\'c \cite[Theorem~22]{Chen} prove that the kernel
+of every entangled rank-four PPT state of two qutrits contains six
+product rays in general position. In particular, any three of their
+local factors on either side are independent. Pick five of the six
+and take all triples. The spanning test holds by majority, giving the
+following consequence of that external theorem.
+
+\begin{corollary}\label{cor:rank}
+Every entangled rank-four PPT state of two qutrits has a finite power
+that wins a finite bipartite game perfectly with a strict classical gap.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:general} to the five rays above. Tensor powers
+preserve PPT, so Proposition~\ref{prop:ppt} applies.
+\end{proof}
+Here the number of copies can depend on the actual local bases. No
+invariance under partial transposition is asserted for an arbitrary
+state in this class. No local filter needs to succeed during the game.
+
+\subsection{Pyramid and the scope of copy counts}\label{sec:pyramid}
+In the original Pyramid construction of Bennett et al.\ \cite{Tiles},
+put \(\theta=2\pi/5,\ h=\sqrt{-\cos(2\theta)}\) and use the unit columns
+\[
+ u_j=(\cos(j\theta),\sin(j\theta),h)^\T/\sqrt{1+h^2},
+ \qquad v_j=u_{2j\bmod5}.
+\]
+The one-step inner product is
+\(g=(\cos\theta-\cos(2\theta))/(1-\cos(2\theta))=(\sqrt5-1)/2\),
+using \(2\cos\theta=(\sqrt5-1)/2\). The latter follows by dividing
+\(1+z+z^2+z^3+z^4=0\) at \(z=e^{i\theta}\) by \(z^2\) and taking the
+positive root for \(z+z^{-1}\). The two-step inner product is zero.
+Distinct indices are two steps apart at one of the two sites. Thus the
+five products are orthonormal and the analogue of \eqref{eq:rho}
+is a PPT-invariant density matrix on their orthogonal complement.
+
+Each triple induces one or two edges in the pentagon. Its unit Gram
+matrix has eigenvalues \(1,1\pm r\) with \(r=g\) or \(\sqrt2 g\),
+as in Lemma~\ref{lem:local}. All triples therefore span. At worst
+\(r^2=3-\sqrt5\) and \(\kappa=(1+r)/(1-r)\). Consequently
+\[
+   \frac{(\kappa+\kappa^{-1})^2}{4}
+      =\left(\frac{1+r^2}{1-r^2}\right)^2
+      =(3+2\sqrt5)^2=29+12\sqrt5\ \in(55,56).
+\]
+The interval follows, for example, by squaring the bounds
+\(2.236<\sqrt5<2.237\). Theorem~\ref{thm:general} gives \(L=56\),
+\(n=111\), hence \textbf{444 original Pyramid pairs}. Bounding the two frames separately by
+\(\kappa^2\id\) gives \(P\pre(1+\kappa^2)\id/2\).
+This gives \(L=112\) and 892 pairs with the same local geometry.
+Indeed \(0.8740<\sqrt{3-\sqrt5}<0.8741\) by squaring, yielding
+\(14.87<\kappa<14.89\) and \(111<(1+\kappa^2)/2<112\).
+
+The 964-pair calculation used the specific integer Tiles arrays.
+The Pyramid numbers use the different Gram spectrum just computed.
+
+
+
+\newpage
+\section{Relation to earlier results}\label{sec:prior}
+\guide{Partial transposition and Bell violation.}Peres \cite{Peres} proved that
+separability implies positivity under partial transposition. The
+Horodeckis \cite{HHH} showed that this positivity precludes distillation. Bennett et al.\ gave
+both resources used above and proved that the normalized complement of an
+orthogonal unextendible product basis yields bound entanglement \cite{Tiles}.
+Terhal, Doherty and Schwab \cite{TDS} constructed local models for real
+UPB examples with two settings per party. Our game uses more settings on both sides. Augusiak et al.\ \cite{Aug} built Bell
+inequalities from UPBs with no quantum violation. In our use of a UPB,
+its products constrain the kernel of the state. The measurements include
+superpositions across slots, and the inequality is the loss bound of
+a selection game.
+
+V\'ertesi and Brunner \cite{VB} disproved the bipartite conjecture of Peres \cite{PeresBell}.
+Their rank-four two-qutrit example is already invariant under partial
+transpose and violates a Bell inequality. Their test has three settings
+on one side and two on the other. Gisin, M\'ethot and Scarani
+\cite[Theorem~1]{GMS} exclude bipartite pseudo-telepathy with two
+inputs on one side, so this test cannot yield a perfect separation.
+Corollary~\ref{cor:rank} applies to a power of the V\'ertesi--Brunner state.
+
+Tendick, Kampermann and Bru\ss{} \cite{Tendick} used local filters to
+activate Bell nonlocality in a three-qubit bound entangled state. In the selection
+game the parties measure the tensor power directly. The form of the
+payoff also matters. Faleiro et al.\ \cite{Faleiro} give Bell scenarios
+in which a nonlocal correlation wins no game with a deterministic
+predicate more often than the classical optimum. Here the predicate
+\eqref{eq:win} is fixed by the lists alone.
+
+Singh and Banik \cite{SB} study the geometry and filtering relations of
+low-rank PPT examples, including Bell-nonlocal states. Invertible filtering
+preserves the product spanning criterion, since a filter \(A\tp B\)
+acts on the kernel by \((A^{-1})^*\tp(B^{-1})^*\). Its effect on the
+local frame bounds can be substantial.
+
+\guide{Perfect correlations.}The classical obstruction here is the
+absence of a global choice in the support, in the sense of Abramsky and
+Brandenburger \cite{AB}. The game thus gives bipartite pseudo-telepathy
+\cite{BBT}. Liu et al.\ \cite{Liu} give the equivalence with full
+nonlocality and all-versus-nothing proofs. Kochen--Specker constructions
+also produce bipartite perfect strategies \cite{TC}. Makuta and
+Augusiak \cite{MA} prove multipartite full nonlocality for genuinely
+entangled stabilizer subspaces, including mixed states. Another relevant example
+is Almeida et al.\ \cite{ACSA}, who obtain multipartite full nonlocality using
+five Smolin states distributed over the five four-party subsets of five players.
+The individual resources are bound entangled. Their combined state allows
+distillation between any chosen two parties \cite{SST}. Here a single bipartition
+is fixed and all powers remain undistillable. The question of
+which \emph{pure} resources suffice for perfect strategies has seen
+further developments \cite{Lalonde,Mancinska}. The particular resource
+constraint addressed here is bipartite PPT entanglement.
+
+Renner et al.\ \cite[Theorem~2]{Renner} characterize full nonlocality
+using antidistinguishability of conditional states and establish
+finite-copy activation for pure entangled states. Their Section~VII
+identifies extensions to mixed states as a direction for further work.
+One can see their exclusion mechanism directly in our construction.
+Fix an Alice table using outcomes of positive marginal probability.
+Color its image red. An all-blue Alice question is impossible, so
+Bob has an all-red question. For each of its outcomes select a matching
+Alice question from the table. The corresponding conditional Bob state
+assigns probability zero to that outcome, by the collision rule.
+Grouping these outcomes by the selected Alice question gives a POVM
+excluding the indicated conditional states. In Theorem~\ref{thm:main} the product zeros of a PPT state
+supply these exclusions.
+
+\guide{Sensitivity to noise.}Mixing the state with any positive weight of
+the maximally mixed state gives a full-rank state. Its support contains
+product vectors, so the support argument of Section~\ref{sec:bound}
+excludes perfect play against a strict classical gap with any measurements
+on any finite power.
+
+\newpage
+\section{Lean formalization}\label{sec:certificate}
+The companion package uses Lean 4.35.0 and a pinned mathlib revision.
+The two proof modules are \Lcode{BoundGame} and \Lcode{PPTGame}.
+The statement of the principal result is
+\Lcode{PPTGame.SelectionGame.}\allowbreak\Lcode{selection\_bound\_entanglement}.
+For a precise comparison, unpack \Lcode{Realizes} and \Lcode{Scored}.
+The conclusion gives a density operator on the specified finite space,
+both transpose equalities, exclusion from the closed convex hull of
+product densities, complete complex positive measurements with rational
+entries, rational complex traces, normalized nonsignaling probabilities,
+the collision zeros, the conditional and average scores and the classical
+bounds. The payoff and alphabet types are fixed before the existential
+measurement witnesses. A separate inequality treats all the filtered
+outputs and their closure. The companion theorem
+\Lcode{exact\_classical} gives the matching deterministic score with any
+prescribed exceptional Alice question.
+
+\subsection{Differences between the written and formal proofs}
+\guide{The twenty triples.}The formal proof avoids any numerical
+eigensolver. For each of the twenty increasing triples on the two sides
+it checks duality by Cramer's rule and certifies the rational slack
+\(12\id-6F-G\) by the pivot subtraction of
+Proposition~\ref{prop:povm}. At each pivot it tests nonnegativity and
+after three steps tests that every entry of the residual is zero.
+A zero pivot contributes the zero term. The final equality is required.
+This finite check uses reduction in the kernel. For intuition the
+inequality on an eigenvalue \(x>0\) of \(F\) is
+\(6x+x^{-1}\le12\), or \((x-1)^2\le5/6\), precisely the bound of
+Lemma~\ref{lem:local}.
+
+The order estimate in Lean follows by a matrix square completion.
+If \(X,Y\suc0\), \(XY=YX=\id\), \(ab=6\), \(b>0\) and
+\(aX+bY\pre12\id\), put \(t=6-\sqrt{30}\). Expansion gives
+\[
+ \begin{aligned}
+ &b(12\id-aX-bY)+(tX-b\id)Y(tX-b\id)\\
+ &\hspace{24mm}=(6-t^2)(b\alpha\id-X).
+ \end{aligned}
+\]
+Indeed \((6-t^2)\alpha=12-2t\), and \(0<t<1\). Both terms on the
+left are positive semidefinite. Apply this with
+\((X,Y,a,b)=(F,G,6,1)\) and \((G,F,1,6)\). This proves both bounds
+in Lemma~\ref{lem:local} without diagonalizing the local matrices.
+
+\guide{Two measurement proofs.}One proof applies Lemma~\ref{lem:cover} using a
+prescribed cone for the union of the leaf sets in each selected block,
+and the empty set in other blocks. The gain is \(1/121\) at the
+selected blocks and zero elsewhere. For each fine outcome choose a
+witnessing block and leaf, then sum effects in each fiber of the answer
+map. Positivity follows by finite addition and completeness by summing
+the fibers. At a collision every pair of fine labels in the corresponding
+fibers gives zero by the meeting rule. Empty fibers give zero effects.
+The grouped witness need not give the same probabilities on
+accepted events as \eqref{eq:strategy}.
+
+A second proof verifies \eqref{eq:strategy} directly. In
+\Lcode{PPTGame.Direct}, \Lcode{povm} specifies both measurements,
+\Lcode{formula\_perfect} proves their properties and
+\Lcode{direct\_separation} gives their separating score.
+For block arrays \(X,Y\) let \(F_j\) use \(X\) before \(j\)
+and \(Y\) from \(j\) onward. Then
+\[
+ \bigotimes Y-\bigotimes X
+ =\sum_{j=0}^{n-1}\left(\bigotimes F_j-\bigotimes F_{j+1}\right).
+\]
+Each term inserts \(Y_j-X_j\) between an \(X\) prefix and a \(Y\) suffix.
+With \(X=D,\ Y=\id\) this gives the first-occurrence sum of
+Proposition~\ref{prop:povm}. With equal distinguished factors and equal
+prefixes it gives the positive expansion of the tail difference. This
+argument needs no choice of which hit to report.
+
+\guide{Classical randomness.}For each seed the formal proof first fixes
+Bob's stochastic table. For each Alice question the score contribution
+is a weighted average over answers and is bounded by its largest term
+before weighting. Choose a maximizing answer on each question. Then
+do the same on Bob's side with Alice's table fixed. The deterministic
+bound applies, and integration commutes with the finite score sums
+because the products are measurable and bounded by one. There is no
+need for a measurable selection of maximizers with respect to the seed.
+The explicit kernel assumptions in Lean hold pointwise. With almost-sure
+versions, take the finite union of exceptional null sets and replace all
+responses there by fixed probability vectors.
+
+\guide{Formal scope.}The declarations
+\Lcode{BoundGame.tiles\_perfect} and
+\Lcode{BoundGame.exists\_ppt\_perfect} are rational certificates for the
+support argument of Section~\ref{sec:support}. The extension proves
+their operational interpretations and constructs the quantitative
+support and selection games separately. Both proofs for the selection
+game use the same rational algebra, the Tiles zeros and the meeting rule.
+Only the grouped proof uses the covering identity. Neither
+derives a fixed referee from qualitative existence.
+
+For distillation the formal conclusion is the real-part trace inequality
+for a closure of concrete matrices built from the normalized arrays, with
+a ratio bound for positive trace and exclusion of the singlet. The
+operational identification in Section~\ref{sec:bound}, the general and Pyramid
+results in Section~\ref{sec:general}, and the literature comparison
+are mathematical text outside these Lean declarations. The code
+evaluating individual events is an independent arithmetic check.
+No claim about a measurement is justified solely by sampled events.
+
+\subsection{Two checks of the explicit formula}\label{sec:checks}
+\guide{A singular residual.}On Alice's side choose the triple \(014\)
+at every node of a selected tree. Write \(r=\sqrt{5/6}\) and
+\(l=1-r,\ h=1+r\). Then \(F\) has three distinct eigenvalues \(l,1,h\).
+Here the subtree choices are constant, so in the usual slot order
+\(F_*=F\tp F\tp F^{-1}\tp F^{-1}\). Its largest eigenvalue is
+\(h^2/l^2=M\) and its smallest is \(l^2/h^2=M^{-1}\), each simple.
+On an eigenspace of eigenvalue \(x\), \(P\) acts by
+\((x+x^{-1}+2)/4\). This equals \(121\) precisely at the two endpoints
+since \(x^2-482x+1=0\) has roots \(M,M^{-1}\).
+Consequently \(D\) has rank \(81-2=79\).
+Thus the constant in Lemma~\ref{lem:split} is attained within the
+displayed family. Inverting every residual would fail. The argument
+uses no such inversion and implies no lower bound on copies for other
+strategies.
+
+\guide{A win of probability zero.}Number the answers lexicographically
+starting at zero, so the number of \((i,d_0,d_1,d_2,d_3)\) is
+\(81i+27d_0+9d_1+3d_2+d_3\). Give both parties blocks \(0\) through
+\(120\) with the triple \(012\) at every node. Answer numbers \(2\) and
+\(11\) specify words \(0002\) and \(0102\) in the first block.
+The referee accepts. In the expansion into rows and columns, the
+row-zero and column-zero terms meet at slot \(00\), and row one
+and column zero meet at \(10\), each with letter \(0\). Row one
+and column one meet at \(11\) with letter \(2\). For the remaining
+combination, row zero and column one, examine slot \(11\) again.
+The dual of \(u_2\) in the basis \((e_0,e_0-e_1,e_2)\) is \(e_2=u_2\).
+Thus even the free factor of Alice's row-zero term at \(11\) pairs with
+Bob's \(v_2\) to give a kernel product. Every signed combination in
+\eqref{eq:strategy} gives zero joint probability. This explicitly
+distinguishes the position rule from a support predicate.
+
+\subsection*{Author contributions and AI use}
+Lucas Huff directed the research. OpenAI models, including GPT-6.3 Astra,
+were used in mathematical discovery, proof development,
+Lean formalization, computational verification and manuscript preparation.
+The accompanying verification report specifies the scope of the
+machine-checked results.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\preprintrefs
+\bibitem{VB}
+T. V\'ertesi and N. Brunner.
+Disproving the Peres conjecture by showing Bell nonlocality from bound entanglement.
+\href{https://doi.org/10.1038/ncomms6297}
+{\emph{Nature Communications} \textbf{5}, 5297 (2014)}.
+\refpaper{1405.4502}{.}
+
+\bibitem{HHH}
+M. Horodecki, P. Horodecki and R. Horodecki.
+Mixed-state entanglement and distillation: Is there a \textquotedblleft bound\textquotedblright{} entanglement in nature?
+\emph{Phys. Rev. Lett.} \textbf{80}, 5239 (1998).
+\refpaper{quant-ph/9801069}{.}
+
+\bibitem{Tiles}
+C. H. Bennett, D. P. DiVincenzo, T. Mor, P. W. Shor, J. A. Smolin and B. M. Terhal.
+Unextendible product bases and bound entanglement.
+\emph{Phys. Rev. Lett.} \textbf{82}, 5385 (1999).
+\refpaper{quant-ph/9808030}{.}
+
+\bibitem{LOCC}
+E. Chitambar, D. Leung, L. Man\v{c}inska, M. Ozols and A. Winter.
+Everything you always wanted to know about LOCC (but were afraid to ask).
+\emph{Commun. Math. Phys.} \textbf{328}, 303--326 (2014).
+\refpaper{1210.4583}{.}
+
+\bibitem{Liu}
+Y. Liu, H. Y. Chung, E. Zambrini Cruzeiro, J. R. Gonzales-Ureta,
+R. Ramanathan and A. Cabello.
+Equivalence between face nonsignaling correlations, full nonlocality,
+all-versus-nothing proofs, and pseudotelepathy.
+\emph{Phys. Rev. Research} \textbf{6}, L042035 (2024).
+\refpaper{2310.10600}{.}
+
+\bibitem{Chen}
+L. Chen and D. Z. Djokovi\'c. Description of rank four PPT entangled states of two qutrits.
+\emph{J. Math. Phys.} \textbf{52}, 122203 (2011).
+\refpaper{1105.3142}{, version 2.}
+
+\bibitem{Peres}
+A. Peres. Separability criterion for density matrices.
+\emph{Phys. Rev. Lett.} \textbf{77}, 1413 (1996).
+\refpaper{quant-ph/9604005}{.}
+
+\bibitem{TDS}
+B. M. Terhal, A. C. Doherty and D. Schwab.
+Local hidden variable theories for quantum states.
+\emph{Phys. Rev. Lett.} \textbf{90}, 157903 (2003).
+\refpaper{quant-ph/0210053}{.}
+
+\bibitem{Aug}
+R. Augusiak, J. Stasi\'nska, C. Hadley, J. K. Korbicz, M. Lewenstein and A. Ac\'in.
+Bell inequalities with no quantum violation and unextendible product bases.
+\emph{Phys. Rev. Lett.} \textbf{107}, 070401 (2011).
+\refpaper{1101.4893}{.}
+
+\bibitem{PeresBell}
+A. Peres. All the Bell inequalities.
+\emph{Found. Phys.} \textbf{29}, 589--614 (1999).
+\refpaper{quant-ph/9807017}{.}
+
+\bibitem{GMS}
+N. Gisin, A. A. M\'ethot and V. Scarani.
+Pseudo-telepathy: Input cardinality and Bell-type inequalities.
+\emph{Int. J. Quantum Inf.} \textbf{5},
+525--534 (2007). \refpaper{quant-ph/0610175}{.}
+
+\bibitem{Tendick}
+L. Tendick, H. Kampermann and D. Bru\ss.
+Activation of nonlocality in bound entanglement.
+\href{https://doi.org/10.1103/PhysRevLett.124.050401}
+{\emph{Phys. Rev. Lett.} \textbf{124}, 050401 (2020)}.
+\refpaper{1904.07899}{.}
+
+\bibitem{Faleiro}
+R. Faleiro, L. E. A. Porto, M. T. Quintino and F. Hirsch.
+Bell nonlocality does not imply violation of nonlocal games.
+\refpaper{2610.06799}{ (2026).}
+
+\bibitem{SB}
+G. Singh and M. Banik.
+On the structure of low-rank PPT entangled states violating Peres conjecture.
+\refpaper{2610.19905}{ (2026).}
+
+\bibitem{AB}
+S. Abramsky and A. Brandenburger.
+The sheaf-theoretic structure of non-locality and contextuality.
+\emph{New J. Phys.} \textbf{13}, 113036 (2011).
+\refpaper{1102.0264}{.}
+
+\bibitem{BBT}
+G. Brassard, A. Broadbent and A. Tapp.
+Quantum pseudo-telepathy. \emph{Found. Phys.}
+\textbf{35}, 1877--1907 (2005). \refpaper{quant-ph/0407221}{.}
+
+\bibitem{TC}
+S. Trandafir and A. Cabello.
+Optimal conversion of Kochen--Specker sets into bipartite perfect quantum strategies.
+\emph{Phys. Rev. A} \textbf{111}, 022408 (2025).
+\refpaper{2410.17470}{.}
+
+\bibitem{MA}
+O. Makuta and R. Augusiak.
+All genuinely entangled stabilizer subspaces are multipartite fully nonlocal.
+\emph{npj Quantum Information} \textbf{11}, 144 (2025).
+\refpaper{2312.08757}{.}
+
+\bibitem{ACSA}
+M. L. Almeida, D. Cavalcanti, V. Scarani and A. Ac\'in.
+Multipartite fully nonlocal quantum states.
+\emph{Phys. Rev. A} \textbf{81}, 052111 (2010).
+\refpaper{0911.3559}{.}
+
+\bibitem{SST}
+P. W. Shor, J. A. Smolin and A. V. Thapliyal.
+Superactivation of bound entanglement.
+\emph{Phys. Rev. Lett.} \textbf{90}, 107901 (2003).
+\refpaper{quant-ph/0005117}{.}
+
+\bibitem{Lalonde}
+O. Lalonde.
+Maximally entangled states are not complete for pseudo-telepathy.
+\refpaper{2608.05378}{ (2026).}
+
+\bibitem{Mancinska}
+L. Man\v{c}inska.
+The right entanglement for perfect nonlocality and zero-error communication.
+\refpaper{2610.06512}{ (2026).}
+
+\bibitem{Renner}
+M. J. Renner, E. P. Lobo, A. Konderak, R. Augusiak and A. Ac\'in.
+All pure entangled states can lead to fully nonlocal correlations.
+\refpaper{2604.26605}{ (2026).}
+\end{thebibliography}
+\end{document}
