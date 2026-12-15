@@ -1,0 +1,250 @@
+\section{From a stationary reference to capacity}\label{sec:converse}
+Suppose each site has the reference comparison
+\eqref{eq:meas} on all joint inputs to the products under consideration,
+with reference states $\theta_\ell,\tau_\ell,\sigma_\ell$. Write
+$L_{B,\ell}=-\log\tau_\ell$, $L_{C,\ell}=-\log\sigma_\ell$ and
+$H_\ell=S(\tau_\ell)-S(\sigma_\ell)$. Supports are as in
+Section~\ref{sec:filter}.
+
+\subsection{A tangent at a single reference}
+For one channel put $D_0=B^\dagger L_B-C^\dagger L_C$. The adjoints
+are for the trace pairing. At a faithful input with faithful outputs
+on the chosen supports, stationarity means that the derivative along
+every traceless Hermitian direction is zero. It is equivalent to
+\begin{equation}\label{eq:stationary}
+ D_0=H I .
+\end{equation}
+Indeed the differential of the entropy of a positive definite matrix
+$T$ in direction $A$ is $-\tr A(1+\log T)$. One proof takes a contour
+enclosing the positive spectrum in the right half plane, writes
+$-T\log T$ by the resolvent integral, and differentiates the resolvent.
+Cyclicity moves $A$ outside the two resolvent factors inside the trace.
+Cauchy's derivative formula then gives the displayed differential.
+Trace preservation cancels the constant terms. Orthogonality to
+traceless Hermitians gives a scalar, and $\tr\theta D_0=H$ fixes it.
+Thus an interior maximum satisfies \eqref{eq:stationary} regardless of
+any global concavity issue.
+
+Here is also an estimate avoiding matrix differentiation. For density
+matrices $P\succeq0$, $Q>0$, with spectral overlaps $w_{ij}$ as in
+Appendix~\ref{sec:entropyappendix}, the scalar log bounds yield
+\begin{align}
+ 0\le D(P\Vert Q)
+ &\le\sum_{ij}w_{ij}(p_i-q_j)^2/q_j
+ \le \frac{\norm{P-Q}_2^2}{\lambda_{\min}(Q)} . \label{eq:quadratic}
+\end{align}
+For the lower bound use $x-y\le x(\log x-\log y)$. For the upper
+bound use $x\log(x/y)\le x(x/y-1)$, then subtract the summatory zero
+$\sum w_{ij}(p_i-q_j)$. The last numerator follows by expanding the
+squared norm. This proves the same first variation, using both signs
+of sufficiently small perturbations.
+
+For a joint input $\rho$ denote by $B_*,C_*$ the product channels,
+$\theta_*,\tau_*,\sigma_*$ the product references and $\rho_\ell$
+the one-site marginals. The product complements are taken in the product
+isometry. Direct subtraction gives the exact identity
+\begin{equation}\label{eq:tangent}
+ \Ico(\rho,B_*)=
+ \sum_\ell\tr\rho_\ell D_{0,\ell}
+ -D(B_*\rho\Vert\tau_*)+D(C_*\rho\Vert\sigma_*).
+\end{equation}
+This uses $\log\bigotimes T_\ell=\sum_\ell(\log T_\ell)_\ell$,
+where a subscript on an operator indicates identities on other factors.
+The comparison makes the affine first term an upper bound. Under
+\eqref{eq:stationary} this bound is $\sum H_\ell$, attained at
+$\theta_*$. In particular $H_\ell=Q_1(B_\ell)\ge0$, since pure inputs
+have zero coherent information. If each local measurement has positive
+definite effects and each channel is injective on Hermitians, strict
+comparison shows that equality requires $B_*\rho=\tau_*$. Here
+$D(P\Vert Q)=0$ implies $P=Q$ by the strict scalar log inequality
+at unequal eigenvalues of positive overlap. Local invertibility on
+Hermitians extends complex linearly and tensors, so $\rho=\theta_*$.
+This proves the stated uniqueness. For nonstationary references the
+argument only gives the affine upper bound in \eqref{eq:tangent}.
+
+\paragraph{Three tests of the hypotheses.}
+For the identity channel the complement is constant. The comparison
+holds at every faithful $\theta$, even using the one-outcome test and
+$U=I$. If $\theta\ne I/d$ its coherent information $S(\theta)$ is
+strictly less than $\log d$, as seen from $D(\theta\Vert I/d)>0$.
+Comparison alone cannot select the maximizing reference.
+
+Conversely, take the channel replacing its input by $I/d$, $d\ge2$.
+An isometry prepares a fixed maximally entangled pair and passes the
+whole signal to the environment, which also gets the other half of
+the pair. Then $C\rho=(I/d)\otimes\rho$, and
+$\Ico(\rho,B)=-S(\rho)$. At $\theta=I/d$ both reference outputs
+are faithful and the first variation vanishes. This is the strict
+minimum. For any different input the relative entropy on the receiver
+side is zero and that on the environment side is positive.
+
+Finally, for the isometry $\ket i\mapsto\ket i\otimes\ket i$
+the two channels both dephase in the same basis. Choose a diagonal
+reference with positive probabilities $q_i$ and any signal with
+positive diagonal $p_i$. With computational-basis outcomes set
+$h_i=\sqrt{q_i/p_i}$, $U=\diag(h)$. The receiver cost is
+$\sum_i q_i h_i^{-2}=1$ and the environmental cost is
+$\sum_i p_i^2 h_i^2/q_i=1$. Both relative entropies equal
+$-2\sum_i p_i\log h_i=D(p\Vert q)$. This checks the sign and the
+factor of two in Lemma~\ref{lem:two}, even for noncommuting input
+and reference. Every state maximizes the zero coherent information.
+The comparison and stationarity by themselves give no uniqueness.
+
+\subsection{A decoder estimate}
+Consider a reference $R$ and a decoded system $D$, each of dimension
+$K$, and a linear map $T:B'\to D\otimes G$, where $G$ is a discarded
+register. Write $\Phi_K$ for the normalized maximally entangled projector
+on $R\otimes D$. Then
+\begin{equation}\label{eq:decoder}
+ Z=(I_R\otimes T^\dagger)(\Phi_K\otimes I_G)(I_R\otimes T),
+ \qquad
+ \tr Z^2=\frac1{K^2}\tr\!\left[(\tr_D TT^\dagger)^2\right]
+ \le\frac1K\tr\!\left[(TT^\dagger)^2\right] .
+\end{equation}
+For the equality, take the operator $W$ obtained by applying the
+maximally entangled bra to $I_R\otimes T$. Then $Z=W^\dagger W$ and
+$WW^\dagger=K^{-1}\sum_a T_aT_a^\dagger$ where
+$T_a=(\bra a\otimes I)T$. For the inequality apply Hilbert--Schmidt
+Cauchy--Schwarz to the $K$ diagonal blocks of $TT^\dagger$ and include
+the other squared block norms. Thus for a positive, possibly
+subnormalized, state $Y$ on $R\otimes B'$, the overlap after $T$ is
+at most
+\[
+ \tr YZ\le (\tr Y^2)^{1/2}K^{-1/2}
+                  \big(\tr\!\left[(TT^\dagger)^2\right]\big)^{1/2}.
+\]
+No estimate on the size of the discarded register enters.
+
+\subsection{Concentration uniformly over encoders}
+Fix a channel or a fixed heterogeneous product, now treated as one
+use. Suppress the site index. Assume \eqref{eq:stationary} holds and
+that \eqref{eq:filter} holds for every input at every block length with
+the product reference. The Hermitian operator
+\[
+ A=L_B\otimes I-I\otimes L_C-HI
+\]
+satisfies $V^\dagger A V=0$. Put $a=\max(1,\norm A_\infty)$.
+For $0<s\le1/a$, the scalar Taylor remainder on $[-1,1]$ gives
+\begin{equation}\label{eq:mgf}
+ V^\dagger e^{sA}V
+ \preceq (1+\mathrm e s^2 a^2/2)I
+ \preceq \exp(\mathrm e s^2 a^2/2)I.
+\end{equation}
+For any $\epsilon>0$ choose
+$s=\min\{1/a,\epsilon/(\mathrm e a^2)\}$. On $n$ uses,
+$e^{s\sum A_\ell}=\bigotimes e^{sA}$, so tensoring the positive
+operator bound and applying the spectral Markov inequality gives
+\begin{equation}\label{eq:markov}
+ \Pr\left\{\sum_\ell A_\ell>n\epsilon\right\}
+ \le\exp(-ns\epsilon+n\mathrm e s^2 a^2/2)
+ \le\exp(-ns\epsilon/2).
+\end{equation}
+The probability is evaluated after the isometry for any signal state.
+This is an operator estimate before taking its expectation. It requires
+no independence of the encoded signals.
+
+A second proof uses only a scalar tilt and the stationarity identity.
+It explains why correlations among the inputs cause no extra factor
+in the tail estimate. For $|x|\le a$ take any $s>0$ such that
+$sa\le1/2$ and $4sa^2\le\epsilon$. Then
+\begin{equation}\label{eq:tilt}
+ \log(1+sx)\ge\frac{sx}{1+sx}
+   =sx-\frac{s^2x^2}{1+sx}\ge s(x-\epsilon/2).
+\end{equation}
+The first inequality is $\log u\le u-1$ at $u=(1+sx)^{-1}$.
+In the eigenbasis of the two output references the possible values are
+$x_{b e}=\log \sigma_e-\log \tau_b-H$, where $\sigma_e,\tau_b$
+denote eigenvalues. The joint spectral distribution of the two
+outputs on a single use has zero mean for $x_{b e}$, for every input.
+In fact on a complex test matrix $Z$ its moment weighted by
+$1+sx_{b e}$ is just $\tr Z$. This follows by expanding
+\eqref{eq:stationary} and using trace preservation. On elementary
+tensors the moment of $\prod_i(1+sx_{b_i e_i})$ thus equals their
+trace, and tensor products of matrix units span all matrices. The
+moment is therefore one on every joint state. Its integrand is positive
+and on $\sum_i x_{b_i e_i}\ge n\epsilon$ at least
+$\exp(ns\epsilon/2)$ by \eqref{eq:tilt}. This recovers the last bound
+in \eqref{eq:markov} with, for example,
+$s=\min\{1/(2a),\epsilon/(4a^2)\}$.
+
+\subsection{Binning and undoing the receiver filter}
+Take a pure input on $R\otimes A_{\rm in}^{\otimes n}$, $\dim R=K$,
+and call the isometric output vector $\psi$. Write $\rho$ for the signal
+marginal, $\tau_n=\tau^{\otimes n}$, $\sigma_n=\sigma^{\otimes n}$.
+Set $L_{B,n}=-\log\tau_n$, $L_{C,n}=-\log\sigma_n$.
+Use half-open bins $[u,u+\epsilon)$, $u=j\epsilon$, with
+$j=0,\ldots,N-1$, where
+$N=1+\lfloor\norm{L_C}_\infty/\epsilon\rfloor$. Any larger count
+works as well, in particular $1+\lfloor\sum_e|\log q_e|/\epsilon\rfloor$
+for the positive eigenvalues $q_e$ of $\sigma$ counted with multiplicity.
+Indeed $L_{C,n}/n$ has eigenvalues that are averages of $-\log q_e$.
+Let $P_C^u$ select that bin of $L_{C,n}/n$, and let $P_B^u$ select
+$L_{B,n}\le n(u+H+2\epsilon)$. The projections
+$P_B^u\otimes P_C^u$ are mutually orthogonal. Outside their sum,
+$L_{B,n}-L_{C,n}>n(H+\epsilon)$, so the squared norm of the discarded
+vector is at most \eqref{eq:markov}.
+
+Choose the filter $U$ given by \eqref{eq:filter} for this particular
+$\rho$ at block length $n$. It may depend on the input and does not
+participate in the code. First form
+\[
+ \xi_u=(I_R\otimes U^{1/2}\otimes P_C^u)\psi,\qquad
+ Y_u=\tr_E\proj{\xi_u}.
+\]
+For the same $X$ as in \eqref{eq:filter}, the other marginal is
+$P_C^u X P_C^u$. The squared Hilbert--Schmidt norms of the two marginals agree by
+the Schmidt decomposition, even for unnormalized vectors. As
+$\norm{P_C^u\sigma_n^{1/4}}_\infty\le e^{-nu/4}$, we get
+\[
+ \tr Y_u^2=\norm{P_C^u X P_C^u}_2^2\le
+ e^{-nu}\norm{\sigma_n^{-1/4}X\sigma_n^{-1/4}}_2^2\le e^{-nu}.
+\]
+Let $L$ be a Stinespring isometry of the actual decoder. Apply
+\eqref{eq:decoder} with $T=L P_B^u U^{-1/2}$. Multiplication in
+this order cancels the filter exactly before projection and decoding.
+In an eigenbasis of $\tau_n$ with eigenvalues $t_i$, let $J_u$ be
+the selected indices of $P_B^u$. Then
+\begin{align*}
+ \tr\!\left[(TT^\dagger)^2\right]
+ &=\tr\!\left[(P_B^u U^{-1}P_B^u)^2\right]
+   =\sum_{i,j\in J_u}|(U^{-1})_{ij}|^2\\
+ &\le e^{n(u+H+2\epsilon)}
+    \sum_{i,j}\sqrt{t_i t_j}|(U^{-1})_{ij}|^2
+ \le e^{n(u+H+2\epsilon)}
+\end{align*}
+by \eqref{eq:cost}, since both selected eigenvalues are at least
+$e^{-n(u+H+2\epsilon)}$. No commutation between the filter and
+the projection was used. The contribution to the singlet overlap of
+each retained vector is at most
+\[
+ K^{-1/2}\exp(n(H+2\epsilon)/2).
+\]
+The decoded retained vectors still occupy orthogonal environment
+bins, and the singlet test acts trivially on the environment, so
+their overlaps add. The contribution of the omitted vector alone is
+bounded by its squared norm. For the sum of the retained and omitted
+amplitudes use $\norm{x+y}^2\le2\norm x^2+2\norm y^2$. For any
+$\log K\ge n(H+g)$ and $\epsilon=g/4$ this gives
+\begin{equation}\label{eq:exponent}
+ \Fe\le 2N e^{-ng/4}+2 e^{-ns\epsilon/2}.
+\end{equation}
+The right side is independent of the input and decoder. Mixed joint
+inputs follow by spectral decomposition and linearity of fidelity
+against a pure target, even though the auxiliary filter may differ for
+each pure component. In particular this covers every channel encoder.
+Writing $c=\frac12\min\{g/4,s\epsilon/2\}>0$,
+\eqref{eq:exponent} implies $\Fe\le e^{-nc}$ for
+$n\ge\log(2N+2)/c$. This exponent is sufficient and no optimality
+is asserted.
+
+\subsection{The operational conclusion}
+For unassisted entanglement transmission the direct coherent-information
+coding theorem \cite{lloyd,shor,devetak,devetakshor} gives achievability
+of every nonnegative rate strictly below $\Ico(\theta,B)$, with
+fidelity tending to one. Appendix~\ref{sec:direct} gives a finite
+sign-ensemble proof of this step. Rate zero is trivial. Conversely
+\eqref{eq:exponent} rules out a larger achievable rate by taking a fixed
+gap smaller than the excess of its lower limiting rate over $H$.
+This proves $Q(B)=H=Q_1(B)$. It applies to every fixed product for
+which the filter exists on all repetitions. Together with \eqref{eq:tangent} it also evaluates the regularized
+coherent information directly.

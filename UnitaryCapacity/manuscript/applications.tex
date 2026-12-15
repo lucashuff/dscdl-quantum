@@ -1,0 +1,356 @@
+\section{Consequences and limitations}\label{sec:applications}
+
+\paragraph{Exact low-noise examples.}
+At a unitary channel the environment has dimension one and the
+unique maximizer is $I/d$, giving $\log_2 d$ qubits per use.
+One nonzero nonidentity Pauli probability $p$ gives $1-h_2(p)$
+for the dephasing channel in our interval, agreeing with the wider
+degradable case. For depolarization with total error $p$ one obtains
+\[
+ Q=1-h_2(p)-p\log_2 3,\qquad 0\le p\le1/200.
+\]
+Here $h_2$ is binary entropy in bits. Indeed
+$\sum_{i=1}^3P_i\rho P_i=2I-\rho$ for any qubit state.
+This yields the conversion to replacement probability in
+Section~\ref{sec:results}. A channel with errors $(1/200,0,0)$ has
+that same total error at the endpoint but exceeds the first per-label
+bound. It happens to be dephasing, illustrating that the test is
+sufficient only.
+
+At $p=1/200$ the exact rate in qubits per use lies strictly between
+$473/500$ and $947/1000$. To check the units and magnitude
+without floating-point evaluation, put
+$A=199\log(200/199)+\log(75/64)$. The displayed expression for
+the rate becomes $1-(9+A/\log 2)/200$. For $u>0$ the inequalities
+$1-u^{-1}\le\log u\le u-1$ imply
+\[
+ \frac{199}{200}+\frac{11}{75}\le A\le1+\frac{11}{64}.
+\]
+The rational powers $(15/14)^{10}<2<(2071/2000)^{20}$ and the same
+logarithm inequalities give $2/3<\log 2<71/100$.
+Thus $8/5<A/\log 2<9/5$, as required.
+
+\paragraph{Independent bit and phase flips.}
+Take independent bit and phase errors with probabilities $u,v\le1/2$.
+The four masses in $(I,X,Y,Z)$ order are
+$((1-v)(1-u),(1-v)u,vu,v(1-u))$, since $ZX$ is $Y$ up to a phase.
+The per-label test is equivalent to $u(1-v),v(1-u)\le1/600$.
+Indeed $uv$ is no larger than either of these. Shannon entropy
+adds for the two independent bits, so the exact rate in this
+region is $1-h_2(u)-h_2(v)$ qubits per use. In the symmetric
+case $u=v=q$ (often called the BB84 channel) the test becomes
+\[
+ 0\le q\le (1-\sqrt{149/150})/2 .
+\]
+This follows by solving $q(1-q)\le1/600$ on $[0,1/2]$. The
+unassisted quantum capacity here describes transmission with
+a specified channel. No key distribution protocol or security
+threshold is being evaluated.
+
+\paragraph{Unitary mixtures.}
+For a unitary conjugation $\U$ and any channel $N$ on the same
+space, take $B=(1-t)\U+tN$, $0\le t\le1$. Then
+$\tfrac12\norm{B-\U}_\diamond\le t$. For clarity, the adjoint $D$ of
+a channel is unital and satisfies
+$D(X)^\dagger D(X)\preceq D(X^\dagger X)$. For Kraus operators $K_j$
+the difference is the sum of $(XK_j-K_jD(X))^\dagger(XK_j-K_jD(X))$.
+This implies operator-norm contractivity and the calculation also
+holds under every amplification. Trace duality and the triangle
+inequality give the asserted bound. Thus arbitrary noise models can
+be used in this construction with $t\le10^{-10}d^{-14}$.
+
+\begin{cor}[Depolarizing noise in any dimension]\label{cor:qudit}
+For $d\ge2$ and $0\le t\le1$ define
+$B_t(X)=(1-t)X+t\tr(X)I/d$. Write
+\[
+ b=t/d^2,\qquad a=1-t+b,\qquad p=1-a=t(1-d^{-2}).
+\]
+Then $\tfrac12\norm{B_t-\id}_\diamond=p$. If
+$p\le 10^{-10}d^{-14}$, the capacity in nats is
+\begin{equation}\label{eq:qudit}
+ Q(B_t)=\log d+a\log a+(d^2-1)b\log b.
+\end{equation}
+The unique optimal state is $I/d$. For $d=2$ the same conclusions
+hold up to $p=1/200$ by Theorem~\ref{thm:pauli}.
+\end{cor}
+
+\begin{proof}
+Let $\Phi_d$ be the normalized maximally entangled projector.
+The Choi matrix convention of Appendix~\ref{sec:conventions} gives
+\[
+ J(B_t)/d=(1-t)\Phi_d+bI=a\Phi_d+b(I-\Phi_d).
+\]
+The trace distance of this state from $\Phi_d$ is $p$, proving the
+lower bound on the distance. For the upper bound put
+$s=(1-1/d^2)^{-1}$. The linear formula for $B_s$ still gives a
+channel. It preserves trace and $J(B_s)/d=(I-\Phi_d)/(d^2-1)$ is
+positive semidefinite. Since $B_t=(1-p)\id+pB_s$, the mixture bound
+gives the reverse inequality.
+
+The channel obeys $B_t(UXU^\dagger)=U B_t(X)U^\dagger$ for every
+unitary $U$. Applying such an input rotation to a purification gives
+the same entropy change as applying the output rotation, by the
+channel identity on matrix units. Thus every unitary conjugate of a
+maximizer is a maximizer. Uniqueness implies invariance under all
+diagonal sign changes, which forces every off-diagonal entry to vanish.
+Invariance under coordinate swaps forces all diagonal entries to agree.
+At $I/d$ the receiver entropy is $\log d$, and the environment has the
+entropy of $J(B_t)/d$ by purification. Its two spectral subspaces give
+\eqref{eq:qudit}, including $t=0$ by the zero convention.
+\end{proof}
+
+For a qubit Pauli channel let $\mathcal P_c$ denote conjugation by
+$P_c$. The four vectors $(P_i\otimes I)\ket{I_2}/\sqrt{2}$ are
+orthonormal by trace orthogonality. On the normalized Bell input
+the channel gives a mixture diagonal in this basis, while
+$\mathcal P_c$ selects the vector with label $c$. Thus
+\[
+ 1-p_c\le \tfrac12\norm{B-\mathcal P_c}_\diamond
+ \le\sum_{i\ne c}p_i\,\tfrac12\norm{\mathcal P_i-\mathcal P_c}_\diamond
+ \le1-p_c.
+\]
+The upper bounds use the triangle inequality and channel contractivity,
+including the case $p_c=1$. The improved box contains a half-diamond
+ball of radius $1/600$ within this Pauli family and reaches $1/200$
+along the isotropic line.
+
+The closest unitary can always be taken to be a Pauli. Indeed, any
+unitary sends the Bell input to a pure state. The probability of its
+projector under the noisy output is a convex combination of the $p_i$,
+since the four basis vectors are orthonormal and complete. This gives
+a half-diamond lower bound $1-\max_i p_i$ for every unitary and the
+preceding calculation attains it.
+
+For the family in \cite{horizon}, a bit flip of probability \(b\) is
+followed by a phase flip of probability \(1/2-x\). Every Pauli weight
+is at most \(1/2+|x|\) for \(0\le b\le1\). Thus \(4kx^2\le1/2\) with
+\(k\ge1\) implies \(|x|\le1/\sqrt8<3/8\), so the half-diamond distance
+from every unitary exceeds \(1/8\).
+
+\begin{cor}[Near-optimal inputs a fixed distance away]\label{cor:parity}
+In the labeling of Theorem~\ref{thm:pauli} assume its three bounds and
+positive probability on at least one nonidentity error. Choose
+$i>0$ anticommuting with such an error and let $\eta_i$ be as in
+Section~\ref{sec:pauli}. For every $n\ge1$ let $D_n=2^n$,
+$G=P_i^{\otimes n}$, $M=I/D_n$ and
+\[
+ \rho_n=(I+G)/D_n .
+\]
+Then $0<\eta_i<1$ and
+\begin{equation}\label{eq:parity}
+ \tfrac12\norm{\rho_n-M}_1=\tfrac12,\qquad
+ 0<Q_1(B^{\otimes n})-\Ico(\rho_n,B^{\otimes n})
+   \le\eta_i^{2n}.
+\end{equation}
+\end{cor}
+
+\begin{proof}
+The upper bound $\eta_i<1$ follows from the positive weight of the
+anticommuting error, and the box gives $\eta_i\ge1-4/600>0$.
+The matrix $G$ is a traceless Hermitian unitary. Thus $\rho_n$ is
+the normalized projection onto the positive parity space and all
+singular values of $\rho_n-M$ equal $1/D_n$. By uniqueness of the
+optimizer the loss is strictly positive. By \eqref{eq:tangent} and
+nonnegativity of the environmental relative entropy the same loss
+is at most $D(X\Vert M)$ with $X=(I+\eta_i^n G)/D_n$.
+In the eigenbasis of $X$ use $x\log(D_n x)\le D_n x^2-x$, also at zero.
+This gives
+\[
+ D(X\Vert M)\le D_n\tr X^2-1=\eta_i^{2n},
+\]
+since $G^2=I$ and $\tr G=0$.
+\end{proof}
+
+The loss in \eqref{eq:parity} is the total loss over the entire
+block. Hence uniqueness at each length cannot be strengthened to
+a positive lower bound depending only on the channel and the
+distance from the optimizer, uniformly over all block lengths.
+Already a single parity constraint gives exponentially close
+competitors. At the isotropic endpoint the bound is
+$(149/150)^{2n}$. This is one reason to be cautious with
+numerical searches for violations of additivity. Appendix~\ref{sec:deficit}
+provides a complementary exponential lower bound on the deficit.
+It also shows that small total loss forces small trace distance
+at the receiver, with a constant independent of the block length.
+
+\paragraph{A direct obstruction to degradation.}
+Take a Pauli site under Theorem~\ref{thm:pauli} and suppose $p_i,p_j>0$
+for two distinct nonidentity labels. We can rule out even a positive
+linear map taking the receiver to the specified complementary channel.
+Indeed $p_0>0$ and $0<\eta_i<1$. Consider the Hermitian matrix
+\[
+ T=(I+P_i/\eta_i)/2,\qquad B(T)=(I+P_i)/2\succeq0 .
+\]
+A degrading map must satisfy the channel identity on all matrices
+because density matrices span the matrix algebra over $\C$. The
+$0,i$ principal submatrix of $C(T)$ is
+\[
+ \begin{pmatrix}p_0&\sqrt{p_0p_i}/\eta_i\\
+ \sqrt{p_0p_i}/\eta_i&p_i\end{pmatrix}.
+\]
+Its determinant $p_0p_i(1-\eta_i^{-2})$ is strictly negative. This
+contradicts positivity of the putative map on $B(T)$. The obstruction
+holds even at arbitrarily small positive noise. It illustrates why the
+fixed-reference comparison does not imply a degrading channel.
+
+\begin{cor}[A moving optimum]\label{cor:damping}
+For the qubit amplitude damping channel $B_\lambda$ with operators
+\[
+ E_0=\diag(1,\sqrt{1-\lambda}),\qquad
+ E_1=\sqrt\lambda\ket0\bra1,\qquad 0\le\lambda\le1 ,
+\]
+one has $\tfrac12\norm{B_\lambda-\id}_\diamond=\lambda$.
+For $0<\lambda\le10^{-10}2^{-14}$ the unique optimizer is
+$\diag(1-r,r)$ for some $0<r<1/2$, and
+\[
+ Q(B_\lambda)=h((1-\lambda)r)-h(\lambda r)>
+     \Ico(I/2,B_\lambda).
+\]
+\end{cor}
+The distance is a special case of Pereira and Pirandola
+\cite[Sec.~II.D]{perpir}. The entropy optimization is known over
+a much larger interval \cite[Eq.~(36)]{giofaz}. Pirandola
+\cite[Theorem~III.1 and Eqs.~(16)--(18)]{adseries} also gives a series
+for the capacity and a formula for the optimizing population. We use
+this channel to test the need for optimization even in the small ball.
+
+\begin{proof}
+Put $s=\sqrt{1-\lambda}$, $Z=\diag(1,-1)$ and let $\Delta$ set
+off-diagonal entries to zero. Define channels
+\[
+ R(X)=\tr(X)\proj0,\qquad
+ T(X)=\frac{X+s\Delta(X)}{1+s}
+     =(1-q)X+qZXZ,\qquad q=\frac{s}{2(1+s)} .
+\]
+Entrywise, $B_\lambda-\id=\lambda(R-T)$ since
+$\lambda/(1+s)=1-s$. Channel contractivity yields the upper bound
+and the input $\proj1$ attains it.
+
+In the stated positive interval the optimizer is unique and faithful.
+Conjugation by $Z$ on the input is equivalent to conjugation by $Z$
+on the output, so uniqueness forces the input to be diagonal.
+Its excited-state probability $r$ is in $(0,1)$. Direct evaluation
+on a diagonal state gives output excited-state probabilities
+$(1-\lambda)r$ and $\lambda r$ on receiver and environment.
+The first variation thus gives
+\[
+ (1-\lambda)\log\frac{1-(1-\lambda)r}{(1-\lambda)r}
+ =\lambda\log\frac{1-\lambda r}{\lambda r}.
+\]
+If $r\ge1/2$, then $\log x\le x-1$ bounds the left hand side
+by $1/r-2(1-\lambda)\le2\lambda$. Since $\lambda\le1/100$, the
+right hand side is at least $\lambda\log32\ge5\lambda/2$ using
+$\log2\ge1/2$. This is impossible. Strict inequality at $I/2$
+now follows by uniqueness. Corollary~\ref{cor:continuous} gives
+$r\to1/2$ as $\lambda\downarrow0$.
+\end{proof}
+
+\paragraph{When private and quantum capacities agree.}
+Let $P(B)$ be the unassisted private classical capacity, using the
+regularized private information convention \cite{devetak}.
+For any fixed channel or product proved here one has
+\[
+ P(B)=Q(B)\qquad\Longleftrightarrow\qquad Q(C)=0 .
+\]
+This follows by applying Watanabe's full-rank optimizer argument
+\cite[Proposition~2]{watanabe} on blocks. See also Hirche and Leditzky
+\cite[Corollary~2.5]{hirche}. In detail, the private information of
+a block ensemble with average $\rho$ is
+\[
+ \Ico(\rho,B^{\otimes n})-\sum_i p_i\Ico(\rho_i,B^{\otimes n}).
+\]
+If $Q(C)=0$, every summand coherent information is nonnegative
+since it is the negative of the complementary value. Hence the
+ensemble cannot exceed $nQ(B)$. Refining an optimal state into
+pure states attains $nQ(B)$. Conversely, if $Q(C)>0$, some $n$ and
+state $\xi$ give $\Ico(\xi,B^{\otimes n})<0$. The optimal state
+$\theta^{\otimes n}$ is faithful, so it dominates $r\xi$ for some
+$0<r<1$. Use $\xi$ with mass $r$ and decompose the remaining
+subnormalized state into pure signals. This gives private information
+strictly above $nQ(B)$, proving the equivalence. The argument uses
+both the exact block upper bound and the faithful optimizer.
+
+\paragraph{A rank test for strict separation.}
+The complementary positivity test of Siddhu
+\cite[Theorem~1]{siddhu} and Singh and Datta
+\cite[Corollary~3.3]{singhdatta} has a useful consequence here.
+Suppose $B$ has a faithful optimal input $\theta$ and $Q(B)=Q_1(B)$.
+If some pure input $\psi$ has $B\psi>0$ and
+$\dim\supp C\theta>\dim B_{\rm out}$, then already the one-use
+private information is strictly larger than $Q(B)$. We give a
+measurement proof and exhibit the size of a possible perturbation.
+
+Work on $\supp C\theta$. Put $\sigma=C\theta$, $\omega=C\psi$,
+$\tau=B\theta$, $\nu=B\psi$. The rank of $\omega$ equals that
+of $\nu$ by purity, so the projection $P$ onto $\ker\omega$ satisfies
+$a=\tr P\sigma>0$. For $0<t<1$ let $\xi_t=(1-t)\psi+t\theta$,
+$\sigma_t=C\xi_t$, $\tau_t=B\xi_t$. The relative entropy identity
+for a mixture gives
+\begin{align*}
+ S(\sigma_t)
+ &= (1-t)S(\omega)+tS(\sigma)
+    +(1-t)D(\omega\Vert\sigma_t)+tD(\sigma\Vert\sigma_t)\\
+ &\ge (1-t)S(\omega)+tS(\sigma)+tD(\sigma\Vert\sigma_t).
+\end{align*}
+Since $D(\tau_t\Vert\nu)\ge0$ and $S(\nu)=S(\omega)$, we obtain
+\[
+ \Ico(\xi_t,B)
+ \le t\big[L-D(\sigma\Vert\sigma_t)\big],
+ \qquad L=-\tr\tau\log\nu-S(\sigma).
+\]
+Measuring $\{P,I-P\}$ gives probabilities $a,ta$ of the first
+outcome. By measurement data processing and the scalar log bound,
+\[
+ D(\sigma\Vert\sigma_t)\ge a\log(1/t)
+ +(1-a)\log\frac{1-a}{1-ta}
+ \ge a\log(1/t)-a .
+\]
+Thus $t=\exp[-2-(|L|+1)/a]$ gives a strictly negative coherent
+information. Decomposing $\theta-r\xi_t$ into pure signals as above
+then gives the strict private advantage at one use.
+
+In particular the conclusion holds for every channel of full Choi
+rank in the unitary ball. Indeed, the minimal environment then has
+dimension $d^2>d$. To see directly that all pure receiver outputs are
+faithful, take the expectation of the positive definite Choi matrix
+in $v\otimes\overline w$ for an arbitrary nonzero output vector $v$
+and unit input vector $w$. This gives
+$\bra v B(\proj w)\ket v>0$. For example any positive amount of
+completely depolarizing noise in a unitary mixture gives full Choi
+rank, and one can take its weight arbitrarily small. The preceding
+separation uses the operational private coding theorem only to turn
+the private-information lower bound into a rate.
+
+\paragraph{Pauli channels with three or four active labels.}
+For any channel in Theorem~\ref{thm:pauli} with at least three
+nonzero probabilities, including the identity probability, the
+private capacity $P(B)$ is strictly larger than
+$Q(B)$. For example, choose an eigenstate of one active
+nonidentity Pauli. The identity and an anticommuting active error
+give two orthogonal outputs with positive weights, so the receiver
+state is faithful. The environment on $I/2$ has rank at least three,
+and the rank test applies. Alternatively, use Leung and Watrous
+\cite[Theorem~2]{leungwatrous}. The complementary channel has positive
+one-use coherent information, so some state $\xi$ has
+$\Ico(\xi,B)<0$. The four equiprobable states $P_i\xi P_i$ average
+to $I/2$. Each receiver output is unitarily conjugate to $B\xi$,
+and the complementary outputs are conjugated by diagonal commutation
+signs in the error basis. Thus the difference between receiver and
+environment Holevo informations of this ensemble is
+\[
+ \chi_B-\chi_C=\Ico(I/2,B)-\Ico(\xi,B)>Q(B).
+\]
+The private coding theorem \cite{devetak} gives $P(B)\ge\chi_B-\chi_C$.
+The single-use gap for depolarization was also studied by Wu, Ma
+and Fullwood \cite[Example~2]{wuma}. The block comparison here rules
+out a regularization gain in the quantum term, so the separation
+of the operational capacities holds even for arbitrarily weak positive
+depolarizing noise. It does not determine the private capacity or
+provide a uniform size for the gap as the noise tends to zero.
+
+For a fixed product of qualifying channels, only the local
+maximizations remain. The exponential bound in
+Section~\ref{sec:converse} can depend on the smallest positive
+reference weight. Appendix~\ref{sec:uniform} replaces that dependence by an estimate in
+terms of the maximum local dimension and the gap. It requires no
+uniform lower bound on the nonzero error probabilities.

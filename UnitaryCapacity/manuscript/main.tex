@@ -1,0 +1,194 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage{qipreprint}
+\preprintinfo{Exact Quantum Capacity of the Qubit Depolarizing Channel at Low Noise}
+  {Quantum Capacity of the Qubit Depolarizing Channel at Low Noise}
+  {Low-noise depolarizing capacity and additivity near finite-dimensional unitary channels}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{upright}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\Op}{\mathcal L}
+\newcommand{\St}{\mathcal S}
+\newcommand{\U}{\mathcal U}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Ico}{I_{\mathrm c}}
+\newcommand{\Fe}{F_{\mathrm e}}
+\newcommand{\env}{\mathcal E}
+\newcommand{\Gram}{\mathsf G}
+\newcommand{\supprel}[2]{D(#1\Vert #2)}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\begin{document}
+\preprinttitle{Exact Quantum Capacity of the Qubit\\[1pt]Depolarizing Channel at Low Noise}
+\begin{abstract}
+We determine the unassisted quantum capacity of the qubit depolarizing
+channel for total Pauli error \(0\le p\le 1/200\). It is
+\(1-h_2(p)-p\log_2 3\) qubits per use, where \(h_2\) is binary entropy.
+More generally, the hashing bound is exact for qubit Pauli channels
+with each nonidentity error probability at most \(1/600\).
+In every dimension \(d\ge 2\), the quantum capacity of a channel at
+half-diamond distance at most \(10^{-10}d^{-14}\) from a unitary
+conjugation equals its maximum coherent information at one use.
+These capacities add on arbitrary finite products of the two families.
+The unique maximizing input is the product of the local maximizers.
+The proof compares the receiver and the environment at a single
+reference state and extends the comparison to entangled inputs of
+arbitrary block length. At any fixed rate above capacity, entanglement
+fidelity decays exponentially for all encoders and decoders.
+\end{abstract}
+
+\section{Introduction}\label{sec:results}
+How much quantum information can a nearly perfect channel transmit?
+Even when successive errors are independent, a code spanning many
+uses can outperform the best rate obtained from one-use coherent
+information. This happens for some Pauli channels
+\cite{ss,dss,smithsmolin}. For the qubit depolarizing channel, hashing
+gives an achievable rate \cite{bdsw}. At weak noise, Leditzky, Leung
+and Smith \cite{lls} determined the capacity to leading orders. Their
+bounds leave open whether a long code can improve on hashing by even
+a small amount.
+
+We prove that hashing is optimal for the qubit depolarizing channel
+up to total Pauli error \(1/200\). The upper bound holds for every
+block length. The same comparison gives a single-use formula near
+every unitary channel in any fixed finite dimension. There the optimal
+input can depend on the noise. How far these regions of additivity
+extend remains open.
+
+\subsection{Channels and rates}
+All Hilbert spaces in the theorems are finite dimensional. A channel is a
+completely positive trace-preserving linear map on matrix algebras.
+Choose a Stinespring isometry $V:A\to B_{\rm out}\otimes E$ and write
+$B\rho=\tr_E V\rho V^\dagger$, $C\rho=\tr_{B_{\rm out}}V\rho V^\dagger$.
+We also use $B$ for its output register. Different dilations of one
+channel give the same environmental entropy. We use natural logarithms
+except where bits are specified. For density matrices set
+\[
+ S(\rho)=-\tr\rho\log\rho,\qquad
+ \Ico(\rho,B)=S(B\rho)-S(C\rho),\qquad
+ Q_1(B)=\max_{\rho\in\St(A)}\Ico(\rho,B).
+\]
+We use $0\log 0=0$. For $\supp\rho\subseteq\supp\sigma$,
+$\supprel{\rho}{\sigma}=\tr\rho(\log\rho-\log\sigma)$ with logarithms
+restricted to their supports. This expression also makes sense for a
+nonzero positive second argument of arbitrary trace. Otherwise the
+relative entropy is $+\infty$. The trace norm, Hilbert--Schmidt norm
+and operator norm are $\norm{\cdot}_1,\norm{\cdot}_2,\norm{\cdot}_\infty$.
+
+An \((n,K)\) code encodes a \(K\)-dimensional message into \(n\) inputs
+and decodes the \(n\) outputs back to the message space. Both maps are
+channels. We allow neither shared entanglement nor auxiliary communication.
+The entanglement fidelity \(\Fe\) is the overlap with the original maximally
+entangled state when one half passes through the code. A rate \(R\) is
+achievable if \(\liminf_n n^{-1}\log K_n\ge R\) and \(\Fe\to1\).
+The unassisted capacity \(Q\) is the supremum of achievable rates.
+
+An exponential converse means that for each \(g>0\) there are \(c>0\)
+and \(n_0\) such that every code with \(n\ge n_0\) and
+\(\log K\ge n(Q+g)\) has \(\Fe\le e^{-cn}\). Our bound also allows an
+arbitrary joint state of a reference of dimension \(K\) and the signals,
+as in entanglement generation. Appendix~\ref{sec:uniform} treats shrinking gaps.
+
+\subsection{Main results}
+\begin{theorem}[Unitary neighborhood]\label{thm:unitary}
+Let $B:\Op(\C^d)\to\Op(\C^d)$ be a channel, $d\ge2$, and let $\U$ be a unitary
+conjugation. If
+\begin{equation}\label{eq:radius}
+ \delta=\tfrac12\norm{B-\U}_\diamond\le 10^{-10}d^{-14},
+\end{equation}
+then $Q(B)=Q_1(B)$ and the exponential converse holds.
+Here $\norm{T}_\diamond=\sup_{r\ge1}\norm{\id_r\otimes T}_{1\to1}$.
+\end{theorem}
+The displayed closed ball contains an open neighborhood in the relative
+topology on channels. For $d=1$ the conclusion holds trivially, as checked in
+Appendix~\ref{sec:conventions}.
+
+\begin{theorem}[Pauli range]\label{thm:pauli}
+Write $P_0=I,P_1=X,P_2=Y,P_3=Z$ for the standard Pauli matrices. For
+$B\rho=\sum_{i=0}^3p_i P_i\rho P_i$, $p_i\ge0$, $\sum p_i=1$, assume
+$p_i\le1/600$ for each $i=1,2,3$. Then, in bits per use,
+\[
+ Q(B)=Q_1(B)=1-H_2(p_0,p_1,p_2,p_3),
+\]
+where $H_2$ denotes Shannon entropy in bits. The exponential converse
+holds. A fixed Pauli correction may first relabel a most probable error
+as the identity.
+\end{theorem}
+
+For the depolarizing channel \(p_1=p_2=p_3=p/3\), this gives
+\[
+ Q(B)=1-h_2(p)-p\log_2 3,\qquad 0\le p\le1/200 .
+\]
+In the random replacement convention
+$B\rho=(1-\lambda)\rho+\lambda I/2$ on states, $\lambda=4p/3\le1/150$.
+For asymmetric noise a total error of $1/200$ alone does not imply the
+three individual bounds.
+
+\begin{theorem}[Products and optimizers]\label{thm:prod}
+For any finite list of channels from Theorems~\ref{thm:unitary}
+and~\ref{thm:pauli}, allowing repetitions, mixed families and different
+dimensions, one has in common units
+\[
+ Q\left(\bigotimes_{\ell=1}^N B_\ell\right)
+ =Q_1\left(\bigotimes_{\ell=1}^N B_\ell\right)
+ =\sum_{\ell=1}^N Q_1(B_\ell).
+\]
+The product of the local maximizing states is the unique optimizer
+of the middle expression. The exponential converse applies to repetitions
+of each fixed product.
+\end{theorem}
+The optimization here ranges over all input density matrices on the
+tensor product. The equality determines a finite optimization in the
+general ball. The optimal input need not be maximally mixed.
+For bounded local dimension, Theorem~\ref{thm:uniform} gives a common
+exponential estimate at any fixed positive gap per site even when
+the list changes with $n$. Each factor must satisfy one of the two
+hypotheses.
+
+\paragraph{Depolarizing capacity in Lean.}
+The statement in \texttt{UnitaryCapacity.Depolarizing} uses \(e\) for
+the total Pauli error. The channel \texttt{K (prob e)} has probabilities
+\((1-e,e/3,e/3,e/3)\). The second equality gives the rate in nats
+and the third converts it to qubits per use.
+\begin{quote}\small\ttfamily\raggedright
+theorem capacity\_total \(\{\)e : \(\mathbb R\}\) (he : 0 \(\le\) e) (hb : e \(\le\) 1/200) :\\
+\hspace*{1em}capacity (K (prob e))=Q\({}_1\) (K (prob e)) \(\land\)\\
+\hspace*{1em}capacity (K (prob e))=Real.log 2+(1-e)*Real.log (1-e)+e*Real.log (e/3) \(\land\)\\
+\hspace*{1em}capacity (K (prob e))/Real.log 2=1-PauliOperational.bits (prob e)
+\end{quote}
+\input{context}
+\input{filter}
+\input{binary}
+\input{criterion}
+\input{ball}
+\input{pauli}
+\input{converse}
+\input{applications}
+\appendix
+\input{measurement}
+\input{certificate}
+\input{local}
+\input{direct}
+\input{uniform}
+\input{deficit}
+\input{conventions}
+\input{incidence}
+\input{audit}
+\input{references}
+\end{document}

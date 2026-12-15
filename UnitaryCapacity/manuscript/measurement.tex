@@ -1,0 +1,89 @@
+\section{Two finite-dimensional entropy calculations}\label{sec:entropyappendix}
+This appendix records proofs that can be used in place of some of the
+general entropy results in the text. The first proof follows the
+resolvent method for relative entropy \cite{petz}. It is specialized
+to a finite measurement. The second applies the strip method directly
+to the outcome weights.
+
+\subsection{Measurement data processing}
+For positive $X$, definite $Y$ on the same space let
+$X=U\diag(p)U^\dagger$, $Y=V\diag(q)V^\dagger$, with eigenvalues
+$p_i\ge0$, $q_j>0$. We allow zero eigenvalues for $X$. For effects
+$F_k\succeq0$ summing to $I$ write $a_k=\tr X F_k$, $b_k=\tr Y F_k$.
+Discard zero effects, so $b_k>0$. Set $W=U^\dagger V$ and
+$w_{ij}=|W_{ij}|^2$. The row sums of $w$ are one and
+\[
+ \supprel X Y=\sum_{ij} w_{ij}p_i(\log p_i-\log q_j).
+\]
+For $0<t<1$ let $s_t(x,y)=tx+(1-t)y$. We claim
+\begin{equation}\label{eq:resolvent}
+ \sum_k\frac{a_k^2}{s_t(a_k,b_k)}
+ \ \le\ \sum_{ij}w_{ij}\frac{p_i^2}{s_t(p_i,q_j)}.
+\end{equation}
+Take $r_k=a_k/s_t(a_k,b_k)$ and $M=\sum_k r_k F_k$.
+Expanding $\sum_k(r_k I-M)F_k(r_k I-M)\succeq0$ gives
+$M^2\preceq\sum_k r_k^2F_k$. Hence the left side is
+\begin{align*}
+ \sum_k(2a_k r_k-s_t(a_k,b_k)r_k^2)
+ &\le 2\tr XM-t\tr XM^2-(1-t)\tr YM^2\\
+ &=\sum_{ij}\left(2p_i\Re(L_{ij}\overline{W}_{ij})
+          -s_t(p_i,q_j)|L_{ij}|^2\right),
+\end{align*}
+where $L=U^\dagger MV$. In the second line the $X$ and $Y$ quadratic
+terms use $LL^\dagger$ and $L^\dagger L$ respectively.
+Completing squares in each complex entry proves \eqref{eq:resolvent}.
+
+Define $\phi_t(x,y)=x(\log s_t(x,y)-\log y)$, identically zero if
+$x=0$. These functions are continuous for $0\le t\le1$, with
+\[
+ \partial_t\phi_t(x,y)=\frac{x^2/s_t(x,y)-x}{1-t}
+ \qquad(0<t<1).
+\]
+Since $\sum w_{ij}p_i=\sum a_k$, \eqref{eq:resolvent} implies that
+$\sum w_{ij}\phi_t(p_i,q_j)-\sum_k\phi_t(a_k,b_k)$ is nondecreasing
+from zero. At $t=1$ this is precisely
+$D(X\Vert Y)-D(a\Vert b)\ge0$. Neither trace normalization nor a
+full-rank first argument entered the proof.
+
+\subsection{A strip proof of the measured comparison}\label{app:strip}
+Given \eqref{eq:filter}, write $\Omega=U_0\diag(\lambda)U_0^\dagger$
+in a basis where $\sigma=\diag(s)$, $s_k=r_k^4>0$. Let $p'_i$ be
+any \emph{strictly} positive probability vector on the eigenbasis of
+$\Omega$. On $0\le\Re z\le1$ set
+\[
+ f(z)=\tr\!\left[
+ U_0\diag((p'_i)^{z/2})U_0^\dagger\,
+ \diag(r_k^{-z})\left(\sum_y h_y^z\omega_y\right)
+ \diag(r_k^{-z})\right].
+\]
+All powers are exponentials of real logarithms times $z$. Expansion
+in entries gives a finite sum of entire exponential functions with
+real frequencies, bounded on this strip. For $\Re z=0$ the three
+outside factors are unitary and the outcome coefficients have modulus
+one. Thus $|f(z)|\le\sum_y\tr\omega_y=1$. For $\Re z=1$ the first
+factor has squared Hilbert--Schmidt norm $\sum p'_i=1$. Remove the
+two outer diagonal phases in the remaining Hilbert--Schmidt norm.
+Writing $T_y=\sigma^{-1/4}\omega_y\sigma^{-1/4}$, one has
+\[
+ \norm{\sum_y h_y^z T_y}_2^2
+ \le\sum_{y,w}h_y h_w\tr T_y T_w\le1
+\]
+since $\tr T_y T_w\ge0$. Hilbert--Schmidt Cauchy--Schwarz proves
+the other boundary estimate. By the three-lines theorem, $|f|\le1$.
+As $f(0)=1$, differentiation along the real axis gives
+\[
+ 0\ge 2\Re f'(0)=
+ \sum_i\lambda_i\log p'_i-\tr\Omega\log\sigma
+ +2\sum_y(\tr\omega_y)\log h_y.
+\]
+Now take $p'_i=(\lambda_i+\epsilon)/(1+\epsilon\dim E)$ and
+$\epsilon\downarrow0$. Every term with $\lambda_i=0$ vanishes
+identically. For the others, $\log p'_i\ge\log\lambda_i-\epsilon\dim E$
+by $\log(1+x)\le x$, so the total error in the needed direction
+is at most $\epsilon\dim E$.
+This proves the first inequality of \eqref{eq:meas}
+without differentiating a complex power at a kernel or using pinching.
+The second follows term by term from
+$x-y\le x(\log x-\log y)$ applied to $x=p_y$, $y=q_y h_y^{-2}$ and
+summed over the outcomes. The preceding measurement calculation proves
+the last inequality.

@@ -1,0 +1,141 @@
+\section{The one-site calculation inside an arbitrary product}\label{sec:contextproof}
+
+We give an equivalent way to organize the interpolation in
+Section~\ref{sec:mixed}. It makes explicit the precise local tests
+sufficient in a correlated block, and the normalization when transferring
+from uniform Fourier averages to ordinary sums.
+
+Use a label set $I$ for the input basis, trace-dual operators $A_i$,
+outcomes $y$ in a finite set $Y$ of size $N$, and unnormalized receiver
+operators $V(y)$, so $\sum_y V(y)=NI$. Here the identity on the right
+is the receiver identity. Write $E(w)=\sum_i w_i A_i$ and
+\[
+ T(Z)=\sum_{i,l}Z_{il}A_i^\top\otimes A_l,\qquad
+ M_{yz}(i,l)=M_{(i,y),(l,z)} .
+\]
+The real symmetric matrix $M$ on $I\times Y$ is positive semidefinite
+and dominates the real Gram matrix of $\env(R_i,V(y))$. We use
+two arrays $a,q$ with $E(a_y)$ and $E(q_y)$ positive definite,
+summing over $y$ to $N$ times the input identity in each case. The
+terminal matrix is
+\[
+ B_{yz}(i,l)=N\,{\bf1}_{y=z}q_{yi}q_{yl}.
+\]
+Both endpoint matrices must have $T(M_{yz}),T(B_{yz})\succeq0$ for
+every $y,z$. For the terminal matrix this follows immediately from
+$T(q_y q_y^\top)=E(q_y)^\top\otimes E(q_y)$.
+
+Fix any finite context $J$, real numbers $r_j(i)$ and a positive
+semidefinite real matrix $C$ indexed by $(j,i)$.
+Assume
+\begin{align*}
+ E(w)>0 &\ \Longrightarrow\ \sum_i r_j(i)w_i>0,\\
+ T(Z)\succeq0 &\ \Longrightarrow\ \sum_{i,l} C_{ji,kl} Z_{il}\ge0
+\end{align*}
+for every $j,k$, with no symmetry required of $Z$.
+Set $h_j^a(y)=(\sum_i r_j(i)a_{yi})^{-1/2}$ and define
+\[
+ \mathcal J(C,M,h)=
+ \sum_{j,k,y,z,i,l} C_{ji,kl}M_{yz}(i,l)h_j(y)h_k(z).
+\]
+The one-site assertion is
+\begin{equation}\label{eq:localcontext}
+ \mathcal J(C,M,h^a)\le\mathcal J(C,B,h^q).
+\end{equation}
+
+\paragraph{Why this suffices.}
+For a list of such sites, put
+$r_{\bf i}=\tr\rho\bigotimes_s A_{i_s}^{(s)}$ and
+$m({\bf y})=\sum_{\bf i}r_{\bf i}\prod_s a^{(s)}_{y_s i_s}$,
+with each site using its current endpoint. The latter equals the
+expectation of a tensor product of positive definite effects.
+Write $h=m^{-1/2}$, $N_*=\prod_s N_s$. We bound the unnormalized cost
+\[
+ \sum_{{\bf i},{\bf l},{\bf y},{\bf z}}
+  r_{\bf i} r_{\bf l} h({\bf y})h({\bf z})
+  \prod_s M^{(s)}_{y_s z_s}(i_s,l_s).
+\]
+Fix site $t$ and let $J$ index the outcomes on the remaining sites.
+Use $\alpha,\lambda$ for input labels on that complement. Set
+\begin{align*}
+ r_j(i)&=\sum_\alpha r_{i,\alpha}\prod_{s\ne t}a^{(s)}_{j_s\alpha_s},\\
+ C_{ji,kl}&=\sum_{\alpha,\lambda} r_{i,\alpha}r_{l,\lambda}
+       \prod_{s\ne t}M^{(s)}_{j_s k_s}(\alpha_s,\lambda_s).
+\end{align*}
+The matrix $C$ is a compression of the tensor product of the other
+matrices. Explicitly its quadratic form at $v$ is the latter form
+evaluated at $\sum_i v_{ji}r_{i,\alpha}$ indexed by $(j,\alpha)$.
+The first test holds by tracing $\rho$ against $E(w)$ tensored with
+the other selected positive definite effects. The second is the trace
+of $\rho^\top\otimes\rho$ against $T(Z)$ tensored with the other
+positive two-copy matrices, after regrouping the factors. This is the
+place where positivity under the full transpose is sufficient.
+The unnormalized cost is now exactly $\mathcal J$ in
+\eqref{eq:localcontext}. Replace the endpoint at $t$ and repeat.
+After all replacements the cost is
+$N_*\sum_{\bf y}m({\bf y})^2 h({\bf y})^2=N_*^2$. At either endpoint,
+$\sum_{\bf y}h({\bf y})^{-2}=N_*$ by normalization of the effects.
+The physical filter uses the initial $h$ and one factor $1/N_*$
+on each side of the Gram form. This gives precisely the two bounds
+in \eqref{eq:filter}.
+
+\paragraph{The binary site.}
+Here $i$ ranges over the empty character and the singletons on $m$
+bits, $N=2^m$, and the characters are denoted by $\chi_i$.
+Use $a_{y0}=q_{y0}=1$,
+$a_{yi}=vu\chi_i(y)$ and $q_{yi}=u\chi_i(y)$ for $i\ne0$.
+For the sites in the ball, $\sum_i\chi_i(x)A_i$ is positive definite.
+The initial $M$ is
+\[
+ M_{yz}(i,l)=N^2\sum_{x,x'}\chi_i(x)\chi_l(x')
+                  \Pr\{x,y,x',z\},
+\]
+where the probability uses the initial product law of
+Section~\ref{sec:binary}. This is the normalization obtained by
+multiplying the averaged Gram form by $N^2$. It gives the two-copy
+test by averaging tensor products of the two sign frames.
+The compressed real matrix on $(j,x)$ with entries
+$\sum_{i,l} C_{ji,kl}\chi_i(x)\chi_l(x')$ is positive semidefinite
+by congruence and entrywise nonnegative by the second test.
+The numbers $p_j(x)=N^{-1}\sum_i r_j(i)\chi_i(x)$ are positive.
+Their sums are $r_j(0)$ and need not be one. Averaging the sign
+kernel of \eqref{eq:smooth} against these numbers gives the required
+denominator for $h_j$ by orthogonality. In the derivative argument
+the compressed matrix replaces the outer product of the scalar
+input weights. Entrywise positivity justifies the polarized bound,
+and positivity as a matrix justifies the remaining quadratic bound.
+Neither step needs factorization of the weights or a common mass.
+At the last endpoint the conditional averages of the row characters
+are $q_{yi}$. The common receiver sign is uniform, giving the matrix
+$B$ above. This proves \eqref{eq:localcontext}.
+
+\paragraph{The Pauli site.}
+Use $A_i=P_i$, $N=8$ and
+$a_{yi}=\beta_0 u_P\chi_{a_i}(y)$,
+$q_{yi}=u_P\chi_{a_i}(y)$ for $i>0$, with both zeroth entries one
+and $\beta_0=.75$. Here $a_i$ inside a character denotes the mask
+of Section~\ref{sec:pauli}. The initial $M$ is given by
+\[
+ M_{yz}(i,l)=\sum_d G_{d,il}
+           \chi_{d\oplus a_i}(y)\chi_{d\oplus a_l}(z).
+\]
+Thus $T(M_{yz})$ is exactly \eqref{eq:thetaP}. At the final endpoint
+$\sum_d\chi_d(y)\chi_d(z)=8{\bf1}_{y=z}$ gives $B$.
+In the derivative proof one may use the first test directly.
+For $x=\beta u_P$ and the interval constant $k$, the difference of
+the flipped effect and $k^2$ times the original effect, divided by
+$1-k^2$, is $I$ plus a Pauli combination whose squared coefficient
+length is
+\[
+ 2x^2+x^2(1+k^2)^2/(1-k^2)^2<1.
+\]
+The first test then gives the required bias comparison, without
+dividing by a marginal weight. The second test gives nonnegative
+polarization for each $y,z$ and pair $j,k$. Finally, for each mask
+$d$, a positive block $X$ in the derivative estimate is paired
+with $C$ by the matrix with entries $C_{ji,kl} X_{il}$. This is
+positive semidefinite by the Schur product theorem, since $X$ can
+be pulled back by $(j,i)\mapsto i$. The Fourier coefficients for
+each $j$ are ordinary sums here. The shifted-character calculation
+is unchanged. This proves \eqref{eq:localcontext} and completes the
+alternative organization of the mixed-product proof.

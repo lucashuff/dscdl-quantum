@@ -1,0 +1,263 @@
+\section{A larger comparison region for qubit Pauli channels}\label{sec:pauli}
+
+Use $P_0=I$,
+\[
+ P_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ P_2=\begin{pmatrix}0&-\mathrm i\\\mathrm i&0\end{pmatrix},\quad
+ P_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+Identify the four labels with binary pairs in the order $00,01,10,11$.
+For each $c$, $P_c^\dagger P_i$ is a scalar of modulus one times
+$P_{i\oplus c}$, by direct multiplication. Hence an output correction
+by $P_c^\dagger$ sends $p$ to $p'_i=p_{i\oplus c}$, with $p'_0=p_c$.
+This permutation preserves Shannon entropy. Output conjugation
+preserves receiver entropy, and applying it to the receiver leg of
+a dilation leaves the complementary state unchanged. On any product
+it can be included in, or removed from, the decoder without changing
+the fidelity. Consequently the theorem at label zero gives exactly
+the stated result about any center $c$ with $p_i\le1/600$ for $i\ne c$.
+
+Let $p_*=1/600$, with $0\le p_i\le p_*$ for $i>0$.
+Take $\theta=I/2$. Then $\tau=I/2$ and $\sigma$ is diagonal with
+entries $p_j$ on its support, using Kraus operators $\sqrt{p_j}P_j$.
+Writing $L_B=-\log\tau$ and $L_C=-\log\sigma$ on these supports gives
+$B^\dagger L_B=(\log 2)I$ and
+$C^\dagger L_C=-(\sum p_j\log p_j)I$. Stationarity follows, with
+$H=\log 2+\sum p_j\log p_j$. This calculation alone supplies no block
+upper bound. The rest of this section proves the filter estimate needed
+for that bound.
+
+\subsection{The physical blocks}
+We continue to expand the receiver in signs and keep the input in
+its Pauli basis. In this section the constants for a Pauli site are
+\[
+ z_P=.5734,\qquad v_P=.75,\qquad u_P=v_Pz_P=.43005,\qquad R=.0408249.
+\]
+In particular $R^2>p_*$. Put $\eta_i=1-2\sum_{j>0,\,j\ne i}p_j$,
+$t_i=z_P/\eta_i$ for $i>0$. Since $B(P_i)=\eta_i P_i$,
+$\eta_i\ge1-4p_*>0$ gives injectivity. On a triple of independent
+signs put
+\[
+ V(y)=I+\sum_{i=1}^3t_i y_iP_i,\qquad F_y=V(y)/8.
+\]
+These are strictly positive, since the traceless sum squares to
+$(\sum_i t_i^2)I$ and $3z_P^2<(1-4p_*)^2$. They give a uniform null
+distribution. The input basis is $P_i/2$, trace dual to $P_i$.
+
+Label subsets of the three sign positions by their bit masks
+$0,\ldots,7$ with symmetric difference denoted $\oplus$. Write
+$a_i=0,1,2,4$ for $i=0,1,2,3$ respectively.
+The receiver coefficient $V_b$ is $I$ at $b=0$, $t_i P_i$ at
+$b=a_i$, $i>0$, and zero otherwise.
+Index the $32$ local columns by $(i,b)$, grouped by $d=a_i\oplus b$.
+Up to interchanging the free error indices $j,k$, the entries of
+these columns under $\env$ are
+\begin{equation}\label{eq:physicalPauli}
+ (p_jp_k)^{1/4}\tr[(P_i/2)P_j V_b P_k].
+\end{equation}
+For an absent error both rows involving that label are understood
+as zero by extension after support reduction.
+
+We detail the block calculation. For $j=k$ only the sector $d=0$
+occurs. Its coefficient on $x=(x_0,x_1,x_2,x_3)$ after removing
+$\sqrt{p_j}$ is $x_0+\sum_{i>0}s_{ji}t_i x_i$, where $s_{ji}=1$
+for commuting Paulis and $-1$ otherwise. Its $p$-mean is
+$x_0+z_P\sum_{i>0} x_i$. The variance is bounded by the mean
+squared difference from its $j=0$ value. This proves the first line
+of the following table of upper forms $B_d(t)[x]$.
+\begin{align}
+ B_0(t)[x]
+ &=\left(x_0+z_P\sum_{i>0}x_i\right)^2+
+   4p_*\sum_{j>0}\left(\sum_{i>0,\,i\ne j}t_i x_i\right)^2, \notag\\
+ B_{a_i}(t)[x]
+ &=2R(x_i+t_i x_0)^2+2p_*(x_i-t_i x_0)^2, \notag\\
+ B_{a_i\oplus a_j}(t)[x]
+ &=2R(t_j x_i-t_i x_j)^2+2p_*(t_j x_i+t_i x_j)^2,\quad 0<i<j, \label{eq:boundsP}\\
+ B_7(t)[x]&=0 .\notag
+\end{align}
+In the singleton line $i>0$. To see the two middle lines, let $i,j,k$
+be the distinct positive labels, and use the identity
+$P_iP_j=\mathrm i\,\varepsilon_{ijk}P_k$. For the two unordered
+error pairs $\{0,k\},\{i,j\}$ the only possible nonzero sectors are
+$a_k$ and $a_i\oplus a_j$, as the product of all four Paulis in
+\eqref{eq:physicalPauli} must be scalar. In the first pair the
+singleton contributes $x_k+t_kx_0$, and the doubleton contributes
+$\pm\mathrm i(t_jx_i-t_i x_j)$. In the second pair the singleton
+contributes $\pm\mathrm i(x_k-t_k x_0)$ and the doubleton contributes
+$t_jx_i+t_i x_j$. Reversing the pair conjugates the entry. Thus the
+two sectors with the same Pauli product are orthogonal in the real
+Gram matrix, including the phase. The squared moduli have factors
+$2\sqrt{p_0p_k}\le2R$ and $2\sqrt{p_ip_j}\le2p_*$ respectively.
+Sector $7$ is killed by the receiver. This proves all lines and the
+block separation. Each form is convex in $t$ for fixed $x$, being
+a positive sum of squares of affine functions. It therefore suffices
+to dominate its values at the eight corners of
+$[z_P,z_P/(1-4p_*)]^3$.
+
+\subsection{The interpolating matrices}
+Use the local time $Q=\beta^2$ and nodes
+$\beta=.75,.82,.885,.944,1$. Let $H(Q)$ have eight real symmetric
+blocks $H_{d,ij}$, each of size four, linearly interpolated in $Q$
+between the nodes. Appendix~\ref{sec:certificate} supplies the exact
+data, including every nonterminal entry. At $\beta=1$ each block is
+$ww^\top$, $w=(1,u_P,u_P,u_P)^\top$. Define $S_{i,b}=\beta^{|b|}$
+on the diagonal and $G=S^{-1}HS^{-1}$. With singleton masks denoted
+by $s$, set
+\[
+ (\mathcal L H)_{d,ij}=
+  \sum_{s\in (d\oplus a_i)\cap(d\oplus a_j)}H_{d\oplus s,ij}.
+\]
+Membership in this formula refers to sign positions. Let
+$\chi_b(y)=\prod_{s\in b}y_s$. The following are the certificate's
+four properties.
+\begin{enumerate}
+ \item At the first node $G_d\succeq B_d(t)$ at all eight corners.
+ \item $H\succeq0$ throughout. On each interval, using its own $k$
+ and $c=k^2+2k$, $\partial_Q H+c\mathcal L H\succeq0$.
+ \item $0<k<1$ and, at the right endpoint $\beta_+$ of that interval,
+ \[
+  \frac{1-k^2}{1+k^2}>
+  \frac{\beta_+ u_P}{\sqrt{1-2\beta_+^2u_P^2}}.
+ \]
+ \item For all $y,y'$ the following Hermitian two-qubit matrix is
+ positive semidefinite throughout the path,
+ \begin{equation}\label{eq:thetaP}
+ \Theta_Q(y,y')=\sum_{d,i,j}G_{d,ij}\,
+       \chi_{d\oplus a_i}(y)\chi_{d\oplus a_j}(y')\,P_i^\top\otimes P_j .
+ \end{equation}
+\end{enumerate}
+The second property concerns the order on coefficient vectors. The
+fourth makes the polarized form a nonnegative weight on pairs of sign
+outcomes. The derivative uses both.
+
+\subsection{The path for arbitrary joint signals}
+First consider any number of Pauli sites, with different admissible
+probabilities. Give them a common $\beta$. For a joint signal state
+$\rho$ define
+\begin{align*}
+ r_I&=\tr\rho\bigotimes_\ell P_{i_\ell},&
+ m_\beta(Y)&=\tr\rho\bigotimes_\ell
+     \left(I+\beta u_P\sum_{i>0}y_{\ell i}P_i\right),\\
+ h(Y)&=m_\beta(Y)^{-1/2},&
+ h_B&=\E_Y h(Y)\chi_B(Y),&
+ C_{I,B}&=r_I h_B .
+\end{align*}
+Here $I$ is a string of input labels and $B$ a string of masks.
+Strict positivity follows from $3u_P^2<1$ and $\E_Y m_\beta=1$.
+Let $J_Q=C^\top G(Q)^{\otimes n} C$. The initial value dominates
+the squared weighted purity in \eqref{eq:filter} by
+\eqref{eq:physicalPauli}, the corner comparison and tensor order.
+The physical test is $U=\E_Y h(Y)\bigotimes V(y_\ell)$. At the terminal
+point the sum within each rank-one block is the corresponding Fourier
+coefficient of $m_1h$, since multiplication of characters adds masks
+by xor. Thus Parseval gives $J_1=\E[(m_1h)^2]=\E m_1=1$.
+
+For two arbitrary real functions replacing $h$ in the two slots,
+Fourier inversion expresses the polarized form as their product
+integrated with the weight
+\begin{equation}\label{eq:polarP}
+ \tr\left[(\rho^\top\otimes\rho)
+       \bigotimes_\ell\Theta_Q(y_\ell,y_\ell')\right]\ge0
+\end{equation}
+against uniform independent $Y,Y'$, with tensor factors regrouped.
+This follows by expanding \eqref{eq:thetaP} and using
+$\tr\rho^\top P_I^\top=r_I$. The transpose is on the \emph{whole}
+first signal copy. In particular its positivity remains valid on
+entangled states.
+
+For a fixed sign, condition on the other sites by their positive effects.
+The conditional one-site state has the form
+$(I+\sum b_iP_i)/2$ with $\sum b_i^2\le1$, since its eigenvalues are
+$(1\pm |b|)/2$. With $x=\beta u_P$ the relative bias in that sign is
+\[
+ \frac{x |b_s|}{1+x\sum_{j\ne s}b_j y_j}
+ \le\frac{x}{\sqrt{1-2x^2}} .
+\]
+Indeed take the inner product with the unit vector having entry
+$\operatorname{sign}(b_s)\sqrt{1-2x^2}$ at $s$ (either sign at zero)
+and entries $-xy_j$ elsewhere. The denominator is positive.
+The right side increases in $x$, so the third certificate property
+gives $h/h^-\ge k$ as in \eqref{eq:flip}.
+
+Differentiate $J_Q$ on an open interval between nodes. Regard each
+sign multiplier as temporarily independent, so the full derivative
+is the sum of the corresponding contributions, with
+$\gamma=1/(2Q)$ in \eqref{eq:flip}. In Fourier coordinates the linear
+term for a sign projects onto characters containing that sign.
+Summing at one site gives the degree $|b|$. Thus the matrix derivative
+and the linear terms on the two slots give $S^{-1}\partial_Q H S^{-1}$
+at that site. To handle the remaining terms, apply \eqref{eq:polar}
+under the weight \eqref{eq:polarP}. The Fourier coefficients of $h_1$
+are obtained by retaining characters containing the sign and deleting
+that sign. In a pairing of two such characters, the old masks
+$b=d\oplus a_i$, $b'=d\oplus a_j$ both lose $s$, changing the block
+to $d\oplus s$. Its entry has the factor
+$\beta^{-|b|+1-|b'|+1}$ from $S^{-1}$ on the two slots. Since
+$2\gamma\beta^2=1$, summing gives the additional lower form
+$c S^{-1}\mathcal L H S^{-1}$. The full site contribution is bounded
+below by the quadratic form with matrix
+\[
+ S^{-1}(\partial_Q H+c\mathcal L H)S^{-1}
+\]
+there, and $G$ at every other site. These tensor products are positive
+semidefinite. Summation yields $\partial_Q J_Q\ge0$. Continuity joins
+the intervals including the final endpoint. Consequently the initial
+filter works for every block length, including entangled inputs.
+
+\subsection{Mixing the two channel families}\label{sec:mixed}
+A separate argument is needed for a product containing both kinds of
+sites, since one cannot simply multiply filters chosen for the
+marginals. We give the common interpolation.
+
+Group the general sites in a register $D$ and the Pauli sites in $P$.
+Use $x,y$ for all binary input and receiver signs from $D$ and $Y$
+for the Pauli receiver signs. For each $x$ let $A(x)$ be the tensor
+product of the input sign frames from \eqref{eq:frames}. Define the
+unnormalized state
+\[
+ \Lambda_x=\tr_D[(A(x)\otimes I)\rho]\succeq0,\qquad
+ f_I(x)=\tr\Lambda_x P_I.
+\]
+The placement of $\sqrt{A(x)}$ on each side proves positivity, and
+$\E_x\tr\Lambda_x=1$. Use a separate parameter $\beta_s$ for each
+binary sign and a common $\beta$ for the Pauli sites. Define
+\begin{align*}
+ m(y,Y)&=\E_x\left[\prod_{s}(1+u\beta_s x_s y_s)\,
+      \tr\Lambda_x\bigotimes_{\ell\in P}
+        \left(I+\beta u_P\sum_i' Y_{\ell i}P_i\right)\right],
+ & h(y,Y)&=m(y,Y)^{-1/2}.
+\end{align*}
+The prime excludes $i=0$. Every factor inside the scalar averaging
+kernel is strictly positive, and the quantum test is positive definite.
+Thus $m>0$ with uniform mean one. Its single-sign bias bounds are those
+already proved. For a binary sign take a positive weighted average in
+$x$. For a Pauli sign the other factors give a positive mixture of
+unnormalized conditional states on one qubit, to which the same
+Bloch-vector estimate applies after normalization.
+
+Use the Fourier coefficients of $f_I(x)h(y,Y)$ on all three sets of
+signs, with the Pauli input index $I$ retained. They give a single
+quadratic form in the product of all the interpolating Gram matrices.
+The initial comparison follows by the tensor argument of
+Section~\ref{sec:criterion}, since no high local row character occurs
+in $x$. The terminal rank-one calculation on the Pauli sites and
+the binary endpoint law again give $\E[m^2 h^2]=1$.
+For clarity, the polarized form on the two receiver functions is
+integration against the binary laws on $x,y,x',y'$ and the uniform
+pair $Y,Y'$ with the additional weight
+\[
+ \tr\left[(\Lambda_x^\top\otimes\Lambda_{x'})
+               \bigotimes_{\ell\in P}\Theta_Q(Y_\ell,Y'_\ell)\right].
+\]
+This is nonnegative for every choice of signs, even though the
+coefficients $f_I$ may take either sign. It follows by direct expansion
+and is the needed replacement for $f(x)f(x')$ in the binary proof.
+In a binary flip it is independent of the selected receiver signs.
+In a Pauli flip the binary factors are unchanged. Thus \eqref{eq:polar}
+applies throughout. For the remaining quadratic lower bounds every
+unchanged coefficient matrix is positive semidefinite, so both derivative
+arguments hold, first moving the binary coordinates successively and
+then the Pauli parameter. This gives \eqref{eq:filter} with one joint
+function. It includes any repetitions and permutations of the sites.
+All receiver effects are definite. Applying Section~\ref{sec:converse}
+proves Theorems~\ref{thm:unitary}--\ref{thm:prod}.

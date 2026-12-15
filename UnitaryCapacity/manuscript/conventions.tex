@@ -1,0 +1,204 @@
+\section{Channels, message size and fidelity}\label{sec:conventions}
+
+We record explicitly how the matrix statements give the operational
+conventions of Section~\ref{sec:results}. With output index first,
+let $\ket{T}=\sum_{b,a}T_{ba}\ket b\otimes\ket a$ for a rectangular
+matrix $T$. For a complex linear map $\Lambda:\Op(A)\to\Op(B)$ set
+\[
+ J(\Lambda)_{(b,a),(c,d)}=\Lambda(\ket a\bra d)_{bc}.
+\]
+This is the result of applying $\Lambda\otimes\id_A$ to
+$\ket{I_A}\bra{I_A}$. Hence complete positivity implies $J\succeq0$.
+Conversely factor $J=ZZ^\dagger$ and reshape each column of $Z$
+as $\ket{K_e}$. Evaluating on matrix units gives
+$\Lambda(X)=\sum_e K_e X K_e^\dagger$ by linearity. Every amplification
+then preserves positivity, since each summand acts by conjugation with
+$K_e\otimes I$. The trace identity $\tr\Lambda(X)=\tr X$ for all $X$
+is equivalent, by testing on matrix units, to $\sum_e K_e^\dagger K_e=I$.
+This proves the finite channel correspondence of \cite{choi}, including
+rectangular encoders and decoders. At most $\dim A\dim B$ columns
+suffice. Additional zero columns and other choices of factorization
+are harmless.
+
+Indeed $V=\sum_e K_e\otimes\ket e$ is then an isometry and its
+complement has entries $\tr K_e X K_f^\dagger$. For a purification
+$\ket{\sqrt\rho}$ of $\rho$, the state after applying $V$ to its first
+factor is pure. The reduced states on the environment and on the
+reference together with the receiver have the same positive eigenvalues
+with multiplicities. They are, up to transposition, the two Gram matrices
+of the same rectangular array. The latter reduced state is determined
+by $\Lambda$ alone. This also proves invariance of the optimized
+coherent information under all choices of Kraus representation, including
+for products with arbitrary inputs.
+
+\subsection{A finite reference and a one-state test}\label{app:finite}
+Let $d=\dim A\ge1$. We spell out the standard stabilization of the
+diamond norm \cite[Theorem~3.46]{watrousbook} and the bounds
+\begin{equation}\label{eq:choiineq}
+ \frac{\norm{J(\Lambda)}_1}{d}\le \norm{\Lambda}_\diamond
+                         \le \norm{J(\Lambda)}_1
+\end{equation}
+for our unnormalized convention. Compare Wallman and Flammia
+\cite[Lemma~7]{wallman}, with a normalized Choi matrix, and the
+stronger partial-trace bound of Nechita, Pucha{\l}a, Pawela and
+\.Zyczkowski \cite[Proposition~1]{nechita}. The argument works for
+arbitrary complex linear maps. The lower bound is the test on
+$\Phi_d=d^{-1}\ket{I_A}\bra{I_A}$.
+
+For $T,U:A\to R$ let $t=\ket{T^{\mathsf T}}$ and
+$u=\ket{U^{\mathsf T}}$ in $A\otimes R$. Expanding the matrix units shows
+\begin{equation}\label{eq:choiouter}
+ (\Lambda\otimes\id_R)(t u^\dagger)
+   =(I_B\otimes T)J(\Lambda)(I_B\otimes U)^\dagger .
+\end{equation}
+In fact the entry at $(b,r),(c,s)$ on either side is
+$\sum_{i,j}T_{ri}\overline{U_{sj}}\Lambda(\ket i\bra j)_{bc}$.
+Suppose the trace norm of the matrix in \eqref{eq:choiouter} is at most
+$r_0(\norm T_2^2+\norm U_2^2)/2$ for all such pairs. The same
+$r_0$ bounds the induced trace norm at this reference. Indeed a
+singular value decomposition writes any matrix as $\sum_i t_i u_i^\dagger$,
+where both vectors in the $i$th pair have squared length equal to the
+$i$th singular value. The costs then sum to the trace norm of the input.
+This proves the upper inequality of \eqref{eq:choiineq}, since
+$\norm{LZR^\dagger}_1\le\norm L_\infty\norm R_\infty\norm Z_1$
+by duality, and
+$\norm T_\infty\norm U_\infty\le(\norm T_2^2+\norm U_2^2)/2$.
+
+Take instead $r_0=\norm{\Lambda\otimes\id_A}_{1\to1}$.
+Let $T_0=(T^\dagger T)^{1/2}$ and $U_0=(U^\dagger U)^{1/2}$.
+Write $T=LT_0$, $U=MU_0$ with partial isometries $L,M$ vanishing
+off their initial spaces. Applying
+\eqref{eq:choiouter} twice reduces the middle operator to
+$(\Lambda\otimes\id_A)(\ket{T_0^{\mathsf T}}\bra{U_0^{\mathsf T}})$,
+with exterior factors $I_B\otimes L$ and $(I_B\otimes M)^\dagger$.
+Removing these contractions can only increase the trace norm.
+The rank-one input in the middle has trace norm
+$\norm T_2\norm U_2$. Thus the preceding pair bound holds for every
+$R$ with this $r_0$, proving $\norm\Lambda_\diamond=r_0$.
+
+For an actual channel $B$ and unitary conjugation $\U$ let
+$m=\tfrac12\norm{((B-\U)\otimes\id_A)(\Phi_d)}_1$. Then
+$m\le\delta\le dm$. In particular $m\le10^{-10}d^{-15}$ suffices
+for Theorem~\ref{thm:unitary}. This convenient test on a single
+state is weaker than the exact norm criterion with the same size of
+reference. Using the threshold $10^{-10}d^{-14}$ directly on $m$
+would lose the factor $d$ in the general upper estimate.
+
+\subsection{Transmission and preparation}
+For a message register of dimension $K\ge1$ put
+$\Phi_K=K^{-1}\ket{I_K}\bra{I_K}$. The formula
+$\bra{I_K}(F\otimes I_K)\ket{I_K}=\tr F$ gives for encoder matrices
+$C_i$, channel matrices $K_e$ and decoder matrices $D_j$
+\begin{equation}\label{eq:fidelityformula}
+ \Fe=\tr\!\left[\Phi_K((\mathcal D\circ\Lambda\circ\mathcal C)
+           \otimes\id_K)(\Phi_K)\right]
+     =K^{-2}\sum_{i,e,j}|\tr(D_j K_e C_i)|^2 .
+\end{equation}
+The value lies in $[0,1]$ since the amplified channel preserves
+density matrices and $\Phi_K$ is a projection. More generally a
+pure input $\ket T$ on signal and reference with $\tr TT^\dagger=1$
+gives $K^{-1}\sum_{e,j}|\tr(D_j K_e T)|^2$. Every mixed input is a
+convex combination of such pure inputs. The bounds in
+Section~\ref{sec:converse} are uniform over $T$, so this extension
+requires no dimension estimate on either encoder or purification.
+Taking $T=C_i/\norm{C_i}_2$ with weights $\norm{C_i}_2^2/K$ for the
+nonzero Kraus operators recovers \eqref{eq:fidelityformula}.
+
+\begin{lemma}[Fixed-dimension conversion]\label{lem:generate}
+Fix the channel, decoder and target size $K$. If every transmission
+encoder has fidelity at most $q^2$, $q\ge0$, the Bell overlap of any
+prepared state on reference and signal is at most $q$.
+\end{lemma}
+This version of the encoding argument of Barnum, Knill and Nielsen
+\cite[Theorem~4, Lemmas~10--11]{bkn} keeps the square implicit in
+their estimate through Eq.~(94). For another tradeoff, Can and Wilde
+\cite[Lemma~4.4]{cw} keep the error fixed and allow a smaller target.
+We include a short proof using a single contraction as an encoder
+branch. It lets a transmission converse with exponent $c$ imply a
+generation converse with exponent $c/2$, even if one chooses to use
+only the transmission statement of the block bound.
+
+\begin{proof}
+By linearity it suffices to consider a pure input $\ket T$. Label the
+operators $D_jK_e$ as $F_l$ and set $z_l=\tr F_l T$,
+$s=\sum_l|z_l|^2$. The generation overlap is $s/K$. We may assume
+$s>0$. Take $x_l=\overline z_l/\sqrt{s}$ and $W=\sum_l x_l F_l$.
+Then $W^\dagger W\preceq I$ by Cauchy--Schwarz on each vector and
+$\sum_l F_l^\dagger F_l=I$. Also
+\[
+ s=|\tr WT|^2\le\norm W_2^2,\qquad
+ \norm W_2^4=\left|\sum_l x_l\tr(F_l W^\dagger)\right|^2
+ \le\sum_l|\tr(F_l W^\dagger)|^2 .
+\]
+Since $WW^\dagger\preceq I$, one can include $W^\dagger$ as a Kraus
+operator of the encoder, sending the missing trace to a fixed state.
+Its contribution alone gives fidelity at least $s^2/K^2$ by
+\eqref{eq:fidelityformula}. The hypothesis implies $s/K\le q$.
+\end{proof}
+
+For clarity, a nonnegative rate $R$ is achievable exactly when for
+every $\eta>0$ there is $N$ such that for each $n\ge N$ some code has
+$\log K\ge n(R-\eta)$ and $\Fe\ge1-\eta$. A sequence with the stated
+lower limit of the rate and fidelity tending to one meets this test.
+Conversely, for $\eta=1/i$, $i\ge1$, choose thresholds $N_i$ strictly
+increasing, increasing them further if necessary. Use a witnessing code
+at tolerance $1/i$ for each $N_i\le n<N_{i+1}$ and a trivial code
+before $N_1$. This sequence has both required properties. The same
+choice works at the endpoint of an interval of achievable rates by
+using an achievable rate within $\eta/2$ of the endpoint and then
+applying the test at tolerance $\eta/2$. Thus there is no need to
+assume exact integer message size $e^{nR}$, attainment by a fixed code,
+or a positive reliability exponent precisely at capacity.
+
+The test gives the same rate set for generation from arbitrary joint
+states. One inclusion follows by preparing the state produced by an
+encoder on half a maximally entangled pair. For the reverse inclusion
+fix tolerance $\eta>0$ and use a generation code at tolerance
+$\xi=\min\{\eta/4,1/4\}$. Its overlap is at least $1-\xi>1-2\xi$.
+The contrapositive of Lemma~\ref{lem:generate} gives a transmission
+encoder at the same message dimension with fidelity greater than
+$(1-2\xi)^2\ge1-\eta$. The log rate is already at least $R-\eta$.
+This proof gives equality of the two capacities for arbitrary finite
+memoryless channels, independent of whether coherent information
+is additive.
+
+\paragraph{Dimension check and the scalar case.}
+For a general channel with input dimension $m$, fix a transmission
+encoder $\{C_i\}$ from a $K$-dimensional message. Include the decoder
+in the Kraus operators $F_l$ as in Lemma~\ref{lem:generate}.
+Cyclicity of the rectangular trace and Hilbert--Schmidt
+Cauchy--Schwarz give
+\[
+ \sum_i |\tr F_l C_i|^2=\sum_i|\tr C_i F_l|^2
+ \le m\sum_i\norm{C_i F_l}_2^2=m\norm{F_l}_2^2 .
+\]
+Sum over $l$ and use $\sum_l F_l^\dagger F_l=I_m$. Transmission
+fidelity is at most $(m/K)^2$ and generation overlap is at most $m/K$
+by Lemma~\ref{lem:generate}. For $n$ uses of an input of dimension
+$d$, take $m=d^n$. Thus $\log K\ge n(\log d+g)$ gives the two
+bounds $e^{-2ng}$ and $e^{-ng}$ already for the first block.
+When $d=1$ the only channel from the scalars to the scalars is the
+identity. Its capacity is zero and the unique state is pure on each
+power, so every optimized coherent information is zero. This proves
+the dimension-one version of Theorem~\ref{thm:unitary} directly.
+
+\paragraph{Sharpness and the gap convention.}
+Both dimension bounds are attained by a noiseless or unitary channel
+when $K\ge m$. Undo the unitary at the decoder. Choose an isometry
+$J:\C^m\to\C^K$ and use $J$ as the remaining decoder. For transmission
+use $J^\dagger$ as one branch of the encoder. It can be completed to
+a channel since $JJ^\dagger\le I_K$. This branch alone contributes
+$|\tr JJ^\dagger|^2/K^2=(m/K)^2$. For generation choose the normalized
+pure input with coefficient matrix $T=J^\dagger/\sqrt m$. Its overlap
+is $|\tr JT|^2/K=m/K$. These examples also attain the square in
+the comparison of Lemma~\ref{lem:generate}.
+
+Taking $K=m=d^n$ gives perfect transmission, so a unitary channel has
+$Q=\log d$. For $d\ge2$ take instead $K_n=d^n+1$. Then
+\[
+ \log K_n> nQ\quad\text{for every }n,\qquad
+ \Fe=\left(\frac{d^n}{d^n+1}\right)^2\longrightarrow1 .
+\]
+Thus a strict inequality at each finite block is insufficient even
+to force vanishing fidelity. This distinguishes that interpretation
+from the fixed-gap assertion and Corollary~\ref{cor:window}.

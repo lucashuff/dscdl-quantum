@@ -1,0 +1,208 @@
+\subsection{Why one reference state suffices}
+The coding theorem \cite{lloyd,shor,devetak} expresses quantum capacity as
+\[
+ Q(B)=\sup_{n\ge1}\frac{Q_1(B^{\otimes n})}{n}.
+\]
+The product of \(n\) one-use optimizers attains \(nQ_1(B)\). The
+difficulty is to bound the coherent information of every other state on
+the same space. Even if an estimate gives equality at each fixed \(n\)
+for sufficiently weak noise, the admissible noise could tend to zero
+as \(n\) grows.
+
+\paragraph{The entropy difference.}
+Choose a full-rank input \(\theta\) stationary for coherent information.
+For the qubit Pauli channels one can take \(I/2\). Near a general
+unitary, a one-use maximizer has full rank because its output entropy
+must be close to \(\log d\) and its output is close to a unitary image
+of the input. The quantitative estimate in Section~\ref{sec:ball}
+gives \(\theta\succeq I/(2d)\).
+
+Write \(\tau=B\theta\), \(\sigma=C\theta\) and \(H=S(\tau)-S(\sigma)\),
+restricting the environment to the support of \(\sigma\).
+For an arbitrary joint input \(\rho\), put \(B_n=B^{\otimes n}\)
+and \(C_n=C^{\otimes n}\). Expanding the two relative entropies gives
+\[
+ nH-\Ico(\rho,B_n)=
+ D(B_n\rho\Vert\tau^{\otimes n})-D(C_n\rho\Vert\sigma^{\otimes n}).
+\]
+Indeed, the logarithm of a product state is a sum of local logarithms.
+The terms linear in the input therefore involve only the one-site
+marginals of \(\rho\). Stationarity makes their contribution \(H\)
+at each site, whatever the marginal is. This identity reduces the
+capacity problem to comparing how well the two outputs distinguish
+\(\rho\) from the same product reference. The second argument stays
+fixed even when the first has correlations across all \(n\) uses.
+
+\paragraph{A measurement at the receiver.}
+A sufficient comparison uses just the classical outcome of a product
+measurement on the receiver. Let \(p_y\) and \(q_y\) be the probabilities
+of its outcome string \(y\) under the signal and reference. Let
+\(\omega_y\) be the corresponding unnormalized environment state under
+the signal, so that \(\tr\omega_y=p_y\) and \(\sum_y\omega_y=C_n\rho\).
+The environment states need not commute.
+
+Write \(\sigma_n=\sigma^{\otimes n}\). Choose positive numbers \(h_y\)
+such that
+\[
+ \sum_y q_y h_y^{-2}=1,\qquad
+ X=\sum_y h_y\omega_y,\qquad
+ \big\|\sigma_n^{-1/4}X\sigma_n^{-1/4}\big\|_2^2\le 1 .
+\]
+The first condition makes \(r_y=q_y h_y^{-2}\) a probability distribution.
+The second bounds a quadratic expression in the conditional states.
+Together they give
+\[
+ D(C_n\rho\Vert\sigma_n)
+ \le -2\sum_y p_y\log h_y
+ =D(p\Vert q)-D(p\Vert r)
+ \le D(B_n\rho\Vert\tau^{\otimes n}).
+\]
+For the first inequality one can take independent copies of this
+entire block and pinch in the eigenspaces of the reference. The
+quadratic bound multiplies, while the entropy cost grows only
+logarithmically in the number of copies. The last inequality is data
+processing for the receiver measurement. Strictly positive measurement
+effects give a strict loss whenever the receiver state differs from its
+reference. Since the channels here are injective, equality singles out
+\(\theta^{\otimes n}\).
+
+\paragraph{A local matrix inequality for joint inputs.}
+The measurement is fixed before the signal is chosen. The weights
+\(h_y\), in contrast, depend on the entire signal. For example, two
+states can have the same one-site marginals and very different
+probabilities for strings of outcomes. Choosing a separate weight at
+each site would discard these correlations.
+
+For a channel close to a unitary, expand Hermitian inputs and receiver
+tests in local bases. The weighted environment operator is bilinear in
+these two arguments. Its squared norm is therefore a quadratic form
+on the tensor product of their coefficient spaces. Let \(G_{\rm env}\)
+be its one-site Gram matrix. We construct a classical form
+\(G_{\rm cl}\) on the same space, using signs as coordinates, with
+\(0\preceq G_{\rm env}\preceq G_{\rm cl}\). For two sites the identity
+\[
+ B_1\otimes B_2-A_1\otimes A_2
+ =(B_1-A_1)\otimes A_2+B_1\otimes(B_2-A_2)
+\]
+preserves this order whenever \(0\preceq A_i\preceq B_i\).
+The block Gram matrices factor because the measurement, isometry
+and reference are products. Iteration therefore bounds the physical
+form on every coefficient vector, including those that do not factor
+across sites. The local dimensions and channels may differ.
+
+Both forms contain the square of the component along the reference.
+After this common term is removed, the classical form supplies a
+positive margin. In the physical form, closeness to a unitary
+puts at least \(1-\delta\) of
+the environmental weight on one eigenvector. Each small eigenvalue
+also controls the size of the corresponding Kraus operator. This
+cancels the apparent singularity from the inverse powers of \(\sigma\).
+Only constant and linear receiver characters contribute to the
+physical form. After minimizing the classical form over the higher
+characters, let \(M\) be the sum of squares of the retained coefficients
+apart from the constant pair. For \(m=d^2-1\), \(t=10^{-5}d^{-7}\)
+and \(\delta\le t^2\), the physical residual is at most \(544md^3tM\)
+and the classical margin is at least \(M/(125m)\). Their comparison
+follows from \(68000m^2d^3t<1\).
+
+\paragraph{Choosing the weights.}
+The sign coordinates represent the joint input by a nonnegative
+function \(f\) of mean one on a finite cube. The classical form
+evaluated on the coefficients of \(f(x)h(y)\) is
+\[
+ \E\big[f(X)h(Y)f(X')h(Y')\big]
+\]
+for two correlated copies of a pair of sign strings. Interpolate the
+law of these strings one coordinate at a time. Along this path set
+\(h=m_{\vec\beta}^{-1/2}\), where \(m_{\vec\beta}\) is a positive smoothing of \(f\) with
+uniform mean one. This enforces the inverse-square normalization.
+At the final law \(Y=Y'\), and \(X,X'\) are conditionally independent
+given \(Y\). There \(m_{\mathbf 1}(Y)=\E[f(X)\mid Y]\), so the expectation reduces
+to \(\E[m_{\mathbf 1}^2 h^2]=1\). The derivative estimate in
+Section~\ref{sec:binary} shows that the expectation can only increase
+along the path. The initial weights therefore satisfy the required
+bound for the original law.
+
+For a Pauli channel the reference is \(I/2\). Keeping the input in
+its Pauli basis gives a larger noise interval. The interpolation now
+uses matrices on two qubits in place of scalar probabilities.
+Exact rational inequalities control both the derivative and the
+positivity of these matrices on four segments. In a mixed product
+one first expands the general sites in signs, leaving positive
+conditional operators on the Pauli sites. A single weight function
+then handles the full product.
+
+\paragraph{Transmission above capacity.}
+The same weights give a positive receiver operator
+\(U=\sum_y h_y F_y\), with \(F_y\) the measurement effects. The
+inverse-square normalization bounds the cost of undoing \(U\) in
+the decoder. Stationarity makes the expectation of
+\(-\log\tau\otimes I+I\otimes\log\sigma\) equal to \(H\) for every
+input. An operator exponential
+estimate bounds its upper tail uniformly over encoders. Combining
+the two estimates gives exponential decay of the fidelity at every
+fixed positive rate gap, as in \eqref{eq:exponent}.
+
+\subsection{Related work}
+\paragraph{Additivity.}
+Coherent information \cite{schumacher} gives a single-use expression
+for quantum capacity on degradable channels \cite{devetakshor}.
+For these channels the receiver can simulate the environment.
+A degradable channel with qubit output has Choi rank at most two
+\cite{crs}. Every depolarizing channel in our interval with \(p>0\)
+has Choi rank four. Smith and Wu \cite{smithwu} established additivity
+for other nondegradable families. The less noisy order
+compares all input pairs \cite{watanabe}. The inequality needed here
+compares inputs to a single reference. The product theorem restricts
+each channel in the product, whereas uniform additivity
+\cite{cross} is a property of an entropy formula across channels.
+
+A large value of \(Q_1\) alone gives little control of the distance to
+a unitary. In the qutrit example of Siddhu \cite[Eq.~(6)]{siddhu},
+two orthogonal inputs have the same receiver output. Their outputs
+under a unitary are at trace distance one, so the triangle inequality
+gives a half-diamond distance of at least \(1/2\) from every unitary.
+This also holds for the symmetric platypus channel, studied in
+connection with nonadditivity \cite{generic} and in a recent preprint
+on its tensor powers \cite{tripodo}.
+
+\paragraph{Noise estimates.}
+Approximate degradability \cite{sutter} bounds the possible gain from
+coding over several uses. With \(\varepsilon=\norm{B-\id}_\diamond\),
+Leditzky, Leung and Smith \cite[Theorems~11 and 12]{lls} bound the
+degradability defect by \(O(\varepsilon^{3/2})\) and the capacity
+correction by \(O(\varepsilon^{3/2}\log(1/\varepsilon))\) at fixed
+dimension. They obtain a quadratic defect bound for certain Pauli
+families \cite[Theorem~15 and Corollary~16]{lls}. Lo, Lee and Hsieh
+\cite{lo} exploit symmetry to obtain quadratic estimates for noisy
+Landau--Streater channels and related families. The comparison here
+removes the capacity correction on a dimension-dependent interval
+without constructing a simulator.
+
+For depolarizing noise, additive extensions \cite{extensions} and
+quantum flags \cite{flags} give upper bounds on capacity. Zhu et al.\
+\cite{zhu} optimize extensions, while Etxezarreta Martinez et al.\
+\cite{qudit} study the gain from joint coding as dimension grows.
+At larger qubit error probabilities, degenerate codes can outperform
+hashing \cite{ss,dss,smithsmolin}. Recent lower bounds and constructions
+\cite{agarwal,ahmed,krohn,henry} concern how much noise permits a
+positive rate. Theorem~\ref{thm:pauli} determines the optimal rate at
+weak noise. The distinction between private and quantum rates in this
+interval is discussed in Section~\ref{sec:applications}.
+
+\paragraph{Codes and converses.}
+Restrictions on the signal or encoder lead to different bounds.
+Examples include permutation-invariant inputs \cite{bks}, incoherent
+codes \cite{shaya} and stabilizer codes over Pauli channels
+\cite{tomstab,mandal}. Theorem~\ref{thm:prod} allows arbitrary
+encoders and decoders.
+
+Morgan and Winter \cite{morgan} obtained a converse for degradable
+channels over a restricted range of errors. Tomamichel, Wilde and Winter
+\cite{tww} proved exponential decay above the Rains information.
+Kondra et al.\ \cite{kondra} give exponential strong converses for
+degradable and antidegradable channels. Recent general results of
+Cheng and Tomamichel \cite{ct} and Beigi and Tomamichel \cite{bt}
+use the regularized quantum capacity as threshold. For the channels
+considered here the direct estimate \eqref{eq:exponent} gives
+exponential decay above the evaluated one-use optimum.

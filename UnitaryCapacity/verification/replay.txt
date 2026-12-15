@@ -1,0 +1,94 @@
+Additional verification of the proof terms
+
+Frozen proof inputs, ordered SHA-256
+889d5b6c2195bbe7ab84064cf3301f516f72781938586de7dda10707342b8f7b
+Lean 4.35.0    eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+lean4export 3.1.0    format 3.1.0
+The commands below use the relative filenames in KERNELS.md.
+One Lean thread. Stock tools bundled with the indicated toolchain.
+
+lake env leanexport UnitaryCapacity -- @roots > ../proof.jsonl
+  2026-12-14T04:36:32Z to 2026-12-14T04:37:18Z   exit 0
+144 distinct roots from proof-roots.txt. SHA-256
+6acfd285524ccbd3a199a4078a0d54d90b1c74ff215a31813d5f04851de3e517
+Export SHA-256
+369ac57eea05d33213371628cea77e86fe62dc71a90fc8170ff51e12f12a901b
+501,555,565 bytes in 9,385,955 lines
+62,589 declarations in the closure including imported mathematics
+  1,124 ctors, 1,026 recs, 1,024 types, 4 quot, 11,937 def, 47,421 thm, 3 axiom, 50 opaque
+The opaque and definition records contain bodies. Only three axioms occur.
+  Classical.choice, Quot.sound, propext
+All 2,000 inventory entries reached. No unresolved declaration references.
+Traced axiom sets equal the stock axiom sets for all 2,000 entries.
+12,056 edges between distinct indexed names after projection.
+proof-edges.tsv SHA-256
+38d60b80455bde403b1427284288f59e669e83d8d5279b1e0e6940c42cc67284
+
+KERNEL REPLAYS
+
+lake env leanchecker --from-export ../proof.jsonl
+  2026-12-14T04:38:40Z to 2026-12-14T04:43:29Z   exit 0
+  Lean default kernel accepted the export in an empty environment.
+
+lake env nanoda_bin nanoda.json
+  2026-12-14T04:43:44Z to 2026-12-14T04:47:25Z   exit 0
+  Nanoda completed with no diagnostics. Unexpected axioms are fatal.
+
+lake env leanchecker-paranoid --from-export ../proof.jsonl
+  2026-12-14T04:48:26Z to 2026-12-14T04:54:32Z   exit 0
+  The paranoid build of the Lean checker accepted the same export.
+
+lake env con-leche ../proof.jsonl
+  2026-12-14T04:54:43Z to 2026-12-14T04:55:35Z   exit 0
+  Accepted 60,439 declarations (--verified). Reported moving
+  Nat.mul._f and Nat.mul ahead of the pinned operations they ground.
+  This count matches 62,589 less the 1,124 constructor and 1,026
+  recursor records counted separately in the graph analysis.
+
+lake env con-ron ../proof.jsonl
+  2026-12-14T04:55:45Z to 2026-12-14T04:56:10Z   exit 0
+  Accepted 60,439 declarations (--verified). Reported moving
+  Nat.mul._f and Nat.mul ahead of the pinned operations they ground.
+  This count matches 62,589 less the 1,124 constructor and 1,026
+  recursor records counted separately in the graph analysis.
+
+lake env lean4lean --import ../proof.jsonl
+  2026-12-14T04:56:19Z to 2026-12-14T05:02:12Z   exit 0
+  Checked 60,436 declarations. The other 54 output lines reported
+  checking times. See KERNELS.md for quotient and inductive accounting.
+
+lake env leanchecker --verbose UnitaryCapacity
+  2026-12-14T05:02:29Z to 2026-12-14T05:31:24Z   exit 0
+  All 213 modules and their aggregate replayed against their imports.
+
+PREFIX CONTROLS FOR THE DEFAULT KERNEL AND NANODA
+
+The first 950 lines of the verified stream end with List.Perm.refl.
+The unchanged 52,550-byte prefix passed with the same settings.
+Default kernel  2026-12-14T04:47:59Z to 2026-12-14T04:48:03Z   exit 0
+Nanoda  2026-12-14T04:47:35Z to 2026-12-14T04:47:39Z   exit 0
+0423bd57b3dea9438e39b72ba9d987e2a03ee065091350667e3c340283c98094
+A separate copy replaced only that theorem’s proof index 779 by
+its own statement index 770. The stock checker reported a declaration
+type mismatch for List.Perm.refl. Nanoda stopped at the type checker’s
+definitional equality assertion. Both failures were expected.
+Default kernel  2026-12-14T04:48:10Z to 2026-12-14T04:48:14Z   exit 1
+Nanoda  2026-12-14T04:47:46Z to 2026-12-14T04:47:50Z   exit 101
+1cb849cdf87ea97d530c9e59575ce68a8465a9fad0f7aac612ca02c00f695940
+The original proof export and the source package were untouched.
+
+Executable SHA-256 on the review host (64-bit Windows)
+ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea  lean.exe
+023feb24d3e7244fe671dba79f1cd1affc6c7a7cacfe497bf3675febb506578c  lake.exe
+bda24bb3fafaf299ba472f944942d6293294b76559fafc9f166badd7c0f981b3  leanexport.exe
+9ef6baeb28d5e28897d5ed6dddd60ff81e511d97374013ece435dff38e9e0137  leanchecker.exe
+de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbddc73b35a8  nanoda_bin.exe
+4b7ba57f7e4f50afb21374a4f8f980fe0c8d347fde91a1f70e0462749014baa0  con-leche.exe
+4e351dd1d556da22efb44c17be30e3ff3900780730ce642ee007d1416d332d40  con-ron.exe
+2463006ea615a6f69c80689142cf7cb0a8724fc7819c57ad2b395e99eb6a9f3c  lean4lean.exe
+3430a114fcb94d1697555bed88f252a1479d936aff26f36fd2dd1f098144ec9c  leanchecker-paranoid.exe
+
+Tool and export bytes may differ across platforms. The stock build,
+the printed statements and axiom sets, and the ability to replay the
+actual derivations are the relevant checks. The additional kernels
+share an exporter. No replay checks the physical interpretation.

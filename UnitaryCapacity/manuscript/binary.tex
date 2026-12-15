@@ -1,0 +1,138 @@
+\section{The binary comparison}\label{sec:binary}
+We first work on a classical cube. Characters are products of signs, with
+the empty product equal to one. Fourier coefficients and any unlabeled
+cube averages use uniform probability. Define the exact rational numbers
+\begin{align}
+ (z,v,a,b,d_0,e)&=(.59666,.84737,.13128,.13549,.261,.07599),\label{eq:bin}\\
+ q&=v^2,\quad u=vz,\quad w=z^2+e,\quad k=.57304,\quad c=k^2+2k.\notag
+\end{align}
+In the order $1,x,y,xy$, define
+\begin{equation}\label{eq:G}
+ G=\begin{pmatrix}
+  1&0&0&z\\0&a&b&0\\0&b&d_0&0\\z&0&0&w
+ \end{pmatrix}.
+\end{equation}
+For a pair of copies $(x,y),(x',y')$ of two signs we prescribe the
+matrix of cross moments of these characters to be $G$. Character
+inversion determines all sixteen weights, whose positivity we prove below.
+Each individual sign is unbiased. The two signs within a copy are correlated.
+
+\begin{lemma}[Binary comparison]\label{lem:binary}
+Use independent repetitions of this four-sign law on a finite index set
+$I$. For every $f:\{\pm1\}^I\to[0,\infty)$ with uniform mean one there
+is $h:\{\pm1\}^I\to(0,\infty)$ with
+\[
+ \E_{\rm unif} h^{-2}=1,\qquad
+ \E_G[f(X)h(Y)f(X')h(Y')]\le1 .
+\]
+No independence is required of the signal law with density $f$.
+\end{lemma}
+
+\subsection{The two positivity requirements}
+For $\beta\in[v,1]$ write $t=(\beta^2-q)/(1-q)$ and set
+\[
+ L=u^2-a,\quad M=u-vb,\quad
+ A=a+tL,\quad B_*=vb+tM,\quad
+ D=qd_0+t(1-qd_0),\quad W=u^2+qe(1-t).
+\]
+The star on $B_*$ is a label for this scalar only. Form $H$ from
+\eqref{eq:G} by replacing $(z,a,b,d_0,w)$ with $(u,A,B_*,D,W)$.
+Set $S=\diag(1,1,\beta,\beta)$ and $G_\beta=S^{-1}HS^{-1}$.
+Then $G_v=G$. At $\beta=1$ the law has $y=y'$ uniform and $x,x'$
+conditionally independent with means $uy,uy$ respectively. Its
+character matrix is positive semidefinite by conditional expectation.
+At $v$, positive definiteness follows from $e>0$ and
+$a d_0-b^2=.0159065399$. Thus $H$ is a convex combination of positive
+semidefinite matrices and $G_\beta\succeq0$. This controls quadratic
+forms of arbitrary signed functions.
+
+Pointwise nonnegativity is a separate check. Sixteen times the probability
+multiplied by $\beta^2$ is
+\begin{equation}\label{eq:law}
+ \beta^2(1+Axx')+(D+Wxx')yy'
+       +\beta\big[u(xy+x'y')+B_*(xy'+x'y)\big].
+\end{equation}
+The total mass is one by the constant coefficient. Put $F=(1-q)u^2+qe$.
+Then $W-\beta^2A=(1-t)(F+\beta^2 L)$ and
+$\beta^2-D=(1-t)q(1-d_0)$. For $y=-y'$ and $x=x'$, a lower bound
+is $(1-t)[q(1-d_0)-F-L]$. For $y=-y'$ and $x=-x'$, it is
+$(1-t)[q(1-d_0)+F+L-2M]$, since
+$F+\beta^2 L-2\beta M$ decreases up to one ($M>L>0$).
+The bracketed constants exceed $.279$ and $.000048$ respectively.
+For $y=y'$ and $x=-x'$, \eqref{eq:law} is $\beta^2(1-A)+D-W$,
+concave in $t$, with endpoint values $q(1+d_0-a-w)>0$ and
+$2(1-u^2)>0$. In the last case $y=y'$ and $x=x'$, use
+$2\beta\le1+\beta^2$ to lower bound \eqref{eq:law} by
+\[
+ P(t)=\beta^2(1+A)+D+W-(1+\beta^2)(u+B_*).
+\]
+For this quadratic the coefficients of $(1-t)^2,2t(1-t),t^2$ are
+$P(0),2P(1/2)-(P(0)+P(1))/2,P(1)$. Substitution of \eqref{eq:bin}
+gives lower bounds $.244,.404,.488$ respectively. All decimal inequalities
+in this section follow by multiplication of positive integer denominators.
+The Lean development also checks \eqref{eq:law} directly, substituting
+$\beta=(v+s)/(1+s)$, $s\ge0$, clearing denominators and checking the
+quartic coefficients for each sign choice.
+
+\subsection{A flip derivative}
+This calculation will also be used on the Pauli path. Suppose that,
+with other signs fixed, $m=\alpha+\beta y\delta$ is positive for both
+values of $y$. Put $h=m^{-1/2}$ and let $h^-$ denote the flipped value.
+Write $h=h_0+y h_1$ so that $y h_1=(h-h^-)/2$. For any parameter
+along which just this sign's multiplier changes, put
+$\gamma=\dot\beta/\beta$. Then $\dot m=\gamma(m-m^-)/2$ and
+\begin{equation}\label{eq:flip}
+ \dot h=\tfrac\gamma4\big[h^3/(h^-)^2-h\big]
+       =\gamma(y h_1+\mathcal R),\qquad
+ \mathcal R=h_1^2\,\frac{h+2h^-}{(h^-)^2}.
+\end{equation}
+If $h/h^-\ge k>0$ then $h\mathcal R\ge(k^2+2k)h_1^2$. For a
+second copy, denoted by primes, this gives
+\begin{equation}\label{eq:polar}
+ \mathcal R h'+h\mathcal R'\ge 2c\,h_1 h_1',\qquad c=k^2+2k .
+\end{equation}
+Indeed after multiplication by $hh'>0$ the two lower bounds leave
+$c(h_1 h'-h_1'h)^2\ge0$. Here $h_1,h_1'$ are signed Fourier coefficients,
+each independent of the corresponding selected sign.
+
+\subsection{Proof of Lemma~\ref{lem:binary}}
+For a vector of parameters $\vec\beta$ define
+\begin{equation}\label{eq:smooth}
+ m_{\vec\beta}(y)=\E_{x,\rm unif}
+  f(x)\prod_{s\in I}(1+u\beta_s x_s y_s),
+ \qquad h_{\vec\beta}=m_{\vec\beta}^{-1/2}.
+\end{equation}
+The factors are strictly positive and the uniform mean of $m$ is one.
+Each one-sign slice has $|\delta|\le u\alpha$ in the notation of
+\eqref{eq:flip}. In particular
+$h/h^-\ge\sqrt{(1-u)/(1+u)}>k$, since $k^2(1+u)<1-u$.
+
+Let $J$ denote the two-copy expectation with $G_{\beta_s}$ at coordinate
+$s$ and with $h=h_{\vec\beta}$. Change one $\beta_s$ from $v$
+to $1$ at a time. At fixed other signs write $f=f_0+xf_1$. The character
+vector is $(f_0h_0,f_1h_0,f_0h_1,f_1h_1)$. The linear term
+$\gamma y h_1$ in \eqref{eq:flip} differentiates this vector by
+$\dot S S^{-1}$. The matrix derivative and the linear terms in the
+two vectors therefore give $S^{-1}\dot H S^{-1}$. For the nonlinear
+terms, multiply \eqref{eq:polar} by $f(X)f(X')\ge0$ and average under
+the pointwise nonnegative law. Summing out $y,y'$ in this term leaves
+unbiased $x,x'$ of correlation $A$. Thus one adds at least the form
+$2c\gamma\diag(0,0,1,A)$ in the original coordinates.
+
+Use $t$ as time so $2\gamma\beta^2=1-q$. Conjugating the lower
+matrix by $S$ gives a zero first row and column, a middle block and
+a final entry
+\begin{equation}\label{eq:derivative}
+ \begin{pmatrix}L&M\\M&1-qd_0+c(1-q)\end{pmatrix},
+ \qquad -qe+c(1-q)A .
+\end{equation}
+The block has $L>0$ and determinant exceeding $.0000247$.
+The scalar exceeds $.0000152$ already at $A=a$. The other coordinates
+carry positive semidefinite matrices, so the full lower bound is a
+nonnegative quadratic form. This argument applies to the same function
+on both full copies. It does not require a conditional factorization of
+$f$ or $h$. Differentiability on each closed segment follows from
+strict positivity in \eqref{eq:smooth}. Consequently $J$ cannot decrease.
+At the terminal point, condition on $Y=Y'$ to get
+$J=\E_{\rm unif}m_{\mathbf1}^2 h_{\mathbf1}^2=1$. The initial $h$ proves
+the lemma. \qed

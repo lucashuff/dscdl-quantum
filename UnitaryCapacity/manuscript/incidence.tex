@@ -1,0 +1,147 @@
+\section{A nine-mode code for one particle loss}\label{sec:origin}
+For an exactly correctable loss, the environment receives the same state
+for every encoded input. The following example realizes this condition
+on a five-dimensional code. Its incidence structure gives a direct way
+to see why the lost particle carries no information about a superposition
+of codewords.
+
+\paragraph{A completion on nine labels.}
+Consider the lines
+\[
+ x\sin\theta_i+y\cos\theta_i=\sin(3\theta_i),\qquad
+ \theta_i=i\pi/9,\qquad -4\le i\le4 .
+\]
+The line formula is that of Garc\'ia Escudero \cite[Eq.~(1)]{escudero},
+with different angles from the simple arrangement in his Eq.~(2).
+Figure~\ref{fig:one-loss}(a) is his configuration $A_{9,2}$ under the
+relabeling $i=1-\nu$ \cite[Eqs.~(4)--(5)]{gallai}. Three distinct
+lines meet exactly when their labels sum to zero modulo nine
+\cite[Lemma~1]{gallai}. Indeed, multiplying the equation by
+$2\mathrm i\,e^{3\mathrm i\theta}$ gives a cubic relation in
+$w=e^{2\mathrm i\theta}$ with leading coefficient $1$ and constant
+coefficient $-1$ after rearrangement. Its two middle coefficients are
+independent complex linear combinations of $x,y$. Three specified
+distinct roots therefore work exactly when their product is $1$.
+The solution is real since any two original lines determine a unique
+real intersection.
+
+Write $i=a+3b$ with $a,b\in\{-1,0,1\}$, identifying the digits with
+coordinates over $\mathbb F_3$. The low digits in such a triple are
+all different or all equal. In the first case they sum to zero over
+the integers, and the three high digits sum to zero modulo three.
+These are exactly the nine lines $b=ma+c$, since any two values
+determine the third. In the second case the high digits are all
+different, which forces $a=0$. The only uncovered pairs are the pairs
+within each of the columns $a=1$ and $a=-1$. Completing the incidence
+structure by those two columns gives the affine plane of order three.
+The completion adds two abstract triples. The original real
+arrangement has just ten triple intersections. The digit map is a
+bijection of labels and does not preserve the group law.
+Panels (b) and (c) show how the completion supplies a third label
+for a pair at a double intersection.
+
+\begin{figure}[!t]
+\refstepcounter{figure}\label{fig:one-loss}
+\centering
+\includegraphics[width=\linewidth]{incidence-figure.pdf}\par
+\vspace{4pt}
+\begin{minipage}{\linewidth}
+\small
+\textbf{\color{teal}Figure~\thefigure.}\enspace
+Each filled crossing in (a) gives a triple. The two bold lines meet at
+a double crossing. In (b) opposite edges are identified and the dashed
+columns complete the affine plane. In (c) the surviving modes $-1$ and
+$2$ determine the column class and the missing mode $-4$.
+\end{minipage}
+\end{figure}
+
+\paragraph{The environment for a single loss.}
+Use the nine points as modes. For each of the four parallel classes
+$D$, take the normalized word $\ket{W_D}=3^{-1/2}\sum_{\ell\in D}\ket{\ell}$,
+where $\ket{\ell}$ has one particle at each point of the triple.
+Add $\ket{L_9}=3^{-1}\sum_j\ket{3_j}$ with all three particles in a single
+mode in each summand. The five words are orthonormal by disjoint
+occupation supports. On an occupation $n$ of weight three the isometry
+separating one particle is
+\[
+ \ket n\longmapsto\sum_{j:n_j>0}\sqrt{n_j/3}\,
+                     \ket{n-e_j}\otimes\ket j .
+\]
+The map preserves norms and distinct occupations have disjoint image
+supports. For each word $k$ the image is
+$3^{-1}\sum_j\ket{Y_k(j)}\otimes\ket j$. A surviving pair of different
+points determines its line, hence $k$ and the omitted point $j$.
+A doubled point identifies the last word and $j$. Thus the 45 pairs
+$(k,j)$ index the 45 surviving occupations bijectively. Relabeling the
+receiver coherently gives the input tensored with a maximally entangled
+pair between a nine-dimensional register and the lost particle.
+In particular the environment sends each logical matrix unit
+$\ket k\bra l$ to $\delta_{kl}I_9/9$. It forgets the off-diagonal
+entries too. Checking just the diagonal words would not suffice.
+
+For related design codes with reported jumps see Beth et al.\
+\cite[Lemma~20]{beth}. The displayed nine-mode code is also the $q=9$
+case of the three-particle construction in Goel's December 2026
+preprint \cite[Theorem~6(i)]{goel}, using the four parallel classes
+and an empty class.
+
+\paragraph{Four embeddings of the Hesse pencil.}
+Each direction in Figure~\ref{fig:one-loss}(b) gives a copy of the
+three-mode optical qubit of Wasilewski and Banaszek \cite[Eq.~(9)]{wb}.
+Represent an occupation $\ket n$ by the monomial
+$\prod_j (x_j^{n_j}/\sqrt{n_j!})$. In three variables the two codewords become
+\[
+ \ket{L_3}=\frac{\ket{300}+\ket{030}+\ket{003}}{\sqrt3}
+ \ \longmapsto\ \frac{x^3+y^3+z^3}{\sqrt{18}},
+ \qquad
+ \ket{H_3}=\ket{111}\ \longmapsto\ xyz .
+\]
+Their projective span is exactly the Hesse pencil of plane cubics
+over $\mathbb C$. Its nine base points carry the incidence structure
+of Figure~\ref{fig:one-loss}(b). Each of the four singular cubics
+splits into three lines that partition the base points into three
+triples, giving one parallel class \cite[arXiv version, pp.~3--6]{hesse}.
+
+For example, put $\omega=e^{2\pi\mathrm i/3}$. In row $b$ of the grid,
+assign to columns $a=-1,0,1$ the respective points
+\[
+ (0:1:-\omega^b),\qquad (-\omega^b:0:1),\qquad (1:-\omega^b:0).
+\]
+The triangle $xyz=0$ gives the columns, with the triple $(-4,-1,2)$
+on $x=0$ as in panel (c). For $r,s\in\mathbb F_3$, the line
+$x+\omega^r y+\omega^s z=0$ meets the columns in rows $r-s,s,-r$.
+Their sum is zero, giving the other nine triples as $r,s$ vary.
+
+Fix a class $D$. For each $\ell\in D$, let $J_\ell$ place the three
+modes on the three points of $\ell$ in any fixed order, with vacuum
+elsewhere. The three triples in $D$ are disjoint, so these maps have
+orthogonal ranges on the three-photon sector. Their normalized sum
+is an isometry satisfying
+\[
+ V_D=\frac{1}{\sqrt3}\sum_{\ell\in D}J_\ell,\qquad
+ V_D\ket{L_3}=\ket{L_9},\qquad V_D\ket{H_3}=\ket{W_D}.
+\]
+Indeed, each point occurs once in the sum for the bunched word.
+The four embedded qubits share $\ket{L_9}$ and together span the
+five-dimensional code.
+
+\paragraph{Why the lost particle sees the same state.}
+Index the nine mode variables by $p\in\mathbb F_3^2$.
+The five codewords span the cubic forms fixed by all translations
+$x_p\mapsto x_{p+a}$ and phases $x_p\mapsto\omega^{b\cdot p}x_p$,
+where $a,b\in\mathbb F_3^2$. Indeed, a monomial $x_p x_q x_r$ is fixed
+by the phases exactly when $p+q+r=0$. Either all three points coincide
+or they form a line. Translation then gives one orbit of cubes and
+one orbit of lines per direction. The same five orbit sums occur in
+the formula for the Coble cubic in Gruson and Sam \cite[Eq.~(3.9)]{gs}.
+
+Splitting off one particle commutes with applying the same mode
+unitary to each particle. Thus the lost particle's state commutes
+with all the phases, which force it to be diagonal, and all the
+translations, which make its diagonal constant. Its trace is one,
+so it is $I_9/9$ for every encoded input.
+
+Conditioned on one loss, \(D(C\rho\Vert C\theta)=0\) for every pair of encoded
+inputs. In the capacity problem the environment can distinguish inputs.
+The comparison in \eqref{eq:meas} bounds that distinguishability at a
+fixed reference.

@@ -1,0 +1,270 @@
+\section{A uniform ball about each unitary}\label{sec:ball}
+
+Conjugating the receiver by the inverse unitary preserves the diamond
+distance to the respective centers, coherent information at every input
+and all operational fidelities, by absorbing the conjugation in the
+decoder. We therefore take $\U=\id$. Put $m=d^2-1$. We will use
+\[
+ t=\frac1{10^5d^7},\qquad 0\le\delta\le t^2,\qquad d\ge2.
+\]
+All inequalities below include $\delta=0$.
+
+\subsection{Norm conventions and an amplified test}
+For clarity, the dual formulation of the distance used in matrix
+coordinates agrees with \eqref{eq:radius}. For a matrix $Z$,
+$\norm Z_1=\max_{\norm Y_\infty\le1}|\tr YZ|$. A singular value
+decomposition gives the upper bound by summing absolute values on
+the diagonal after changing bases, and the adjoint polar factor
+attains it. Conversely $\norm Y_\infty=\max_{\norm Z_1\le1}|\tr YZ|$
+by taking a rank-one outer product of singular vectors. Applying the
+two identities to a linear map $T$ and using its bilinear trace
+adjoint gives
+\[
+ \norm{T\otimes\id_r}_{1\to1}
+  =\norm{T^\dagger\otimes\id_r}_{\infty\to\infty}.
+\]
+Here $T=B-\U$ is Hermiticity preserving, so the bilinear trace
+adjoint agrees with the Hilbert--Schmidt adjoint. Either ordering of
+the tensor factors is allowed by unitary invariance. Thus one may
+test the unamplified adjoint as well as every finite amplification on
+all complex matrices against $2\delta\norm Y_\infty$.
+Appendix~\ref{app:finite} proves that a reference of dimension $d$
+suffices in the primal test and gives a simpler sufficient condition
+using just the normalized maximally entangled state.
+
+If $P$ is a rank-one projection on a signal and an arbitrary reference,
+the reflection $2P-I$ is unitary. Apply the adjoint estimate at the
+identity center and take expectation in $P$. The scalar part cancels
+by trace preservation, giving
+$\tr[P(B\otimes\id)(P)]\ge1-\delta$. This explains the factor of
+two in the norm convention and applies to every purification.
+
+\subsection{The maximizing state and its supports}
+The state space is compact, and for each \emph{fixed} channel both
+entropies are continuous, also on the boundary. Let $\theta$ be any
+maximizer. On $I/d$ the receiver state is within trace distance $\delta$
+of $I/d$. On a maximally entangled purification the joint reference
+and receiver state is within the same distance of a pure state. Its
+nonzero eigenvalues are those of the complementary output, by the
+Schmidt decomposition. Entropy continuity in dimensions $d$ and $d^2$
+\cite{audenaert}, and Araki--Lieb \cite{arakilieb} on the isometric
+output, give
+\[
+  S(\theta)\ge Q_1(B)\ge
+  \log d-2h(\delta)-3\delta\log d,\qquad
+  h(x)=-x\log x-(1-x)\log(1-x).
+\]
+Indeed the continuity bound is $h(x)+x\log(D-1)$ in dimension $D$,
+increasing up to $1-1/D$, which exceeds the errors used here.
+For $0<x\le1/2$, $-x\log x\le (2/\mathrm e)\sqrt x$ by maximizing
+$-2y\log y$ at $y=1/\mathrm e$, and $-(1-x)\log(1-x)\le x$ from
+$\log u\le u-1$ with $u=(1-x)^{-1}$. Thus $h(x)\le2\sqrt x$,
+also at zero. Since $3\sqrt\delta\log d\le3td<1$, the deficit is
+at most $5\sqrt\delta$. Pinsker's inequality in nats gives
+\[
+ \norm{\theta-I/d}_1^2\le 2\supprel{\theta}{I/d}
+     \le10\sqrt\delta\le10t<\frac1{4d^2}.
+\]
+Only the classical Pinsker inequality is needed here, in the eigenbasis
+of $\theta$. Consequently $\theta\succeq I/(2d)$, and
+$\tau=B\theta\succ0$ since $\norm{\tau-\theta}_\infty\le2\delta<1/(2d)$.
+
+Use a minimal Kraus representation, of size at most $d^2$ by the
+rank of the Choi matrix \cite{choi}. For $\theta>0$ the complementary
+state is the Gram matrix, up to transpose, of the linearly independent
+matrices $E_k\sqrt\theta$, so it is faithful. The same conclusion follows
+by the support reduction in Section~\ref{sec:filter}. Each input in a
+small open neighborhood of $\theta$ within trace-one Hermitian matrices
+is positive definite. Its receiver output remains positive definite,
+and its complementary output has this same support. The stationarity
+argument of Section~\ref{sec:converse} thus applies. We need no
+differentiability of the optimizer with respect to channel parameters.
+
+\subsection{A second interior estimate using only scalar entropy bounds}
+Here is an alternate argument useful for formal verification. It also
+avoids any minimality assumption while choosing the optimizer.
+Write $M=I/d$. For any state $\rho$, put $\Delta=B\rho-\rho$.
+The dual norm estimate gives
+\[
+ \norm\Delta_\infty^2\le\tr\Delta^2
+ =\tr\rho(B^\dagger\Delta-\Delta)\le2\delta\norm\Delta_\infty.
+\]
+Consequently every eigenvalue of $B M$ is at most $1/d+2\delta$.
+Summing $x\log(dx)\le x\log(1+2d\delta)$ gives
+$\log d-S(B M)\le2d\delta$.
+
+Use the purified receiver on $M$. It has dimension $d^2$ and a
+largest weight $p\ge1-\delta$. Its entropy is $S(CM)$ even for a
+redundant Kraus family. Indeed if $T T^\dagger=M$, the matrix $W$
+with columns $\operatorname{vec}(E_k T)$ has $W W^\dagger$ equal
+to the purified receiver and $W^\dagger W=(CM)^\top$. The two positive
+products have the same nonzero eigenvalues, including multiplicities,
+as follows by mapping positive-eigenvalue eigenspaces in both directions
+with $W$ and $W^\dagger$. The argument works for any reference.
+Use $-p\log p\le1-p$ and $-x\log x\le2\sqrt x$ for the other weights.
+Cauchy--Schwarz gives $S(CM)\le\delta+2dt$. At a maximizer,
+$S(B\theta)\ge \Ico(\theta,B)\ge \Ico(M,B)$, hence
+\[
+ D(B\theta\Vert M)\le 2d\delta+\delta+2dt\le 5dt .
+\]
+For $0\le x\le1$ and $0<y\le1$,
+\[
+ x(\log x-\log y)\ \ge\ x-y+(\sqrt x-\sqrt y)^2\
+ \ge\ x-y+(x-y)^2/4.
+\]
+Apply $\log s\le s-1$ to $s=\sqrt{y/x}$ when $x>0$ and check
+$x=0$ by continuity. The second inequality uses $\sqrt x+\sqrt y\le2$.
+Summation in the eigenbasis of $B\theta$ proves
+$\norm{B\theta-M}_\infty^2\le4D(B\theta\Vert M)\le20dt\le1/(16d^2)$.
+It follows that $B\theta\succeq 3I/(4d)$ and
+$\theta\succeq I/(2d)$ because $2\delta\le 1/(4d)$.
+With two different eigenbases the same scalar proof, using their
+squared overlaps, gives
+$\norm{X-Y}_2^2/4\le D(X\Vert Y)$ for density matrices $X$ and $Y>0$.
+
+\subsection{Frames with a dimension-independent positivity margin}
+Let $F_1,\ldots,F_m$ be a real orthonormal basis for traceless Hermitian
+matrices under $\tr XY$. Such a basis follows by orthogonalizing the
+traceless subspace of the $d^2$-dimensional real space of Hermitian
+matrices. Put $\gamma=(4\sqrt m)^{-1}$ and set
+\begin{equation}\label{eq:frameball}
+ R_i=F_i/\gamma,\qquad
+ A_i=\gamma(F_i-\tr(\theta F_i)I),\qquad
+ V_i=z(B^\dagger)^{-1}A_i\quad (1\le i\le m).
+\end{equation}
+Take $R_0=\theta$, $A_0=V_0=I$. The inner products give
+$\tr A_i R_j=\mathbf 1_{i=j}$ including the zero indices.
+For Hermitian $T$, the variational formula for the operator norm and
+trace duality give
+\[
+ \norm{(B^\dagger-\id)T}_\infty
+ \le\sup_{\rho\in\St(A)}\norm{B\rho-\rho}_1\norm T_\infty
+ \le2\delta\norm T_\infty .
+\]
+Thus the adjoint on Hermitians is invertible with inverse norm at most
+$(1-2\delta)^{-1}\le2$, for example by the Neumann series.
+For signs $x_i$ the Hilbert--Schmidt norm of $\sum x_iF_i$ is $\sqrt m$,
+and centering by the $\theta$ expectation increases the operator norm
+by at most a factor two. Therefore
+\[
+ \norm{\sum x_i A_i}_\infty\le2\gamma\sqrt m=1/2,\qquad
+ \norm{\sum y_i V_i}_\infty\le z<1 .
+\]
+Both frames are strictly positive. We also have
+\begin{equation}\label{eq:Vbudget}
+ \norm{V_i}_\infty\le4z\gamma\ (i>0),\qquad
+ \sum_{j=0}^m\norm{V_j}_\infty^2\le1+z^2<2 .
+\end{equation}
+Invertibility of the adjoint implies injectivity of the channel on
+Hermitians.
+
+\subsection{A uniform lower bound for the classical form}
+Write $M=\sum_{(i,j)\ne(0,0)} c_{ij}^2$. Then
+\begin{equation}\label{eq:classicalfloor}
+ D_m[C]\ge M/(125m).
+\end{equation}
+Here is an explicit check matching the algebraic proof. We have
+$e<z^2$ and $e,ad_0-b^2>1/125$. For $x=c_{0i},y=c_{i0}$,
+multiplying the singleton block in \eqref{eq:D} by $m$ gives at least
+$L(x+by/d_0)^2+(a-b^2/d_0)y^2$ with $L=d_0e/z^2$.
+Subtracting $(x^2+y^2)/125$ leaves
+\[
+ (L/2-1/125)x^2+
+ (a-b^2/d_0-Lb^2/d_0^2-1/125)y^2+
+ \tfrac L2(x+2by/d_0)^2.
+\]
+All coefficients are nonnegative by substitution of \eqref{eq:bin}.
+This proves \eqref{eq:classicalfloor}.
+
+\subsection{Upper bound for the physical residual}
+Choose the Kraus basis with $\sigma$ diagonal, eigenvalues $s_k>0$ and
+largest eigenvalue $s_0$. Apply the channel to one half of a purification
+of $\theta$. The resulting state is within trace distance $\delta$ of
+the original pure state, hence the expectation of its rank-one projector
+is at least $1-\delta$ by the two-outcome measurement characterization
+of trace distance. Since the nonzero spectra agree, $s_0\ge1-\delta$.
+Also
+\[
+ s_k=\tr E_k\theta E_k^\dagger\ge (2d)^{-1}\norm{E_k}_2^2.
+\]
+Discard $c_{00}$ from the coefficients, since $\Xi_{00}=0$, and
+write $J=\sum_{(i,j)\ne(0,0)} c_{ij}\env(R_i,V_j)$. We claim
+\begin{equation}\label{eq:entry}
+ |J_{kl}|^2\le W\sqrt{s_ks_l},\qquad W=136md^2M .
+\end{equation}
+Indeed, before dividing by $(s_ks_l)^{1/4}$ the entries being combined
+are $\tr R_i E_l^\dagger V_j E_k$. Cauchy--Schwarz contributes the
+factor $M$ to the squared estimate. For each complex $T$,
+\[
+ \sum_{i=0}^m|\tr R_iT|^2
+ \le(1+16m)\norm T_2^2 .
+\]
+This is Bessel's inequality, since the $F_i$ are also orthonormal in
+the complex Hilbert--Schmidt space and $\norm\theta_2\le1$.
+Use $T=E_l^\dagger V_j E_k$, for which
+$\norm T_2^2\le\norm{E_l}_2^2\norm{V_j}_\infty^2\norm{E_k}_2^2$.
+Summation in $j$ using \eqref{eq:Vbudget} gives
+\[
+ |J_{kl}|^2\le
+ M\frac{(1+16m)2(2d)^2s_ks_l}{\sqrt{s_ks_l}}
+ \le W\sqrt{s_ks_l}.
+\]
+This cancellation is the reason no floor on the positive $s_k$ is needed.
+
+The residual is $J$ minus its orthogonal projection onto $\sqrt\sigma$.
+Compare its norm to the error after subtracting $\alpha\sqrt\sigma$,
+where $\alpha=J_{00}/\sqrt{s_0}$. Then $|\alpha|^2\le W$ and the
+$00$ entry is zero. Every off-diagonal entry is unchanged. For $k\ne0$
+the new diagonal entry has squared modulus at most
+$2|J_{kk}|^2+2|\alpha|^2s_k\le4Ws_k$. Hence
+\begin{align*}
+ \norm{\sum_{i,j}c_{ij}\Xi_{ij}}_2^2
+ &\le W\left[\left(\sum_k\sqrt{s_k}\right)^2+3-4s_0\right]\\
+ &\le W(2dt+d^2t^2+3t^2)\le4Wdt
+ =544md^3tM .
+\end{align*}
+For the second line, Cauchy--Schwarz on at most $d^2$ tail weights
+gives $\sum_{k\ne0}\sqrt{s_k}\le d\sqrt{1-s_0}\le dt$.
+Use $dt\le1$ and $3\le d^2$ to bound each quadratic term by $dt$.
+Finally $125m\cdot544md^3t\le68000/100000<1$ since $m\le d^2$.
+Together with \eqref{eq:classicalfloor} this proves $K\preceq D_m$,
+including the case $M=0$. If the environment has just one dimension
+the tail vanishes. All arguments are pointwise in the channel and
+independent of block length. This verifies every hypothesis of
+Theorem~\ref{thm:criterion} and the strictness conditions for the
+unitary ball.
+
+\begin{cor}[Continuity through changes of Kraus rank]\label{cor:continuous}
+Fix $d$ and let $B_x$ be a diamond-norm continuous family of channels
+on this space. Suppose every $B_x$ satisfies \eqref{eq:radius} for some
+unitary, possibly depending on $x$. The unique maximizing input
+$\theta_x$ varies continuously in $x$. So do $Q(B_x)=Q_1(B_x)$, the
+receiver output at the optimizer and the entropy of the complementary
+output there.
+\end{cor}
+
+\begin{proof}
+Use the uniqueness in Theorem~\ref{thm:prod}, whose last step is
+proved in Section~\ref{sec:converse}. In a fixed basis let
+$\ket{\sqrt\rho}=\sum_{i,j}(\sqrt\rho)_{ij}\ket i\otimes\ket j$.
+This is a unit vector with first marginal $\rho$. Square root is
+continuous on the positive unit ball, for instance by uniform
+polynomial approximation on $[0,1]$. Thus
+\[
+ (x,\rho)\longmapsto
+ (B_x\otimes\id_d)(\proj{\sqrt\rho})
+\]
+is continuous. Indeed the image of each matrix unit varies
+continuously by the diamond-norm bound, and the expansion is finite.
+This matrix lives in a fixed space and has the same nonzero eigenvalues
+as $C_x\rho$ for any choice of complementary channel $C_x$.
+By continuity of entropy and the same argument for $B_x\rho$,
+$f(x,\rho)=\Ico(\rho,B_x)$ is jointly continuous.
+The graph of $x\mapsto\theta_x$ is the intersection over all states
+$\omega$ of the closed sets $f(x,\rho)\ge f(x,\omega)$. Its
+intersection with the condition $\rho\in F$ for a closed set $F$ of
+states projects to a closed set of parameters by compactness of the
+state space. This projection is exactly the inverse image of $F$
+under the optimizer. Composition proves the remaining assertions.
+No continuously varying environment or spectral basis is needed.
+\end{proof}

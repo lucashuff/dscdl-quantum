@@ -1,0 +1,156 @@
+\section{Uniform finite bounds for different channels}\label{sec:uniform}
+
+The estimates in Section~\ref{sec:converse} allow constants depending
+on the smallest positive complementary weight. Here we remove that
+dependence. The point is to average an exponential remainder
+\emph{before} bounding its operator norm. This also gives finite
+estimates for lists that can change with the block length.
+
+\begin{theorem}\label{thm:uniform}
+Fix a dimension bound $D\ge2$ and $\epsilon>0$. Put
+\[
+ C_D=32D(D+D^2),\qquad
+ s=\min\left\{\tfrac12,\frac{\epsilon}{2C_D}\right\},\qquad
+ N=1+\left\lfloor\frac{\log(2D)}{\epsilon}\right\rfloor .
+\]
+Let $B_1,\ldots,B_n$ be any nonempty list from
+Theorem~\ref{thm:prod}, each of dimension at most $D$, and write
+$H_*=\sum_i Q_1(B_i)$ in nats. For any integer $K\ge1$ the following
+bounds hold on this single use of the list.
+\begin{enumerate}
+ \item If $\log K\ge H_*+4n\epsilon$, the Bell overlap for every
+ prepared state and every decoder, in particular for every
+ transmission code, satisfies
+ \[
+ \Fe\le2N e^{-n\epsilon}+2e^{-ns\epsilon/2}.
+ \]
+ \item If $\log K\le H_*-4n\epsilon$, some transmission code satisfies
+ \[
+ \Fe\ge
+  \left[\max\{0,1-4e^{-ns\epsilon/2}-\sqrt{2}\,e^{-n\epsilon}\}\right]^2 .
+ \]
+\end{enumerate}
+\end{theorem}
+The code in the second assertion may depend on the list.
+There is no unknown-channel or feedback assumption. The first
+assertion gives one positive exponent
+$\tfrac12\min(\epsilon,s\epsilon/2)$ above a fixed gap for all
+these products once $n$ exceeds the cutoff in
+Section~\ref{sec:converse}. Both statements concern the actual
+sum of the local optima, which may vary with the list.
+
+\subsection{A scalar estimate}
+Write $R(y)=e^y-1-y$. For real $y$,
+\begin{equation}\label{eq:remuniform}
+ 0\le R(y)\le y(e^y-1)\le y^2\max(1,e^y).
+\end{equation}
+The first two bounds follow from $e^{\pm y}\ge1\pm y$.
+For the last bound use $e^y-1\ge y$ when $y\le0$ and
+$1-e^{-y}\le y$ when $y\ge0$.
+For $0<v\le1$ let $z=-\log v\ge0$. Whenever
+$|x|\le z$ and $0<s\le1/2$,
+\begin{equation}\label{eq:scalaruniform}
+ v R(sx)\le s^2 z^2 e^{-z/2}\le16s^2.
+\end{equation}
+Here $z/4\le e^{z/4}$ gives the last step. The loose constant
+allows a single elementary estimate for both tails.
+
+\subsection{Converse}
+Consider one site with reference $\theta$ and receiver and
+environment eigenvalues $p_b,q_e$ on their supports.
+The second interior estimate of Section~\ref{sec:ball}, and the
+uniform reference for Pauli noise, give
+\[
+ \theta\succeq I/(2D),\qquad B\theta\succeq I/(2D).
+\]
+There are at most $D$ receiver and $D^2$ environment weights.
+Write $H=Q_1(B)$ and $x_{be}=\log q_e-\log p_b$.
+Let $F_{be}=V^\dagger\proj{b,e}V$ for the product eigenvectors and
+the site isometry $V$. These positive effects sum to the identity.
+By stationarity $\sum x_{be}F_{be}=H I$. The law
+$w_{be}=\tr\theta F_{be}$ has marginals $p_b$ and $q_e$.
+
+The operator $J=\sum_{b,e}R(sx_{be})F_{be}$ is positive semidefinite.
+When $q_e\ge p_b$, $|x_{be}|\le-\log p_b$. For each fixed $b$ the
+contribution of these terms to $\tr\theta J$ is at most $16s^2$
+by \eqref{eq:scalaruniform} and the receiver marginal. For $q_e<p_b$
+use $|x_{be}|\le-\log q_e$ and sum first at fixed $e$.
+Consequently
+\[
+ \norm J_\infty\le\tr J\le 2D\tr\theta J
+       \le32D(D+D^2)s^2=C_Ds^2 .
+\]
+This bound is valid with no lower bound on individual positive
+$q_e$. It gives
+\[
+ \sum_{b,e}e^{s x_{be}} F_{be}
+ \preceq (1+sH+C_Ds^2)I\preceq e^{s(H+\epsilon/2)}I .
+\]
+Tensor the effects with weights $e^{s(x_{be}-H-\epsilon/2)}$.
+The tensor product of their sums is a positive contraction,
+so the expected product of these weights is at most one on
+\emph{every} joint input. Thus the probability that
+$\sum_i x_{b_i e_i}\ge H_*+n\epsilon$ is at most
+$e^{-ns\epsilon/2}$.
+
+For a string $e$ use the bin index
+\[
+ j=\min\left(N-1,\left\lfloor
+     \frac{-\sum_i\log q_{i,e_i}}{n\epsilon}\right\rfloor\right).
+\]
+The product environmental eigenvalue is at most $e^{-n j\epsilon}$.
+In this bin select receiver surprisal at most
+$n j\epsilon+H_*+2n\epsilon$. The final bin retains the entire receiver
+since $-\sum_i\log p_{i,b_i}\le n\log(2D)<nN\epsilon$ and $H_*\ge0$.
+In every earlier bin the discarded indices satisfy the preceding
+exceptional event. The proof of \eqref{eq:exponent} now applies
+with the joint filter used to prove Theorem~\ref{thm:prod}. Indeed for each
+retained slice the two squared costs are bounded by $e^{-n j\epsilon}$
+and $e^{n j\epsilon+H_*+2n\epsilon}$, giving a contribution at most
+$K^{-1/2}e^{H_*/2+n\epsilon}\le e^{-n\epsilon}$. This proves
+the first assertion, including for mixed preparations.
+
+\subsection{Direct bound}
+For any distribution of at most $D^2$ positive weights $v$ and
+$X=\pm\log v$ evaluated at a random symbol from that distribution,
+\eqref{eq:scalaruniform} gives
+\[
+ \E e^{sX}\le1+s\E X+16D^2s^2\le
+         e^{s(\E X+\epsilon/2)} .
+\]
+For the product of the optimizing input states, use independence
+separately within each product marginal. The probability of a receiver
+surprisal below $\sum_i S(B_i\theta_i)-n\epsilon$ is at most
+$e^{-ns\epsilon/2}$ by applying this estimate to $\log p_b$ at
+each site and multiplying. The probability of an environment
+surprisal above $\sum_i S(C_i\theta_i)+n\epsilon$ obeys the same
+bound by using $-\log q_e$. Keep the complement of each exceptional
+set in \eqref{eq:direct}. Then
+\[
+ m\ge1-2e^{-ns\epsilon/2},\qquad
+ KLb\le K e^{-H_*+2n\epsilon}\le e^{-2n\epsilon}.
+\]
+The claimed fidelity follows. This argument uses independence of the
+chosen product marginals only in the direct construction. \qed
+
+\begin{cor}\label{cor:window}
+Fix $D$. If $\epsilon_n>0$ tends to zero and $n\epsilon_n^2\to\infty$,
+the conclusions of Theorem~\ref{thm:uniform} force fidelity to tend to
+zero above its upper threshold and permit fidelity tending to one
+below its lower threshold.
+\end{cor}
+\begin{proof}
+Write $\epsilon=\epsilon_n$ and $L=\log(2D)$. Whenever $0<\epsilon\le1$
+and $n\epsilon^2\ge1$, put $u=\exp(-n\epsilon^2/(4C_D))$. Now
+$s=\epsilon/(2C_D)$, $1/\epsilon\le n\epsilon$ and
+$n\epsilon\le2 e^{n\epsilon/2}$. Thus
+\[
+ N e^{-n\epsilon}\le (1+L n\epsilon)e^{-n\epsilon}
+ \le(1+2L)e^{-n\epsilon/2}\le(1+2L)u .
+\]
+The upper bound in Theorem~\ref{thm:uniform} is at most $4(1+L)u$.
+Its achievable lower bound is at least $1-2(4+\sqrt 2)u$, using
+$\max(0,1-x)^2\ge 1-2x$. These estimates apply eventually and
+$u\to0$. The argument gives no limiting value within $O(\sqrt n)$
+of $H_*$ in log message size.
+\end{proof}

@@ -1,0 +1,129 @@
+\section{An elementary direct coding argument}\label{sec:direct}
+
+For completeness, here is a self-contained route to the standard
+achievability step. The argument belongs to the decoupling approach to
+quantum coding \cite{klesse,hhwy,hsw}. We use a finite sign average and
+a decoder obtained from a polar decomposition. In particular no random
+linear map in the calculation has to be trace preserving. The actual
+encoder is constructed separately.
+
+\subsection{A finite-block statement}
+Fix a density matrix $\theta$ on $A$ and a channel with Kraus operators
+$V_e:A\to B$, so $\sum_e V_e^\dagger V_e=I$. Take an orthogonal
+projection $P$ on $B$ and choose a subset $J$ of environmental basis
+indices of size $L$. For $e\in J$ put
+\[
+ W_e=P V_e,\quad A_e=W_e\sqrt\theta,\quad
+ R=\sum_{e\in J} A_e A_e^\dagger,\quad
+ M_{ef}=\tr A_e^\dagger A_f,\quad m=\tr R=\tr M.
+\]
+Both $R$ and $M$ are positive semidefinite and $0\le m\le 1$.
+The basis may be chosen after a unitary mixing of the Kraus operators.
+Suppose $\norm R_\infty\le b$. We show that every positive integer $K$
+admits an unassisted transmission code with
+\begin{equation}\label{eq:direct}
+ \Fe\ \ge\ \left[\max\{0,\,2m-1-\sqrt{2KLb}\}\right]^2 .
+\end{equation}
+If the bound is zero the assertion is immediate. In the remaining case
+$L\ge1$.
+
+Let $S$ be a rectangular array from $\C^K$ to $A$ of independent
+uniform signs. Put $T=\sqrt\theta S$. We have
+$\E\tr T^\dagger T=K$ since $\E SS^\dagger=K I$. Define the
+$B$-valued columns of $X:\C^K\otimes\C^J\to B$ by
+$X_{i,e}=A_e S_{\cdot i}$. With $Z=I_K\otimes M$ one has
+\begin{equation}\label{eq:variance}
+ \E X^\dagger X=Z,\qquad
+ \E\norm{X^\dagger X-Z}_2^2\le 2K^2\tr R^2\le2K^2b .
+\end{equation}
+Indeed an entry of the Gram matrix is
+$\sum_{a,c} S_{ai}S_{cj}D_{ac}$ for $D=A_e^\dagger A_f$.
+The terms with $(a,i)=(c,j)$ are its mean. In the squared modulus of
+the centered sum, two terms survive averaging only if their two
+distinct sign coordinates agree as unordered pairs. Each unordered
+pair contains at most two terms, so the average is at most
+$2\sum_{a,c}|D_{ac}|^2$, also for complex coefficients. Summing over
+$i,j,e,f$ proves the claim by cyclicity, since
+$\sum_{e,f}\norm{A_e^\dagger A_f}_2^2=\tr R^2$ and
+$\tr R^2\le b\tr R\le b$.
+
+For positive semidefinite $N,Z$ of order $h$,
+\[
+ \norm{\sqrt N-\sqrt Z}_2^2\le\sqrt h\,\norm{N-Z}_2 .
+\]
+To prove this, use eigenvalues $\nu_i,\zeta_j$ and the doubly stochastic
+matrix of squared overlaps $w_{ij}$ of their orthonormal eigenbases.
+The left side equals $\sum w_{ij}(\sqrt{\nu_i}-\sqrt{\zeta_j})^2$.
+Bound the squared differences by $|\nu_i-\zeta_j|$ and use
+Cauchy--Schwarz with $\sum w_{ij}=h$ and
+$\sum w_{ij}(\nu_i-\zeta_j)^2=\norm{N-Z}_2^2$.
+For each $S$ choose a contraction $D:B\to\C^K\otimes\C^J$ with
+$DX=\sqrt{X^\dagger X}$. The adjoint of the polar partial isometry
+works, extended by zero off the range. This includes singular $X$.
+Applying the last bound and then \eqref{eq:variance} gives
+\begin{align*}
+ 2\E\Re\tr(\sqrt Z\,DX)
+ &\ge \E\tr X^\dagger X+\tr Z-
+       \sqrt{KL}\,(\E\norm{X^\dagger X-Z}_2^2)^{1/2}\\
+ &\ge K(2m-\sqrt{2KLb}).
+\end{align*}
+
+For each $e\in J$ define $Y_e v=v\otimes\sqrt M\ket e$, and set
+\[
+ C=\sum_{e\in J} W_e^\dagger D^\dagger Y_e:\C^K\longrightarrow A .
+\]
+The column of operators $(W_e)_e$ is a contraction, and
+$\sum_e Y_e^\dagger Y_e=m I$. Thus $\norm C_\infty\le1$. By expanding
+the columns, $\tr C^\dagger T=\tr(\sqrt Z\,DX)$. Since
+$2\Re\tr C^\dagger T\le\tr C^\dagger C+\tr T^\dagger T$,
+there is a sign array with
+$\tr C^\dagger C/K\ge2m-1-\sqrt{2KLb}$.
+Fix its $C,D$. Use $C$ as a branch of the encoder and
+$DP$ followed by tracing out $\C^J$ as a branch of the decoder.
+A contraction $F$ can always be completed to a channel by sending
+the missing trace $\tr[(I-F^\dagger F)\rho]$ to a fixed state.
+The net fidelity is at least the contribution from the two chosen
+branches and $e\in J$. With $D_j=(I\otimes\bra j)D$ it is therefore
+bounded below by
+\[
+ \frac1{K^2}\sum_{j,e\in J}|\tr D_j W_e C|^2
+ \ \ge\ \frac1{K^2}\left|\sum_{j,e\in J}
+       \overline{(\sqrt M)_{je}}\tr D_j W_e C\right|^2
+ =\left(\frac{\tr C^\dagger C}K\right)^2.
+\]
+Here a Kraus operator $F$ of a message channel contributes
+$|\tr F/K|^2$ by evaluating on the maximally entangled vector.
+Cauchy--Schwarz applies because $\norm{\sqrt M}_2^2=m\le1$.
+This proves \eqref{eq:direct} without auxiliary communication.
+
+\subsection{Independent channel uses}
+For $n$ uses take $\theta^{\otimes n}$ and write
+$\tau=B\theta,\sigma=C_{\rm env}\theta$ for the two one-site outputs.
+Choose $P$ on eigenvectors of $\tau^{\otimes n}$ with eigenvalues at
+most $b=e^{-n(S(\tau)-\eta)}$. In an eigenbasis of $\sigma^{\otimes n}$
+take $J$ on eigenvalues at least $e^{-n(S(\sigma)+\eta)}$. Then
+$L\le e^{n(S(\sigma)+\eta)}$, and $R\preceq P\tau^{\otimes n}P\preceq bI$.
+The mass $m$ of both projections succeeding tends to one. For each
+marginal, the negative logarithm of a positive eigenvalue sampled with
+its own weight has mean the entropy and finite variance. Zero
+eigenvalues carry no mass. The average of $n$ independent copies
+has variance divided by $n$, so Chebyshev bounds the rejected
+probability by the one-site variance divided by $n\eta^2$.
+The two projections commute, and a union bound on their failures
+requires no independence between receiver and environment.
+Alternatively, use \eqref{eq:tilt} on the negative of the centered
+single-site surprisal for the receiver and on the centered
+surprisal for the environment. Indeed the rejected receiver
+eigenvalues are too large and the rejected environment eigenvalues
+are too small.
+Each sign of the centered variable has expectation zero, so the
+product of the corresponding factors $1+sx$ has expectation one
+under the product marginal. The failure probabilities are then
+exponentially small for fixed $\eta$ by the same estimate. In the
+singular case restrict each marginal to the positive weights.
+For $0<R_0<S(\tau)-S(\sigma)$ choose $2\eta<S(\tau)-S(\sigma)-R_0$
+with $\eta>0$ and let $K=\lceil e^{nR_0}\rceil$. The bounds
+$e^{nR_0}\le K\le 2e^{nR_0}$ give $KLb\to0$
+exponentially and $\log K/n\to R_0$. Equation~\eqref{eq:direct}
+proves achievability for entanglement transmission. The case $R_0=0$
+uses a one-dimensional message.

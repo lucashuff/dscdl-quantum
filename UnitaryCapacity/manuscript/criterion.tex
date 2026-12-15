@@ -1,0 +1,167 @@
+\section{The finite Gram criterion}\label{sec:criterion}
+Let the input and receiver have dimension $d$, and write $m=d^2-1$.
+Use the reference and reduced environment of Section~\ref{sec:filter}.
+On Hermitian inputs and receiver tests define the real bilinear map
+\[
+ \env(R,V')=\sigma^{-1/4}\tr_B[(V'\otimes I)VRV^\dagger]\sigma^{-1/4}.
+\]
+Its values are Hermitian by partial trace cyclicity. Direct substitution gives
+\begin{equation}\label{eq:dualenv}
+ \env(\theta,I)=\sqrt\sigma,\qquad
+ \tr\sqrt\sigma\,\env(R,V')=\tr B(R)V'.
+\end{equation}
+Choose a real Hermitian basis $R_0=\theta,R_1,\ldots,R_m$ with
+$\tr R_i=0$ for $i>0$, and its trace dual $A_0=I,A_1,\ldots,A_m$.
+Take $V_0=I$ and Hermitian receiver tests $V_i$ satisfying
+\begin{equation}\label{eq:frames}
+ I+\sum_{i=1}^m x_i A_i\succeq0,\qquad
+ V(y):=I+\sum_{i=1}^m y_i V_i\succeq0,\qquad B^\dagger V_i=zA_i\quad(i>0)
+\end{equation}
+for all signs. Here $B^\dagger$ is the trace adjoint, and $V(y)$ is
+distinguished by its argument from the isometry $V$. The constants are
+from \eqref{eq:bin}. Put
+\[
+ \Xi_{ij}=\env(R_i,V_j)-\tr[B(R_i)V_j]\sqrt\sigma,\qquad
+ K_{ij,kl}=\tr\Xi_{ij}\Xi_{kl}.
+\]
+By \eqref{eq:dualenv}, $\Xi_{00}=0$ and all $\Xi_{ij}$ are perpendicular
+to the unit vector $\sqrt\sigma$ for the Hilbert--Schmidt inner product.
+Drop the index $00$ in $K$. Define a real symmetric matrix $D_m$ by
+its quadratic form, writing $C=(c_{ij})$ for real coefficients,
+\begin{align}
+ D_m[C]={}& e\sum_i c_{ii}^2+(ad_0-b^2)\sum_{i\ne j}c_{ij}^2 \notag\\
+ &+\sum_i\left[
+ \frac{d_0e}{e+(m-1)z^2}\left(c_{0i}+\frac b{d_0}c_{i0}\right)^2
+ +\left(a-\frac{b^2}{d_0}\right)c_{i0}^2\right]. \label{eq:D}
+\end{align}
+All free sign indices start at one. In particular the second sum is
+over ordered pairs of positive indices. The singleton block equals
+\[
+ \begin{pmatrix}d_0&b\\b&a\end{pmatrix}
+ -\frac{(m-1)z^2}{d_0(e+(m-1)z^2)}
+ \begin{pmatrix}d_0^2&d_0b\\d_0b&b^2\end{pmatrix}.
+\]
+
+\begin{theorem}[Finite criterion]\label{thm:criterion}
+Suppose \eqref{eq:frames} holds and $K\preceq D_m$. For any finite
+list of such systems and any input state on their tensor product,
+\eqref{eq:filter} holds with the joint product measurement of
+$F_y=2^{-m}V(y)$ and product null states. Consequently the fixed-reference
+comparison \eqref{eq:meas} holds on every such block. If the local
+references are stationary for coherent information, the conclusions on
+capacity, additivity and exponential decay in Section~\ref{sec:converse}
+follow.
+\end{theorem}
+
+\subsection{Local algebra and the higher characters}
+Use row characters in $x$ of degree zero or one, and arbitrary column
+characters in $y$. Let $c_{i,S}$ be all coefficients on these pairs,
+where $i=0$ denotes the empty row character, and abbreviate the empty
+column by $0$ and singleton columns by $j$. The physical form is
+\begin{equation}\label{eq:physlocal}
+ \norm{\sum_{i,j=0}^m c_{ij}\env(R_i,V_j)}_2^2
+ =\left(c_{00}+z\sum_i c_{ii}\right)^2+K[C],
+\end{equation}
+since the traces in \eqref{eq:dualenv} are $1$ at $00$, $z$ at
+positive diagonal indices and zero elsewhere. Higher column characters
+are annihilated by the receiver map.
+
+We give a sum-of-squares derivation of the classical bound. The local
+Gram representation of \eqref{eq:G} has four scalar functions and weights
+\begin{equation}\label{eq:features}
+ \begin{array}{c|cccc}
+ \text{label}&00&01&10&11\\ \hline
+ \text{function}&1+zxy&y+(b/d_0)x&x&xy\\
+ \text{weight}&1&d_0&a-b^2/d_0&e .
+ \end{array}
+\end{equation}
+More precisely, the sum of the four weighted products of the same
+function on the two copies is sixteen times the probability. This follows
+by expansion. Hence the classical form on $m$ coordinates is a sum
+over strings of labels. Each term is the product weight times the
+square of the pairing of the coefficient vector with the Fourier
+coefficients of the product function.
+
+Consider the following distinct strings, taking label $00$ on all
+unspecified coordinates. The all-$00$ string gives
+$(c_{00}+z\sum_i c_{ii})^2$. A single $11$ at $i$ gives
+$e c_{ii}^2$. A single $10$ at $i$ gives $(a-b^2/d_0)c_{i0}^2$,
+and $10$ at $i$ with $01$ at $j\ne i$ gives
+$(ad_0-b^2)c_{ij}^2$. Terms with two row signs do not contribute.
+A single $01$ at $i$ gives
+\[
+ d_0\left(c_{0i}+(b/d_0)c_{i0}+z\sum_{j\ne i}c_{j,\{i,j\}}\right)^2.
+\]
+The strings with $01$ at $i$ and $11$ at $j\ne i$ add
+$d_0e\sum_{j\ne i}c_{j,\{i,j\}}^2$. The elementary minimum
+\begin{equation}\label{eq:min}
+ d_0\left(X+z\sum_{j=1}^r t_j\right)^2+d_0e\sum_{j=1}^r t_j^2
+ \ge \frac{d_0e}{e+rz^2}X^2
+\end{equation}
+follows by replacing $t_j$ with $s_j-zX/(e+rz^2)$ and cancelling
+linear terms. Use $r=m-1$. The remaining strings have nonnegative
+weights, so the classical form dominates
+$(c_{00}+z\sum_i c_{ii})^2+D_m[C]$.
+
+The bound is attained for every array of retained coefficients.
+This sharpness concerns the Gram comparison on coefficient arrays.
+It makes no assertion about the best radius for a channel.
+To see attainment, index the feature strings by their two sets
+of bits $(J,S)$. Denote their pairings with the coefficient vector
+by $g_{J,S}$. If $|J|\ge2$ then $g_{J,S}=0$, because each position
+with first bit one forces an input sign. If $J=\{i\}$, all other
+positions must use the part of their function independent of $x$.
+The product then contributes exactly $x_i\prod_{t\in S} y_t$, hence
+$g_{\{i\},S}=c_{i,S}$. Finally $g_{\varnothing,S}$ is
+$c_{0,S}$ plus a linear combination of singleton-row coefficients.
+Indeed its only row-free term is $\prod_{t\in S}y_t$. These relations
+are triangular with diagonal one. Thus every assignment of pairings
+with $|J|\le1$ is possible. In the outcome basis this is the same
+inversion preceded by the ordinary Walsh transform, whose rows are
+orthogonal by independence of signs.
+
+Fix all coefficients with $|S|\le1$. For each $i$ choose
+\[
+ c_{j,\{i,j\}}=-\frac{z(c_{0i}+(b/d_0)c_{i0})}{e+(m-1)z^2}
+ \quad (j\ne i).
+\]
+No two choices prescribe the same row and column. Set all other
+unfixed singleton-row coefficients to zero. Choose the still free
+$c_{0,S}$ to set $g_{\varnothing,S}=0$ when $|S|\ge2$. This
+annihilates every discarded feature and realizes equality in
+\eqref{eq:min} simultaneously. In particular, domination by the
+classical form on all the higher columns is equivalent to the bound
+on the retained columns after this minimization. Only sufficiency
+is used in the capacity theorem.
+
+\subsection{Transfer to arbitrary blocks}
+For the full input $\rho$ set
+\[
+ f(x)=\tr\rho\bigotimes_\ell \left(I+\sum_i x_{\ell i} A_{\ell i}\right).
+\]
+It is nonnegative of uniform mean one, and no local row character of
+degree greater than one occurs. Its Fourier coefficient at a tuple
+of empty or singleton indices $i_\ell$ is
+$\tr\rho\bigotimes_\ell A_{\ell i_\ell}$. By trace duality these are
+exactly the coefficients of $\rho$ in the product basis of the $R$'s.
+Take $h$ from Lemma~\ref{lem:binary} on the entire cube and let
+$U=\E_y h(y)\bigotimes_\ell V_\ell(y_\ell)$. The null distribution
+is uniform since $\tr\tau V_i=z\tr\theta A_i=0$ for $i>0$. The
+receiver map sends empty and singleton characters to $I,V_i$ and the
+higher local characters to zero.
+
+The local physical Gram matrices in \eqref{eq:physlocal} are real and
+positive semidefinite and bounded above by their classical counterparts.
+For $0\preceq A\preceq B$, $0\preceq C\preceq D$, the difference of
+their tensor products is
+$(B-A)\otimes C+B\otimes(D-C)\succeq0$. Iterate over the sites.
+The isometry and reference factorize, hence the physical map on
+coefficient pairs is the tensor product of the local maps, by expanding
+both arguments in simple tensors. Hilbert--Schmidt products multiply,
+so its Gram matrix is exactly the product just bounded. Evaluate on
+the \emph{full} coefficient vector of $f(x)h(y)$. The physical side is
+$\norm{\sigma_{\rm all}^{-1/4}X\sigma_{\rm all}^{-1/4}}_2^2$,
+and the classical side is the two-copy expectation bounded by one in
+Lemma~\ref{lem:binary}. This proves \eqref{eq:filter} and
+Theorem~\ref{thm:criterion}. Neither the signal coefficients nor the
+test coefficients were restricted to product vectors. \qed

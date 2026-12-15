@@ -1,0 +1,193 @@
+\section{A receiver measurement and a weighted purity bound}\label{sec:filter}
+
+Fix a faithful input $\theta>0$ of trace one. Suppose $\tau=B\theta>0$
+and reduce $E$ to $\supp\sigma$, where $\sigma=C\theta$. This loses
+nothing. Every state $\rho$ satisfies $\rho\preceq c_\rho\theta$ for
+some finite constant, so $C\rho\preceq c_\rho\sigma$. Equivalently,
+every isometry vector has environment in this support. Throughout, the
+support is taken separately for each channel. No continuous choice of
+Kraus basis is required.
+
+Let $\{F_y\}_{y\in\mathcal Y}$ be a finite POVM at the receiver,
+$q_y=\tr\tau F_y>0$, and $\omega=V\rho V^\dagger$. Write
+\[
+ \omega_y=\tr_B[(F_y\otimes I)\omega],\quad
+ p_y=\tr\omega_y,\quad \Omega=\sum_y\omega_y=C\rho.
+\]
+Partial trace cyclicity on $B$ permits placing $\sqrt{F_y}$ on both
+sides of $\omega$, hence $\omega_y\succeq0$. We will construct a function
+$h_y>0$, allowed to depend on the entire alternative $\rho$, such that
+\begin{equation}\label{eq:filter}
+ \sum_y q_y h_y^{-2}=1,\qquad
+ X=\sum_y h_y\omega_y,\qquad
+ \norm{\sigma^{-1/4} X\sigma^{-1/4}}_2^2\le1.
+\end{equation}
+On a product of channels we use the product POVM and product reference.
+Crucially, $h$ can be a joint function of all outcomes.
+
+\begin{lemma}[Comparison to the measured output]\label{lem:meas}
+For a single fixed alternative satisfying \eqref{eq:filter},
+\begin{equation}\label{eq:meas}
+ \supprel{\Omega}{\sigma}\le -2\sum_y p_y\log h_y
+ \le \supprel p q\le \supprel{B\rho}{\tau}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first derive a bound for a rank-one projective measurement on $E$
+in any eigenbasis of $\sigma$. Let $s_i$ be its eigenvalues,
+$b_{iy}=\bra i\omega_y\ket i$, $r_i=\sum_y b_{iy}$, and
+$x_i=\sum_y h_y b_{iy}$. The diagonal part of the squared norm gives
+$\sum_i x_i^2/s_i\le1$. Dropping indices with $r_i=0$ (where $x_i=0$),
+concavity of the logarithm gives
+\[
+ \sum_i r_i\log\frac{x_i^2}{r_i s_i}
+ \le \log\sum_i x_i^2/s_i\le0,\qquad
+ r_i\log(x_i/r_i)\ge\sum_y b_{iy}\log h_y .
+\]
+Subtract twice the second relation from the first to obtain
+$D(r\Vert s)\le -2\sum_y p_y\log h_y$.
+
+To recover quantum relative entropy, fix the objects in the statement
+and take $m$ independent copies of \emph{these objects}. Use the
+product weight $\prod h_y$, so the weighted operator is $X^{\otimes m}$
+and the squared norm remains at most one. This auxiliary argument is
+applied after a filter has been found for the given alternative, which
+can itself be an entangled block.
+Pinch $\Omega^{\otimes m}$ by the spectral projections of
+$\sigma^{\otimes m}$, obtaining $\overline\Omega$. There are
+$k\le(m+1)^{\dim E}$ different projections, by occupation counts. The
+pinching is the uniform mixture of the $k$ conjugations by powers of
+$\sum_{j=0}^{k-1} e^{2\pi i j/k}P_j$, where the $P_j$ are the projections.
+The entropy of a mixture is at most its mean entropy plus the mixing
+entropy \cite{wilde}. Thus
+\[
+ S(\overline\Omega)\le m S(\Omega)+\log k,\qquad
+ \tr\overline\Omega\log\sigma^{\otimes m}
+   =m\tr\Omega\log\sigma .
+\]
+Use a common eigenbasis of the pinching and $\sigma^{\otimes m}$.
+Measurement of the original state in this basis has the eigenvalue
+distribution of $\overline\Omega$. The preceding classical argument gives
+\[
+ mD(\Omega\Vert\sigma)-\log k
+ \le D(\overline\Omega\Vert\sigma^{\otimes m})
+ \le -2m\sum_y p_y\log h_y .
+\]
+Divide by $m$ and let $m$ increase. The second inequality in
+\eqref{eq:meas} is nonnegativity of $D(p\Vert (q_y h_y^{-2})_y)$.
+The last is data processing under the receiver measurement \cite{lindblad}.
+\end{proof}
+
+\begin{lemma}[Strict comparison]\label{lem:strict}
+If every effect is positive definite, there is $0<\epsilon<1$ such that
+$D(p\Vert q)\le(1-\epsilon)D(B\rho\Vert\tau)$ for every $\rho$.
+\end{lemma}
+\begin{proof}
+Choose $\epsilon$ so that $F_y\succeq\epsilon q_y I$ for all $y$.
+Then $F'_y=(F_y-\epsilon q_yI)/(1-\epsilon)$ is a POVM with the same
+null distribution $q$. The actual distribution is
+$\epsilon q+(1-\epsilon)p'$. Convexity and data processing give the result.
+For a finite product the effects stay definite, although the available
+$\epsilon$ can shrink with the block length.
+\end{proof}
+
+\subsection{The operator bounds needed for decoding}
+Set $\Phi(f)=\sum_y f_y F_y$ and $U=\Phi(h)$. The inequalities
+$U\succeq(\min h)I>0$ and
+\begin{equation}\label{eq:cost}
+ \tr\sqrt\tau U^{-1}\sqrt\tau U^{-1}\le1
+\end{equation}
+hold without any commutation assumption. Indeed,
+$\left(\begin{smallmatrix}U&I\\ I&\Phi(h^{-1})\end{smallmatrix}\right)$
+is a sum over $y$ of positive $2$ by $2$ scalar outer products with
+vectors $(\sqrt{h_y},1/\sqrt{h_y})$ tensored with $F_y$. Its Schur
+complement gives $U^{-1}\preceq T:=\Phi(h^{-1})$. The vectors
+$(h_y^{-1},1)$ similarly give $T^2\preceq\Phi(h^{-2})$. For $0\preceq
+A\preceq B$, $\tr B^2-\tr A^2=\tr[(B-A)(B+A)]\ge0$. Sandwich the
+first order inequality by $\tau^{1/4}$, then use the eigenbasis of
+$\tau$ with eigenvalues $t_i$ to find
+\[
+ \tr\sqrt\tau U^{-1}\sqrt\tau U^{-1}
+ \le\sum_{i,j}\sqrt{t_i t_j}|T_{ij}|^2
+ \le\sum_{i,j}\tfrac{t_i+t_j}2|T_{ij}|^2
+ =\tr\tau T^2\le\sum_y q_yh_y^{-2}.
+\]
+This proves \eqref{eq:cost} using only the Schur complement and trace inequalities.
+
+\subsection{An operator comparison by complex interpolation}\label{sec:strip}
+There is a useful variant in which the positive operator $U$ is
+given directly. It need not be the weighted sum of effects of a
+specified receiver measurement. We give a strip argument on each
+side of the comparison.
+
+\begin{lemma}[Two operator costs]\label{lem:two}
+For $U>0$ at the receiver set $X=\tr_B[(U\otimes I)\omega]$.
+Suppose \eqref{eq:cost} and $\norm{\sigma^{-1/4}X\sigma^{-1/4}}_2^2
+\le1$ hold. Then
+\[
+ D(\Omega\Vert\sigma)\le -2\tr[(B\rho)\log U]
+                 \le D(B\rho\Vert\tau).
+\]
+No commutation of $U$ with $\tau$ or with $B\rho$ is required.
+\end{lemma}
+\begin{proof}
+On $0\le\Re s\le1/2$ define
+\[
+ f(s)=\tr\left[\Omega^s\sigma^{-s/2}
+  \tr_B[(U^{2s}\otimes I)\omega]\sigma^{-s/2}\right].
+\]
+Use zero on the kernel of $\Omega$ at every $s$, including zero. This
+is a bounded analytic finite sum on the strip. The left boundary has
+modulus at most one by cyclicity, the operator norm bound on imaginary
+powers and $\tr\omega=1$. On the right boundary
+$\norm{\Omega^s}_2^2=\tr\Omega=1$. The imaginary powers of $\sigma$
+at the two ends preserve Hilbert--Schmidt norm. For $U=\sum_j u_j P_j$,
+put $X_j=\sigma^{-1/4}\tr_B[(P_j\otimes I)\omega]\sigma^{-1/4}$.
+In the squared norm of $\sum_j u_j^{1+2i\Im s}X_j$, the coefficients
+$\tr X_i X_j$ are real and nonnegative. The triangle inequality bounds
+the squared norm by its value with all phases removed, which is at
+most one. Hilbert--Schmidt Cauchy--Schwarz and the three-lines theorem
+give $|f|\le1$. As $f(0)=1$, the real part of the right derivative is
+nonpositive. Differentiation gives
+\[
+ D(\Omega\Vert\sigma)+2\tr B\rho\log U\le0.
+\]
+Here the support projection in $\Omega^0$ acts identically on the
+support of the joint state at $E$, so the last term loses no mass.
+
+For the second inequality write $Y=B\rho$ and use the same strip with
+\[
+ g(s)=\tr[Y^{1-s}\tau^{s/2}U^{-2s}\tau^{s/2}].
+\]
+A zero eigenvalue of $Y$ contributes zero throughout. Again this is a
+finite sum of entire exponentials bounded on the strip. On the left
+boundary $\norm{Y^{1-s}}_1=1$ and the other factors are unitary.
+On the right $\norm{Y^{1-s}}_2^2=1$. After removing the exterior
+unitaries the second squared Hilbert--Schmidt norm there is
+\[
+ \left\|\sum_j u_j^{-1-2i\Im s}\tau^{1/4}P_j\tau^{1/4}\right\|_2^2
+ \le \norm{\tau^{1/4}U^{-1}\tau^{1/4}}_2^2
+ =\tr\sqrt\tau U^{-1}\sqrt\tau U^{-1}\le1 .
+\]
+The inequality again uses nonnegative trace products. Thus $|g|\le1$
+and $g(0)=1$. The right derivative gives
+$0\ge\Re g'(0)=-D(Y\Vert\tau)-2\tr Y\log U$, as required.
+\end{proof}
+
+One can also obtain the receiver inequality from a standard trace
+bound. For Hermitian $A,B'$ the symmetric Lie product formula and the
+Araki--Lieb--Thirring inequality \cite{araki} give
+\[
+ \tr e^{A+B'}=\lim_{m\to\infty}
+ \tr[(e^{A/(2m)}e^{B'/m}e^{A/(2m)})^m]
+ \le \tr[(e^{A/4}e^{B'/2}e^{A/4})^2] .
+\]
+Indeed the trace power inequality uses exponent $m/2\ge1$ with the
+outer power two. Take $A=\log\tau$, $B'=-2\log U$. The right side
+is \eqref{eq:cost}. Nonnegativity of relative entropy against the
+normalized exponential gives $-2\tr B\rho\log U\le D(B\rho\Vert\tau)$.
+Both strip arguments have the desired sign even on singular alternatives.
+The measured bound in Lemma~\ref{lem:meas} is useful for uniqueness.
+Appendix~\ref{app:strip} gives its strip proof. There the positive
+decomposition $\sum_y\omega_y=\Omega$ replaces the spectral
+decomposition of $U$.

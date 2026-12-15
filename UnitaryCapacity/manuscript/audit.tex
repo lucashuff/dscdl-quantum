@@ -1,0 +1,103 @@
+\section{Lean formalization}\label{sec:audit}
+The Lean proofs have four main components.
+
+\begin{itemize}
+ \item The binary comparison is a statement on finite cubes, proved
+ before it is applied to channels. The finite matrix criterion tensors
+ over different sites. The comparison alone gives an affine tangent.
+ Stationarity is an additional hypothesis in the use of that tangent.
+ \item The path data are needed only for the improved per-label Pauli
+ range. The integer proof covers all corners, both sides of every
+ interval, all ordered sign pairs and all accepted coefficient matrices.
+ The formal proof uses an exact sign symmetry. A separate replay
+ enumerates the full list without this reduction.
+ Separate proofs extend the matrix bounds along the path and
+ apply them to arbitrary codes.
+ \item The neighborhood proof uses a faithful optimizer, spectral
+ support reduction and a bound uniform over complementary weights.
+ It does not require the complementary eigenbasis to vary continuously
+ with the channel.
+ \item Appendix~\ref{sec:direct} gives a proof of the direct coding
+ theorem in the finite-dimensional setting needed here. The proof of
+ exponential decay above the evaluated rate
+ uses the two filter costs and stationarity. No general strong-converse
+ theorem enters this deduction.
+\end{itemize}
+
+For the operator comparison in Lemma~\ref{lem:two},
+\texttt{OperatorCriterion.comparison} uses the strip proof on
+each side. The appendix on the measured comparison gives the version
+used in proving strictness. The optional pinching and trace-power
+arguments and the code in Appendix~\ref{sec:origin} are
+separate mathematical arguments.
+
+The accompanying theorem table lists the formal statements and
+their dependencies. The verification report gives the build and
+axiom checks.
+
+\paragraph{Channel maps.}
+In the namespace \texttt{UnitaryCapacity}, one can start with
+\texttt{DirectMap.unitary}. This formulation uses only linear channel
+maps in its statement. The parallel map acts on each joint matrix
+unit by tensoring its individual images. The coherent information
+is defined by purifying the signal with the vectorized positive
+square root. The rate set requires a sequence of two trace-preserving
+maps with positive Choi matrices at each block length. It imposes
+the lower limit and convergence conditions of Section~\ref{sec:results}.
+The representation lemmas compare these quantities to the Kraus
+formulation. See also \texttt{DirectProducts.unitary} for a list of
+maps of different dimensions and \texttt{DirectPauli.exact\_capacity}
+for Pauli conjugations.
+
+An alternative entry point is
+\texttt{DiamondResult.unitary}. It uses a complex linear map with
+complete positivity tested on every finite reference register. Its
+half distance is a supremum over all matrices of trace norm at
+most one, divided by two. It supplies a trace-preserving family of
+Kraus operators which represents that map. Optimization and coding
+are stated for this family. The type of \texttt{Primal.independent}
+gives the invariance under a change of family. In
+\texttt{PauliOperational.exact\_capacity} the weights are indexed by
+four labels, and both the rate in nats and its conversion to qubits
+are displayed. The signed polynomial assumption is discharged in
+\texttt{PauliOperational.witness}. The proof of \texttt{Mixed.exact\_capacity}
+uses a disjoint union of site types. A state on their joint space is
+a single positive semidefinite, trace-one matrix with rows indexed by
+the tuple of all local indices. Only the reference is chosen as a
+product. The private information applications use a separate
+regularization. Their private coding interpretation and the coding
+theorem for the rectangular complementary channel are external.
+
+For a closed example that can be read without choosing any channel,
+\texttt{Endpoint.depolarizing} specializes to total Pauli error
+$1/200$. The proof of the numerical interval
+\texttt{EndpointRate.interval} uses inequalities for natural logarithms
+before conversion to qubits per use. The two finite estimates for lists changing with the block
+length appear in \texttt{BoundedMixed.estimates}. In this statement a
+single scalar $D$ bounds all input dimensions. The lower bound means
+that some encoder and decoder attain at least that fidelity.
+The upper bound applies separately to arbitrary encoder--decoder
+pairs and to arbitrary joint states with a decoder.
+\texttt{Shrinking.window} verifies the limiting estimates used in
+Corollary~\ref{cor:window}. The strengthened comparison at the
+receiver is in \texttt{Gain.comparison}. For the final numerical
+bounds of Appendix~\ref{sec:deficit} see \texttt{CombinedGain.ball}
+and \texttt{MixedGain.estimates}. The dimension check and its sharp cases
+are in \texttt{Bottleneck}, \texttt{Point} and \texttt{Edge}.
+In particular the impossibility of replacing a fixed gap by
+pointwise strict excess is a property of actual codes.
+
+For readers starting with a channel matrix, the equivalence
+\texttt{Choi.cp\_iff} reduces the positivity tests to one matrix.
+The two reductions in Appendix~\ref{app:finite} have different
+quantifiers. The exact test \texttt{FiniteTest.exact\_test} still
+ranges over all complex inputs on the signal and one copy of the
+signal space. The sufficient condition \texttt{FiniteTest.sufficient} uses one
+specified input and the smaller distance threshold.
+
+\subsection*{Author contributions and AI use}
+Lucas Huff directed the research. OpenAI models, including GPT-6.3 Astra,
+were used in mathematical discovery, proof
+development, Lean formalization, computational verification and
+manuscript preparation. The accompanying verification report
+specifies the scope of the machine-checked results.

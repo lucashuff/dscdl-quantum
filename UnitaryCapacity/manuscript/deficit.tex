@@ -1,0 +1,105 @@
+\section{A block-length independent bound on the receiver}\label{sec:deficit}
+Strictness in Lemma~\ref{lem:strict} can lose a factor per site if it
+is applied once to the full measurement. There is a stronger statement
+for both of our constructions. The constant in the next result acts
+on the receiver distinguishability. The behavior on the input can be
+different, as Corollary~\ref{cor:parity} illustrates.
+
+\begin{prop}\label{prop:deficit}
+For a product as in Theorem~\ref{thm:prod}, let $\theta_*$ denote
+the maximizing state, $\tau_*=B_*\theta_*$ and
+$\sigma_*=C_*\theta_*$. Write $a=1/6000$.
+For every density matrix $\rho$,
+\begin{align}
+ D(C_*\rho\Vert\sigma_*)&\le (1-a)D(B_*\rho\Vert\tau_*),\label{eq:uniformD}\\
+ \sum_i H_i-\Ico(\rho,B_*)&\ge aD(B_*\rho\Vert\tau_*)\notag\\
+ &\ge \frac a4\norm{B_*\rho-\tau_*}_1^2.\label{eq:uniformloss}
+\end{align}
+In a product solely of sites from the unitary ball one may take
+$a=2/5$. There is no bound on the number of sites or on their dimensions.
+\end{prop}
+
+\begin{proof}
+We first show that at each site
+\[
+ F_y=a\,q_y I+(1-a)G_y,\qquad G_y\succ0,\quad
+ \sum_yG_y=I,\quad \tr\tau G_y=q_y .
+\]
+Here $q$ is uniform. The conclusion follows if $V(y)-a I\succ0$
+since $F_y=q_y V(y)$. On a binary site the perturbation has norm
+at most $z<3/5$ by Section~\ref{sec:ball}. For the Pauli site,
+the bound $\eta_i\ge149/150$ and
+\[
+ 3(5734/10000)^2 < (149/150)^2(5999/6000)^2
+\]
+give $\|\sum_i t_i y_iP_i\|_\infty<5999/6000$, with the sum over
+positive labels. Corrections by a unitary preserve both inequalities
+on the effects. Thus one can first perform the product measurement
+$G$, then independently at each coordinate replace its outcome
+by a fresh uniform symbol with probability $a$.
+
+The following classical estimate is a special case of tensorization
+for the relative-entropy strong data processing coefficient
+\cite{agkn,raginsky}. We give the argument for this noise explicitly.
+Use uniform measure on the product outcome space and densities
+relative to that measure. Write $\mathcal H(r)=\E r\log r$.
+For a set of coordinates $T$ let $r_T$ be $r$ averaged over $T$
+and extended constantly there. In the present application all these
+densities are positive. If $g$ is independent of the coordinates in
+$T$, then $\E rg=\E r_Tg$ and $(r_T)_J=r_{T\cup J}$.
+For any index $i\notin T$ write $r_i=r_{\{i\}}$ and
+$r_{Ti}=r_{T\cup\{i\}}$. Then
+\begin{equation}\label{eq:super}
+ \mathcal H(r_T)+\mathcal H(r_i)
+ \le \mathcal H(r)+\mathcal H(r_{Ti}).
+\end{equation}
+Indeed the difference is $\E r\log(rr_{Ti}/(r_T r_i))$.
+It is nonnegative by the scalar log inequality since
+$\E r_i(r_T/r_{Ti})=\E r_{Ti}(r_T/r_{Ti})=\E r_T=1$.
+
+Let $N_T$ apply independent replacements with probability $a$ at
+the sites in $T$. We claim
+\[
+ \mathcal H(N_T r)\le(1-a)\mathcal H(r)+a\mathcal H(r_T).
+\]
+Induct from the empty set. At a new index $i$ convexity of $x\log x$
+bounds the left side for $T\cup\{i\}$ by
+$(1-a)\mathcal H(N_T r)+a\mathcal H(N_T r_i)$.
+Use the induction hypothesis on $r$ and $r_i$ and then
+\eqref{eq:super}. The resulting coefficients on
+$\mathcal H(r),\mathcal H(r_{Ti})$ are $(1-a)^2+a(1-a)=1-a$
+and $a^2+a(1-a)=a$. For the full set the averaged density is one,
+so the measured relative entropy after all replacements is at most
+$1-a$ times the initial measured relative entropy. The initial
+distribution can have arbitrary correlations.
+
+Apply \eqref{eq:meas} to the product $F$ and measurement data
+processing to the product $G$. This gives \eqref{eq:uniformD}.
+Use stationarity in \eqref{eq:tangent} to get the first inequality
+in \eqref{eq:uniformloss}. For the second, let $X,Y$ be density
+matrices with $Y>0$. The scalar square-root estimate of
+Section~\ref{sec:ball}, summed with squared spectral overlaps,
+gives $D(X\Vert Y)\ge\norm{\sqrt X-\sqrt Y}_2^2$.
+Writing $R=\sqrt X-\sqrt Y$ gives $X-Y=\sqrt X R+R\sqrt Y$.
+The inequality $\norm{AB}_1\le\norm A_2\norm B_2$ follows by
+trace duality and Cauchy--Schwarz. Thus
+$\norm{X-Y}_1\le2\norm R_2$, as required.
+\end{proof}
+
+For a corresponding estimate on inputs, let $\delta_i$ denote
+the half-diamond distance from the chosen unitary center. On a
+Pauli site it is at most $1/200$ by the mixture bound. On an
+arbitrary matrix, even with all other systems attached, the trace
+norm after applying site $i$ is at least $(1-2\delta_i)$ times
+its value before that application. This follows by subtracting the amplified unitary action,
+using the reverse triangle inequality and the diamond norm.
+Apply the sites successively to $\rho-\theta_*$ to get
+\[
+ \sum_i H_i-\Ico(\rho,B_*)\ge
+ \frac a4\left(\prod_i(1-2\delta_i)\right)^2\norm{\rho-\theta_*}_1^2.
+\]
+In particular, for a fixed nontrivial Pauli noise in
+Corollary~\ref{cor:parity}, the deficit at input trace distance
+$1/2$ can be exponentially small but cannot be smaller than this
+exponential lower bound. No decay of the coefficient is needed
+if distance is measured at the receiver.
