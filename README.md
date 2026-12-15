@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36358828/README.md)
 # Quantum information preprints
 
 Lucas Huff · Preprints and accompanying Lean proofs
