@@ -1,0 +1,3022 @@
+GaussianActivation.Gaussian (A B : Type) [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] : Type
+Source   GaussianActivation/Gaussian.lean, line 14
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.G {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) : GaussianActivation.Form B
+Source   GaussianActivation/Gaussian.lean, line 28
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.Gt {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) : GaussianActivation.Form B
+Source   GaussianActivation/Gaussian.lean, line 29
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.CP {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) : Prop
+Source   GaussianActivation/Gaussian.lean, line 30
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.PPT {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) : Prop
+Source   GaussianActivation/Gaussian.lean, line 31
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.action {A B I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) (e : I → A) (u : J → B)
+  (f : A → ℂ) (x : B) :
+  (GaussianActivation.Boson.channel N e u).act f x = Complex.exp (-N.Y.val x x / 2 + ↑(N.d x) * Complex.I) * f (N.M x)
+Source   GaussianActivation/Characteristics.lean, line 101
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.process {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B] (N : GaussianActivation.Gaussian A B) :
+  GaussianActivation.Boson.Wire (GaussianActivation.Boson.modes ⇑(stdOrthonormalBasis ℂ A))
+    (GaussianActivation.Boson.modes ⇑(stdOrthonormalBasis ℂ B))
+Source   GaussianActivation/PhysicalZero.lean, line 23
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Form.Positive {V : Type} [AddCommGroup V] [Module ℝ V] (H : GaussianActivation.Form V) : Prop
+Source   GaussianActivation/Forms.lean, line 112
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Form.quad {V : Type} [AddCommGroup V] [Module ℝ V] (H : GaussianActivation.Form V) {L : Type}
+  [Fintype L] (x : L → V) (z : L → ℂ) :
+  have p := ∑ i, (z i).re • x i;
+  have q := ∑ i, (z i).im • x i;
+  star z ⬝ᵥ (Matrix.of fun i j => H.val (x i) (x j)).mulVec z =
+    H.val p p + H.val q q + Complex.I * (H.val p q - H.val q p)
+Source   GaussianActivation/Forms.lean, line 118
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Form.Positive.gram {V : Type} [AddCommGroup V] [Module ℝ V] {F : GaussianActivation.Form V}
+  (h : F.Positive) {L : Type} [Fintype L] (x : L → V) : (Matrix.of fun i j => F.val (x i) (x j)).PosSemidef
+Source   GaussianActivation/Forms.lean, line 133
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.cp_iff {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) :
+  N.CP ↔ ∀ (x y : B), 2 * ((inner ℂ x y).im - (inner ℂ (N.M x) (N.M y)).im) ≤ (N.Y.val x x).re + (N.Y.val y y).re
+Source   GaussianActivation/Gaussian.lean, line 44
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.ppt_iff {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) :
+  N.PPT ↔ ∀ (x y : B), 2 * (-(inner ℂ x y).im - (inner ℂ (N.M x) (N.M y)).im) ≤ (N.Y.val x x).re + (N.Y.val y y).re
+Source   GaussianActivation/Gaussian.lean, line 49
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.H (κ : ℝ) :
+  GaussianActivation.Gaussian GaussianActivation.Fixed.Modes GaussianActivation.Fixed.Modes
+Source   GaussianActivation/Dilation.lean, line 34
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.H_gain (κ : ℝ) (x : GaussianActivation.Fixed.Modes) :
+  GaussianActivation.Fixed.q ((GaussianActivation.Strength.H κ).M x) =
+      GaussianActivation.Strength.gainScale κ • GaussianActivation.Fixed.q x ∧
+    GaussianActivation.Fixed.p ((GaussianActivation.Strength.H κ).M x) =
+      -GaussianActivation.Strength.gainScale κ • GaussianActivation.rot (GaussianActivation.Fixed.p x)
+Source   GaussianActivation/Dilation.lean, line 40
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.noise {κ : ℝ} (hk : 0 < κ) (x y : GaussianActivation.Fixed.Modes) :
+  (GaussianActivation.Strength.H κ).Y.val x y = ↑(GaussianActivation.Strength.mass κ / κ * (inner ℂ x y).re)
+Source   GaussianActivation/Dilation.lean, line 56
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.receiver_ccr {κ : ℝ} (hk : 0 < κ) (x y : GaussianActivation.Fixed.Modes) :
+  (inner ℂ ((GaussianActivation.Strength.gain κ) x) ((GaussianActivation.Strength.gain κ) y)).im +
+      (inner ℂ ((GaussianActivation.Strength.reservoir κ κ) x) ((GaussianActivation.Strength.reservoir κ κ) y)).im =
+    (inner ℂ x y).im
+Source   GaussianActivation/Dilation.lean, line 72
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.environment_ccr {κ : ℝ} (hk : 0 < κ) (x y : GaussianActivation.Fixed.Modes) :
+  (inner ℂ ((GaussianActivation.Strength.reservoir κ κ) x) ((GaussianActivation.Strength.reservoir κ κ) y)).im +
+      (inner ℂ ((GaussianActivation.Strength.environment κ) x) ((GaussianActivation.Strength.environment κ) y)).im =
+    (inner ℂ x y).im
+Source   GaussianActivation/Dilation.lean, line 76
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.cross_ccr (κ : ℝ) (x y : GaussianActivation.Fixed.Modes) :
+  (inner ℂ ((GaussianActivation.Strength.gain κ) x) ((GaussianActivation.Strength.reservoir κ κ) y)).im +
+      (inner ℂ ((GaussianActivation.Strength.reservoir κ κ) x) ((GaussianActivation.Strength.environment κ) y)).im =
+    0
+Source   GaussianActivation/Dilation.lean, line 87
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.cp {κ : ℝ} (hk : 0 < κ) : (GaussianActivation.Strength.H κ).CP
+Source   GaussianActivation/Dilation.lean, line 98
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.ppt {κ : ℝ} (hk : 0 < κ) : (GaussianActivation.Strength.H κ).PPT
+Source   GaussianActivation/Dilation.lean, line 110
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.wire_valid {κ : ℝ} (hk : 0 < κ) : (GaussianActivation.Strength.wire κ).Valid
+Source   GaussianActivation/LocalAxes.lean, line 15
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Hκ (κ : ℝ) :
+  GaussianActivation.Boson.Wire (GaussianActivation.Boson.modes ⇑GaussianActivation.Boson.axes)
+    (GaussianActivation.Boson.modes ⇑GaussianActivation.Boson.axes)
+Source   GaussianActivation/AllStrengths.lean, line 13
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Fixed.kappa : ℝ
+Source   GaussianActivation/Physical.lean, line 84
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Fixed.root : ℝ
+Source   GaussianActivation/Physical.lean, line 85
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Fixed.H : GaussianActivation.Gaussian GaussianActivation.Fixed.Modes GaussianActivation.Fixed.Modes
+Source   GaussianActivation/Physical.lean, line 99
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Fixed.noise (x y : GaussianActivation.Fixed.Modes) :
+  GaussianActivation.Fixed.H.Y.val x y = ↑(GaussianActivation.mass / GaussianActivation.Fixed.kappa * (inner ℂ x y).re)
+Source   GaussianActivation/Physical.lean, line 120
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Fixed.cp : GaussianActivation.Fixed.H.CP
+Source   GaussianActivation/Physical.lean, line 162
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Fixed.ppt : GaussianActivation.Fixed.H.PPT
+Source   GaussianActivation/Physical.lean, line 174
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.helper :
+  GaussianActivation.Boson.Wire (GaussianActivation.Boson.modes ⇑GaussianActivation.Boson.axes)
+    (GaussianActivation.Boson.modes ⇑GaussianActivation.Boson.axes)
+Source   GaussianActivation/PhysicalZero.lean, line 13
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.half_strength {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) (h : N.CP) {E : ℝ} (he : 0 < E) :
+  (0 < GaussianActivation.Boson.Q ((GaussianActivation.Boson.process N).prod GaussianActivation.Boson.helper) E ↔
+      ¬N.PPT) ∧
+    (0 < GaussianActivation.Boson.P ((GaussianActivation.Boson.process N).prod GaussianActivation.Boson.helper) E ↔
+      ¬N.PPT)
+Source   GaussianActivation/HalfStrength.lean, line 43
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Zoo.X : GaussianActivation.Zoo.M₄
+Source   GaussianActivation/Zoo.lean, line 93
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Zoo.Y : GaussianActivation.Zoo.M₄
+Source   GaussianActivation/Zoo.lean, line 94
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Zoo.tests :
+  Matrix.transpose GaussianActivation.Zoo.Y = GaussianActivation.Zoo.Y ∧
+    Matrix.PosSemidef
+        (GaussianActivation.Zoo.test
+          (GaussianActivation.Zoo.Ω -
+            GaussianActivation.Zoo.X * GaussianActivation.Zoo.Ω * Matrix.transpose GaussianActivation.Zoo.X)) ∧
+      Matrix.PosSemidef
+        (GaussianActivation.Zoo.test
+          (GaussianActivation.Zoo.Ω +
+            GaussianActivation.Zoo.X * GaussianActivation.Zoo.Ω * Matrix.transpose GaussianActivation.Zoo.X))
+Source   GaussianActivation/Zoo.lean, line 155
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.universal_all_kappa {κ E : ℝ} {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) (hk : 0 < κ) (h : N.CP) (he : 0 < E) :
+  (0 < GaussianActivation.Boson.Q ((GaussianActivation.Boson.process N).prod (GaussianActivation.Boson.Hκ κ)) E ↔
+      ¬N.PPT) ∧
+    (0 < GaussianActivation.Boson.P ((GaussianActivation.Boson.process N).prod (GaussianActivation.Boson.Hκ κ)) E ↔
+      ¬N.PPT)
+Source   GaussianActivation/AllStrengths.lean, line 48
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.universal_quantum {κ E : ℝ} {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) (hk : 0 < κ) (h : N.CP) (he : 0 < E) :
+  0 < GaussianActivation.Boson.Q ((GaussianActivation.Boson.process N).prod (GaussianActivation.Boson.Hκ κ)) E ↔ ¬N.PPT
+Source   GaussianActivation/AllStrengths.lean, line 58
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.universal_private {κ E : ℝ} {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) (hk : 0 < κ) (h : N.CP) (he : 0 < E) :
+  0 < GaussianActivation.Boson.P ((GaussianActivation.Boson.process N).prod (GaussianActivation.Boson.Hκ κ)) E ↔ ¬N.PPT
+Source   GaussianActivation/AllStrengths.lean, line 62
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ZeroRates {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y) :
+  Prop
+Source   GaussianActivation/PhysicalZero.lean, line 26
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Obstructed {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y)
+  (game : GaussianActivation.Boson.Task) : Prop
+Source   GaussianActivation/Operational.lean, line 125
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ppt_zero_rates {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) (h : N.CP) (ht : N.PPT) :
+  GaussianActivation.Boson.ZeroRates (GaussianActivation.Boson.process N)
+Source   GaussianActivation/AllStrengths.lean, line 25
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ppt_private_zero {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) (h : N.CP) (ht : N.PPT) :
+  GaussianActivation.Boson.Obstructed (GaussianActivation.Boson.process N) @GaussianActivation.Boson.PrivateCode ∧
+    ∀ (E : ℝ), GaussianActivation.Boson.P (GaussianActivation.Boson.process N) E = 0
+Source   GaussianActivation/AllStrengths.lean, line 29
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.helper_zero_all {κ : ℝ} (hk : 0 < κ) :
+  GaussianActivation.Boson.ZeroRates (GaussianActivation.Boson.Hκ κ)
+Source   GaussianActivation/AllStrengths.lean, line 18
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.product_zero {κ : ℝ} {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) (hk : 0 < κ) (h : N.CP) (ht : N.PPT) :
+  GaussianActivation.Boson.ZeroRates ((GaussianActivation.Boson.process N).prod (GaussianActivation.Boson.Hκ κ))
+Source   GaussianActivation/AllStrengths.lean, line 33
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.UniformCode {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y)
+  (d : ℕ) (b : Option ℝ) (ε : ℝ) : Prop
+Source   GaussianActivation/Uniform.lean, line 37
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Gate.uniform {X Y : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y}
+  {n : ℕ} {r c e ε : ℝ} {D : GaussianActivation.Device} (h : GaussianActivation.Boson.Gate N D c) (he : c ≤ e)
+  (hp : 0 < ε) (hs : Variance.Converse.sends D.K n r (ε / 2)) :
+  ∃ d, 1 ≤ d ∧ r * ↑n * Real.log 2 ≤ Real.log ↑d ∧ GaussianActivation.Boson.UniformCode N d (some e) ε
+Source   GaussianActivation/Uniform.lean, line 51
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Implements.uniform {X Y : GaussianActivation.Boson.System}
+  {N : GaussianActivation.Boson.Wire X Y} {E : ℝ} {S : GaussianActivation.Alphabet}
+  (h : GaussianActivation.Boson.Implements N S) (hp : GaussianActivation.Positive S E) :
+  0 < GaussianActivation.Boson.capacity (@GaussianActivation.Boson.UniformCode) N E
+Source   GaussianActivation/Uniform.lean, line 80
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.universal_uniform {E : ℝ} {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (G : GaussianActivation.Gaussian A B) {κ : ℝ} (hk : 0 < κ) (h : G.CP) (he : 0 < E) :
+  0 <
+      GaussianActivation.Boson.capacity (@GaussianActivation.Boson.UniformCode)
+        ((GaussianActivation.Boson.process G).prod (GaussianActivation.Boson.Hκ κ)) E ↔
+    ¬G.PPT
+Source   GaussianActivation/Uniform.lean, line 115
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ssy_uniform {E : ℝ} {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (G : GaussianActivation.Gaussian A B) (h : G.CP) (he : 0 < E) :
+  0 <
+      GaussianActivation.Boson.capacity (@GaussianActivation.Boson.UniformCode)
+        ((GaussianActivation.Boson.process G).prod GaussianActivation.Boson.smithSmolinYard) E ↔
+    ¬G.PPT
+Source   GaussianActivation/Uniform.lean, line 120
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.SSY.X : GaussianActivation.Zoo.M₄
+Source   GaussianActivation/SSYMatrix.lean, line 14
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.SSY.Y : GaussianActivation.Zoo.M₄
+Source   GaussianActivation/SSYMatrix.lean, line 15
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.SSY.phaseMatrix : GaussianActivation.Zoo.M₄
+Source   GaussianActivation/SSYMatrix.lean, line 16
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.SSY.H1 : GaussianActivation.Zoo.M₄
+Source   GaussianActivation/SSYMatrix.lean, line 17
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.SSY.matrix_equation :
+  GaussianActivation.SSY.H1 * GaussianActivation.SSY.phaseMatrix = GaussianActivation.SSY.X
+Source   GaussianActivation/SSYMatrix.lean, line 19
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.SSY.x_basis (i : Fin 4) :
+  GaussianActivation.SSY.channel.M (GaussianActivation.Zoo.basis i) =
+    ∑ j, GaussianActivation.SSY.X i j • GaussianActivation.Zoo.basis j
+Source   GaussianActivation/SSYMatrix.lean, line 71
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.SSY.y_basis (i j : Fin 4) :
+  GaussianActivation.SSY.channel.Y.val (GaussianActivation.Zoo.basis i) (GaussianActivation.Zoo.basis j) =
+    ↑(GaussianActivation.SSY.Y i j)
+Source   GaussianActivation/SSYMatrix.lean, line 81
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.SSY.gain_phase (x : GaussianActivation.Fixed.Modes) :
+  GaussianActivation.SSY.channel.M x = GaussianActivation.SSY.phaseShift ((GaussianActivation.Strength.H 1).M x)
+Source   GaussianActivation/SSYMatrix.lean, line 59
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.SSY.noise (x y : GaussianActivation.Fixed.Modes) :
+  GaussianActivation.SSY.channel.Y.val x y = (GaussianActivation.Strength.H 1).Y.val x y
+Source   GaussianActivation/SSYMatrix.lean, line 66
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.smithSmolinYard_equation (f : GaussianActivation.Fixed.Modes → ℂ) :
+  GaussianActivation.Boson.smithSmolinYard.act f =
+    (GaussianActivation.Boson.Hκ 1).act fun x => f (GaussianActivation.SSY.phaseShift x)
+Source   GaussianActivation/SmithSmolinYard.lean, line 87
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.phasePi_photon (f : GaussianActivation.Fixed.Modes → ℂ) (t : ℝ) :
+  GaussianActivation.Boson.photon GaussianActivation.Boson.twoModes (fun x => f (GaussianActivation.SSY.phaseShift x))
+      t =
+    GaussianActivation.Boson.photon GaussianActivation.Boson.twoModes f t
+Source   GaussianActivation/SmithSmolinYard.lean, line 63
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.smithSmolinYard_phase :
+  GaussianActivation.Boson.Related GaussianActivation.Boson.smithSmolinYard (GaussianActivation.Boson.Hκ 1)
+Source   GaussianActivation/SmithSmolinYard.lean, line 75
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Related.symm {X Y : GaussianActivation.Boson.System} {N M : GaussianActivation.Boson.Wire X Y}
+  (h : GaussianActivation.Boson.Related N M) : GaussianActivation.Boson.Related M N
+Source   GaussianActivation/ReflectCode.lean, line 21
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Related.blocks {X Y Z W : GaussianActivation.Boson.System}
+  {N M : GaussianActivation.Boson.Wire X Y} {J : GaussianActivation.Boson.Wire Z W}
+  (h : GaussianActivation.Boson.Related N M) {n : ℕ} (b : GaussianActivation.Boson.Block N J n) :
+  ∃ K, GaussianActivation.Boson.Block M K n ∧ GaussianActivation.Boson.Related J K
+Source   GaussianActivation/ReflectCode.lean, line 30
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Related.split {X Y : GaussianActivation.Boson.System} {N M : GaussianActivation.Boson.Wire X Y}
+  (R : GaussianActivation.Boson.Reflection X) (hg : ∀ (y : Y.V), R.turn (M.gain y) = N.gain y) (ha : M.amp = N.amp)
+  {U : (X.V → ℂ) →ₗ[ℂ] Y.V → ℂ} (h : GaussianActivation.Boson.Split M U) :
+  GaussianActivation.Boson.Split N (U ∘ₗ R.pull)
+Source   GaussianActivation/ReflectCode.lean, line 45
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Related.quantum : GaussianActivation.Boson.Related.Stable @GaussianActivation.Boson.QuantumCode
+Source   GaussianActivation/ReflectCode.lean, line 57
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Related.privateCode :
+  GaussianActivation.Boson.Related.Stable @GaussianActivation.Boson.PrivateCode
+Source   GaussianActivation/ReflectCode.lean, line 65
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Related.same_budget {X Y : GaussianActivation.Boson.System}
+  {N M : GaussianActivation.Boson.Wire X Y} (h : GaussianActivation.Boson.Related N M) (E : ℝ) :
+  GaussianActivation.Boson.Q N E = GaussianActivation.Boson.Q M E ∧
+    GaussianActivation.Boson.P N E = GaussianActivation.Boson.P M E
+Source   GaussianActivation/ReflectRate.lean, line 36
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.smithSmolinYard_same_budget (E : ℝ) :
+  GaussianActivation.Boson.Q GaussianActivation.Boson.smithSmolinYard E =
+      GaussianActivation.Boson.Q (GaussianActivation.Boson.Hκ 1) E ∧
+    GaussianActivation.Boson.P GaussianActivation.Boson.smithSmolinYard E =
+      GaussianActivation.Boson.P (GaussianActivation.Boson.Hκ 1) E
+Source   GaussianActivation/SmithSmolinYard.lean, line 96
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.same_budget_product {X Y : GaussianActivation.Boson.System}
+  (N : GaussianActivation.Boson.Wire X Y) (E : ℝ) :
+  GaussianActivation.Boson.Q (N.prod GaussianActivation.Boson.smithSmolinYard) E =
+      GaussianActivation.Boson.Q (N.prod (GaussianActivation.Boson.Hκ 1)) E ∧
+    GaussianActivation.Boson.P (N.prod GaussianActivation.Boson.smithSmolinYard) E =
+      GaussianActivation.Boson.P (N.prod (GaussianActivation.Boson.Hκ 1)) E
+Source   GaussianActivation/SmithSmolinYard.lean, line 101
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.SSY.cp : GaussianActivation.SSY.channel.CP
+Source   GaussianActivation/SSYMatrix.lean, line 96
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.SSY.ppt : GaussianActivation.SSY.channel.PPT
+Source   GaussianActivation/SSYMatrix.lean, line 102
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.smithSmolinYard_valid : GaussianActivation.Boson.smithSmolinYard.Valid
+Source   GaussianActivation/SmithSmolinYard.lean, line 70
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.smithSmolinYard_zero :
+  GaussianActivation.Boson.ZeroRates GaussianActivation.Boson.smithSmolinYard
+Source   GaussianActivation/SmithSmolinYard.lean, line 72
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.universal_smith_smolin_yard {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) (h : N.CP) {E : ℝ} (he : 0 < E) :
+  (0 <
+        GaussianActivation.Boson.Q ((GaussianActivation.Boson.process N).prod GaussianActivation.Boson.smithSmolinYard)
+          E ↔
+      ¬N.PPT) ∧
+    (0 <
+        GaussianActivation.Boson.P ((GaussianActivation.Boson.process N).prod GaussianActivation.Boson.smithSmolinYard)
+          E ↔
+      ¬N.PPT)
+Source   GaussianActivation/SmithSmolinYard.lean, line 106
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Lim.X : GaussianActivation.Zoo.M₄
+Source   GaussianActivation/LimEquivalence.lean, line 63
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Lim.Z : GaussianActivation.Zoo.M₄
+Source   GaussianActivation/LimEquivalence.lean, line 64
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Lim.Y : Matrix (Fin 4) (Fin 4) ℝ
+Source   GaussianActivation/LimEquivalence.lean, line 65
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Lim.input : GaussianActivation.Zoo.M₄
+Source   GaussianActivation/LimEquivalence.lean, line 66
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Lim.output : GaussianActivation.Zoo.M₄
+Source   GaussianActivation/LimEquivalence.lean, line 67
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Lim.identification :
+  1 ≤ GaussianActivation.Lim.a ∧
+    1 ≤ GaussianActivation.Lim.b ∧
+      GaussianActivation.Lim.input * GaussianActivation.Zoo.Ω * Matrix.transpose GaussianActivation.Lim.input =
+          GaussianActivation.Zoo.Ω ∧
+        GaussianActivation.Lim.output * GaussianActivation.Zoo.Ω * Matrix.transpose GaussianActivation.Lim.output =
+            GaussianActivation.Zoo.Ω ∧
+          GaussianActivation.Lim.output * GaussianActivation.Lim.X * GaussianActivation.Lim.input =
+              GaussianActivation.SSY.H1 ∧
+            GaussianActivation.Lim.output * GaussianActivation.Lim.Y * Matrix.transpose GaussianActivation.Lim.output =
+              GaussianActivation.SSY.Y
+Source   GaussianActivation/LimEquivalence.lean, line 71
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Short.split {V : Type} [AddCommGroup V] [Module ℝ V] {A F Y : GaussianActivation.Cross V}
+  [FiniteDimensional ℝ V] (hy : GaussianActivation.Short.Symmetric Y) (ha : GaussianActivation.Short.Alternating A)
+  (hf : GaussianActivation.Short.Alternating F) (hs : GaussianActivation.Short.Simple F)
+  (h : GaussianActivation.Short.Both Y A F) :
+  ∃ R S, Y = R + S ∧ GaussianActivation.Short.Covers R A ∧ GaussianActivation.Short.Covers S F
+Source   GaussianActivation/Separation.lean, line 37
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.EB {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) : Prop
+Source   GaussianActivation/OneMode.lean, line 33
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.eb_ppt {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) (h : N.EB) : N.PPT
+Source   GaussianActivation/OneMode.lean, line 36
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.one_mode {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (hc : N.CP) (hm : Module.finrank ℂ A ≤ 1 ∨ Module.finrank ℂ B ≤ 1) : N.EB ↔ N.PPT
+Source   GaussianActivation/OneMode.lean, line 59
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.one_mode_criterion {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) {κ E : ℝ} (hk : 0 < κ) (hc : N.CP) (he : 0 < E)
+  (hm : Module.finrank ℂ A ≤ 1 ∨ Module.finrank ℂ B ≤ 1) :
+  (0 < GaussianActivation.Boson.Q ((GaussianActivation.Boson.process N).prod (GaussianActivation.Boson.Hκ κ)) E ↔
+      ¬N.EB) ∧
+    (0 < GaussianActivation.Boson.P ((GaussianActivation.Boson.process N).prod (GaussianActivation.Boson.Hκ κ)) E ↔
+      ¬N.EB)
+Source   GaussianActivation/Minimum.lean, line 46
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ssy_one_mode_criterion {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) {E : ℝ} (hc : N.CP) (he : 0 < E)
+  (hm : Module.finrank ℂ A ≤ 1 ∨ Module.finrank ℂ B ≤ 1) :
+  (0 <
+        GaussianActivation.Boson.Q ((GaussianActivation.Boson.process N).prod GaussianActivation.Boson.smithSmolinYard)
+          E ↔
+      ¬N.EB) ∧
+    (0 <
+        GaussianActivation.Boson.P ((GaussianActivation.Boson.process N).prod GaussianActivation.Boson.smithSmolinYard)
+          E ↔
+      ¬N.EB)
+Source   GaussianActivation/Minimum.lean, line 53
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.eb_coupling {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) (h : N.EB) :
+  ∃ Z, GaussianActivation.Coupled N.M N.C Z false
+Source   GaussianActivation/Minimum.lean, line 15
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.eb_with_noise {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) (hc : N.CP) (h : N.EB) :
+  GaussianActivation.Boson.ZeroRates
+    ((GaussianActivation.Boson.process (GaussianActivation.phase 1 1)).prod (GaussianActivation.Boson.process N))
+Source   GaussianActivation/Minimum.lean, line 60
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.minimum_size {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B] (N : GaussianActivation.Gaussian A B) {E : ℝ}
+  (hc : N.CP) (ht : N.PPT)
+  (h :
+    0 <
+        GaussianActivation.Boson.Q
+          ((GaussianActivation.Boson.process (GaussianActivation.phase 1 1)).prod (GaussianActivation.Boson.process N))
+          E ∨
+      0 <
+        GaussianActivation.Boson.P
+          ((GaussianActivation.Boson.process (GaussianActivation.phase 1 1)).prod (GaussianActivation.Boson.process N))
+          E) :
+  2 ≤ Module.finrank ℂ A ∧ 2 ≤ Module.finrank ℂ B
+Source   GaussianActivation/Minimum.lean, line 70
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.phase (τ y : ℝ) : GaussianActivation.Gaussian ℂ ℂ
+Source   GaussianActivation/JointForm.lean, line 185
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Zoo.one_mode (τ y : ℝ) (x u : ℂ) :
+  (GaussianActivation.phase τ y).M x = √τ • x ∧
+    (GaussianActivation.phase τ y).Y.val x u = ↑(y * (inner ℂ x u).re) ∧ (GaussianActivation.phase τ y).d x = 0
+Source   GaussianActivation/Zoo.lean, line 167
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Phase.cp_iff {τ y : ℝ} (ht : 0 ≤ τ) : (GaussianActivation.phase τ y).CP ↔ |1 - τ| ≤ y
+Source   GaussianActivation/JointForm.lean, line 211
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Phase.ppt_iff {τ y : ℝ} (ht : 0 ≤ τ) : (GaussianActivation.phase τ y).PPT ↔ 1 + τ ≤ y
+Source   GaussianActivation/JointForm.lean, line 230
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Phase.two_outputs {τ y : ℝ} (ht : 0 ≤ τ) (hy : max τ (1 - τ) ≤ y) :
+  GaussianActivation.Coupled (GaussianActivation.phase τ y).M (GaussianActivation.phase τ y).C
+    (GaussianActivation.Phase.link τ) false
+Source   GaussianActivation/Broadcast.lean, line 49
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.phase_zero {τ y : ℝ} (ht : 0 ≤ τ) (hy : max τ (1 - τ) ≤ y) :
+  GaussianActivation.Boson.ZeroRates (GaussianActivation.Boson.process (GaussianActivation.phase τ y))
+Source   GaussianActivation/Examples.lean, line 21
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.phase_product {τ y κ E : ℝ} (hk : 0 < κ) (ht : 0 ≤ τ) (hy : |1 - τ| ≤ y) (he : 0 < E) :
+  (0 <
+        GaussianActivation.Boson.Q
+          ((GaussianActivation.Boson.process (GaussianActivation.phase τ y)).prod (GaussianActivation.Boson.Hκ κ)) E ↔
+      y < 1 + τ) ∧
+    (0 <
+        GaussianActivation.Boson.P
+          ((GaussianActivation.Boson.process (GaussianActivation.phase τ y)).prod (GaussianActivation.Boson.Hκ κ)) E ↔
+      y < 1 + τ)
+Source   GaussianActivation/Examples.lean, line 26
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.above_strip {τ y κ : ℝ} (hk : 0 < κ) (ht : 0 ≤ τ) (hu : 1 + τ ≤ y) :
+  GaussianActivation.Boson.ZeroRates
+    ((GaussianActivation.Boson.process (GaussianActivation.phase τ y)).prod (GaussianActivation.Boson.Hκ κ))
+Source   GaussianActivation/Examples.lean, line 41
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ssy_above_strip {τ y : ℝ} (ht : 0 ≤ τ) (hu : 1 + τ ≤ y) :
+  GaussianActivation.Boson.ZeroRates
+    ((GaussianActivation.Boson.process (GaussianActivation.phase τ y)).prod GaussianActivation.Boson.smithSmolinYard)
+Source   GaussianActivation/Examples.lean, line 46
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Superactivates {X Y Z W : GaussianActivation.Boson.System}
+  (N : GaussianActivation.Boson.Wire X Y) (H : GaussianActivation.Boson.Wire Z W) (E : ℝ) : Prop
+Source   GaussianActivation/Examples.lean, line 11
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.superactivation_strip {τ y κ E : ℝ} (hk : 0 < κ) (ht : 0 < τ) (hy : max τ (1 - τ) ≤ y)
+  (hu : y < 1 + τ) (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.phase τ y))
+    (GaussianActivation.Boson.Hκ κ) E
+Source   GaussianActivation/Examples.lean, line 32
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ssy_strip {τ y E : ℝ} (ht : 0 < τ) (hy : max τ (1 - τ) ≤ y) (hu : y < 1 + τ) (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.phase τ y))
+    GaussianActivation.Boson.smithSmolinYard E
+Source   GaussianActivation/Examples.lean, line 37
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.loss (η : ℝ) : GaussianActivation.Gaussian ℂ ℂ
+Source   GaussianActivation/Examples.lean, line 50
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.pure_loss {τ κ E : ℝ} (hk : 0 < κ) (ht : 0 < τ) (hu : τ ≤ 1 / 2) (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.Boson.loss τ))
+    (GaussianActivation.Boson.Hκ κ) E
+Source   GaussianActivation/Examples.lean, line 52
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ssy_pure_loss {τ E : ℝ} (ht : 0 < τ) (hu : τ ≤ 1 / 2) (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.Boson.loss τ))
+    GaussianActivation.Boson.smithSmolinYard E
+Source   GaussianActivation/Examples.lean, line 56
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.pure_loss_positive {τ κ E : ℝ} (hk : 0 < κ) (ht : 0 < τ) (hu : τ ≤ 1) (he : 0 < E) :
+  0 <
+      GaussianActivation.Boson.Q
+        ((GaussianActivation.Boson.process (GaussianActivation.Boson.loss τ)).prod (GaussianActivation.Boson.Hκ κ)) E ∧
+    0 <
+      GaussianActivation.Boson.P
+        ((GaussianActivation.Boson.process (GaussianActivation.Boson.loss τ)).prod (GaussianActivation.Boson.Hκ κ)) E
+Source   GaussianActivation/Examples.lean, line 60
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.zero_loss_parameter {κ : ℝ} (hk : 0 < κ) :
+  GaussianActivation.Boson.ZeroRates
+    ((GaussianActivation.Boson.process (GaussianActivation.Boson.loss 0)).prod (GaussianActivation.Boson.Hκ κ))
+Source   GaussianActivation/Examples.lean, line 65
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.additive {y κ E : ℝ} (hk : 0 < κ) (hy : 1 ≤ y) (hu : y < 2) (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.phase 1 y))
+    (GaussianActivation.Boson.Hκ κ) E
+Source   GaussianActivation/Examples.lean, line 68
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.amplifier {τ y κ E : ℝ} (hk : 0 < κ) (ht : 1 < τ) (hy : τ ≤ y) (hu : y < 1 + τ) (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.phase τ y))
+    (GaussianActivation.Boson.Hκ κ) E
+Source   GaussianActivation/Examples.lean, line 72
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ssy_additive {y E : ℝ} (hy : 1 ≤ y) (hu : y < 2) (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.phase 1 y))
+    GaussianActivation.Boson.smithSmolinYard E
+Source   GaussianActivation/Examples.lean, line 84
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ssy_amplifier {τ y E : ℝ} (ht : 1 < τ) (hy : τ ≤ y) (hu : y < 1 + τ) (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.phase τ y))
+    GaussianActivation.Boson.smithSmolinYard E
+Source   GaussianActivation/Examples.lean, line 87
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.one_one {κ E : ℝ} (hk : 0 < κ) (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.phase 1 1))
+    (GaussianActivation.Boson.Hκ κ) E
+Source   GaussianActivation/Examples.lean, line 76
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.two_two {κ E : ℝ} (hk : 0 < κ) (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.phase 2 2))
+    (GaussianActivation.Boson.Hκ κ) E
+Source   GaussianActivation/Examples.lean, line 80
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ssy_examples {E : ℝ} (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.phase 1 1))
+      GaussianActivation.Boson.smithSmolinYard E ∧
+    GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.phase 2 2))
+      GaussianActivation.Boson.smithSmolinYard E
+Source   GaussianActivation/Examples.lean, line 91
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.additiveNoise (σ : ℝ) : GaussianActivation.Gaussian ℂ ℂ
+Source   GaussianActivation/Zoo.lean, line 12
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.additive_sigma {κ E σ : ℝ} (hk : 0 < κ) (hl : 1 / √2 ≤ σ) (hu : σ < 1) (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.additiveNoise σ))
+    (GaussianActivation.Boson.Hκ κ) E
+Source   GaussianActivation/Examples.lean, line 96
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.sigma_lower {κ E : ℝ} (hk : 0 < κ) (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.additiveNoise (1 / √2)))
+    (GaussianActivation.Boson.Hκ κ) E
+Source   GaussianActivation/Examples.lean, line 102
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.sigma_upper {κ σ : ℝ} (hk : 0 < κ) (h : 1 ≤ σ) :
+  GaussianActivation.Boson.ZeroRates
+    ((GaussianActivation.Boson.process (GaussianActivation.additiveNoise σ)).prod (GaussianActivation.Boson.Hκ κ))
+Source   GaussianActivation/Examples.lean, line 107
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ssy_sigma {E σ : ℝ} (hl : 1 / √2 ≤ σ) (hu : σ < 1) (he : 0 < E) :
+  GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.additiveNoise σ))
+    GaussianActivation.Boson.smithSmolinYard E
+Source   GaussianActivation/Examples.lean, line 111
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ssy_upper {σ : ℝ} (h : 1 ≤ σ) :
+  GaussianActivation.Boson.ZeroRates
+    ((GaussianActivation.Boson.process (GaussianActivation.additiveNoise σ)).prod
+      GaussianActivation.Boson.smithSmolinYard)
+Source   GaussianActivation/Examples.lean, line 115
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Zoo.basis : Fin 4 → GaussianActivation.Fixed.Modes
+Source   GaussianActivation/Zoo.lean, line 97
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Zoo.gainAt (κ : ℝ) : GaussianActivation.Zoo.M₄
+Source   GaussianActivation/ZooConditions.lean, line 12
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Zoo.noiseAt (κ : ℝ) : GaussianActivation.Zoo.M₄
+Source   GaussianActivation/ZooConditions.lean, line 13
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Zoo.Conditions
+  (N : GaussianActivation.Gaussian GaussianActivation.Fixed.Modes GaussianActivation.Fixed.Modes)
+  (A B : GaussianActivation.Zoo.M₄) : Prop
+Source   GaussianActivation/ZooConditions.lean, line 17
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Zoo.conditions_all {κ : ℝ} (hk : 0 < κ) :
+  GaussianActivation.Zoo.Conditions (GaussianActivation.Strength.H κ) (GaussianActivation.Zoo.gainAt κ)
+    (GaussianActivation.Zoo.noiseAt κ)
+Source   GaussianActivation/ZooConditions.lean, line 59
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Zoo.conditions_ssy :
+  GaussianActivation.Zoo.Conditions GaussianActivation.SSY.channel GaussianActivation.SSY.X GaussianActivation.SSY.Y
+Source   GaussianActivation/ZooConditions.lean, line 56
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Zoo.Partner (τ y : ℝ) : Prop
+Source   GaussianActivation/ZooOperational.lean, line 38
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Qsup {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y) : ENNReal
+Source   GaussianActivation/ZooOperational.lean, line 15
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Psup {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y) : ENNReal
+Source   GaussianActivation/ZooOperational.lean, line 16
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.FiniteBudgetResult {X Y Z W : GaussianActivation.Boson.System}
+  (N : GaussianActivation.Boson.Wire X Y) (H : GaussianActivation.Boson.Wire Z W) : Prop
+Source   GaussianActivation/ZooOperational.lean, line 18
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Zoo.operational_all {κ τ y : ℝ} (hk : 0 < κ) (ht : 1 ≤ τ) (hy : τ ≤ y) (hu : y < 1 + τ) :
+  GaussianActivation.Zoo.Partner τ y ∧
+    GaussianActivation.Zoo.Conditions (GaussianActivation.Strength.H κ) (GaussianActivation.Zoo.gainAt κ)
+        (GaussianActivation.Zoo.noiseAt κ) ∧
+      GaussianActivation.Boson.FiniteBudgetResult (GaussianActivation.Boson.process (GaussianActivation.phase τ y))
+          (GaussianActivation.Boson.Hκ κ) ∧
+        ∀ (E : ℝ),
+          0 < E →
+            GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.phase τ y))
+              (GaussianActivation.Boson.Hκ κ) E
+Source   GaussianActivation/ZooOperational.lean, line 47
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Zoo.operational_ssy {τ y : ℝ} (ht : 1 ≤ τ) (hy : τ ≤ y) (hu : y < 1 + τ) :
+  GaussianActivation.Zoo.Partner τ y ∧
+    GaussianActivation.Zoo.Conditions GaussianActivation.SSY.channel GaussianActivation.SSY.X GaussianActivation.SSY.Y ∧
+      GaussianActivation.Boson.FiniteBudgetResult (GaussianActivation.Boson.process (GaussianActivation.phase τ y))
+          GaussianActivation.Boson.smithSmolinYard ∧
+        ∀ (E : ℝ),
+          0 < E →
+            GaussianActivation.Boson.Superactivates (GaussianActivation.Boson.process (GaussianActivation.phase τ y))
+              GaussianActivation.Boson.smithSmolinYard E
+Source   GaussianActivation/ZooOperational.lean, line 55
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.System : Type 1
+Source   GaussianActivation/Kinematics.lean, line 20
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.System.prod (X Y : GaussianActivation.Boson.System) : GaussianActivation.Boson.System
+Source   GaussianActivation/Kinematics.lean, line 33
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Family (X : GaussianActivation.Boson.System) (L : Type) : Type
+Source   GaussianActivation/Kinematics.lean, line 70
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Normal (X : GaussianActivation.Boson.System) {L : Type}
+  (f : GaussianActivation.Boson.Family X L) : Prop
+Source   GaussianActivation/Kinematics.lean, line 74
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Wire (X Y : GaussianActivation.Boson.System) : Type
+Source   GaussianActivation/Kinematics.lean, line 168
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Wire.act {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y)
+  (f : X.V → ℂ) : Y.V → ℂ
+Source   GaussianActivation/Kinematics.lean, line 175
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Wire.Valid {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y) :
+  Prop
+Source   GaussianActivation/Kinematics.lean, line 191
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.valid {A B I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) (e : I → A) (u : J → B)
+  [FiniteDimensional ℝ B] (h : N.CP) : (GaussianActivation.Boson.channel N e u).Valid
+Source   GaussianActivation/Characteristics.lean, line 116
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.modes_law {V I : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Fintype I] (e : I → V) :
+  GaussianActivation.Boson.Law (GaussianActivation.Boson.modes e)
+Source   GaussianActivation/WeylLaw.lean, line 21
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Block.law {X Y U V : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y}
+  {M : GaussianActivation.Boson.Wire U V} {n : ℕ} (h : GaussianActivation.Boson.Block N M n)
+  (hx : GaussianActivation.Boson.Law X) (hy : GaussianActivation.Boson.Law Y) :
+  GaussianActivation.Boson.Law U ∧ GaussianActivation.Boson.Law V
+Source   GaussianActivation/WeylLaw.lean, line 62
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Regular (X : GaussianActivation.Boson.System) (H : Type) [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] : Type
+Source   GaussianActivation/Regular.lean, line 14
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Represented {L : Type} (X : GaussianActivation.Boson.System)
+  (f : GaussianActivation.Boson.Family X L) : Prop
+Source   GaussianActivation/Representation.lean, line 16
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.matrix_bochner {X : GaussianActivation.Boson.System} {L : Type}
+  (h : GaussianActivation.Boson.Law X) (f : GaussianActivation.Boson.Family X L) :
+  GaussianActivation.Boson.Normal X f ↔ GaussianActivation.Boson.Represented X f
+Source   GaussianActivation/Representation.lean, line 84
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Dilates {A H : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y)
+  (U : GaussianActivation.Boson.Regular X A) (R : GaussianActivation.Boson.Regular Y H) (V : A →ₗᵢ[ℂ] H) : Prop
+Source   GaussianActivation/Stinespring.lean, line 45
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Minimal {A H : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {Y : GaussianActivation.Boson.System} (R : GaussianActivation.Boson.Regular Y H)
+  (V : A →ₗᵢ[ℂ] H) : Prop
+Source   GaussianActivation/Stinespring.lean, line 48
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.stinespring {A : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  {X Y : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y} (hv : N.Valid)
+  (hX : GaussianActivation.Boson.Law X) (hY : GaussianActivation.Boson.Law Y)
+  (U : GaussianActivation.Boson.Regular X A) :
+  ∃ H x x_1,
+    ∃ (_ : CompleteSpace H), ∃ R V, GaussianActivation.Boson.Dilates N U R V ∧ GaussianActivation.Boson.Minimal R V
+Source   GaussianActivation/Stinespring.lean, line 53
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Block {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y)
+  {U V : GaussianActivation.Boson.System} : GaussianActivation.Boson.Wire U V → ℕ → Prop
+Source   GaussianActivation/Operational.lean, line 27
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Decoder (X : GaussianActivation.Boson.System) (B : Type) [Fintype B] : Type
+Source   GaussianActivation/ReadChannels.lean, line 19
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.QuantumCode {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y)
+  (d : ℕ) (c : Option ℝ) (ε : ℝ) : Prop
+Source   GaussianActivation/Operational.lean, line 61
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.fidelity {D : Type} [Fintype D] (M : GaussianActivation.Mat (D × D)) : ℝ
+Source   GaussianActivation/FullTwin.lean, line 125
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.PrivateCode {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y)
+  (d : ℕ) (c : Option ℝ) (ε : ℝ) : Prop
+Source   GaussianActivation/Operational.lean, line 66
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Correct {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y) {d : ℕ}
+  (f : Fin d → X.V → ℂ) (R : GaussianActivation.Boson.Decoder Y (Fin d)) (ε : ℝ) : Prop
+Source   GaussianActivation/FullTwin.lean, line 93
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.photon (X : GaussianActivation.Boson.System) (f : X.V → ℂ) (t : ℝ) : ℂ
+Source   GaussianActivation/Operational.lean, line 14
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.HasEnergy (X : GaussianActivation.Boson.System) (f : X.V → ℂ) (z : ℂ) : Prop
+Source   GaussianActivation/Operational.lean, line 17
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Within (X : GaussianActivation.Boson.System) {d : ℕ} (f : Fin d → X.V → ℂ) (c : ℝ) : Prop
+Source   GaussianActivation/Operational.lean, line 20
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Budget (X : GaussianActivation.Boson.System) {d : ℕ} (f : Fin d → X.V → ℂ) : Option ℝ → Prop
+Source   GaussianActivation/Operational.lean, line 57
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.HasEnergy.prod {X Y : GaussianActivation.Boson.System} {f : X.V → ℂ} {a b : ℂ} {g : Y.V → ℂ}
+  (h : GaussianActivation.Boson.HasEnergy X f a) (k : GaussianActivation.Boson.HasEnergy Y g b) :
+  GaussianActivation.Boson.HasEnergy (X.prod Y) (fun p => f p.1 * g p.2) (a * g 0 + f 0 * b)
+Source   GaussianActivation/Photon.lean, line 95
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.energy_gaussian {X : GaussianActivation.Boson.System} {f : X.V → ℂ} {g : ℂ} {l q : X.Axis → ℂ}
+  (h0 : f 0 = g)
+  (he : ∀ (i : X.Axis), (fun t => f (X.line i t)) = GaussianActivation.Boson.gaussianLine g (l i) (q i)) :
+  GaussianActivation.Boson.HasEnergy X f (∑ i, g * (q i - l i ^ 2 - 1) / 4)
+Source   GaussianActivation/Photon.lean, line 110
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Rate {X Y : GaussianActivation.Boson.System} (game : GaussianActivation.Boson.Task)
+  (N : GaussianActivation.Boson.Wire X Y) (E r : ℝ) : Prop
+Source   GaussianActivation/Operational.lean, line 73
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.FreeRate {X Y : GaussianActivation.Boson.System} (game : GaussianActivation.Boson.Task)
+  (N : GaussianActivation.Boson.Wire X Y) (r : ℝ) : Prop
+Source   GaussianActivation/Operational.lean, line 78
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.capacity {X Y : GaussianActivation.Boson.System} (game : GaussianActivation.Boson.Task)
+  (N : GaussianActivation.Boson.Wire X Y) (E : ℝ) : ENNReal
+Source   GaussianActivation/Operational.lean, line 83
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.capacity_pos {X Y : GaussianActivation.Boson.System} {game : GaussianActivation.Boson.Task}
+  {N : GaussianActivation.Boson.Wire X Y} {E : ℝ} :
+  0 < GaussianActivation.Boson.capacity (fun {X Y} => game) N E ↔
+    ∃ r, 0 < r ∧ GaussianActivation.Boson.Rate (fun {X Y} => game) N E r
+Source   GaussianActivation/Operational.lean, line 89
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Q {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y) (E : ℝ) :
+  ENNReal
+Source   GaussianActivation/Operational.lean, line 86
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.P {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y) (E : ℝ) :
+  ENNReal
+Source   GaussianActivation/Operational.lean, line 87
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.vacuum {A I : Type} [Fintype I] [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  (e : OrthonormalBasis I ℂ A) : GaussianActivation.Boson.HasVacuum (GaussianActivation.Boson.modes ⇑e)
+Source   GaussianActivation/CoherentInput.lean, line 86
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Split {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y)
+  (U : (X.V → ℂ) →ₗ[ℂ] Y.V → ℂ) : Prop
+Source   GaussianActivation/FullTwin.lean, line 14
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Secret {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y) {d : ℕ}
+  (f : Fin d → X.V → ℂ) (ε : ℝ) : Prop
+Source   GaussianActivation/FullTwin.lean, line 89
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.restrict_split {X Y : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y}
+  {D : GaussianActivation.Device} {f : GaussianActivation.Boson.Family X D.A} (hf : GaussianActivation.Boson.Normal X f)
+  (R : GaussianActivation.Boson.Decoder Y D.B) (hr : R.output (N.run f) = GaussianActivation.choi D.K)
+  {U : (X.V → ℂ) →ₗ[ℂ] Y.V → ℂ} (h : GaussianActivation.Boson.Split N U) :
+  GaussianActivation.Private.Side (Variance.Channel.pull D.K) (GaussianActivation.Boson.testInput f U)
+Source   GaussianActivation/CodeTransfer.lean, line 40
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.lift_secret {X Y : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y}
+  {D : GaussianActivation.Device} {ε : ℝ} {f : GaussianActivation.Boson.Family X D.A}
+  (hf : GaussianActivation.Boson.Normal X f) (R : GaussianActivation.Boson.Decoder Y D.B)
+  (hr : R.output (N.run f) = GaussianActivation.choi D.K) {a d : ℕ} {U : Fin a → Matrix D.A (Fin d) ℂ}
+  (hs : GaussianActivation.Private.Secret D U ε) :
+  GaussianActivation.Boson.Secret N (fun i => GaussianActivation.Boson.encode U f i i) ε
+Source   GaussianActivation/CodeTransfer.lean, line 65
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.noise_injective {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) (h : N.CP) (ht : N.PPT) :
+  Function.Injective ⇑N.Y.reLin
+Source   GaussianActivation/Simulation.lean, line 50
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.cross_positive {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) {T U : B →ₗ[ℝ] B}
+  (hT : ∀ (x y : B), (N.Y.val (T x) y).re = (N.G.val x y).im)
+  (hU : ∀ (x y : B), (N.Y.val (U x) y).re = (N.Gt.val x y).im) (h : N.CP) (ht : N.PPT) :
+  GaussianActivation.Coupled N.M N.C (N.transCross T U) true
+Source   GaussianActivation/Simulation.lean, line 110
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.transpose_coupling {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) [FiniteDimensional ℝ B]
+  (h : N.CP) (ht : N.PPT) : ∃ Z, GaussianActivation.Coupled N.M N.C Z true
+Source   GaussianActivation/Simulation.lean, line 127
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Twin {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y)
+  (t : Bool) : Prop
+Source   GaussianActivation/Twin.lean, line 17
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.transpose_twin {A B I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup A]
+  [InnerProductSpace ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B)
+  (e : I → A) (u : J → B) [FiniteDimensional ℝ B] (h : N.CP) (ht : N.PPT) :
+  GaussianActivation.Boson.Twin (GaussianActivation.Boson.channel N e u) true
+Source   GaussianActivation/Characteristics.lean, line 190
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Twin.prod {X Y Z T : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y}
+  {M : GaussianActivation.Boson.Wire Z T} {t : Bool} (hn : GaussianActivation.Boson.Twin N t)
+  (hm : GaussianActivation.Boson.Twin M t) : GaussianActivation.Boson.Twin (N.prod M) t
+Source   GaussianActivation/Twin.lean, line 33
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Block.twin {X Y Z T : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y}
+  {M : GaussianActivation.Boson.Wire Z T} {n : ℕ} (h : GaussianActivation.Boson.Block N M n) {t : Bool}
+  (hv : GaussianActivation.Boson.Twin N t) : GaussianActivation.Boson.Twin M t
+Source   GaussianActivation/Operational.lean, line 50
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Minimal.embed {A H K : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+  {X Y : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y}
+  {U : GaussianActivation.Boson.Regular X A} {R : GaussianActivation.Boson.Regular Y H} {V : A →ₗᵢ[ℂ] H}
+  {S : GaussianActivation.Boson.Regular Y K} {B : A →ₗᵢ[ℂ] K} [CompleteSpace H] [CompleteSpace K]
+  (hy : GaussianActivation.Boson.Law Y) (h : GaussianActivation.Boson.Dilates N U R V)
+  (hm : GaussianActivation.Boson.Minimal R V) (hs : GaussianActivation.Boson.Dilates N U S B) :
+  ∃ T, (∀ (a : A), T (V a) = B a) ∧ ∀ (y : Y.V) (v : H), T ((R.W y) v) = (S.W y) (T v)
+Source   GaussianActivation/Intertwining.lean, line 35
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Simulator {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {Y : GaussianActivation.Boson.System} (R : GaussianActivation.Boson.Regular Y H)
+  (Z : GaussianActivation.Boson.System) : Type
+Source   GaussianActivation/Simulator.lean, line 18
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.compressTwin_eval {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [NormedAddCommGroup K] [InnerProductSpace ℂ K] {Y Z : GaussianActivation.Boson.System} [CompleteSpace H]
+  [CompleteSpace K] (T : H →ₗᵢ[ℂ] K) {R : GaussianActivation.Boson.Regular Y H}
+  (W : GaussianActivation.Boson.Regular (Y.prod Z) K) (hy : GaussianActivation.Boson.Law Y)
+  (hz : GaussianActivation.Boson.Law Z) (ht : ∀ (y : Y.V) (v : H), T ((R.W y) v) = (W.left.W y) (T v)) (u v : H)
+  (z : Z.V) :
+  inner ℂ u (((GaussianActivation.Boson.compressTwin T W hy hz ht).obs z) v) = inner ℂ (T u) ((W.right.W z) (T v))
+Source   GaussianActivation/Simulator.lean, line 66
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Twin.minimal_simulator {A H : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {X Y : GaussianActivation.Boson.System}
+  {N : GaussianActivation.Boson.Wire X Y} {t : Bool} {U : GaussianActivation.Boson.Regular X A}
+  {R : GaussianActivation.Boson.Regular Y H} {V : A →ₗᵢ[ℂ] H} (h : GaussianActivation.Boson.Twin N t)
+  (hx : GaussianActivation.Boson.Law X) (hy : GaussianActivation.Boson.Law Y)
+  (hd : GaussianActivation.Boson.Dilates N U R V) (hm : GaussianActivation.Boson.Minimal R V) :
+  ∃ M,
+    ∀ (a b : A) (y : (Y.twist t).V),
+      inner ℂ (V a) ((M.obs y) (V b)) =
+        N.act (GaussianActivation.Boson.matrixInput U a b) (GaussianActivation.Boson.orient Y t y)
+Source   GaussianActivation/Complement.lean, line 16
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Twin.ppt_overlap {D : Type} [Fintype D] {X Y : GaussianActivation.Boson.System}
+  {N : GaussianActivation.Boson.Wire X Y} (h : GaussianActivation.Boson.Twin N true) (hv : N.Valid) [Nonempty D]
+  [DecidableEq D] {f : GaussianActivation.Boson.Family X D} (hf : GaussianActivation.Boson.Normal X f)
+  (hu : ∀ (i j : D), f i j 0 = 1 i j) (R : GaussianActivation.Boson.Decoder Y D) :
+  GaussianActivation.Boson.fidelity (R.output (N.run f)) ≤ 1 / ↑(Fintype.card D)
+Source   GaussianActivation/PPTOverlap.lean, line 49
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Twin.simulate {X Y : GaussianActivation.Boson.System} {B : Type} [Fintype B]
+  {N : GaussianActivation.Boson.Wire X Y} {t : Bool} (h : GaussianActivation.Boson.Twin N t)
+  (R : GaussianActivation.Boson.Decoder Y B) (b : B) :
+  ∃ U, GaussianActivation.Boson.Split N U ∧ ∀ (f : X.V → ℂ), U f 0 = R.read (N.act f) b b
+Source   GaussianActivation/FullTwin.lean, line 75
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Twin.privacy_bound {X Y : GaussianActivation.Boson.System}
+  {N : GaussianActivation.Boson.Wire X Y} {t : Bool} (h : GaussianActivation.Boson.Twin N t) (hv : N.Valid) {d : ℕ}
+  (f : Fin d → X.V → ℂ) (R : GaussianActivation.Boson.Decoder Y (Fin d)) {ε : ℝ} (ht : ∀ (i : Fin d), f i 0 = 1)
+  (hc : GaussianActivation.Boson.Correct N f R ε) (hs : GaussianActivation.Boson.Secret N f ε) :
+  ↑d * (1 - ε) ≤ 1 + ↑d * ε ∨ d = 0
+Source   GaussianActivation/FullTwin.lean, line 97
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Twin.no_transmission {X Y : GaussianActivation.Boson.System}
+  {N : GaussianActivation.Boson.Wire X Y} {t : Bool} (h : GaussianActivation.Boson.Twin N t) (hv : N.Valid) {d : ℕ}
+  (hd : 2 ≤ d) (c : Option ℝ) : ¬GaussianActivation.Boson.QuantumCode N d c (1 / 16)
+Source   GaussianActivation/Operational.lean, line 112
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Twin.no_secret {X Y : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y}
+  {t : Bool} (h : GaussianActivation.Boson.Twin N t) (hv : N.Valid) {d : ℕ} (hd : 2 ≤ d) (c : Option ℝ) :
+  ¬GaussianActivation.Boson.PrivateCode N d c (1 / 16)
+Source   GaussianActivation/Operational.lean, line 118
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Twin.zero {X Y : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y}
+  {t : Bool} (h : GaussianActivation.Boson.Twin N t) (hv : N.Valid) :
+  (GaussianActivation.Boson.Obstructed N @GaussianActivation.Boson.QuantumCode ∧
+      ∀ (E : ℝ), GaussianActivation.Boson.Q N E = 0) ∧
+    GaussianActivation.Boson.Obstructed N @GaussianActivation.Boson.PrivateCode ∧
+      ∀ (E : ℝ), GaussianActivation.Boson.P N E = 0
+Source   GaussianActivation/Operational.lean, line 145
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.QuantumCode.to_private {X Y : GaussianActivation.Boson.System}
+  {N : GaussianActivation.Boson.Wire X Y} {d : ℕ} {b : Option ℝ} {x ε : ℝ} (hv : N.Valid) (hd : 1 ≤ d) (hx : 0 < x)
+  (hu : x ≤ 1 / 2) (hl : 2 * x ≤ ε) (h : GaussianActivation.Boson.QuantumCode N d b (x ^ 2)) :
+  GaussianActivation.Boson.PrivateCode N d b ε
+Source   GaussianActivation/SameCode.lean, line 17
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Rate.private_of_quantum {X Y : GaussianActivation.Boson.System}
+  {N : GaussianActivation.Boson.Wire X Y} {E r : ℝ} (hv : N.Valid)
+  (h : GaussianActivation.Boson.Rate (@GaussianActivation.Boson.QuantumCode) N E r) :
+  GaussianActivation.Boson.Rate (@GaussianActivation.Boson.PrivateCode) N E r
+Source   GaussianActivation/SameCode.lean, line 46
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.quantum_le_private {X Y : GaussianActivation.Boson.System}
+  {N : GaussianActivation.Boson.Wire X Y} (hv : N.Valid) (E : ℝ) :
+  GaussianActivation.Boson.Q N E ≤ GaussianActivation.Boson.P N E
+Source   GaussianActivation/SameCode.lean, line 56
+Axioms   Classical.choice, Quot.sound, propext
+
+Variance.Channel.Holds.{u_1, u_2} {A : Type u_1} {B : Type u_2} [Fintype A] [Fintype B]
+  (Φ : Variance.Channel.Heis A B) : Prop
+Source   Variance/Channel.lean, line 50
+Axioms   Classical.choice, Quot.sound, propext
+
+Variance.Converse.sends.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {J : Type u_3} [DecidableEq B] [Fintype A]
+  [Fintype B] [Fintype J] (K : J → Matrix B A ℂ) (n : ℕ) (r ε : ℝ) : Prop
+Source   Variance/Converse.lean, line 162
+Axioms   Classical.choice, Quot.sound, propext
+
+Variance.Coding.direct.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {I : Type u_3} [Fintype A] [Fintype B] [Fintype I]
+  [DecidableEq A] [DecidableEq B] [DecidableEq I] (K : I → Matrix B A ℂ) (hK : ∑ i, (K i).conjTranspose * K i = 1)
+  (ρ : Variance.Entropy.Op A) (hp : Matrix.PosSemidef ρ) (hρ : Matrix.trace ρ = 1) (r : ℝ) (hr : 0 < r)
+  (hi : r * Real.log 2 < Variance.States.information K ρ hp) :
+  Variance.Converse.achievable (fun n => Variance.Tensor.family (Fin n) K) r
+Source   Variance/Direct.lean, line 54
+Axioms   Classical.choice, Quot.sound, propext
+
+Variance.Operational.capacity.{u_2, u_3, u_5} {A : Type u_2} {B : Type u_3} {I : Type u_5} [Fintype A] [Fintype B]
+  [Fintype I] [DecidableEq B] (K : I → Matrix B A ℂ) : ℝ
+Source   Variance/Operational.lean, line 102
+Axioms   Classical.choice, Quot.sound, propext
+
+Variance.Transmission.criterion.{u, v, w} {A : Type u} {B : Type v} {I : Type w} [Fintype A] [Fintype B] [Fintype I]
+  [DecidableEq A] [DecidableEq B] [DecidableEq I] [Nonempty A] {K : I → Matrix B A ℂ}
+  (hK : ∑ i, (K i).conjTranspose * K i = 1) :
+  (∃ r, 0 < r ∧ Variance.Converse.achievable (fun n => Variance.Tensor.family (Fin n) K) r) ↔
+    ∃ b, 0 < b ∧ ¬Variance.Channel.Holds (Variance.Channel.pull (Variance.Tensor.family (Fin b) K))
+Source   Variance/Transmission.lean, line 55
+Axioms   Classical.choice, Quot.sound, propext
+
+Variance.Transmission.capacity_iff.{u, v, w} {A : Type u} {B : Type v} {I : Type w} [Fintype A] [Fintype B] [Fintype I]
+  [DecidableEq A] [DecidableEq B] [DecidableEq I] [Nonempty A] {K : I → Matrix B A ℂ}
+  (hK : ∑ i, (K i).conjTranspose * K i = 1) :
+  0 < Variance.Operational.capacity K ↔
+    ∃ b, 0 < b ∧ ¬Variance.Channel.Holds (Variance.Channel.pull (Variance.Tensor.family (Fin b) K))
+Source   Variance/Transmission.lean, line 94
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Device : Type 1
+Source   GaussianActivation/Finite.lean, line 79
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Device.Strict (D : GaussianActivation.Device) (u w : D.In) (T : D.Obs) : Prop
+Source   GaussianActivation/Finite.lean, line 311
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Device.strict_failure (D : GaussianActivation.Device) {u w : D.In} {T : D.Obs} (h : D.Strict u w T) :
+  ¬Variance.Channel.Holds (Variance.Channel.pull D.K)
+Source   GaussianActivation/Finite.lean, line 315
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Device.one_copy (D : GaussianActivation.Device)
+  (h : ¬Variance.Channel.Holds (Variance.Channel.pull D.K)) :
+  ¬Variance.Channel.Holds (Variance.Channel.pull (Variance.Tensor.family (Fin 1) D.K))
+Source   GaussianActivation/Finite.lean, line 299
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Device.strict_capacity (D : GaussianActivation.Device) {u w : D.In} {T : D.Obs}
+  (h : D.Strict u w T) : 0 < Variance.Operational.capacity D.K
+Source   GaussianActivation/Finite.lean, line 342
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Circuit (S : GaussianActivation.Alphabet) : GaussianActivation.Device → ℕ → ℝ → Prop
+Source   GaussianActivation/Finite.lean, line 698
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Uses (S : GaussianActivation.Alphabet) (D : GaussianActivation.Device) : Prop
+Source   GaussianActivation/Finite.lean, line 705
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Code (S : GaussianActivation.Alphabet) (E : ℝ) (n : ℕ) (r ε : ℝ) : Prop
+Source   GaussianActivation/Finite.lean, line 727
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Positive (S : GaussianActivation.Alphabet) (E : ℝ) : Prop
+Source   GaussianActivation/Finite.lean, line 733
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.dilate {S : GaussianActivation.Alphabet} {D : GaussianActivation.Device}
+  (hd : GaussianActivation.Uses S D) (hc : 0 < Variance.Operational.capacity D.K) {E : ℝ} (he : 0 < E) :
+  GaussianActivation.Positive S E
+Source   GaussianActivation/Finite.lean, line 753
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.strict_positive {S : GaussianActivation.Alphabet} {D : GaussianActivation.Device} {u w : D.In}
+  {T : D.Obs} (hd : GaussianActivation.Uses S D) (h : D.Strict u w T) {E : ℝ} (he : 0 < E) :
+  GaussianActivation.Positive S E
+Source   GaussianActivation/Finite.lean, line 783
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.weyl_kernel {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) (a b : A) (x y : B) :
+  GaussianActivation.Gaussian.weylVac
+      (GaussianActivation.Gaussian.weylMul
+        (GaussianActivation.Gaussian.weylMul (1, -a)
+          (N.adjointAtom (GaussianActivation.Gaussian.weylMul (N.readAtom (-x)) (N.readAtom y))))
+        (1, b)) =
+    GaussianActivation.ctrl N.M N.C a b x y
+Source   GaussianActivation/Gaussian.lean, line 89
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.realization {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) {L R : Type} [Fintype L]
+  [Fintype R] (h : N.CP) (a : L → A) (x : R → B) (c : R → ℂ) (hc : ∑ i, star (c i) * c i = 1)
+  (F : GaussianActivation.Frame (GaussianActivation.inputGram a)) :
+  Nonempty (GaussianActivation.Readout F (GaussianActivation.control N.M N.C a x c))
+Source   GaussianActivation/Gaussian.lean, line 157
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.alphabet {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) : GaussianActivation.Alphabet
+Source   GaussianActivation/Gaussian.lean, line 164
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.ordinary {A B I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup A]
+  [InnerProductSpace ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B)
+  (e : OrthonormalBasis I ℂ A) (u : J → B) :
+  GaussianActivation.Boson.Implements (GaussianActivation.Boson.channel N (⇑e) u) N.alphabet
+Source   GaussianActivation/Register.lean, line 137
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Gaussian.seed {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] (N : GaussianActivation.Gaussian A B) (hcp : N.CP) (h : ¬N.PPT)
+  (T : GaussianActivation.Alphabet) :
+  ∃ r, 0 < r ∧ GaussianActivation.Attains (GaussianActivation.parallel N.alphabet T) r
+Source   GaussianActivation/Seed.lean, line 414
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Attains (S : GaussianActivation.Alphabet) (r : ℝ) : Prop
+Source   GaussianActivation/Finite.lean, line 794
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Transition.Good {D : GaussianActivation.Device} (P : GaussianActivation.Transition D) (a k : ℝ) :
+  Prop
+Source   GaussianActivation/Finite.lean, line 395
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Excitation.unit {D : GaussianActivation.Device} (P : GaussianActivation.Transition D) (m i : ℕ)
+  (h : i ≤ m) : ‖GaussianActivation.Excitation.vector P m i‖ = 1
+Source   GaussianActivation/Normalized.lean, line 38
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Excitation.distinct {D : GaussianActivation.Device} (P : GaussianActivation.Transition D) (m i j : ℕ)
+  (h : i ≠ j) : inner ℂ (GaussianActivation.Excitation.vector P m i) (GaussianActivation.Excitation.vector P m j) = 0
+Source   GaussianActivation/Normalized.lean, line 43
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Excitation.normalized_err {D : GaussianActivation.Device} (P : GaussianActivation.Transition D)
+  (m i : ℕ) (hm : 0 < m) (hi : i ≤ m) :
+  ‖(GaussianActivation.Excitation.layer P m).E.ev (GaussianActivation.Excitation.test P P.F m)
+            (GaussianActivation.Excitation.vector P m i) -
+          GaussianActivation.Excitation.lead (GaussianActivation.Excitation.layer P m).E
+            (GaussianActivation.Excitation.vector P m) i‖ ^
+      2 =
+    GaussianActivation.Excitation.errAt P i (↑m)⁻¹
+Source   GaussianActivation/Normalized.lean, line 97
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Excitation.Ladder (E : GaussianActivation.Device) (J : ℕ) (a k : ℝ) : Type
+Source   GaussianActivation/Excitations.lean, line 77
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Excitation.grouped {D : GaussianActivation.Device} (P : GaussianActivation.Transition D) {a k : ℝ}
+  (ha : 0 < a) (hk : 0 < k) (hg : P.Good a k) (J : ℕ) :
+  ∃ m > J, Nonempty (GaussianActivation.Excitation.Ladder (GaussianActivation.Excitation.layer P m).E J a k)
+Source   GaussianActivation/Excitations.lean, line 86
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Excitation.many {D : GaussianActivation.Device} (P : GaussianActivation.Transition D) {a k : ℝ}
+  {S : GaussianActivation.Alphabet} (h : GaussianActivation.Uses S D) (ha : 0 < a) (hk : 0 < k) (hg : P.Good a k)
+  (J n : ℕ) (hn : 0 < n) :
+  ∃ E, GaussianActivation.Uses S E ∧ Nonempty (GaussianActivation.Excitation.Ladder E J (↑n * a) (↑n * k))
+Source   GaussianActivation/Excitations.lean, line 106
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Excitation.Ladder.forward {D : GaussianActivation.Device} {a k : ℝ} {J i n : ℕ}
+  (A : GaussianActivation.Excitation.Ladder D J (↑n * a) (↑n * k)) (hi : i ≤ J) :
+  ‖D.ev A.T (A.Z i) - GaussianActivation.Excitation.lead D A.Z i‖ ≤
+    √(GaussianActivation.Excitation.loss J) * GaussianActivation.growth n (-a)
+Source   GaussianActivation/Excitations.lean, line 123
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Excitation.Ladder.reverse {D : GaussianActivation.Device} {a k : ℝ} {J i n : ℕ}
+  (A : GaussianActivation.Excitation.Ladder D J (↑n * a) (↑n * k)) (hi : i ≤ J) :
+  ‖D.ev (Matrix.conjTranspose A.T) (A.Z i)‖ ≤ √(GaussianActivation.Excitation.loss J) * GaussianActivation.growth n k
+Source   GaussianActivation/Excitations.lean, line 129
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Lab.letter_normal {L : Type} {w : ℝ} (hw : 0 < w) (r : L → GaussianActivation.Point) :
+  GaussianActivation.Boson.Normal GaussianActivation.Boson.Lab.Port fun i j x =>
+    GaussianActivation.Boson.Lab.letter w (r i) (r j) x
+Source   GaussianActivation/LabInput.lean, line 60
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Lab.letter_energy {w : ℝ} (hw : 0 < w) (r s : GaussianActivation.Point) :
+  GaussianActivation.Boson.HasEnergy GaussianActivation.Boson.Lab.Port (GaussianActivation.Boson.Lab.letter w r s)
+    ↑(GaussianActivation.Fixed.photonEntry w r s)
+Source   GaussianActivation/LabEnergy.lean, line 82
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.physical {κ w : ℝ} (hk : 0 < κ) (hw : 0 < w) (r s : GaussianActivation.Point)
+  (x : GaussianActivation.Boson.Receiver.Phase) :
+  (GaussianActivation.Strength.wire κ).act
+      (GaussianActivation.Boson.Lab.letter w (GaussianActivation.Strength.label κ w r)
+        (GaussianActivation.Strength.label κ w s))
+      ((GaussianActivation.Strength.view κ w) x) =
+    GaussianActivation.Strength.outgoing κ w r s x
+Source   GaussianActivation/LocalAxes.lean, line 120
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.integral_value {κ w : ℝ} (hk : 0 < κ) (hw : 0 < w) (r s a b : GaussianActivation.Point) :
+  GaussianActivation.Boson.Receiver.unitValue a b (GaussianActivation.Strength.outgoing κ w r s) =
+    ↑(GaussianActivation.Fixed.amp (GaussianActivation.Strength.z κ w) r a *
+          GaussianActivation.Fixed.amp (GaussianActivation.Strength.z κ w) s b *
+        GaussianActivation.Fixed.coherent
+          (GaussianActivation.Fixed.env (GaussianActivation.Strength.z κ w) (GaussianActivation.Strength.D κ w) r a)
+          (GaussianActivation.Fixed.env (GaussianActivation.Strength.z κ w) (GaussianActivation.Strength.D κ w) s b))
+Source   GaussianActivation/Contractions.lean, line 49
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.pick_value {κ w : ℝ} (hk : 0 < κ) (hw : 0 < w) (r s a b : GaussianActivation.Point) :
+  (GaussianActivation.Boson.Receiver.unitRead a b) (GaussianActivation.Strength.pick κ w r s) =
+    ↑(GaussianActivation.Fixed.amp (GaussianActivation.Strength.z κ w) r a *
+          GaussianActivation.Fixed.amp (GaussianActivation.Strength.z κ w) s b *
+        GaussianActivation.Fixed.coherent
+          (GaussianActivation.Fixed.env (GaussianActivation.Strength.z κ w) (GaussianActivation.Strength.D κ w) r a)
+          (GaussianActivation.Fixed.env (GaussianActivation.Strength.z κ w) (GaussianActivation.Strength.D κ w) s b))
+Source   GaussianActivation/Contractions.lean, line 64
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Receiver.matrix_unit (a b c d : GaussianActivation.Point)
+  {f : GaussianActivation.Boson.Receiver.Phase → ℂ} (hc : Continuous f)
+  (hb : ∃ C, ∀ (x : GaussianActivation.Boson.Receiver.Phase), ‖f x‖ ≤ C) :
+  GaussianActivation.Boson.Receiver.normalizer * GaussianActivation.Boson.Receiver.normalizer *
+      ∫ (x : GaussianActivation.Boson.Receiver.Phase) (y : GaussianActivation.Boson.Receiver.Phase),
+        GaussianActivation.Boson.Receiver.sandwich a b c d x y *
+          f (y + GaussianActivation.Boson.Receiver.move c d - (x + GaussianActivation.Boson.Receiver.move a b)) =
+    ↑(GaussianActivation.Fixed.coherent a c) * GaussianActivation.Boson.Receiver.unitValue b d f
+Source   GaussianActivation/MatrixUnit.lean, line 101
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Receiver.Input.psd {J L I : Type} [Fintype J] [Fintype I] {p : J → GaussianActivation.Point}
+  (U : GaussianActivation.Frame (GaussianActivation.Fixed.probes p))
+  {f : L → L → GaussianActivation.Boson.Receiver.Phase → ℂ} (hf : GaussianActivation.Boson.Receiver.Input f) (a : I → L)
+  (k : I → Option U.Idx) :
+  (Matrix.of fun i j => (GaussianActivation.Boson.Receiver.readout U) (f (a i) (a j)) (k i) (k j)).PosSemidef
+Source   GaussianActivation/ReadoutCP.lean, line 73
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Receiver.Chart.pos {Y Z : GaussianActivation.Boson.System} {L I J : Type} [Fintype I]
+  [Fintype J] {p : J → GaussianActivation.Point} (U : GaussianActivation.Frame (GaussianActivation.Fixed.probes p))
+  (T : GaussianActivation.Boson.Receiver.Chart Y) {f : GaussianActivation.Boson.Family (Z.prod Y) L}
+  (h : GaussianActivation.Boson.Normal (Z.prod Y) f) (a : I → L × Option U.Idx) (z : I → Z.V) :
+  (Matrix.of fun i j =>
+      Z.phase (z i) (z j) *
+        (GaussianActivation.Boson.Receiver.readout U) (T.pull fun y => f (a i).1 (a j).1 (z j - z i, y)) (a i).2
+          (a j).2).PosSemidef
+Source   GaussianActivation/Reference.lean, line 40
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Receiver.Chart.read_cont {Y Z : GaussianActivation.Boson.System} {L J : Type} [Fintype J]
+  {p : J → GaussianActivation.Point} (U : GaussianActivation.Frame (GaussianActivation.Fixed.probes p))
+  (T : GaussianActivation.Boson.Receiver.Chart Y) {f : GaussianActivation.Boson.Family (Z.prod Y) L}
+  (h : GaussianActivation.Boson.Normal (Z.prod Y) f) (hu : ∀ (x y : (Z.prod Y).V), ‖(Z.prod Y).phase x y‖ = 1)
+  (i j : L × Option U.Idx) :
+  Continuous fun z => (GaussianActivation.Boson.Receiver.readout U) (fun x => f i.1 j.1 (z, T.put x)) i.2 j.2
+Source   GaussianActivation/Reference.lean, line 50
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Receiver.Chart.decoder {Y : GaussianActivation.Boson.System} {J : Type} [Fintype J]
+  {p : J → GaussianActivation.Point} (T : GaussianActivation.Boson.Receiver.Chart Y)
+  (U : GaussianActivation.Frame (GaussianActivation.Fixed.probes p)) : GaussianActivation.Boson.Decoder Y (Option U.Idx)
+Source   GaussianActivation/HalfStrength.lean, line 13
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Gate {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y)
+  (D : GaussianActivation.Device) (c : ℝ) : Prop
+Source   GaussianActivation/Gate.lean, line 43
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Ceiling {L : Type} [Fintype L] (M : GaussianActivation.Mat L) (c : ℝ) : Prop
+Source   GaussianActivation/Budget.lean, line 13
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.alphabet (κ : ℝ) : GaussianActivation.Alphabet
+Source   GaussianActivation/Collection.lean, line 14
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.Setup.make {κ w : ℝ} {L J : Type} [Fintype L] [Fintype J] (hk : 0 < κ) (hw : 0 < w)
+  (r : L → GaussianActivation.Point) (p : J → GaussianActivation.Point) :
+  Nonempty (GaussianActivation.Strength.Setup hk hw r p)
+Source   GaussianActivation/Apparatus.lean, line 35
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.realize {L J : Type} [Fintype L] [Fintype J] {κ w : ℝ} {hk : 0 < κ} {hw : 0 < w}
+  {r : L → GaussianActivation.Point} {p : J → GaussianActivation.Point}
+  (S : GaussianActivation.Strength.Setup hk hw r p) [Nonempty S.A.Idx]
+  (R : GaussianActivation.Boson.Decoder GaussianActivation.Boson.Lab.Port (Option S.B.Idx))
+  (h :
+    ∀ (f : GaussianActivation.Boson.Lab.Port.V → ℂ),
+      R.read f =
+        (GaussianActivation.Boson.Receiver.readout S.B) fun x => f ((GaussianActivation.Strength.view κ w) x)) :
+  GaussianActivation.Boson.Gate (GaussianActivation.Strength.wire κ) S.trial
+    (S.A.cost (GaussianActivation.Fixed.energy w (GaussianActivation.Strength.label κ w ∘ r)))
+Source   GaussianActivation/Realization.lean, line 17
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.collect {I : Type} [Fintype I] (T : GaussianActivation.Alphabet) {κ w : ℝ} (hk : 0 < κ)
+  (hw : 0 < w) (θ p d : ℝ) {n : ℕ} (hn : 0 < n) (J : ℕ) (o : I → GaussianActivation.Offset) :
+  ∃ H,
+    GaussianActivation.Uses (GaussianActivation.parallel T (GaussianActivation.Strength.alphabet κ)) H ∧
+      Nonempty (GaussianActivation.Strength.Collection H κ w θ p d n J o)
+Source   GaussianActivation/Collection.lean, line 32
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.Setup.observe {L J : Type} [Fintype L] [Fintype J] {κ w : ℝ} {hk : 0 < κ} {hw : 0 < w}
+  {r : L → GaussianActivation.Point} {p : J → GaussianActivation.Point}
+  (S : GaussianActivation.Strength.Setup hk hw r p) [Nonempty S.A.Idx] (n K : ℕ) (Λ : ℝ)
+  (g x Y : GaussianActivation.Point) (f : ℕ → L) (a b c : J)
+  (hf :
+    ∀ i ≤ K,
+      r (f i) =
+        GaussianActivation.scale (GaussianActivation.Strength.z κ w) n • GaussianActivation.Strength.positionAt g i)
+  (ha : p a = GaussianActivation.scale (GaussianActivation.Strength.z κ w) n • x)
+  (hb : p b = GaussianActivation.scale (GaussianActivation.Strength.z κ w) n • Y)
+  (hc :
+    p c =
+      GaussianActivation.scale (GaussianActivation.Strength.z κ w) n •
+        (x + g -
+          (GaussianActivation.Strength.z κ w)⁻¹ • GaussianActivation.act (GaussianActivation.Strength.D κ w) g)) :
+  GaussianActivation.Strength.Dyad S.trial n K (S.series n Λ g f)
+    (GaussianActivation.Strength.raw Λ g
+      ((GaussianActivation.Strength.z κ w)⁻¹ • GaussianActivation.act (GaussianActivation.Strength.D κ w) g) x Y)
+Source   GaussianActivation/ExactShift.lean, line 33
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Excitation.Packet.adjoint_expansion {H E : GaussianActivation.Device} {J : ℕ} {u v : ℝ}
+  (P : GaussianActivation.Excitation.Packet H J) (A : GaussianActivation.Excitation.Ladder E J u v) :
+  (H.prod E).ev (P.obs A).conjTranspose (P.source A) = P.back A J - P.errors A
+Source   GaussianActivation/Packets.lean, line 80
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Excitation.Packet.result {H E : GaussianActivation.Device} {J n : ℕ} {a k f l t b : ℝ}
+  (P : GaussianActivation.Excitation.Packet H J) (A : GaussianActivation.Excitation.Ladder E J (↑n * a) (↑n * k))
+  (B : GaussianActivation.Excitation.Bounds P n a f l t b) {m s : ℝ}
+  (hm : inner ℂ (H.ev 1 P.aim) (H.ev P.L (P.U 0)) = ↑m) (hs : ‖H.ev P.L (P.U 0)‖ ^ 2 = s) :
+  Nonempty (GaussianActivation.Excitation.Outcome (H.prod E) n m s f l (t + k) b (t - a))
+Source   GaussianActivation/Estimates.lean, line 108
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.table_identity {κ : ℝ} (hk : 0 < κ) (θ p d : ℝ) (i : ℕ)
+  (t : GaussianActivation.Strength.Face) :
+  GaussianActivation.Strength.cost κ θ p d (GaussianActivation.Strength.edge κ) 0 i t =
+    GaussianActivation.Strength.table κ θ p d i t
+Source   GaussianActivation/Exponents.lean, line 44
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.common_width {κ : ℝ} (hk : 0 < κ) (θ p d : ℝ) (J : ℕ) {ε : ℝ} (hε : 0 < ε) :
+  ∃ w,
+    0 < w ∧
+      ∀ {I : Type} [Finite I] (o : I → GaussianActivation.Offset),
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          0 < n ∧
+            ∀ (j : I),
+              ∀ i ≤ J,
+                ∀ (t : GaussianActivation.Strength.Face),
+                  GaussianActivation.Strength.cost κ θ p d (GaussianActivation.Strength.setting κ w)
+                      (GaussianActivation.smallOffset (GaussianActivation.Strength.z κ w) (o j) n) i t <
+                    GaussianActivation.Strength.table κ θ p d i t + ε
+Source   GaussianActivation/Exponents.lean, line 79
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.Collection.bounds {I : Type} [Fintype I] {H : GaussianActivation.Device} {κ w θ p d a ε : ℝ}
+  {n J : ℕ} {o : I → GaussianActivation.Offset} (B : GaussianActivation.Strength.Collection H κ w θ p d n J o)
+  (c : I → ℝ) (hd : 0 < d) (hj : a ≤ (↑J + 1) * d)
+  (hc :
+    ∀ (j : I),
+      ∀ i ≤ J,
+        ∀ (t : GaussianActivation.Strength.Face),
+          GaussianActivation.Strength.cost κ θ p d (GaussianActivation.Strength.setting κ w)
+              (GaussianActivation.smallOffset (GaussianActivation.Strength.z κ w) (o j) n) i t <
+            GaussianActivation.Strength.table κ θ p d i t + ε)
+  (hm : GaussianActivation.Excitation.room J * ∑ j, |c j| ≤ GaussianActivation.growth n ε) :
+  GaussianActivation.Excitation.Bounds (B.expand c) n a (GaussianActivation.Strength.rise κ θ p + 2 * ε)
+    (GaussianActivation.Strength.rise κ θ p - (2 * p ^ 2 + d) + 2 * ε) (-p ^ 2 + d + 2 * ε)
+    (GaussianActivation.Strength.miss κ θ p + d - a + 2 * ε)
+Source   GaussianActivation/Assembly.lean, line 12
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.comparisons {S : GaussianActivation.Alphabet} {D : GaussianActivation.Device}
+  {κ a k d ε : ℝ} (hk : 0 < κ) (P : GaussianActivation.Transition D)
+  (hD : GaussianActivation.Uses (GaussianActivation.parallel S (GaussianActivation.Strength.alphabet κ)) D)
+  (hg : P.Good a k) (ha : 0 < a) (hk' : 0 < k) (hd : 0 < d) (θ p : ℝ) (J : ℕ) (hj : a ≤ (↑J + 1) * d) (hε : 0 < ε) :
+  ∃ w,
+    0 < w ∧
+      ∀ {I : Type} [inst : Fintype I] (o : I → GaussianActivation.Offset) (c : I → ℝ),
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          0 < n ∧
+            ∃ E,
+              GaussianActivation.Uses (GaussianActivation.parallel S (GaussianActivation.Strength.alphabet κ)) E ∧
+                Nonempty
+                  (GaussianActivation.Excitation.Outcome E n
+                    (GaussianActivation.amplitude (GaussianActivation.Strength.z κ w)
+                      (GaussianActivation.Strength.angle κ θ) p n o
+                      (GaussianActivation.weights (GaussianActivation.Strength.z κ w)
+                        (GaussianActivation.Strength.angle κ θ) p n c))
+                    (GaussianActivation.square o
+                      (GaussianActivation.weights (GaussianActivation.Strength.z κ w)
+                        (GaussianActivation.Strength.angle κ θ) p n c))
+                    (GaussianActivation.Strength.rise κ θ p + 2 * ε)
+                    (GaussianActivation.Strength.rise κ θ p - (2 * p ^ 2 + d) + 2 * ε) (-p ^ 2 + d + 2 * ε + k)
+                    (GaussianActivation.Strength.miss κ θ p + d - a + 2 * ε) (-p ^ 2 + d + 2 * ε - a))
+Source   GaussianActivation/Assembly.lean, line 43
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Excitation.Ladder.overlap {D : GaussianActivation.Device} {a k : ℝ} {J i n : ℕ}
+  (A : GaussianActivation.Excitation.Ladder D J (↑n * a) (↑n * k)) (hi : i ≤ J) :
+  ‖inner ℂ (D.ev 1 (A.Z 0)) (D.ev (Matrix.conjTranspose A.T) (A.Z i))‖ ≤ GaussianActivation.growth n (-a)
+Source   GaussianActivation/Excitations.lean, line 132
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Transition.amplify {D : GaussianActivation.Device} {x w : D.In} {T : D.Obs} {f g : ℝ} (hw : ‖w‖ = 1)
+  (ht : 3 / 4 ≤ ‖inner ℂ (D.ev 1 w) (D.ev T x)‖) (hm : ‖D.ev (Matrix.conjTranspose T) x‖ ≤ 1 / 4)
+  (hf : 2 * ‖D.ev (Matrix.conjTranspose T) x‖ ≤ f) (hg : 2 * ‖D.ev T x‖ ≤ g) :
+  ∃ P, ‖D.ev P.F P.u‖ ≤ f ∧ ‖D.ev (Matrix.conjTranspose P.F) P.u‖ ≤ g
+Source   GaussianActivation/Finite.lean, line 441
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Excitation.Outcome.improve {D : GaussianActivation.Device} {n : ℕ} {m s f l c b o : ℝ}
+  (R : GaussianActivation.Excitation.Outcome D n m s f l c b o) (hm : m = 1) (hl : l ≤ f) (hc : c ≤ f)
+  (hb : GaussianActivation.growth n b ≤ 1 / 4) (ho : GaussianActivation.growth n o ≤ 1 / 4) :
+  ∃ Q,
+    ‖D.ev Q.F Q.u‖ ≤ GaussianActivation.growth n b ∧
+      ‖D.ev (Matrix.conjTranspose Q.F) Q.u‖ ≤ GaussianActivation.growth n f
+Source   GaussianActivation/Outcome.lean, line 15
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.boost (κ : ℝ) : ℝ
+Source   GaussianActivation/Improvement.lean, line 12
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.boost_gt {κ : ℝ} (hk : 0 < κ) : 1 + 1 / (2 * κ ^ 2) < GaussianActivation.Strength.boost κ
+Source   GaussianActivation/Improvement.lean, line 14
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.improve_ratio {S : GaussianActivation.Alphabet} {κ r : ℝ} (hk : 0 < κ) (hr : 0 < r)
+  (h : GaussianActivation.Attains (GaussianActivation.parallel S (GaussianActivation.Strength.alphabet κ)) r) :
+  GaussianActivation.Attains (GaussianActivation.parallel S (GaussianActivation.Strength.alphabet κ))
+    (GaussianActivation.Strength.boost κ * r)
+Source   GaussianActivation/Improvement.lean, line 47
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.iterate {S : GaussianActivation.Alphabet} {κ : ℝ} (hk : 0 < κ)
+  (h :
+    ∃ r,
+      0 < r ∧ GaussianActivation.Attains (GaussianActivation.parallel S (GaussianActivation.Strength.alphabet κ)) r) :
+  ∃ D Q a k,
+    GaussianActivation.Uses (GaussianActivation.parallel S (GaussianActivation.Strength.alphabet κ)) D ∧
+      0 < a ∧ 0 < k ∧ κ ^ 2 * k < a ∧ Q.Good a k
+Source   GaussianActivation/Improvement.lean, line 88
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Fock.total_probe : GaussianActivation.Fock.Total GaussianActivation.Fock.probe
+Source   GaussianActivation/Density.lean, line 106
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Fock.dense : (Submodule.span ℝ (Set.range GaussianActivation.Fock.ket)).topologicalClosure = ⊤
+Source   GaussianActivation/Density.lean, line 227
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Fock.approximation (z : ℝ) (hz : 0 < z) (hu : z < 1) :
+  ∃ I x o c, 19 / 20 ≤ ∑ i, c i * GaussianActivation.hit z (o i) ∧ GaussianActivation.square o c ≤ (21 / 20) ^ 2
+Source   GaussianActivation/Density.lean, line 266
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Excitation.Outcome.finish {D : GaussianActivation.Device} {n : ℕ} {m s f l c b o : ℝ}
+  (R : GaussianActivation.Excitation.Outcome D n m s f l c b o) (hm : 19 / 20 ≤ m) (hs : s ≤ (21 / 20) ^ 2)
+  (hl : GaussianActivation.growth n l ≤ 1 / 4) (hc : GaussianActivation.growth n c ≤ 1 / 4)
+  (hb : GaussianActivation.growth n b ≤ 1 / 4) (ho : GaussianActivation.growth n o ≤ 1 / 4) : D.Strict R.x R.w R.O
+Source   GaussianActivation/Outcome.lean, line 22
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.strict_test {h f b : ℝ} (hh : 9 / 10 ≤ h) (hf : 0 ≤ f) (hu : f ≤ 11 / 10) (hb : 0 ≤ b)
+  (hv : b ≤ 1 / 10) : f ^ 2 + b ^ 2 < 2 * h ^ 2
+Source   GaussianActivation/Scalars.lean, line 60
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.terminal {S : GaussianActivation.Alphabet} {D : GaussianActivation.Device} {κ a k : ℝ}
+  (hk : 0 < κ) (P : GaussianActivation.Transition D)
+  (hD : GaussianActivation.Uses (GaussianActivation.parallel S (GaussianActivation.Strength.alphabet κ)) D) (ha : 0 < a)
+  (ht : 0 < k) (hm : κ ^ 2 * k < a) (hg : P.Good a k) :
+  ∃ E x w O,
+    GaussianActivation.Uses (GaussianActivation.parallel S (GaussianActivation.Strength.alphabet κ)) E ∧ E.Strict x w O
+Source   GaussianActivation/LastComparison.lean, line 31
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.witness {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] {κ : ℝ} (hk : 0 < κ) (N : GaussianActivation.Gaussian A B) (h : N.CP) (ht : ¬N.PPT) :
+  ∃ D x w O,
+    GaussianActivation.Uses (GaussianActivation.parallel N.alphabet (GaussianActivation.Strength.alphabet κ)) D ∧
+      D.Strict x w O
+Source   GaussianActivation/LastComparison.lean, line 51
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Strength.finite_code {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {κ E : ℝ} (hk : 0 < κ) (N : GaussianActivation.Gaussian A B) (h : N.CP)
+  (ht : ¬N.PPT) (he : 0 < E) :
+  GaussianActivation.Positive (GaussianActivation.parallel N.alphabet (GaussianActivation.Strength.alphabet κ)) E
+Source   GaussianActivation/LastComparison.lean, line 57
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Gate.tensor {X Y Z T : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y}
+  {H : GaussianActivation.Boson.Wire Z T} {D E : GaussianActivation.Device} {c e : ℝ}
+  (h : GaussianActivation.Boson.Gate N D c) (k : GaussianActivation.Boson.Gate H E e) :
+  GaussianActivation.Boson.Gate (N.prod H) (D.prod E) (c + e)
+Source   GaussianActivation/Gate.lean, line 52
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Gate.reindex {X Y : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y}
+  {A B : GaussianActivation.Device} {c : ℝ} (h : GaussianActivation.Boson.Gate N A c) (i : B.A ≃ A.A) (j : B.B ≃ A.B)
+  (he :
+    ∀ (a d : B.A) (b e : B.B),
+      GaussianActivation.choi B.K (a, b) (d, e) = GaussianActivation.choi A.K (i a, j b) (i d, j e)) :
+  GaussianActivation.Boson.Gate N B c
+Source   GaussianActivation/Gate.lean, line 105
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Ceiling.prod {L B : Type} [Fintype L] [Fintype B] [DecidableEq L] [DecidableEq B]
+  {M : GaussianActivation.Mat L} {N : GaussianActivation.Mat B} {c e : ℝ} (h : GaussianActivation.Boson.Ceiling M c)
+  (k : GaussianActivation.Boson.Ceiling N e) :
+  GaussianActivation.Boson.Ceiling
+    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) M 1 + Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 N) (c + e)
+Source   GaussianActivation/Budget.lean, line 56
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Ceiling.encode {L B : Type} [Fintype L] [Fintype B] {I : Type} [Fintype I]
+  {M : GaussianActivation.Mat L} {c : ℝ} [DecidableEq B] (h : GaussianActivation.Boson.Ceiling M c)
+  {U : I → Matrix L B ℂ} (hu : ∑ i, (U i).conjTranspose * U i = 1) :
+  GaussianActivation.Boson.Ceiling (∑ i, (U i).conjTranspose * M * U i) c
+Source   GaussianActivation/Budget.lean, line 113
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Implements {X Y : GaussianActivation.Boson.System} (N : GaussianActivation.Boson.Wire X Y)
+  (S : GaussianActivation.Alphabet) : Prop
+Source   GaussianActivation/Placement.lean, line 128
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Implements.place {X Y : GaussianActivation.Boson.System}
+  {N : GaussianActivation.Boson.Wire X Y} {S : GaussianActivation.Alphabet}
+  (h : GaussianActivation.Boson.Implements N S) {D : GaussianActivation.Device} {b : ℕ} {c : ℝ}
+  (hc : GaussianActivation.Circuit S D b c) : GaussianActivation.Boson.Placed N D b c
+Source   GaussianActivation/Placement.lean, line 138
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.physical_alphabet {κ : ℝ} {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) (hk : 0 < κ) (h : N.CP) :
+  GaussianActivation.Boson.Implements ((GaussianActivation.Boson.process N).prod (GaussianActivation.Boson.Hκ κ))
+    (GaussianActivation.parallel N.alphabet (GaussianActivation.Strength.alphabet κ))
+Source   GaussianActivation/AllStrengths.lean, line 39
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Positive.ent {S : GaussianActivation.Alphabet} {E : ℝ} (h : GaussianActivation.Positive S E) :
+  GaussianActivation.EntPositive S E
+Source   GaussianActivation/Obstruction.lean, line 383
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Private.private_of_quantum {S : GaussianActivation.Alphabet} {E : ℝ}
+  (h : GaussianActivation.Positive S E) : GaussianActivation.Private.Positive S E
+Source   GaussianActivation/PrivateZero.lean, line 45
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Gate.entanglement {X Y : GaussianActivation.Boson.System}
+  {N : GaussianActivation.Boson.Wire X Y} {D : GaussianActivation.Device} {c e ε r : ℝ} {n : ℕ}
+  (h : GaussianActivation.Boson.Gate N D c) (he : c ≤ e) (hs : GaussianActivation.entSends D n r ε) :
+  ∃ d, 1 ≤ d ∧ r * ↑n * Real.log 2 ≤ Real.log ↑d ∧ GaussianActivation.Boson.QuantumCode N d (some e) ε
+Source   GaussianActivation/CodeTransfer.lean, line 14
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Gate.secret {X Y : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y}
+  {D : GaussianActivation.Device} {c e ε r : ℝ} {n : ℕ} (h : GaussianActivation.Boson.Gate N D c) (he : c ≤ e)
+  (hs : GaussianActivation.Private.Sends D n r ε) :
+  ∃ d, 1 ≤ d ∧ r * ↑n * Real.log 2 ≤ Real.log ↑d ∧ GaussianActivation.Boson.PrivateCode N d (some e) ε
+Source   GaussianActivation/CodeTransfer.lean, line 112
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Implements.quantum {X Y : GaussianActivation.Boson.System}
+  {N : GaussianActivation.Boson.Wire X Y} {S : GaussianActivation.Alphabet}
+  (h : GaussianActivation.Boson.Implements N S) {E : ℝ} (hp : GaussianActivation.EntPositive S E) :
+  0 < GaussianActivation.Boson.Q N E
+Source   GaussianActivation/CodeTransfer.lean, line 25
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Boson.Implements.private_positive {X Y : GaussianActivation.Boson.System}
+  {N : GaussianActivation.Boson.Wire X Y} {S : GaussianActivation.Alphabet}
+  (h : GaussianActivation.Boson.Implements N S) {E : ℝ} (hp : GaussianActivation.Private.Positive S E) :
+  0 < GaussianActivation.Boson.P N E
+Source   GaussianActivation/CodeTransfer.lean, line 136
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.GaussianPPT {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B) (f : A × B → ℂ) : Prop
+Source   GaussianActivation/StateTests.lean, line 38
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.gaussianPPT_iff {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  {f : A × B → ℂ} [FiniteDimensional ℝ A] [FiniteDimensional ℝ B] :
+  GaussianActivation.OneWay.GaussianPPT e u f ↔ ∃ S, S.pair = f
+Source   GaussianActivation/StateTests.lean, line 93
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.GaussianPPT.swap {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  {f : A × B → ℂ} [FiniteDimensional ℝ A] [FiniteDimensional ℝ B] (h : GaussianActivation.OneWay.GaussianPPT e u f) :
+  GaussianActivation.OneWay.GaussianPPT u e fun x => f (x.2, x.1)
+Source   GaussianActivation/StateTests.lean, line 99
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends (X Y : GaussianActivation.Boson.System) (f : (X.prod Y).V → ℂ)
+  (g : ((X.prod Y).prod Y.opp).V → ℂ) : Prop
+Source   GaussianActivation/StateCharacteristics.lean, line 23
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.extension {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I]
+  [Fintype J] (e : I → A) (u : J → B) [FiniteDimensional ℝ A] [FiniteDimensional ℝ B] :
+  ∃ W,
+    (S.joint W).Positive ∧
+      GaussianActivation.OneWay.Extends (GaussianActivation.Boson.modes e) (GaussianActivation.Boson.modes u) S.pair
+        (S.triple W)
+Source   GaussianActivation/StateCharacteristics.lean, line 129
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.GaussianPPT.extension {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  {f : A × B → ℂ} [FiniteDimensional ℝ A] [FiniteDimensional ℝ B] (h : GaussianActivation.OneWay.GaussianPPT e u f)
+  (n : ℕ) :
+  (∃ g,
+      GaussianActivation.OneWay.Extends (GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes e) n)
+        (GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes u) n)
+        (GaussianActivation.OneWay.iid (GaussianActivation.Boson.modes e) (GaussianActivation.Boson.modes u) f n) g) ∧
+    ∃ g,
+      GaussianActivation.OneWay.Extends (GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes u) n)
+        (GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes e) n)
+        (GaussianActivation.OneWay.iid (GaussianActivation.Boson.modes u) (GaussianActivation.Boson.modes e)
+          (fun p => f (p.2, p.1)) n)
+        g
+Source   GaussianActivation/OneWayKey.lean, line 43
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Attains (X Y : GaussianActivation.Boson.System) (f : (X.prod Y).V → ℂ) (n d : ℕ) (ε δ : ℝ) :
+  Prop
+Source   GaussianActivation/OneWayRate.lean, line 18
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.GaussianPPT.finite_block {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  {f : A × B → ℂ} [FiniteDimensional ℝ A] [FiniteDimensional ℝ B] (h : GaussianActivation.OneWay.GaussianPPT e u f)
+  (n d : ℕ) (ε δ : ℝ) :
+  (GaussianActivation.OneWay.Attains (GaussianActivation.Boson.modes e) (GaussianActivation.Boson.modes u) f n d ε δ →
+      1 - ε ≤ 1 / ↑d + δ) ∧
+    (GaussianActivation.OneWay.Attains (GaussianActivation.Boson.modes u) (GaussianActivation.Boson.modes e)
+        (fun p => f (p.2, p.1)) n d ε δ →
+      1 - ε ≤ 1 / ↑d + δ)
+Source   GaussianActivation/OneWayKey.lean, line 53
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.GaussianPPT.eventually_one {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  {f : A × B → ℂ} [FiniteDimensional ℝ A] [FiniteDimensional ℝ B] (h : GaussianActivation.OneWay.GaussianPPT e u f)
+  (n d : ℕ → ℕ) (ε δ : ℕ → ℝ)
+  (ha :
+    ∀ (i : ℕ),
+      GaussianActivation.OneWay.Attains (GaussianActivation.Boson.modes e) (GaussianActivation.Boson.modes u) f (n i)
+          (d i) (ε i) (δ i) ∨
+        GaussianActivation.OneWay.Attains (GaussianActivation.Boson.modes u) (GaussianActivation.Boson.modes e)
+          (fun p => f (p.2, p.1)) (n i) (d i) (ε i) (δ i))
+  (hε : Filter.Tendsto ε Filter.atTop (nhds 0)) (hδ : Filter.Tendsto δ Filter.atTop (nhds 0)) :
+  ∀ᶠ (i : ℕ) in Filter.atTop, d i = 1
+Source   GaussianActivation/OneWayKey.lean, line 62
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.GaussianPPT.one_way_zero {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  {f : A × B → ℂ} [FiniteDimensional ℝ A] [FiniteDimensional ℝ B] (h : GaussianActivation.OneWay.GaussianPPT e u f) :
+  GaussianActivation.OneWay.keyRate (GaussianActivation.Boson.modes e) (GaussianActivation.Boson.modes u) f = 0 ∧
+    (GaussianActivation.OneWay.keyRate (GaussianActivation.Boson.modes u) (GaussianActivation.Boson.modes e) fun p =>
+        f (p.2, p.1)) =
+      0
+Source   GaussianActivation/OneWayKey.lean, line 71
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.bitsPerCopy (n d : ℕ) : ℝ
+Source   GaussianActivation/OneWayRate.lean, line 24
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Achieves (X Y : GaussianActivation.Boson.System) (f : (X.prod Y).V → ℂ) (r : ℝ) : Prop
+Source   GaussianActivation/OneWayRate.lean, line 27
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.keyRate (X Y : GaussianActivation.Boson.System) (f : (X.prod Y).V → ℂ) : ENNReal
+Source   GaussianActivation/OneWayRate.lean, line 33
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.trivial_attains {X Y : GaussianActivation.Boson.System} {f : (X.prod Y).V → ℂ}
+  (hx : GaussianActivation.Boson.Law X) (hy : GaussianActivation.Boson.Law Y) (n : ℕ)
+  (h :
+    GaussianActivation.OneWay.State ((GaussianActivation.OneWay.copies X n).prod (GaussianActivation.OneWay.copies Y n))
+      (GaussianActivation.OneWay.iid X Y f n)) :
+  GaussianActivation.OneWay.Attains X Y f n 1 0 0
+Source   GaussianActivation/KeyExamples.lean, line 83
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.zero_achieves {X Y : GaussianActivation.Boson.System} {f : (X.prod Y).V → ℂ}
+  (hx : GaussianActivation.Boson.Law X) (hy : GaussianActivation.Boson.Law Y)
+  (h :
+    ∀ (n : ℕ),
+      GaussianActivation.OneWay.State
+        ((GaussianActivation.OneWay.copies X n).prod (GaussianActivation.OneWay.copies Y n))
+        (GaussianActivation.OneWay.iid X Y f n)) :
+  GaussianActivation.OneWay.Achieves X Y f 0
+Source   GaussianActivation/KeyExamples.lean, line 95
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.nonvacuous {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B) :
+  GaussianActivation.OneWay.Achieves (GaussianActivation.Boson.modes e) (GaussianActivation.Boson.modes u) S.pair 0 ∧
+    GaussianActivation.OneWay.Achieves (GaussianActivation.Boson.modes u) (GaussianActivation.Boson.modes e)
+      (fun p => S.pair (p.2, p.1)) 0
+Source   GaussianActivation/KeyExamples.lean, line 113
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.forward_success {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B) {H : Type}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {v : H} {T : Type} [MeasurableSpace T] (n d : ℕ)
+  {R :
+    GaussianActivation.Boson.Regular
+      ((GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes e) n).prod
+        (GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes u) n))
+      H}
+  (hv :
+    GaussianActivation.OneWay.Purifies R v
+      (GaussianActivation.OneWay.iid (GaussianActivation.Boson.modes e) (GaussianActivation.Boson.modes u) S.pair n))
+  (L : GaussianActivation.OneWay.Register R.left v d T)
+  (M :
+    GaussianActivation.OneWay.Receiver (GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes u) n) (Fin d)
+      T) :
+  L.success M ≤ 1 / ↑d + L.distance
+Source   GaussianActivation/GaussianKey.lean, line 27
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.forward_bound {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B) {n d : ℕ}
+  {ε δ : ℝ}
+  (h :
+    GaussianActivation.OneWay.Attains (GaussianActivation.Boson.modes e) (GaussianActivation.Boson.modes u) S.pair n d ε
+      δ) :
+  1 - ε ≤ 1 / ↑d + δ
+Source   GaussianActivation/GaussianKey.lean, line 43
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.forward_eventually_one {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  (n d : ℕ → ℕ) (ε δ : ℕ → ℝ)
+  (h :
+    ∀ (i : ℕ),
+      GaussianActivation.OneWay.Attains (GaussianActivation.Boson.modes e) (GaussianActivation.Boson.modes u) S.pair
+        (n i) (d i) (ε i) (δ i))
+  (hε : Filter.Tendsto ε Filter.atTop (nhds 0)) (hδ : Filter.Tendsto δ Filter.atTop (nhds 0)) :
+  ∀ᶠ (i : ℕ) in Filter.atTop, d i = 1
+Source   GaussianActivation/GaussianKey.lean, line 54
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.forward_zero {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B) :
+  GaussianActivation.OneWay.keyRate (GaussianActivation.Boson.modes e) (GaussianActivation.Boson.modes u) S.pair = 0
+Source   GaussianActivation/GaussianKey.lean, line 67
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.reverse_success {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B) {H : Type}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {v : H} {T : Type} [MeasurableSpace T] (n d : ℕ)
+  {R :
+    GaussianActivation.Boson.Regular
+      ((GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes u) n).prod
+        (GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes e) n))
+      H}
+  (hv :
+    GaussianActivation.OneWay.Purifies R v
+      (GaussianActivation.OneWay.iid (GaussianActivation.Boson.modes u) (GaussianActivation.Boson.modes e)
+        (fun p => S.pair (p.2, p.1)) n))
+  (L : GaussianActivation.OneWay.Register R.left v d T)
+  (M :
+    GaussianActivation.OneWay.Receiver (GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes e) n) (Fin d)
+      T) :
+  L.success M ≤ 1 / ↑d + L.distance
+Source   GaussianActivation/GaussianKey.lean, line 36
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.reverse_bound {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B) {n d : ℕ}
+  {ε δ : ℝ}
+  (h :
+    GaussianActivation.OneWay.Attains (GaussianActivation.Boson.modes u) (GaussianActivation.Boson.modes e)
+      (fun p => S.pair (p.2, p.1)) n d ε δ) :
+  1 - ε ≤ 1 / ↑d + δ
+Source   GaussianActivation/GaussianKey.lean, line 49
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.reverse_eventually_one {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  (n d : ℕ → ℕ) (ε δ : ℕ → ℝ)
+  (h :
+    ∀ (i : ℕ),
+      GaussianActivation.OneWay.Attains (GaussianActivation.Boson.modes u) (GaussianActivation.Boson.modes e)
+        (fun p => S.pair (p.2, p.1)) (n i) (d i) (ε i) (δ i))
+  (hε : Filter.Tendsto ε Filter.atTop (nhds 0)) (hδ : Filter.Tendsto δ Filter.atTop (nhds 0)) :
+  ∀ᶠ (i : ℕ) in Filter.atTop, d i = 1
+Source   GaussianActivation/GaussianKey.lean, line 60
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.reverse_zero {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B) :
+  (GaussianActivation.OneWay.keyRate (GaussianActivation.Boson.modes u) (GaussianActivation.Boson.modes e) fun p =>
+      S.pair (p.2, p.1)) =
+    0
+Source   GaussianActivation/GaussianKey.lean, line 70
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.one_way_zero {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B) :
+  GaussianActivation.OneWay.keyRate (GaussianActivation.Boson.modes e) (GaussianActivation.Boson.modes u) S.pair = 0 ∧
+    (GaussianActivation.OneWay.keyRate (GaussianActivation.Boson.modes u) (GaussianActivation.Boson.modes e) fun p =>
+        S.pair (p.2, p.1)) =
+      0
+Source   GaussianActivation/GaussianKey.lean, line 75
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PositiveState (X : GaussianActivation.Boson.System) (f : X.V → ℂ) : Prop
+Source   GaussianActivation/StateCharacteristics.lean, line 15
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.State (X : GaussianActivation.Boson.System) (f : X.V → ℂ) : Prop
+Source   GaussianActivation/StateCharacteristics.lean, line 18
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.characteristic {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  (F : GaussianActivation.Form V) (d : V →ₗ[ℝ] ℝ) (x : V) : ℂ
+Source   GaussianActivation/StateCharacteristics.lean, line 67
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.gaussian_state {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  (X : GaussianActivation.Boson.System) (g : X.V → V) (F : GaussianActivation.Form V) (d : V →ₗ[ℝ] ℝ)
+  (hc : Continuous g) (hd : ∀ (x y : X.V), g (x - y) = g x - g y)
+  (hp : ∀ (x y : X.V), X.phase x y = Complex.exp (GaussianActivation.Boson.skew F (g x) (g y))) (hf : F.Positive) :
+  GaussianActivation.OneWay.State X fun x => GaussianActivation.OneWay.characteristic F d (g x)
+Source   GaussianActivation/StateCharacteristics.lean, line 70
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState (A B : Type) [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] : Type
+Source   GaussianActivation/StateForms.lean, line 17
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.pair {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (S : GaussianActivation.OneWay.PPTState A B) (x : A × B) : ℂ
+Source   GaussianActivation/StateCharacteristics.lean, line 98
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.exponential_gram {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {X : GaussianActivation.Boson.System} {f : X.V → ℂ} (H : GaussianActivation.Form V) (d : V →ₗ[ℝ] ℝ)
+  (h : GaussianActivation.OneWay.PositiveState X f) (g : V → X.V)
+  (hd : ∀ (x y : V), f (g y - g x) = GaussianActivation.OneWay.characteristic H d (y - x))
+  (hp : ∀ (x y : V), X.phase (g x) (g y) = Complex.exp (GaussianActivation.Boson.skew H x y)) {L : Type} [Fintype L]
+  (a : L → V) : (Matrix.of fun i j => Complex.exp (H.val (a i) (a j))).PosSemidef
+Source   GaussianActivation/StateNecessity.lean, line 20
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.uncertainty {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {X : GaussianActivation.Boson.System} {f : X.V → ℂ} (H : GaussianActivation.Form V) (d : V →ₗ[ℝ] ℝ)
+  (h : GaussianActivation.OneWay.PositiveState X f) (g : V → X.V)
+  (hd : ∀ (x y : V), f (g y - g x) = GaussianActivation.OneWay.characteristic H d (y - x))
+  (hp : ∀ (x y : V), X.phase (g x) (g y) = Complex.exp (GaussianActivation.Boson.skew H x y)) : H.Positive
+Source   GaussianActivation/StateNecessity.lean, line 38
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.withCCR {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] (V : GaussianActivation.Form (A × B)) (t : Bool) : GaussianActivation.Form (A × B)
+Source   GaussianActivation/StateTests.lean, line 20
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.physical_test {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  (V : GaussianActivation.Form (A × B)) (d : A × B →ₗ[ℝ] ℝ)
+  (h :
+    GaussianActivation.OneWay.PositiveState ((GaussianActivation.Boson.modes e).prod (GaussianActivation.Boson.modes u))
+      (GaussianActivation.OneWay.characteristic V d)) :
+  (GaussianActivation.OneWay.withCCR V false).Positive
+Source   GaussianActivation/StateTests.lean, line 43
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.transpose_test {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  (V : GaussianActivation.Form (A × B)) (d : A × B →ₗ[ℝ] ℝ)
+  (h :
+    GaussianActivation.OneWay.PositiveState
+      ((GaussianActivation.Boson.modes e).prod (GaussianActivation.Boson.modes u).opp) fun x =>
+      GaussianActivation.OneWay.characteristic V d (x.1, -x.2)) :
+  (GaussianActivation.OneWay.withCCR V true).Positive
+Source   GaussianActivation/StateTests.lean, line 56
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.GaussianPPT.covariance {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  {f : A × B → ℂ} (h : GaussianActivation.OneWay.GaussianPPT e u f) : ∃ S, S.pair = f
+Source   GaussianActivation/StateTests.lean, line 70
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.finite_gram {V : Type} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+  (F : GaussianActivation.Form V) (hf : F.Positive) : ∃ T, ∀ (x y : V), inner ℂ (T x) (T y) = F.val x y
+Source   GaussianActivation/StateForms.lean, line 32
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.complexRange {A : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] {E : Type}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] (U : A →ₗ[ℝ] E) : Submodule ℂ E
+Source   GaussianActivation/StateForms.lean, line 55
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.projected {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B]
+  [InnerProductSpace ℂ B] {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
+  (U : A →ₗ[ℝ] E) (V : B →ₗ[ℝ] E) :
+  ∃ M,
+    (∀ (x : B) (a : A), inner ℂ (M x) (U a) = inner ℂ (V x) (U a)) ∧
+      ∀ (x y : B), ∃ a c, U a + M x + Complex.I • (U c + M y) = 0
+Source   GaussianActivation/StateForms.lean, line 75
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.Shortens {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  (S : GaussianActivation.OneWay.PPTState A B) (U : A →ₗ[ℝ] E) (M : B →ₗ[ℝ] E) : Prop
+Source   GaussianActivation/StateShorting.lean, line 28
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.shortens {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (S : GaussianActivation.OneWay.PPTState A B) [FiniteDimensional ℝ A]
+  [FiniteDimensional ℝ B] : ∃ U M, S.Shortens U M
+Source   GaussianActivation/StateShorting.lean, line 33
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.receiver {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (S : GaussianActivation.OneWay.PPTState A B) :
+  GaussianActivation.Form B
+Source   GaussianActivation/StateShorting.lean, line 21
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.auxiliary {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  (S : GaussianActivation.OneWay.PPTState A B) (M : B →ₗ[ℝ] E) : GaussianActivation.Gaussian E B
+Source   GaussianActivation/StateShorting.lean, line 54
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.cancelled {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {p q : E}
+  (h : p + Complex.I • q = 0) : (inner ℂ p p).re + (inner ℂ q q).re = 2 * (inner ℂ p q).im
+Source   GaussianActivation/StateShorting.lean, line 76
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.auxiliary_tests {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  (S : GaussianActivation.OneWay.PPTState A B) {U : A →ₗ[ℝ] E} {M : B →ₗ[ℝ] E} (h : S.Shortens U M) :
+  (S.auxiliary M).CP ∧ (S.auxiliary M).PPT
+Source   GaussianActivation/StateShorting.lean, line 85
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.fold {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] : A × B × B →ₗ[ℝ] A × B
+Source   GaussianActivation/StateExtension.lean, line 21
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.joint {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (S : GaussianActivation.OneWay.PPTState A B)
+  (W : GaussianActivation.Cross B) : GaussianActivation.Form (A × B × B)
+Source   GaussianActivation/StateExtension.lean, line 27
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.joint_positive_of_coupled {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  (S : GaussianActivation.OneWay.PPTState A B) {U : A →ₗ[ℝ] E} {M : B →ₗ[ℝ] E} (h : S.Shortens U M)
+  {W : GaussianActivation.Cross B} (hw : GaussianActivation.Coupled M S.receiver W true) : (S.joint W).Positive
+Source   GaussianActivation/StateExtension.lean, line 37
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.joint_positive {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (S : GaussianActivation.OneWay.PPTState A B) [FiniteDimensional ℝ A]
+  [FiniteDimensional ℝ B] : ∃ W, (S.joint W).Positive
+Source   GaussianActivation/StateExtension.lean, line 55
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.joint_im {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (S : GaussianActivation.OneWay.PPTState A B)
+  (W : GaussianActivation.Cross B) (a c : A) (x u y v : B) :
+  ((S.joint W).val (a, x, u) (c, y, v)).im = (inner ℂ a c).im + (inner ℂ x y).im + (inner ℂ v u).im
+Source   GaussianActivation/StateExtension.lean, line 63
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.triple {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (S : GaussianActivation.OneWay.PPTState A B)
+  (W : GaussianActivation.Cross B) (x : (A × B) × B) : ℂ
+Source   GaussianActivation/StateCharacteristics.lean, line 102
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.triple_phase {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I]
+  [Fintype J] (e : I → A) (u : J → B) (W : GaussianActivation.Cross B) (x y : (A × B) × B) :
+  (((GaussianActivation.Boson.modes e).prod (GaussianActivation.Boson.modes u)).prod
+          (GaussianActivation.Boson.modes u).opp).phase
+      x y =
+    Complex.exp (GaussianActivation.Boson.skew (S.joint W) (x.1.1, x.1.2, -x.2) (y.1.1, y.1.2, -y.2))
+Source   GaussianActivation/StateCharacteristics.lean, line 115
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.triple_left {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (S : GaussianActivation.OneWay.PPTState A B)
+  (W : GaussianActivation.Cross B) (a : A) (x : B) : S.triple W ((a, x), 0) = S.pair (a, x)
+Source   GaussianActivation/StateCharacteristics.lean, line 105
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.triple_right {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (S : GaussianActivation.OneWay.PPTState A B)
+  (W : GaussianActivation.Cross B) (a : A) (y : B) : S.triple W ((a, 0), y) = S.pair (a, -y)
+Source   GaussianActivation/StateCharacteristics.lean, line 109
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.state {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I]
+  [Fintype J] (e : I → A) (u : J → B) [FiniteDimensional ℝ A] [FiniteDimensional ℝ B] :
+  GaussianActivation.OneWay.State ((GaussianActivation.Boson.modes e).prod (GaussianActivation.Boson.modes u)) S.pair
+Source   GaussianActivation/StateCharacteristics.lean, line 141
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends.marginal {X Y : GaussianActivation.Boson.System} {f : (X.prod Y).V → ℂ}
+  {g : ((X.prod Y).prod Y.opp).V → ℂ} (h : GaussianActivation.OneWay.Extends X Y f g) :
+  GaussianActivation.OneWay.State (X.prod Y) f
+Source   GaussianActivation/StateCharacteristics.lean, line 29
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends.transposed {X Y : GaussianActivation.Boson.System} {f : (X.prod Y).V → ℂ}
+  {g : ((X.prod Y).prod Y.opp).V → ℂ} (h : GaussianActivation.OneWay.Extends X Y f g) :
+  GaussianActivation.OneWay.State (X.prod Y.opp) fun z => f (z.1, -z.2)
+Source   GaussianActivation/StateCharacteristics.lean, line 47
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.copies (X : GaussianActivation.Boson.System) (n : ℕ) : GaussianActivation.Boson.System
+Source   GaussianActivation/StatePowers.lean, line 15
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.copies_law {X : GaussianActivation.Boson.System} (hx : GaussianActivation.Boson.Law X)
+  (n : ℕ) : GaussianActivation.Boson.Law (GaussianActivation.OneWay.copies X n)
+Source   GaussianActivation/StatePowers.lean, line 23
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.iid (X Y : GaussianActivation.Boson.System) (f : (X.prod Y).V → ℂ) (n : ℕ) :
+  ((GaussianActivation.OneWay.copies X n).prod (GaussianActivation.OneWay.copies Y n)).V → ℂ
+Source   GaussianActivation/StatePowers.lean, line 43
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.iidJoint (X Y : GaussianActivation.Boson.System) (g : ((X.prod Y).prod Y.opp).V → ℂ) (n : ℕ) :
+  (((GaussianActivation.OneWay.copies X n).prod (GaussianActivation.OneWay.copies Y n)).prod
+        (GaussianActivation.OneWay.copies Y n).opp).V →
+    ℂ
+Source   GaussianActivation/StatePowers.lean, line 47
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends.copies {X Y : GaussianActivation.Boson.System} {f : (X.prod Y).V → ℂ}
+  {g : ((X.prod Y).prod Y.opp).V → ℂ} (h : GaussianActivation.OneWay.Extends X Y f g) (n : ℕ) :
+  GaussianActivation.OneWay.Extends (GaussianActivation.OneWay.copies X n) (GaussianActivation.OneWay.copies Y n)
+    (GaussianActivation.OneWay.iid X Y f n) (GaussianActivation.OneWay.iidJoint X Y g n)
+Source   GaussianActivation/StatePowers.lean, line 63
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.block_extension {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B) (n : ℕ) :
+  ∃ g,
+    GaussianActivation.OneWay.Extends (GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes e) n)
+      (GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes u) n)
+      (GaussianActivation.OneWay.iid (GaussianActivation.Boson.modes e) (GaussianActivation.Boson.modes u) S.pair n) g
+Source   GaussianActivation/StatePowers.lean, line 97
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.swap {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (S : GaussianActivation.OneWay.PPTState A B) :
+  GaussianActivation.OneWay.PPTState B A
+Source   GaussianActivation/StateForms.lean, line 96
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.reverse_extension {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  (S : GaussianActivation.OneWay.PPTState A B) {I J : Type} [Fintype I] [Fintype J] (e : I → A) (u : J → B) (n : ℕ) :
+  ∃ g,
+    GaussianActivation.OneWay.Extends (GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes u) n)
+      (GaussianActivation.OneWay.copies (GaussianActivation.Boson.modes e) n)
+      (GaussianActivation.OneWay.iid (GaussianActivation.Boson.modes u) (GaussianActivation.Boson.modes e)
+        (fun p => S.pair (p.2, p.1)) n)
+      g
+Source   GaussianActivation/StatePowers.lean, line 103
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Purifies {X : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (R : GaussianActivation.Boson.Regular X H) (v : H) (f : X.V → ℂ) : Prop
+Source   GaussianActivation/StatePurification.lean, line 21
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.State.purifies {X : GaussianActivation.Boson.System} {f : X.V → ℂ}
+  (h : GaussianActivation.OneWay.State X f) (hx : GaussianActivation.Boson.Law X) :
+  ∃ H x x_1, ∃ (_ : CompleteSpace H), ∃ R v, GaussianActivation.OneWay.Purifies R v f
+Source   GaussianActivation/StatePurification.lean, line 25
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Purifies.state {X : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular X H} {v : H} {f : X.V → ℂ}
+  (h : GaussianActivation.OneWay.Purifies R v f) (hx : GaussianActivation.Boson.Law X) :
+  GaussianActivation.OneWay.State X f
+Source   GaussianActivation/StatePurification.lean, line 37
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.gram (X : GaussianActivation.Boson.System) (f : X.V → ℂ) (a b : Unit × X.V) : ℂ
+Source   GaussianActivation/StatePurification.lean, line 44
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Purifies.embed {X : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {R : GaussianActivation.Boson.Regular X H} {v : H} {f : X.V → ℂ}
+  [Fact (GaussianActivation.Boson.PositiveKernel (GaussianActivation.OneWay.gram X f))]
+  (h : GaussianActivation.OneWay.Purifies R v f) (hx : GaussianActivation.Boson.Law X)
+  (S :
+    GaussianActivation.Boson.Regular X
+      (GaussianActivation.Boson.PositiveKernel.Hilbert (GaussianActivation.OneWay.gram X f)))
+  (hs :
+    ∀ (i : Unit) (y : X.V),
+      (S.W y) (GaussianActivation.Boson.PositiveKernel.ray (GaussianActivation.OneWay.gram X f) (i, 0)) =
+        GaussianActivation.Boson.PositiveKernel.ray (GaussianActivation.OneWay.gram X f) (i, y)) :
+  ∃ T,
+    T (GaussianActivation.Boson.PositiveKernel.ray (GaussianActivation.OneWay.gram X f) ((), 0)) = v ∧
+      ∀ (x : X.V) (w : GaussianActivation.Boson.PositiveKernel.Hilbert (GaussianActivation.OneWay.gram X f)),
+        T ((S.W x) w) = (R.W x) (T w)
+Source   GaussianActivation/StatePurification.lean, line 51
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.outside {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {K : Type}
+  [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] (T : H →ₗᵢ[ℂ] K) : K →L[ℂ] K
+Source   GaussianActivation/StatePurification.lean, line 73
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.outside_inner {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {K : Type} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] (T : H →ₗᵢ[ℂ] K) (a b : K) :
+  inner ℂ a ((GaussianActivation.OneWay.outside T) b) =
+    inner ℂ ((GaussianActivation.OneWay.outside T) a) ((GaussianActivation.OneWay.outside T) b)
+Source   GaussianActivation/StatePurification.lean, line 78
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.inflate {X Z : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {K : Type} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+  {R : GaussianActivation.Boson.Regular X H} {S : GaussianActivation.Boson.Regular X K} (T : H →ₗᵢ[ℂ] K)
+  (hx : GaussianActivation.Boson.Law X) (ht : ∀ (x : X.V) (w : H), T ((R.W x) w) = (S.W x) (T w))
+  (M : GaussianActivation.Boson.Simulator R Z) {c : Z.V → ℂ} (hc : GaussianActivation.OneWay.State Z c) :
+  GaussianActivation.Boson.Simulator S Z
+Source   GaussianActivation/StateSimulator.lean, line 23
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.inflate_apply {X Z : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {K : Type} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+  {R : GaussianActivation.Boson.Regular X H} {S : GaussianActivation.Boson.Regular X K} (T : H →ₗᵢ[ℂ] K)
+  (hx : GaussianActivation.Boson.Law X) (ht : ∀ (x : X.V) (w : H), T ((R.W x) w) = (S.W x) (T w))
+  (M : GaussianActivation.Boson.Simulator R Z) {c : Z.V → ℂ} (hc : GaussianActivation.OneWay.State Z c) (z : Z.V)
+  (w : H) : ((GaussianActivation.OneWay.inflate T hx ht M hc).obs z) (T w) = T ((M.obs z) w)
+Source   GaussianActivation/StateSimulator.lean, line 54
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.State.simulator {X Z : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {R : GaussianActivation.Boson.Regular X H} {g : (X.prod Z).V → ℂ}
+  (hg : GaussianActivation.OneWay.State (X.prod Z) g) (hx : GaussianActivation.Boson.Law X)
+  (hz : GaussianActivation.Boson.Law Z) {v : H} (hv : GaussianActivation.OneWay.Purifies R v fun x => g (x, 0)) :
+  ∃ M, ∀ (x : X.V) (z : Z.V), inner ℂ v ((R.W x) ((M.obs z) v)) = g (x, z)
+Source   GaussianActivation/StateSimulator.lean, line 69
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Commutes {X : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (U : GaussianActivation.Boson.Regular X H) (Q : H →L[ℂ] H) : Prop
+Source   GaussianActivation/LocalSupport.lean, line 17
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Support {X : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (U : GaussianActivation.Boson.Regular X H) (v : H) : Type
+Source   GaussianActivation/LocalSupport.lean, line 23
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Purifies.support {X : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {U : GaussianActivation.Boson.Regular X H} {v : H} {f : X.V → ℂ}
+  (h : GaussianActivation.OneWay.Purifies U v f) (hx : GaussianActivation.Boson.Law X) :
+  Nonempty (GaussianActivation.OneWay.Support U v)
+Source   GaussianActivation/LocalSupport.lean, line 35
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.received {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (R : GaussianActivation.Boson.Regular (X.prod Y) H) (w : H) (y : Y.V) : ℂ
+Source   GaussianActivation/KeySimulation.lean, line 19
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.received_positive {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (hy : GaussianActivation.Boson.Law Y) (R : GaussianActivation.Boson.Regular (X.prod Y) H)
+  (w : H) : GaussianActivation.OneWay.PositiveState Y (GaussianActivation.OneWay.received R w)
+Source   GaussianActivation/KeySimulation.lean, line 25
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.reflected {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H}
+  (M : GaussianActivation.Boson.Simulator R Y.opp) (w : H) (y : Y.V) : ℂ
+Source   GaussianActivation/KeySimulation.lean, line 41
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.reflected_positive {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H}
+  (M : GaussianActivation.Boson.Simulator R Y.opp) (w : H) :
+  GaussianActivation.OneWay.PositiveState Y (GaussianActivation.OneWay.reflected M w)
+Source   GaussianActivation/KeySimulation.lean, line 44
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends.simulates {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {f : (X.prod Y).V → ℂ}
+  {g : ((X.prod Y).prod Y.opp).V → ℂ} [CompleteSpace H] (h : GaussianActivation.OneWay.Extends X Y f g)
+  (hx : GaussianActivation.Boson.Law X) (hy : GaussianActivation.Boson.Law Y)
+  (hv : GaussianActivation.OneWay.Purifies R v f) (C : GaussianActivation.OneWay.Support R.left v) :
+  ∃ M, ∀ (w : H), C.unused w = 0 → GaussianActivation.OneWay.reflected M w = GaussianActivation.OneWay.received R w
+Source   GaussianActivation/KeySimulation.lean, line 50
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Effect {X : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (R : GaussianActivation.Boson.Regular X H) : Type
+Source   GaussianActivation/KeyEffects.lean, line 18
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.POVM {X : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (R : GaussianActivation.Boson.Regular X H) (D : Type) [Fintype D] : Type
+Source   GaussianActivation/KeyEffects.lean, line 40
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.POVM.mass {X : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular X H} {D : Type} [Fintype D]
+  (P : GaussianActivation.OneWay.POVM R D) (v : H) : ∑ j, (P.test j).eval v = ‖v‖ ^ 2
+Source   GaussianActivation/KeyEffects.lean, line 44
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.represent_effect {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (k : H → H → ℂ) (hp : GaussianActivation.Boson.PositiveKernel k) (ha : ∀ (u v w : H), k u (v + w) = k u v + k u w)
+  (hs : ∀ (c : ℂ) (u v : H), k u (c • v) = c * k u v) (hb : ∀ (u : H), k u u ≤ inner ℂ u u) :
+  ∃ P, ∀ (a b : H), inner ℂ a (P b) = k a b
+Source   GaussianActivation/KeyEffects.lean, line 51
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.realize_povm {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular X H} {D : Type} [Fintype D] [CompleteSpace H]
+  (hx : GaussianActivation.Boson.Law X) (M : GaussianActivation.Boson.Simulator R Y)
+  (B : GaussianActivation.Boson.Decoder Y D) :
+  ∃ P, ∀ (j : D) (a b : H), inner ℂ a ((P.test j).op b) = GaussianActivation.OneWay.readKernel M B j a b
+Source   GaussianActivation/KeyMeasurement.lean, line 42
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.transpose_povm {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {D : Type} [Fintype D] [CompleteSpace H]
+  (hx : GaussianActivation.Boson.Law X) (hy : GaussianActivation.Boson.Law Y)
+  (M : GaussianActivation.Boson.Simulator R Y.opp) (B : GaussianActivation.Boson.Decoder Y D) :
+  ∃ P, ∀ (j : D) (w : H), (P.test j).eval w = (B.read (GaussianActivation.OneWay.reflected M w) j j).re
+Source   GaussianActivation/KeySimulation.lean, line 73
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends.measurements {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {f : (X.prod Y).V → ℂ}
+  {g : ((X.prod Y).prod Y.opp).V → ℂ} {D : Type} [Fintype D] [CompleteSpace H]
+  (h : GaussianActivation.OneWay.Extends X Y f g) (hx : GaussianActivation.Boson.Law X)
+  (hy : GaussianActivation.Boson.Law Y) (hv : GaussianActivation.OneWay.Purifies R v f)
+  (C : GaussianActivation.OneWay.Support R.left v) {T : Type} (B : T → GaussianActivation.Boson.Decoder Y D) :
+  ∃ P, ∀ (w : H), C.unused w = 0 → ∀ (t : T) (j : D), ((P t).test j).eval w = GaussianActivation.OneWay.prob R (B t) j w
+Source   GaussianActivation/KeySimulation.lean, line 79
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Instrument {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (R : GaussianActivation.Boson.Regular (X.prod Y) H) (d : ℕ) (T : Type) [Fintype T] : Type
+Source   GaussianActivation/KeyFinite.lean, line 24
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Branches {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (R : GaussianActivation.Boson.Regular (X.prod Y) H) (v : H) (d : ℕ) (T : Type) [Fintype T] :
+  Type
+Source   GaussianActivation/KeyFinite.lean, line 31
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Instrument.branches {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {d : ℕ} {T : Type} [Fintype T]
+  (A : GaussianActivation.OneWay.Instrument R d T) (v : H) : GaussianActivation.OneWay.Branches R v d T
+Source   GaussianActivation/KeyFinite.lean, line 36
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Branches.mass {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ} {T : Type} [Fintype T]
+  (A : GaussianActivation.OneWay.Branches R v d T) (hv : ‖v‖ = 1) : ∑ i, ∑ t, ‖A.w i t‖ ^ 2 = 1
+Source   GaussianActivation/KeyFinite.lean, line 44
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Branches.supported {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ} {T : Type} [Fintype T]
+  (A : GaussianActivation.OneWay.Branches R v d T) (C : GaussianActivation.OneWay.Support R.left v) (i : Fin d)
+  (t : T) : C.unused (A.w i t) = 0
+Source   GaussianActivation/KeyFinite.lean, line 49
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Branches.ideal {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ} {T : Type} [Fintype T]
+  (A : GaussianActivation.OneWay.Branches R v d T) (P : Fin d → T → GaussianActivation.OneWay.Effect R) : ℝ
+Source   GaussianActivation/KeyFinite.lean, line 62
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Branches.secret {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ} {T : Type} [Fintype T]
+  (A : GaussianActivation.OneWay.Branches R v d T) (δ : ℝ) : Prop
+Source   GaussianActivation/KeyFinite.lean, line 65
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Branches.success {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ} {T : Type} [Fintype T]
+  (A : GaussianActivation.OneWay.Branches R v d T) (B : T → GaussianActivation.Boson.Decoder Y (Fin d)) : ℝ
+Source   GaussianActivation/KeyFinite.lean, line 68
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Branches.ideal_povm {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ} {T : Type} [Fintype T]
+  (A : GaussianActivation.OneWay.Branches R v d T) (hv : ‖v‖ = 1) (P : T → GaussianActivation.OneWay.POVM R (Fin d)) :
+  (A.ideal fun i t => (P t).test i) = 1 / ↑d
+Source   GaussianActivation/KeyFinite.lean, line 70
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends.finite_simulation {X Y : GaussianActivation.Boson.System} {H : Type}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H}
+  {f : (X.prod Y).V → ℂ} {g : ((X.prod Y).prod Y.opp).V → ℂ} {d : ℕ} {T : Type} [Fintype T] [CompleteSpace H]
+  (h : GaussianActivation.OneWay.Extends X Y f g) (hx : GaussianActivation.Boson.Law X)
+  (hy : GaussianActivation.Boson.Law Y) (hv : GaussianActivation.OneWay.Purifies R v f)
+  (A : GaussianActivation.OneWay.Branches R v d T) (B : T → GaussianActivation.Boson.Decoder Y (Fin d)) :
+  ∃ P,
+    ∀ (i : Fin d) (t : T) (j : Fin d),
+      ((P t).test j).eval (A.w i t) = GaussianActivation.OneWay.prob R (B t) j (A.w i t)
+Source   GaussianActivation/KeyFinite.lean, line 78
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends.finite_bound {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {f : (X.prod Y).V → ℂ}
+  {g : ((X.prod Y).prod Y.opp).V → ℂ} {d : ℕ} {T : Type} [Fintype T] [CompleteSpace H]
+  (h : GaussianActivation.OneWay.Extends X Y f g) (hx : GaussianActivation.Boson.Law X)
+  (hy : GaussianActivation.Boson.Law Y) (hv : GaussianActivation.OneWay.Purifies R v f)
+  (A : GaussianActivation.OneWay.Branches R v d T) (B : T → GaussianActivation.Boson.Decoder Y (Fin d)) {δ : ℝ}
+  (hs : A.secret δ) : A.success B ≤ 1 / ↑d + δ
+Source   GaussianActivation/KeyFinite.lean, line 88
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Receiver (Y : GaussianActivation.Boson.System) (D T : Type) [Fintype D] [MeasurableSpace T] :
+  Type
+Source   GaussianActivation/TranscriptMeasurability.lean, line 66
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Test {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {X : GaussianActivation.Boson.System} (R : GaussianActivation.Boson.Regular X H) (d : ℕ) (T : Type)
+  [MeasurableSpace T] : Type
+Source   GaussianActivation/TranscriptMeasurability.lean, line 72
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Guess {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (R : GaussianActivation.Boson.Regular (X.prod Y) H) (d : ℕ) (T : Type) [MeasurableSpace T] :
+  Type
+Source   GaussianActivation/KeyGuessing.lean, line 27
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Guess.event {T : Type} [MeasurableSpace T] {X Y : GaussianActivation.Boson.System} {H : Type}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {d : ℕ}
+  (P : GaussianActivation.OneWay.Guess R d T) : GaussianActivation.OneWay.Test R d T
+Source   GaussianActivation/KeyGuessing.lean, line 31
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Field (d : ℕ) (T H : Type) : Type
+Source   GaussianActivation/KeyObservables.lean, line 21
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.fixed {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (d : ℕ) (T : Type)
+  (Q : H →L[ℂ] H) : GaussianActivation.OneWay.Field d T H
+Source   GaussianActivation/KeyObservables.lean, line 23
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Observable {X : GaussianActivation.Boson.System} {T : Type} [MeasurableSpace T] {d : ℕ}
+  {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (U : GaussianActivation.Boson.Regular X H)
+  (F : GaussianActivation.OneWay.Field d T H) : Prop
+Source   GaussianActivation/KeyObservables.lean, line 28
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register {X : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (U : GaussianActivation.Boson.Regular X H) (v : H) (d : ℕ) (T : Type) [MeasurableSpace T] :
+  Type
+Source   GaussianActivation/KeyObservables.lean, line 82
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.mono {X : GaussianActivation.Boson.System} {T : Type} [MeasurableSpace T] {d : ℕ}
+  {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {U : GaussianActivation.Boson.Regular X H} {v : H}
+  (A : GaussianActivation.OneWay.Register U v d T) {F G : GaussianActivation.OneWay.Field d T H}
+  (hf : GaussianActivation.OneWay.Observable U F) (hg : GaussianActivation.OneWay.Observable U G)
+  (hle : ∀ (i : Fin d) (t : T) (w : H), F i t w ≤ G i t w) : A.expect F ≤ A.expect G
+Source   GaussianActivation/KeyObservables.lean, line 89
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.normalized {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T)
+  (hv : ‖v‖ = 1) : (A.expect fun x x_1 w => ‖w‖ ^ 2) = 1
+Source   GaussianActivation/RegisterDistance.lean, line 34
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.alphabet {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T)
+  (hv : ‖v‖ = 1) : 0 < d
+Source   GaussianActivation/RegisterDistance.lean, line 44
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Observable.const {X : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {U : GaussianActivation.Boson.Regular X H} (d : ℕ) (T : Type) [MeasurableSpace T]
+  {Q : H →L[ℂ] H} (hc : GaussianActivation.OneWay.Commutes U Q) :
+  GaussianActivation.OneWay.Observable U (GaussianActivation.OneWay.fixed d T Q)
+Source   GaussianActivation/KeyObservables.lean, line 36
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Observable.sub {X : GaussianActivation.Boson.System} {T : Type} [MeasurableSpace T] {d : ℕ}
+  {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {U : GaussianActivation.Boson.Regular X H}
+  {F G : GaussianActivation.OneWay.Field d T H} (hf : GaussianActivation.OneWay.Observable U F)
+  (hg : GaussianActivation.OneWay.Observable U G) : GaussianActivation.OneWay.Observable U (F - G)
+Source   GaussianActivation/KeyObservables.lean, line 44
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Observable.scale {X : GaussianActivation.Boson.System} {T : Type} [MeasurableSpace T] {d : ℕ}
+  {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {U : GaussianActivation.Boson.Regular X H}
+  {F : GaussianActivation.OneWay.Field d T H} (hf : GaussianActivation.OneWay.Observable U F) (c : ℝ) :
+  GaussianActivation.OneWay.Observable U (c • F)
+Source   GaussianActivation/KeyObservables.lean, line 58
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Test.actual_obs {T : Type} [MeasurableSpace T] {d : ℕ} {X Y : GaussianActivation.Boson.System}
+  {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H}
+  (P : GaussianActivation.OneWay.Test R d T) : GaussianActivation.OneWay.Observable R.left P.actual
+Source   GaussianActivation/KeyRegister.lean, line 29
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Test.marginal_obs {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} (P : GaussianActivation.OneWay.Test R d T) :
+  GaussianActivation.OneWay.Observable R.left P.marginal
+Source   GaussianActivation/KeyRegister.lean, line 36
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Receiver.correct_obs {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (R : GaussianActivation.Boson.Regular (X.prod Y) H) (hx : GaussianActivation.Boson.Law X)
+  (hy : GaussianActivation.Boson.Law Y) (B : GaussianActivation.OneWay.Receiver Y (Fin d) T) :
+  GaussianActivation.OneWay.Observable R.left (GaussianActivation.OneWay.Receiver.correct R B)
+Source   GaussianActivation/KeyRegister.lean, line 57
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Test.actual {T : Type} [MeasurableSpace T] {d : ℕ} {X Y : GaussianActivation.Boson.System}
+  {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H}
+  (P : GaussianActivation.OneWay.Test R d T) : GaussianActivation.OneWay.Field d T H
+Source   GaussianActivation/KeyRegister.lean, line 23
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Test.marginal {T : Type} [MeasurableSpace T] {d : ℕ} {X Y : GaussianActivation.Boson.System}
+  {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H}
+  (P : GaussianActivation.OneWay.Test R d T) : GaussianActivation.OneWay.Field d T H
+Source   GaussianActivation/KeyRegister.lean, line 24
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.advantage {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T)
+  (P : GaussianActivation.OneWay.Test R d T) : ℝ
+Source   GaussianActivation/KeyRegister.lean, line 77
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.distance {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T) : ℝ
+Source   GaussianActivation/KeyRegister.lean, line 80
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.distance_le_iff {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T)
+  (hv : ‖v‖ = 1) (δ : ℝ) : A.distance ≤ δ ↔ ∀ (P : GaussianActivation.OneWay.Test R d T), A.advantage P ≤ δ
+Source   GaussianActivation/KeyRegister.lean, line 110
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.distance_nonneg {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T)
+  (hv : ‖v‖ = 1) : 0 ≤ A.distance
+Source   GaussianActivation/RegisterDistance.lean, line 53
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.distance_upper {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T)
+  (hv : ‖v‖ = 1) : A.distance ≤ 1 - 1 / ↑d
+Source   GaussianActivation/RegisterDistance.lean, line 65
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Receiver.correct {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  (R : GaussianActivation.Boson.Regular (X.prod Y) H) (B : GaussianActivation.OneWay.Receiver Y (Fin d) T) :
+  GaussianActivation.OneWay.Field d T H
+Source   GaussianActivation/KeyRegister.lean, line 54
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.success {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T)
+  (B : GaussianActivation.OneWay.Receiver Y (Fin d) T) : ℝ
+Source   GaussianActivation/KeyRegister.lean, line 71
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.error {T : Type} [MeasurableSpace T] {d : ℕ} {X Y : GaussianActivation.Boson.System}
+  {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H}
+  (A : GaussianActivation.OneWay.Register R.left v d T) (B : GaussianActivation.OneWay.Receiver Y (Fin d) T) : ℝ
+Source   GaussianActivation/KeyRegister.lean, line 72
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.success_bounds {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T)
+  [CompleteSpace H] (hx : GaussianActivation.Boson.Law X) (hy : GaussianActivation.Boson.Law Y) (hv : ‖v‖ = 1)
+  (B : GaussianActivation.OneWay.Receiver Y (Fin d) T) : 0 ≤ A.success B ∧ A.success B ≤ 1
+Source   GaussianActivation/KeyRegister.lean, line 93
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.ideal_guess {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T)
+  (hv : ‖v‖ = 1) (P : GaussianActivation.OneWay.Guess R d T) : A.expect P.event.marginal / ↑d = 1 / ↑d
+Source   GaussianActivation/KeyRegister.lean, line 117
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.guess_bound {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T)
+  (hv : ‖v‖ = 1) (P : GaussianActivation.OneWay.Guess R d T) : A.expect P.event.actual ≤ 1 / ↑d + A.distance
+Source   GaussianActivation/KeyRegister.lean, line 127
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Observable.along {X : GaussianActivation.Boson.System} {T : Type} [MeasurableSpace T] {d : ℕ}
+  {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {U : GaussianActivation.Boson.Regular X H}
+  {F : GaussianActivation.OneWay.Field d T H} (h : GaussianActivation.OneWay.Observable U F) (i : Fin d) (t : T)
+  (w z : H) (hs : F i t (w - z) = 0) (r : ℝ) : F i t (w + r • z) = (r + 1) * F i t w + (r ^ 2 + r) * F i t z
+Source   GaussianActivation/RegisterSupport.lean, line 21
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.support_le_zero {X : GaussianActivation.Boson.System} {T : Type} [MeasurableSpace T]
+  {d : ℕ} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {U : GaussianActivation.Boson.Regular X H} {v : H}
+  {F : GaussianActivation.OneWay.Field d T H} (A : GaussianActivation.OneWay.Register U v d T)
+  (C : GaussianActivation.OneWay.Support U v) (hf : GaussianActivation.OneWay.Observable U F)
+  (hs : ∀ (i : Fin d) (t : T) (w : H), C.unused w = 0 → F i t w = 0) : A.expect F ≤ 0
+Source   GaussianActivation/RegisterSupport.lean, line 43
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.support_eq {X : GaussianActivation.Boson.System} {T : Type} [MeasurableSpace T]
+  {d : ℕ} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {U : GaussianActivation.Boson.Regular X H} {v : H}
+  {F G : GaussianActivation.OneWay.Field d T H} (A : GaussianActivation.OneWay.Register U v d T)
+  (C : GaussianActivation.OneWay.Support U v) (hf : GaussianActivation.OneWay.Observable U F)
+  (hg : GaussianActivation.OneWay.Observable U G)
+  (h : ∀ (i : Fin d) (t : T) (w : H), C.unused w = 0 → F i t w = G i t w) : A.expect F = A.expect G
+Source   GaussianActivation/RegisterSupport.lean, line 78
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.selectEvent {T : Type} {d : ℕ} {H : Type} (F : GaussianActivation.OneWay.Field d T H)
+  (i : Fin d) (s : Set T) (j : Fin d) : GaussianActivation.OneWay.Field d T H
+Source   GaussianActivation/RegisterBound.lean, line 25
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Observable.select {T : Type} [MeasurableSpace T] {d : ℕ} {X : GaussianActivation.Boson.System}
+  {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {U : GaussianActivation.Boson.Regular X H}
+  {F : GaussianActivation.OneWay.Field d T H} (hf : GaussianActivation.OneWay.Observable U F) (i : Fin d) {s : Set T}
+  (hs : MeasurableSet s) (j : Fin d) :
+  GaussianActivation.OneWay.Observable U (GaussianActivation.OneWay.selectEvent F i s j)
+Source   GaussianActivation/RegisterBound.lean, line 28
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends.guess {T : Type} [MeasurableSpace T] {d : ℕ} {X Y : GaussianActivation.Boson.System}
+  {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H}
+  {f : (X.prod Y).V → ℂ} {g : ((X.prod Y).prod Y.opp).V → ℂ} [CompleteSpace H]
+  (h : GaussianActivation.OneWay.Extends X Y f g) (hx : GaussianActivation.Boson.Law X)
+  (hy : GaussianActivation.Boson.Law Y) (hv : GaussianActivation.OneWay.Purifies R v f)
+  (B : GaussianActivation.OneWay.Receiver Y (Fin d) T) (C : GaussianActivation.OneWay.Support R.left v) :
+  ∃ P,
+    ∀ (i : Fin d) (t : T) (w : H),
+      C.unused w = 0 → P.event.actual i t w = GaussianActivation.OneWay.Receiver.correct R B i t w
+Source   GaussianActivation/RegisterBound.lean, line 58
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends.register_simulation {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {f : (X.prod Y).V → ℂ} {g : ((X.prod Y).prod Y.opp).V → ℂ}
+  [CompleteSpace H] (h : GaussianActivation.OneWay.Extends X Y f g) (hx : GaussianActivation.Boson.Law X)
+  (hy : GaussianActivation.Boson.Law Y) (hv : GaussianActivation.OneWay.Purifies R v f)
+  (B : GaussianActivation.OneWay.Receiver Y (Fin d) T) :
+  ∃ P,
+    ∀ (A : GaussianActivation.OneWay.Register R.left v d T),
+      A.expect P.event.actual = A.success B ∧
+        ∀ (i : Fin d) (s : Set T),
+          MeasurableSet s →
+            ∀ (j : Fin d),
+              A.expect (GaussianActivation.OneWay.selectEvent P.event.actual i s j) =
+                A.expect (GaussianActivation.OneWay.selectEvent (GaussianActivation.OneWay.Receiver.correct R B) i s j)
+Source   GaussianActivation/RegisterBound.lean, line 74
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends.register_bound {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {f : (X.prod Y).V → ℂ} {g : ((X.prod Y).prod Y.opp).V → ℂ}
+  [CompleteSpace H] (h : GaussianActivation.OneWay.Extends X Y f g) (hx : GaussianActivation.Boson.Law X)
+  (hy : GaussianActivation.Boson.Law Y) (hv : GaussianActivation.OneWay.Purifies R v f)
+  (A : GaussianActivation.OneWay.Register R.left v d T) (B : GaussianActivation.OneWay.Receiver Y (Fin d) T) :
+  A.success B ≤ 1 / ↑d + A.distance
+Source   GaussianActivation/RegisterBound.lean, line 92
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Attains.bound {X Y : GaussianActivation.Boson.System} {f : (X.prod Y).V → ℂ} {n d : ℕ}
+  {ε δ : ℝ} (h : GaussianActivation.OneWay.Attains X Y f n d ε δ) (hx : GaussianActivation.Boson.Law X)
+  (hy : GaussianActivation.Boson.Law Y)
+  {g :
+    (((GaussianActivation.OneWay.copies X n).prod (GaussianActivation.OneWay.copies Y n)).prod
+          (GaussianActivation.OneWay.copies Y n).opp).V →
+      ℂ}
+  (he :
+    GaussianActivation.OneWay.Extends (GaussianActivation.OneWay.copies X n) (GaussianActivation.OneWay.copies Y n)
+      (GaussianActivation.OneWay.iid X Y f n) g) :
+  1 - ε ≤ 1 / ↑d + δ
+Source   GaussianActivation/OneWayRate.lean, line 37
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.vanishing {d : ℕ → ℕ} {ε δ : ℕ → ℝ} (hd : ∀ (i : ℕ), 0 < d i)
+  (h : ∀ (i : ℕ), 1 - ε i ≤ 1 / ↑(d i) + δ i) (hε : Filter.Tendsto ε Filter.atTop (nhds 0))
+  (hδ : Filter.Tendsto δ Filter.atTop (nhds 0)) : ∀ᶠ (i : ℕ) in Filter.atTop, d i = 1
+Source   GaussianActivation/OneWayRate.lean, line 45
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.zero_of_eventually_one {X Y : GaussianActivation.Boson.System} {f : (X.prod Y).V → ℂ}
+  (h :
+    ∀ (n d : ℕ → ℕ) (ε δ : ℕ → ℝ),
+      (∀ (i : ℕ), GaussianActivation.OneWay.Attains X Y f (n i) (d i) (ε i) (δ i)) →
+        Filter.Tendsto ε Filter.atTop (nhds 0) →
+          Filter.Tendsto δ Filter.atTop (nhds 0) → ∀ᶠ (i : ℕ) in Filter.atTop, d i = 1) :
+  GaussianActivation.OneWay.keyRate X Y f = 0
+Source   GaussianActivation/OneWayRate.lean, line 58
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Source {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (R : GaussianActivation.Boson.Regular (X.prod Y) H) (v : H) (d : ℕ) {Ω : Type}
+  [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (T : Type) [MeasurableSpace T] : Type
+Source   GaussianActivation/KeySource.lean, line 29
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.measurable_eval {Ω : Type} [MeasurableSpace Ω] {H : Type} [NormedAddCommGroup H]
+  (q : Ω → H → ℝ) (hq : ∀ (a : H), Measurable fun ω => q ω a) (hc : ∀ (ω : Ω), Continuous (q ω)) {w : Ω → H}
+  (hw : MeasureTheory.StronglyMeasurable w) : Measurable fun ω => q ω (w ω)
+Source   GaussianActivation/TranscriptMeasurability.lean, line 33
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Source.supported {Ω T : Type} [MeasurableSpace Ω] [MeasurableSpace T]
+  {μ : MeasureTheory.Measure Ω} {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ}
+  [MeasureTheory.IsProbabilityMeasure μ] (A : GaussianActivation.OneWay.Source R v d μ T)
+  (C : GaussianActivation.OneWay.Support R.left v) : ∀ᵐ (ω : Ω) ∂μ, C.unused (A.w ω) = 0
+Source   GaussianActivation/KeySource.lean, line 58
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Source.distance {Ω T : Type} [MeasurableSpace Ω] [MeasurableSpace T]
+  {μ : MeasureTheory.Measure Ω} {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ}
+  (A : GaussianActivation.OneWay.Source R v d μ T) : ℝ
+Source   GaussianActivation/KeySource.lean, line 124
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends.simulation {Ω T : Type} [MeasurableSpace Ω] [MeasurableSpace T]
+  {μ : MeasureTheory.Measure Ω} {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {f : (X.prod Y).V → ℂ}
+  {g : ((X.prod Y).prod Y.opp).V → ℂ} {d : ℕ} [CompleteSpace H] [MeasureTheory.IsProbabilityMeasure μ]
+  (h : GaussianActivation.OneWay.Extends X Y f g) (hx : GaussianActivation.Boson.Law X)
+  (hy : GaussianActivation.Boson.Law Y) (hv : GaussianActivation.OneWay.Purifies R v f)
+  (A : GaussianActivation.OneWay.Source R v d μ T) (B : GaussianActivation.OneWay.Receiver Y (Fin d) T) :
+  ∃ P, ∀ᵐ (ω : Ω) ∂μ, ∀ (j : Fin d), A.score P.event (fun x => j) ω = A.hit B j ω
+Source   GaussianActivation/KeyGuessing.lean, line 90
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends.events {Ω T : Type} [MeasurableSpace Ω] [MeasurableSpace T]
+  {μ : MeasureTheory.Measure Ω} {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {f : (X.prod Y).V → ℂ}
+  {g : ((X.prod Y).prod Y.opp).V → ℂ} {d : ℕ} [CompleteSpace H] [MeasureTheory.IsProbabilityMeasure μ]
+  (h : GaussianActivation.OneWay.Extends X Y f g) (hx : GaussianActivation.Boson.Law X)
+  (hy : GaussianActivation.Boson.Law Y) (hv : GaussianActivation.OneWay.Purifies R v f)
+  (A : GaussianActivation.OneWay.Source R v d μ T) (B : GaussianActivation.OneWay.Receiver Y (Fin d) T) :
+  ∃ P,
+    ∀ (i : Fin d) (s : Set T),
+      MeasurableSet s →
+        ∀ (j : Fin d),
+          ∫ (ω : Ω) in {ω | A.key ω = i ∧ A.publicValue ω ∈ s}, A.score P.event (fun x => j) ω ∂μ =
+            ∫ (ω : Ω) in {ω | A.key ω = i ∧ A.publicValue ω ∈ s}, A.hit B j ω ∂μ
+Source   GaussianActivation/KeyGuessing.lean, line 109
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Extends.bound {Ω T : Type} [MeasurableSpace Ω] [MeasurableSpace T]
+  {μ : MeasureTheory.Measure Ω} {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {f : (X.prod Y).V → ℂ}
+  {g : ((X.prod Y).prod Y.opp).V → ℂ} {d : ℕ} [CompleteSpace H] [MeasureTheory.IsProbabilityMeasure μ]
+  (h : GaussianActivation.OneWay.Extends X Y f g) (hx : GaussianActivation.Boson.Law X)
+  (hy : GaussianActivation.Boson.Law Y) (hv : GaussianActivation.OneWay.Purifies R v f)
+  (A : GaussianActivation.OneWay.Source R v d μ T) (B : GaussianActivation.OneWay.Receiver Y (Fin d) T) :
+  A.success B ≤ 1 / ↑d + A.distance
+Source   GaussianActivation/KeyGuessing.lean, line 120
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Source.distance_nonneg {Ω T : Type} [MeasurableSpace Ω] [MeasurableSpace T]
+  {μ : MeasureTheory.Measure Ω} {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ}
+  [MeasureTheory.IsProbabilityMeasure μ] (A : GaussianActivation.OneWay.Source R v d μ T) : 0 ≤ A.distance
+Source   GaussianActivation/KeySource.lean, line 139
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Source.distance_le_iff {Ω T : Type} [MeasurableSpace Ω] [MeasurableSpace T]
+  {μ : MeasureTheory.Measure Ω} {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ}
+  [MeasureTheory.IsProbabilityMeasure μ] (A : GaussianActivation.OneWay.Source R v d μ T) (δ : ℝ) :
+  A.distance ≤ δ ↔ ∀ (P : GaussianActivation.OneWay.Test R d T), A.advantage P ≤ δ
+Source   GaussianActivation/KeySource.lean, line 133
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Source.ideal_guess {Ω T : Type} [MeasurableSpace Ω] [MeasurableSpace T]
+  {μ : MeasureTheory.Measure Ω} {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ}
+  (A : GaussianActivation.OneWay.Source R v d μ T) [MeasureTheory.IsProbabilityMeasure μ]
+  (P : GaussianActivation.OneWay.Guess R d T) : A.idealTest P.event = 1 / ↑d
+Source   GaussianActivation/KeyGuessing.lean, line 72
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Source.guess_bound {Ω T : Type} [MeasurableSpace Ω] [MeasurableSpace T]
+  {μ : MeasureTheory.Measure Ω} {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ}
+  (A : GaussianActivation.OneWay.Source R v d μ T) [MeasureTheory.IsProbabilityMeasure μ]
+  (P : GaussianActivation.OneWay.Guess R d T) : A.realTest P.event ≤ 1 / ↑d + A.distance
+Source   GaussianActivation/KeyGuessing.lean, line 79
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Source.register {Ω T : Type} [MeasurableSpace Ω] [MeasurableSpace T]
+  {μ : MeasureTheory.Measure Ω} {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ}
+  [MeasureTheory.IsProbabilityMeasure μ] (A : GaussianActivation.OneWay.Source R v d μ T) :
+  GaussianActivation.OneWay.Register R.left v d T
+Source   GaussianActivation/RegisterModels.lean, line 45
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Source.register_success {Ω T : Type} [MeasurableSpace Ω] [MeasurableSpace T]
+  {μ : MeasureTheory.Measure Ω} {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ}
+  [MeasureTheory.IsProbabilityMeasure μ] (A : GaussianActivation.OneWay.Source R v d μ T)
+  (B : GaussianActivation.OneWay.Receiver Y (Fin d) T) : A.register.success B = A.success B
+Source   GaussianActivation/RegisterModels.lean, line 52
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Source.register_distance {Ω T : Type} [MeasurableSpace Ω] [MeasurableSpace T]
+  {μ : MeasureTheory.Measure Ω} {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ}
+  [MeasureTheory.IsProbabilityMeasure μ] (A : GaussianActivation.OneWay.Source R v d μ T) :
+  A.register.distance = A.distance
+Source   GaussianActivation/RegisterModels.lean, line 53
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Branches.register {T : Type} [MeasurableSpace T] {X Y : GaussianActivation.Boson.System}
+  {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H}
+  {d : ℕ} [Fintype T] (A : GaussianActivation.OneWay.Branches R v d T) : GaussianActivation.OneWay.Register R.left v d T
+Source   GaussianActivation/RegisterModels.lean, line 61
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Branches.register_success {T : Type} [MeasurableSpace T]
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ} [Fintype T]
+  (A : GaussianActivation.OneWay.Branches R v d T) (B : GaussianActivation.OneWay.Receiver Y (Fin d) T) :
+  A.register.success B = A.success B.read
+Source   GaussianActivation/RegisterModels.lean, line 69
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Branches.register_secret {T : Type} [MeasurableSpace T]
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} {d : ℕ} [Fintype T]
+  (A : GaussianActivation.OneWay.Branches R v d T) (hv : ‖v‖ = 1) {δ : ℝ} (hs : A.secret δ) : A.register.distance ≤ δ
+Source   GaussianActivation/RegisterModels.lean, line 72
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.PPTState.thermalProduct (A B : Type) [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] (p q : ℝ) (hp : 0 ≤ p) (hq : 0 ≤ q) (d : A × B →ₗ[ℝ] ℝ) :
+  GaussianActivation.OneWay.PPTState A B
+Source   GaussianActivation/StateExamples.lean, line 20
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.one_symbol {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T)
+  (hv : ‖v‖ = 1) (hd : d = 1) : A.distance = 0
+Source   GaussianActivation/RegisterDistance.lean, line 79
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.disclosed {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T)
+  (hv : ‖v‖ = 1) (P : GaussianActivation.OneWay.Guess R d T) (hp : A.expect P.event.actual = 1) :
+  A.distance = 1 - 1 / ↑d
+Source   GaussianActivation/RegisterDistance.lean, line 83
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.Register.public_key {T : Type} [MeasurableSpace T] {d : ℕ}
+  {X Y : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H} (A : GaussianActivation.OneWay.Register R.left v d T)
+  (hv : ‖v‖ = 1) (k : T → Fin d) (hk : ∀ (i : Fin d), MeasurableSet {t | k t = i})
+  (hp : (A.expect fun i t w => if k t = i then ‖w‖ ^ 2 else 0) = 1) : A.distance = 1 - 1 / ↑d
+Source   GaussianActivation/KeyExamples.lean, line 49
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.deterministic {d : ℕ} {X : GaussianActivation.Boson.System} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (U : GaussianActivation.Boson.Regular X H) (v : H) (i : Fin d) :
+  GaussianActivation.OneWay.Register U v d Unit
+Source   GaussianActivation/KeyExamples.lean, line 64
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.constant_distance {d : ℕ} {X Y : GaussianActivation.Boson.System} {H : Type}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] {v : H} (R : GaussianActivation.Boson.Regular (X.prod Y) H)
+  (hv : ‖v‖ = 1) (i : Fin d) : (GaussianActivation.OneWay.deterministic R.left v i).distance = 1 - 1 / ↑d
+Source   GaussianActivation/KeyExamples.lean, line 71
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.announced {X : GaussianActivation.Boson.System} {d : ℕ} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (U : GaussianActivation.Boson.Regular X H) (v : H) (hd : 0 < d) :
+  GaussianActivation.OneWay.Register U v d (Fin d)
+Source   GaussianActivation/KeyDisclosure.lean, line 18
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.OneWay.announced_distance {X Y : GaussianActivation.Boson.System} {d : ℕ} {H : Type}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] (R : GaussianActivation.Boson.Regular (X.prod Y) H) {v : H}
+  (hv : ‖v‖ = 1) (hd : 0 < d) : (GaussianActivation.OneWay.announced R.left v hd).distance = 1 - 1 / ↑d
+Source   GaussianActivation/KeyDisclosure.lean, line 28
+Axioms   Classical.choice, Quot.sound, propext

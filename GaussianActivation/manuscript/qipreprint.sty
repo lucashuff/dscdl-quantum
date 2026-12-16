@@ -1,0 +1,69 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{qipreprint}[2026/12/14 Quantum information preprint]
+\RequirePackage[OT1]{fontenc}
+\renewcommand{\rmdefault}{cmr}
+\renewcommand{\sfdefault}{cmss}
+\renewcommand{\ttdefault}{cmtt}
+\RequirePackage[letterpaper,left=1.18in,right=1.18in,top=1.10in,bottom=1.10in,
+            headheight=21pt,headsep=17pt,footskip=30pt]{geometry}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,enumitem,xcolor,fancyhdr}
+\RequirePackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{teal}{HTML}{00675F}
+\definecolor{slate}{HTML}{465E72}
+\definecolor{pale}{HTML}{C3D6D9}
+\hypersetup{pdfauthor={Lucas Huff},colorlinks=true,
+ linkcolor=teal,citecolor=teal,urlcolor=teal,
+ bookmarksnumbered=true,bookmarksopen=false}
+\newcommand{\preprintinfo}[3]{%
+ \hypersetup{pdftitle={#1},pdfsubject={#3}}%
+ \def\shortpapertitle{#2}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}\shortpapertitle}
+\fancyhead[R]{\small\sffamily\color{slate}Lucas Huff}
+\fancyfoot[L]{\small\sffamily\color{slate}Preprint}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .5pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\setlength{\parskip}{3.2pt plus .6pt minus .4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.3em}
+\setlist{topsep=2pt,itemsep=1.6pt,parsep=0pt,leftmargin=1.75em}
+\linespread{1.075}
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}
+  {-3.0ex \@plus -.8ex \@minus -.2ex}{1.0ex \@plus.2ex}
+  {\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}
+  {-2.1ex \@plus -.5ex \@minus -.2ex}{.7ex \@plus.1ex}
+  {\normalfont\large\bfseries\color{teal}}}
+\makeatother
+\newtheoremstyle{main}{6pt}{6pt}{\itshape}{}{\bfseries\color{teal}}{.}{.55em}{}
+\theoremstyle{main}
+\newtheoremstyle{upright}{6pt}{6pt}{\normalfont}{}{\bfseries\color{teal}}{.}{.55em}{}
+\newcommand{\preprinttitle}[1]{%
+  \thispagestyle{opening}
+  {\raggedright\color{ink}\bfseries\fontsize{17.28}{20}\selectfont #1\par}
+  \vspace{7pt}
+  {\large Lucas Huff\par}
+  {\small\sffamily\color{slate}December 16, 2026\par}
+  \vspace{11pt}}
+\renewenvironment{abstract}{%
+  \leftskip=1.2em\rightskip=1.2em
+  \noindent\textbf{\color{teal}Abstract.}\enspace\ignorespaces
+}{%
+  \par\leftskip=0pt\rightskip=0pt
+  \vspace{9pt}
+  {\color{pale}\hrule height .7pt}}
+\newcommand{\preprintrefs}{%
+  \linespread{1.0}\small\raggedright
+  \setlength{\itemsep}{1pt}
+  \setlength{\parsep}{0pt}
+  \interlinepenalty=10000}
+\endinput

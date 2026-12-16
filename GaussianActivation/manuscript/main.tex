@@ -1,0 +1,2434 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage{qipreprint}
+\preprintinfo{Universal Superactivation of Gaussian Channels with the Smith--Smolin--Yard Channel}
+  {Universal Superactivation of Gaussian Channels}
+  {Quantum and private communication with a fixed two-mode Gaussian channel}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\T}{^{\mathrm T}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\dyad}[2]{\ket{#1}\!\bra{#2}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cH}{\mathrm H}
+\newcommand{\vac}{\ket{0}}
+\newcommand{\W}{\mathrm W}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\CP}{\mathrm{CP}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ud}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\No}{\mathrm n}
+
+\begin{document}
+\preprinttitle{Universal Superactivation of Gaussian Channels\\[1pt]with the Smith--Smolin--Yard Channel}
+\begin{abstract}
+In 2011 Smith, Smolin and Yard paired a two-mode Gaussian channel
+with a link of $50\%$ transmissivity. Each channel has zero quantum
+capacity, yet together they can transmit quantum information.
+We determine which finite-mode Gaussian partners allow transmission
+with that same two-mode channel. At every positive mean photon budget, the product
+has positive unassisted quantum capacity if and only if the partner
+fails the positive partial transpose (PPT) test. The same criterion
+holds for unassisted private capacity.
+In particular, we obtain superactivation for additive noise and
+amplification, disproving a conjecture of Lim, Takagi, Adesso and Lee.
+For these examples every Gaussian input has nonpositive coherent
+information, even across arbitrarily many uses. Our construction
+uses non-Gaussian superpositions. We also show that every Gaussian
+PPT channel has zero unassisted private capacity. For Gaussian PPT
+states, the one-way distillable secret key vanishes in either direction,
+even with arbitrary local operations.
+\end{abstract}
+
+\section{Introduction}\label{sec:main}
+Two channels of zero quantum capacity can have positive quantum
+capacity together. Smith and Yard discovered this phenomenon,
+called \emph{superactivation} \cite{sy}. In their optical example,
+Smith, Smolin and Yard \cite{ssy} used a link that loses half the
+light and a two-mode channel whose output remains positive under
+partial transpose against any reference. Which other channels can
+replace the half-loss link while keeping the second channel fixed?
+
+Write $\mathcal S$ for the two-mode channel in Eq.~(1) of
+\cite{ssy}. For every finite-mode Gaussian channel $\N$ and every
+total mean photon budget $E>0$ per product use, we prove
+\[
+ \boxed{\quad Q_E(\N\otimes\mathcal S)>0
+       \quad\Longleftrightarrow\quad
+       \N\text{ is non-PPT}.\quad}
+\]
+A channel is PPT if transposing its output gives a completely
+positive map. When $\N$ has one mode, the condition on the right
+means precisely that $\N$ can preserve entanglement with a reference.
+When $Q_E(\N)=0$, the displayed equivalence characterizes
+superactivation with $\mathcal S$. For a partner already capable of
+transmission it makes no assertion about an increase in rate.
+
+Smith, Smolin and Yard also left open whether a Gaussian PPT channel
+could transmit private information \cite[p.~5]{ssy}. Theorem~\ref{thm:private}
+answers this question in the negative for unassisted communication.
+In fact the environment can simulate the transpose of the receiver's
+state. This suffices to reproduce the outcome of any measurement
+that the receiver uses to read a private message.
+For a shared Gaussian PPT state, a related question is whether
+public communication can help extract a secret key \cite{nav,navacin}.
+Proposition~\ref{prop:key} rules this out when all messages travel
+in one direction, whichever party sends them.
+
+\subsection{Why the choice of input matters}
+Smith, Smolin and Yard introduced a two-parameter family of
+optical circuits containing their example \cite[Figs.~2--3]{ssy}.
+Lim and Lee \cite{limlee} used the same PPT helper, up to a change
+of coordinates, to increase the quantum capacity of pure-loss and
+thermal attenuator channels near half transmission. Lim, Takagi,
+Adesso and Lee \cite{lim} found superactivation over a wider range
+of thermal attenuators. Their search with Gaussian inputs found
+no examples for additive noise or amplification. They conjectured that these two classes could
+not exhibit superactivation \cite[Secs.~III--IV]{lim}.
+Corollary~\ref{cor:zoo} gives counterexamples in both classes
+and answers the finite-energy question in the Quantum Information
+and Quantum Computation Open Problem Zoo \cite{zoo}.
+
+For the additive-noise
+and amplifier examples here, the coherent
+information of every Gaussian input is nonpositive, even for
+correlated inputs over many copies (Theorem~\ref{thm:no}).
+This explains why our construction
+uses coherent superpositions of different excitation levels.
+The optical channels themselves stay Gaussian.
+
+\subsection{How the helper works}
+A negative direction of the PPT test supplies two orthogonal inputs
+and a receiver operator with a large transition between their images.
+Normalize the transition amplitude to one. On the first joint output
+vector, the operator and its adjoint give squared norms bounded by
+$\exp(-a)$ and $\exp(k)$, respectively, with $a,k>0$. A finite-dimensional coding criterion \cite{goel} asks
+for their \emph{average} to be less than one. The first bound alone
+cannot ensure this.
+
+Group many copies of the inputs and count the groups in the second
+state. To each count attach a different displacement of a squeezed
+input at the helper. The receiver operator lowers the count by one
+up to a controlled error. We choose the displacements and coefficients
+so that adjacent terms cancel exactly in the adjoint action.
+Taking the adjoint as the next test then improves the ratio $a/k$.
+For $\mathcal S$ a factor of $3/2$ per round suffices. Once $a>k$,
+one final comparison gives the strict coding inequality.
+The two examples in Section~\ref{sec:example} already satisfy $a>k$.
+
+The same proof works for a family $\HH_\kappa$ at every fixed
+$\kappa>0$. The number of excitation levels can depend on the partner
+and on $\kappa$. No single input or uniform rate is required.
+
+\subsection{Related results}
+At the level of states, Vollbrecht and Wolf constructed universal
+PPT activators for distillation in finite dimensions \cite{vw}.
+Giedke, Duan, Cirac and Zoller proved that a bipartite Gaussian state
+is distillable exactly when it is non-PPT \cite{gdc}.
+Our problem concerns transmission through a product of channels.
+The parties have no classical side channel, and the sender must
+prepare the input within the photon budget. A distillation protocol
+allowing classical communication does not directly give such a code.
+
+Lercher, Giedke and Wolf showed that a gauge-covariant Gaussian
+PPT channel is entanglement breaking \cite{lgw}. In particular a
+passive Gaussian dilation of the PPT helper cannot give standard
+superactivation. The squeezing needed in the channel realization
+and the choice of a non-Gaussian code are distinct issues.
+
+Lim et al.\ also proved that an entanglement-breaking channel cannot
+increase the finite-energy coherent information of its partner
+\cite[Appendix~B]{lim}. Corollary~\ref{cor:minimum} gives the converse
+for a one-mode Gaussian channel paired with our fixed helper. Every
+channel outside that obstruction yields positive joint capacity.
+
+Zhu and Wang constructed a fixed qutrit channel that superactivates
+every finite-dimensional channel with zero quantum capacity and
+positive private capacity \cite{zw}. In our examples \emph{both}
+factors have zero private capacity. Products of zero-private-capacity
+channels with positive private capacity are known in finite dimensions
+\cite{priv,uth}, including examples with fully separable codewords
+\cite{ayachi}. Here the same optical pair transmits quantum information.
+We distinguish positivity of the product from a strict increase in
+capacity when the main channel already has a positive rate.
+
+\subsection{Model and notation}
+
+A product use consumes one use of each channel. The sender and receiver may
+use arbitrary local operations, including non-Gaussian operations. There is
+no feedback, public discussion, auxiliary communication, preshared key or
+shared entanglement. For $n$ uses the total mean photon number of the encoded
+input is at most $nE$, counting all input modes of both factors. Vacuum in
+unused slots has zero cost. Write $Q_E$ for the supremum of reliable quantum
+rates in qubits per use. One may use entanglement transmission of a
+maximally entangled pair of Schmidt rank $D_n$, with overlap tending to one
+and $\liminf_n n^{-1}\log_2 D_n$ at least the stated rate. Our positive
+codes also work on every pure input, with the energy bound for every input.
+Write $P_E$ for unassisted private classical capacity in bits per use. The
+message is uniform, the decoding error tends to zero, and the joint
+message--environment state tends in trace distance to the product of its
+marginals. The eavesdropper receives the full complementary channel of all
+the physical uses. Local randomness and local ancillary systems stay in
+their respective laboratories.
+
+Order all positions before the momenta. We take
+$[R_i,R_j]=2\ii J_{ij}$ with
+$J=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$.
+Covariances are symmetrized and centered, and the vacuum covariance is $I$.
+A Gaussian channel has mean map $r\mapsto Xr+d$ and covariance map
+$V\mapsto XVX\T+Y$. The mean offset is undone by a fixed output
+displacement. This choice does not affect the input energy or the information
+available in the complement. In the centered convention the adjoint acts on
+$\W(t)=\exp(\ii t\T R)$ by
+\begin{equation}\label{eq:weyl}
+ \Phi(\W(t))=\exp(-t\T Yt/2)\,\W(X\T t).
+\end{equation}
+We use the Gaussian complete positivity criterion, the implementation of
+real symplectic transformations, and determination of a Gaussian state by
+its first and second moments \cite{caruso,weed}. Put $F=XJ_A X\T$ and
+\begin{equation}\label{eq:cp}
+ G=Y+\ii(J_B-F),\qquad G'=Y+\ii(-J_B-F).
+\end{equation}
+Complete positivity means $G\succeq0$. The channel is PPT if composition
+with full output transposition in the number basis is completely positive.
+This means $G'\succeq0$, since transposition reverses the momenta. One may
+equivalently test $\overline{G'}=Y+\ii(J_B+F)$. These statements allow
+rectangular or singular $X$ and singular $Y$.
+
+\begin{theorem}[A fixed helper at every strength]\label{thm:fixed}
+Fix any $\kappa>0$ and put
+\[
+ m=\sqrt{1+\kappa^2},\qquad
+ R=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+ K=\kappa\begin{pmatrix}0&R\\ R&0\end{pmatrix},\quad
+ L_B=\kappa^{-1/2}\operatorname{diag}(I_2,R).
+\]
+Let $\HH=\HH_\kappa$ be the Gaussian channel with two input and two
+output modes given by
+\[
+ X_H=L_B,\qquad Y_H=(m/\kappa)I_4,\qquad d_H=0 .
+\]
+Then $\HH$ is PPT and $Q_E(\HH)=0$. For every finite-mode Gaussian
+channel $\N$ and every $E>0$,
+\[
+                 Q_E(\N\otimes\HH)>0
+               \quad\Longleftrightarrow\quad G'_{\N}\not\succeq0.
+\]
+The same statements hold with the original Smith--Smolin--Yard
+channel $\mathcal S$ in place of $\HH$.
+\end{theorem}
+
+\begin{theorem}[Private communication]\label{thm:private}
+Every Gaussian PPT channel has zero unassisted private capacity, even
+without an energy bound. In particular $P_E(\HH)=0$. For the same $\HH$,
+every finite-mode Gaussian $\N$ and every $E>0$,
+\[
+                 P_E(\N\otimes\HH)>0
+               \quad\Longleftrightarrow\quad G'_{\N}\not\succeq0 .
+\]
+The same statements hold with $\mathcal S$ in place of $\HH$.
+\end{theorem}
+
+\begin{corollary}[One-mode criterion and minimum size]\label{cor:minimum}
+Suppose $\N$ has one input mode or one output mode. For each $E>0$
+the two capacities $Q_E(\N\otimes\HH)$ and $P_E(\N\otimes\HH)$
+are positive exactly when $\N$ is not entanglement breaking.
+A Gaussian PPT helper universal for either task needs at least two
+input and two output modes.
+\end{corollary}
+
+\begin{corollary}[Loss, additive noise and amplification]\label{cor:zoo}
+Let $\GG_{\tau,y}$ have gain $X=\sqrt\tau I_2$, noise $Y=yI_2$ and zero
+displacement. Suppose
+\begin{equation}\label{eq:strip}
+       \tau>0,\qquad \max\{\tau,1-\tau\}\le y<1+\tau .
+\end{equation}
+Then $\GG_{\tau,y}$ and $\HH$ each have zero quantum and private
+capacities. Together they have strictly positive quantum and private
+capacities at every $E>0$.
+\end{corollary}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Channel & Power gain $\tau$ & Noise $y$ in \eqref{eq:strip}\\
+\midrule
+Pure loss & $0<\tau\le1/2$ & $1-\tau$\\
+Thermal attenuation & $0<\tau<1$ & $\max\{\tau,1-\tau\}\le y<1+\tau$\\
+Additive displacement & $\tau=1$ & $1\le y<2$\\
+Amplification & $\tau>1$ & $\tau\le y<1+\tau$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the convention with vacuum variance $1/2$, additive displacement
+has standard deviation $1/\sqrt2\le\sigma<1$ per quadrature.
+At $y=1+\tau$ and above, the product is PPT and both capacities vanish.
+Below the lower boundary in \eqref{eq:strip}, the product still has
+positive capacities whenever the channel is physical. We make no
+classification of the individual capacities there.
+
+For pure loss at transmissivity $0<\eta\le1/2$, the original
+Smith--Smolin--Yard channel gives the explicit bound
+\[
+ \sup_{0<E<\infty}Q_E(\mathcal L_\eta\otimes\mathcal S)
+ >\frac{\exp[-1-3/(2\eta)+\eta/2]}{\ln 2}.
+\]
+Here $\mathcal L_\eta=\GG_{\eta,1-\eta}$. At transmissivities
+$50\%$, $10\%$ and $1\%$, the right side is approximately $0.034$,
+$1.7\times10^{-7}$ and $3.8\times10^{-66}$ qubits per product use,
+respectively. The energy required may depend on $\eta$. We obtain
+positivity at every positive budget, but no explicit rate for
+additive noise or amplification.
+
+Lim et al.\ asked whether activation persists as the transmissivity
+approaches zero \cite[Sec.~III]{lim}. For pure loss,
+Appendix~\ref{app:loss} gives a finite-energy Gaussian input with
+positive coherent information at each $0<\eta\le1/2$.
+At $\eta=0$ the link replaces every input by vacuum, so both joint
+capacities vanish.
+
+\subsection{Which channel is fixed?}\label{sec:ssy}
+Use interleaved coordinates $(q_1,p_1,q_2,p_2)$ for a moment.
+At $\kappa=1$ the gain of $\HH_1$ maps them to
+$(q_1,p_2,q_2,-p_1)$. Put $P_\pi=\operatorname{diag}(-1,-1,1,1)$.
+The gain and noise after the input phase shift $P_\pi$ are
+\[
+ X_{\HH_1} P_\pi=
+ \begin{pmatrix}
+ -1&0&0&0\\0&0&0&1\\0&0&1&0\\0&1&0&0
+ \end{pmatrix},\qquad Y_{\HH_1}=\sqrt2 I_4.
+\]
+These are exactly the matrices of $\mathcal S$ in
+\cite[Eq.~(1)]{ssy}. In the convention of \cite[Table~1]{ssy}
+the quadratures have commutator $\ii J$ and the covariance uses the
+sum of the two centered products. Scaling the quadratures by $\sqrt2$
+and taking half that sum yields our convention. The vacuum covariance
+is $I$ in both descriptions, the gain and noise matrices are unchanged,
+and the photon observable is the same. A phase shift by $\pi$ on
+the first mode preserves
+the photon number, so the correspondence works at the \emph{same}
+energy budget in both directions. In fact for any partner $\N$,
+\[
+ (Q_E,P_E)(\N\otimes\mathcal S)
+   =(Q_E,P_E)(\N\otimes\HH_1).
+\]
+Apply the phase on each helper input inside the encoder. It is its
+own inverse, it preserves total number even on correlated inputs,
+and the environments of the resulting identical channels agree up
+to a dilation isometry.
+
+Smith, Smolin and Yard identified the parameters
+$a=\sqrt2+\sqrt3$ and $b=(1+\sqrt3)/\sqrt2$ of their optical
+circuit and gave the symplectic equivalence to $\mathcal S$
+\cite[Figs.~2, 3 and 5]{ssy}. We give the matrices in the conventions
+of Lim et al.\ \cite[Eq.~(A.6)]{lim} to track the input energy.
+At these parameters
+$a-a^{-1}=2\sqrt2$, $a+a^{-1}=2\sqrt3$,
+$b-b^{-1}=\sqrt2$ and $b+b^{-1}=\sqrt6$.
+Returning to positions first, the environment-to-receiver blocks in
+their dilation are
+$Z_{q,p}=\left(\begin{smallmatrix}\sqrt2&0\\\mp1&-1\end{smallmatrix}\right)$.
+The gains and vacuum noises $Y_{q,p}=Z_{q,p}Z_{q,p}\T$ are
+\[
+ X_q=\begin{pmatrix}\sqrt2&1\\-1&0\end{pmatrix},\quad
+ X_p=\begin{pmatrix}-\sqrt2&1\\-1&0\end{pmatrix},\qquad
+ Y_{q,p}=\begin{pmatrix}2&\mp\sqrt2\\\mp\sqrt2&2\end{pmatrix}.
+\]
+Here the upper sign is for positions. For an invertible $A$ let
+$S(A)=\operatorname{diag}(A,A^{-\mathrm T})$. Apply $S(U)$ at the
+input and $S(G_0)$ at the output, where
+\[
+ G_0=2^{-1/4}\begin{pmatrix}1&0\\1&\sqrt2\end{pmatrix},
+ \qquad U=(G_0 X_q)^{-1}.
+\]
+Multiplication gives position gain $I$, momentum gain $R$ and noise
+$\sqrt2 I_4$, hence $\HH_1$. These symplectic changes may use squeezing.
+They preserve finiteness of the energy. To meet any smaller positive
+average budget, use the transformed code in a fixed positive fraction
+of slots and send vacuum in the others, as in Lemma~\ref{lem:cut}.
+This identifies a channel in the family without assuming that the
+inputs of \cite[Eq.~(A.8)]{lim} realize the code.
+
+\section{Obstructions and applications}\label{sec:zero}
+
+\subsection{PPT and entanglement transmission}
+Before the canonical change $L_B$, the helper has gain $I$, noise $mI$ and
+output commutator matrix $K$. Indeed $L_B K L_B\T=J$. The real matrices
+$K\pm J$ are antisymmetric with square $-m^2 I$. The two Hermitian noise
+tests have eigenvalues among $0,2m$, proving complete positivity and PPT.
+A tensor product of PPT channels is PPT, since the full output transpose
+acts as the separate transposes. This also applies to powers. If a decoding
+map is $\mathcal D$, its conjugate
+$\mathrm T\circ\mathcal D\circ\mathrm T$ is completely positive by
+conjugating its Kraus operators. Consequently every encoded and decoded
+state $\rho$ of a finite reference and receiver is PPT, even for correlated
+inputs. For $\Omega_D=D^{-1/2}\sum_{j=1}^D\ket{j,j}$,
+\[
+ \ip{\Omega_D}{\rho\Omega_D}
+ =\tr\!\left[\rho^{\mathrm T_B}\,\mathrm{swap}/D\right]\le1/D.
+\]
+This proves all the PPT quantum obstructions independently of private
+communication.
+
+\subsection{Why the private obstruction holds for Gaussian channels}
+Navascu\'es et al.\ \cite{nav} asked whether one can extract secret
+bits from Gaussian PPT states. Navascu\'es and Ac\'in \cite{navacin}
+ruled this out for a family of Gaussian key distillation protocols.
+For unassisted private transmission, the sender chooses the inputs
+and the eavesdropper holds the complementary output. We show that
+the eavesdropper can match any receiver measurement, even for
+non-Gaussian codes.
+
+Suppose $G,G'\succeq0$.
+Complex conjugation gives $G,G'\preceq 2Y$. A vector in $\ker Y$ lies in
+both kernels, and subtraction gives $2\ii J_B v=0$. Since $J_B$ is
+invertible, $Y$ is positive definite. The zero-output case is immediate.
+In particular a singular noise matrix cannot cause an inverse-domain
+problem in this part of the proof.
+
+Put $Z=GY^{-1}G'/2$. The block matrix
+\begin{equation}\label{eq:joint}
+ \begin{pmatrix}G&Z\\Z^\dagger&G'\end{pmatrix}
+ =\tfrac12\binom{G}{G'}Y^{-1}\begin{pmatrix}G&G'\end{pmatrix}
+  +\operatorname{diag}\bigl(G-GY^{-1}G/2,\ G'-G'Y^{-1}G'/2\bigr)
+ \succeq0 .
+\end{equation}
+For the diagonal remainders, conjugate by $Y^{-1/2}$ and use
+$0\preceq A\preceq 2I\Rightarrow A^2\preceq2A$. Expanding the product
+gives $\operatorname{Im}Z=-F$ entrywise. Equation~\eqref{eq:joint} is
+therefore the complete positivity matrix of a Gaussian channel with stacked
+gains $X,X$, local noises $Y$, noise cross block $\operatorname{Re}Z$, and
+commutator matrices $J_B,-J_B$. Reversing the second set of momenta makes
+both outputs canonical. Their marginals are the original and the transposed
+channels on \emph{all} inputs, by \eqref{eq:weyl}.
+
+Dilate the joint channel to an isometry. Regarding its other output and
+ancilla as the environment of the first marginal, Stinespring uniqueness
+gives this environment by isometrically embedding a minimal complement.
+Any other complement contains that minimal complement isometrically as
+well. Invert the latter embedding on its range, sending the unused part to
+a fixed state, then embed and discard the ancilla. This constructs a
+trace-preserving simulator \cite{compat}. This property is called
+\emph{conjugate antidegradability} \cite{bradler} or
+\emph{transpose antidegradability} \cite{uth,hirche}.
+The simulation also appears in finite-dimensional constructions
+\cite{priv,uth}. Here the joint Gaussian extension in
+\eqref{eq:joint} supplies the simulator for the whole Gaussian PPT
+class. In finite dimensions bound entangled states can yield secret
+key \cite{key}, even with one-way communication \cite{onekey}.
+Smith and Yard use a PPT channel with positive private capacity
+\cite{sy}. The Gaussian hypothesis is therefore substantive.
+
+Tensor the simulator across all uses. If Bob's decoder followed by a guess
+induces a collective POVM $\{M_j\}$, Eve can use $\{M_j\T\}$ on her
+simulated state. These are full transposes, so positivity and normalization
+are preserved. Her guessing probability equals Bob's, even with a
+randomized encoder. Trace-distance secrecy with error $\delta$ bounds
+her guessing probability for $D$ messages by $D^{-1}+\delta$. As the
+error and $\delta$ tend to zero, this forces $D=1$ eventually.
+
+Conversely, purify an entanglement transmission experiment of overlap
+$1-\epsilon$ with $\Omega_D$. Project its purification onto $\Omega_D$
+and normalize the residual ancillary vector. The purified state is within
+trace distance $\sqrt{\epsilon}$ of a product of $\Omega_D$ with that
+ancillary vector. Measuring in matched bases gives reliable uniform bits
+up to this error, with secrecy error at most $2\sqrt\epsilon$ against the
+actual environmental marginal by the triangle inequality. Measuring the
+reference first gives a valid private encoder and the same average input.
+This proves the positive private implication once Theorem~\ref{thm:fixed}
+is proved.
+
+\paragraph{Secret key from a shared state.}
+For a state, the relevant extension has to preserve correlations
+with the sender. An ordinary symmetric extension on the receiver's
+side precludes one-way key distillation \cite{myhr}. Such an
+extension need not exist for Gaussian PPT states, as the
+Werner--Wolf example \cite{ww} shows \cite[Eq.~(S42), Prop.~8]{extend}. We use a second
+marginal with a partial transpose instead. Bounds for Gaussian
+local operations \cite{lami} address a different restriction.
+
+\begin{proposition}[One-way secret key]\label{prop:key}
+Let $\rho_{AB}$ be a finite-mode bipartite Gaussian PPT state.
+Give the parties $n$ independent copies and Eve any purification
+of the block. Allow arbitrary local operations, including collective
+non-Gaussian operations, and public communication in one direction,
+with no further shared resource beyond independent public coins. In either
+direction the one-way distillable secret key is zero. More precisely,
+for a sender's key $K$ with fixed alphabet size $d\ge1$,
+\[
+       \Pr\{\text{receiver agrees with }K\}
+          = 1-\epsilon \le d^{-1}+\delta ,
+  \qquad
+       \delta=\tfrac12\norm{\rho_{KET}-\pi_d\otimes\rho_{ET}}_1 .
+\]
+Here $\pi_d$ is uniform and $\rho_{ET}$ is the actual joint state of
+Eve and the entire public transcript. The errors are unconditional.
+For general measurable transcripts we use the integrated trace norm
+of Appendix~\ref{app:dictionary}.
+\end{proposition}
+
+\begin{proof}
+Take Alice as sender. We construct a Gaussian extension on $ABB'$
+with marginals $\rho_{AB}$ and $\rho_{AB}^{\mathrm T_B}$ on $AB$
+and $AB'$, respectively. Local displacements reduce the problem
+to centered states.
+
+Write $A,C,B$ for the covariance blocks, $C$ upper right. Put
+$H=A+\ii J_A$. Physicality and
+the PPT condition give \cite{ww}
+\[
+  \begin{pmatrix}H&C\\ C\T&B\pm\ii J_B\end{pmatrix}\succeq0 .
+\]
+For $x\in\ker H$, positivity forces $(x,0)$ into both kernels.
+Thus $\ker H\subseteq\ker C\T$ and $\operatorname{ran}C\subseteq
+\operatorname{ran}H$. With the Moore--Penrose inverse $H^+$ set
+\[
+ D=C\T H^+ C,\qquad Y=B-\operatorname{Re}D,\qquad
+ G_\pm=B\pm\ii J_B-D .
+\]
+Completing the square using $HH^+C=C$ gives $G_\pm\succeq0$.
+Both have real part $Y$. As above, $0\preceq G_\pm\preceq 2Y$
+and $G_+-G_-=2\ii J_B$, so $Y$ is positive definite.
+
+Set $Z=G_+Y^{-1}G_-/2$ and $W=D+Z$. Expansion gives
+$\operatorname{Im}Z=(\operatorname{Im}G_++\operatorname{Im}G_-)/2
+=-\operatorname{Im}D$, so $W$ is real. It need not be symmetric. Now
+\[
+  \begin{pmatrix}
+   H&C&C\\
+   C\T&B+\ii J_B&W\\
+   C\T&W\T&B-\ii J_B
+  \end{pmatrix}\succeq0 .
+\]
+Indeed, eliminating $H$ leaves the positive block in
+\eqref{eq:joint} with $G_+,G_-$ in place of $G,G'$.
+This is the uncertainty inequality with the opposite commutator
+on $B'$. Reversing the momenta there restores canonical coordinates
+and gives the claimed second marginal. For nonzero means, restore
+the original displacements on $A,B$ and the conjugate displacement
+on $B'$. Omit empty mode blocks.
+
+Tensor this extension $n$ times and purify it, using an extra system
+$L$. Across the cut $A^nB^n$ versus the rest, expand both purifications
+in the same eigenbasis of $\rho_{AB}^{\otimes n}$. Matching the Schmidt
+vectors for positive eigenvalues gives a partial isometry
+$U:E\to (B')^n L$ with $U^\dagger U$ the support projection of $\rho_E$.
+For any fixed state $\sigma$ on $(B')^n$, the channel
+\[
+ \tau\longmapsto\tr_L(U\tau U^\dagger)
+       +\tr[(I-U^\dagger U)\tau]\,\sigma
+\]
+acts on Eve alone. Its first term produces the desired extension.
+The second term vanishes on the given purification and makes the map
+trace preserving on all inputs.
+
+Since Bob sends nothing, his operations commute past Alice's along
+each public history. Alice's instrument reduces to a POVM with effects
+$F_k(S)$ for key $k$ and transcript in a measurable set $S$. Bob uses
+a POVM $\{M_{j|t}\}_j$ on the whole block, depending measurably on
+the transcript $t$. Absorb local randomness into the measurements and let
+Alice announce any public coins. Eve uses $\{M_{j|t}\T\}_j$ on
+her simulated output. Full transpose preserves positivity and
+normalization. For each fixed effect $N$,
+\[
+ \tr\!\left[(F_k(S)\otimes N\T)
+             (\rho_{AB}^{\mathrm T_B})^{\otimes n}\right]
+  =\tr\!\left[(F_k(S)\otimes N)\rho_{AB}^{\otimes n}\right].
+\]
+On finite number sections this is the matrix transpose identity.
+The compressions of the two states converge in trace norm. Thus the two
+subnormalized receiver states are transposes as measures. Their
+densities are transposes off one common null set, by testing countably
+many matrix entries (Appendix~\ref{app:dictionary}). We can now use
+$N=M_{j|t}$ at each such $t$. All joint probabilities of key,
+transcript event and guess agree.
+
+Eve's success is therefore $1-\epsilon$. On the ideal state it is
+$1/d$, since her POVM sums to the identity for every $t$. Testing
+agreement gives the inequality, without assuming $K$ uniform.
+If $d\ge2$, then $\epsilon+\delta\ge1/2$. Vanishing errors force
+$d=1$ eventually, and the singleton key attains rate zero. Exchanging
+the parties works because the two partial transposes differ by a full
+transpose. The argument does not cover interactive public discussion
+or conditioning on hidden success.
+\end{proof}
+
+\subsection{Why two modes are necessary}\label{sec:minimum}
+The two-mode lower bound was already noted by Smith, Smolin and
+Yard \cite{ssy} and by Lim et al.\ \cite[Sec.~II]{lim}. We give
+the argument for unequal numbers of input and output modes and
+show that this minimum suffices for a universal helper.
+
+A channel is entanglement breaking if acting on one part of any
+bipartite state leaves a separable state. Such a channel is PPT.
+Conversely, suppose a Gaussian PPT channel has one input or one
+output mode. Feed it one half of a product of two-mode squeezed vacua,
+one pair per input mode, with fixed nonzero finite squeezing. The
+reference and output are in a Gaussian PPT state. One side has just
+one mode, so the state is separable by Werner and Wolf \cite{ww}.
+
+To pass from this statement to the channel, expand the input
+purification as $\sum_j\sqrt{p_j}\ket{j,j}$ in the number basis.
+Every $p_j$ is positive. On any finite number section of the reference,
+filter by the diagonal entries $p_j^{-1/2}$, scaled by a common constant
+to make a contraction. Conditional on this mathematical filter, the
+normalized state is the Choi state of the channel restricted to that
+section. It remains separable. Every pure input on that section with
+a reference is obtained from a maximally entangled vector by a local
+linear map on the reference, up to normalization. Convexity and
+trace-norm approximation by increasing sections now give separability
+for arbitrary inputs. This proves the one-mode criterion.
+
+An entanglement-breaking channel has a measure-and-prepare
+representation, possibly with a continuous outcome space \cite{hsw}.
+Preparing two copies of the state specified by each outcome gives an
+extension with identical marginals. Tensoring this extension with the
+corresponding extension of $\GG_{1,1}$ constructed below would leave
+the pair with zero quantum and private capacities. Yet $\GG_{1,1}$ is non-PPT.
+This rules out a universal Gaussian PPT helper with only one mode on
+either side and proves Corollary~\ref{cor:minimum}.
+
+\paragraph{A covariance proof.}
+Here is a second proof that gives the noise decomposition used below.
+For an alternating form $A$ say that a real symmetric form $D$ covers
+$A$ if $D+\ii A\succeq0$, or equivalently
+$D(x,x)+D(y,y)\ge2A(x,y)$ for every real $x,y$.
+The Gaussian entanglement-breaking criterion
+\cite[Thm.~2]{holevo} asks for $Y=D+S$, with $D$ covering $J_B$
+and $S$ covering $F$. In that reference the noise is $\alpha=Y/2$.
+Such a split implies both tests in \eqref{eq:cp} by conjugation and
+addition. We derive the converse when one side has at most one mode.
+
+Write $A,B$ for the forms $J_B,F$ in either order, choosing $B$
+of rank at most two. This is possible because $F$ factors through
+the input. Testing \eqref{eq:cp} and their conjugates gives
+\[
+ Y(x,x)+Y(y,y)\ge 2|A(x,y)|+2|B(x,y)|.
+\]
+For $B=0$ the split is immediate. Otherwise let $H$ be the symmetric
+form on pairs with
+$H[(x,y)]=Y(x,x)+Y(y,y)-2A(x,y)$, where brackets denote the
+quadratic form. It is positive semidefinite and invariant under
+$\sigma(x,y)=(-y,x)$. Put $K_0=\ker B\oplus\ker B$. Choose $u(x)$
+linearly so that $(x,0)-u(x)\in K_0$ and $u(x)$ is $H$-orthogonal
+to $K_0$. Indeed project onto the image of $K_0$ in the quotient
+by the radical of $H$, lift the projection linearly into $K_0$
+and subtract it. As $\sigma$ preserves $K_0$, the vector
+$u(x)+\sigma u(y)$ minimizes $H$ in $(x,y)+K_0$. Thus
+\[
+ 2|B(x,y)|\le R(x,x)+R(y,y)+2T(x,y)\le H[(x,y)],
+\]
+where $R(x,y)=H(u(x),u(y))$ and $T(x,y)=H(u(x),\sigma u(y))$.
+The latter form is alternating and annihilates $\ker B$, so it is
+$tB$ for some real $t$ on the two-dimensional quotient. Interchanging
+$x,y$ in the lower bound gives
+$R(x,x)+R(y,y)\ge2(1+|t|)|B(x,y)|$.
+Consequently $S_0=R/(1+|t|)$ covers $B$, and
+\[
+ S_0(x,x)+S_0(y,y)
+ \le R(x,x)+R(y,y)-2|tB(x,y)| \le H[(x,y)] .
+\]
+Hence $Y-S_0$ covers $A$. This proof also covers singular forms.
+With $D,S$ ordered as in the criterion, one can broadcast directly.
+Use marginal noises $D+S$ and cross noise $S$. The joint positivity
+test is the sum of two copies of $D+\ii J_B$ on the diagonal and the
+pullback of $S-\ii F$ by $(x,y)\mapsto x+y$.
+
+\subsection{Superactivation for loss, noise and gain}\label{sec:strip}
+The zero-capacity region used here is known. For antidegradability
+of attenuators see \cite{cg} and the discussion of Fig.~2 in
+\cite{lim}. The full two-output extension criterion follows by
+setting the extension number to two in \cite[Eq.~(S55)]{extend}.
+We include a direct realization to make both individual zero
+capacities explicit.
+
+For $\GG_{\tau,y}$, $F=\tau J$ and the minimum eigenvalues of $G,G'$
+are $y-|1-\tau|$ and $y-(1+\tau)$, respectively. Throughout
+\eqref{eq:strip} the first is nonnegative and the second strictly
+negative. To prove that the channel alone has zero capacity we
+construct a joint channel with two identical marginals.
+
+First apply a quantum-limited channel of power gain $2\tau$ and noise
+$|1-2\tau|I_2$. Use an attenuator for $2\tau<1$, the identity for
+$2\tau=1$, and an amplifier for $2\tau>1$. Split its output equally
+with vacuum, correcting a possible sign on one arm by a phase rotation.
+The gain on each arm is $\sqrt\tau I_2$, and the noise is
+\[
+       \frac{|1-2\tau|+1}{2}I_2=\max\{\tau,1-\tau\}I_2 .
+\]
+Add the remaining nonnegative noise independently to the two arms.
+The marginal channels agree on all inputs by \eqref{eq:weyl}. The
+extension lets the environment simulate the receiver exactly. Thus
+both individual capacities of $\GG_{\tau,y}$ vanish. Theorems
+\ref{thm:fixed} and \ref{thm:private} give the product conclusion.
+
+When $\tau=1$, rescaling from vacuum variance $1/2$ to $1$ doubles
+the displacement variance, giving $y=2\sigma^2$. At $\tau=2$ the
+choice $y=2$ is above the complete positivity minimum $1$ and below
+the PPT threshold $3$. In the interleaved order $(q_1,p_1,q_2,p_2)$
+of \cite{zoo} the helper gain sends these coordinates to
+$\kappa^{-1/2}(q_1,p_2,q_2,-p_1)$. The permutation conjugates both positivity
+tests by an orthogonal matrix. Thus $(1,1)$ and $(2,2)$ supply the
+two types of examples requested there. Each factor has zero capacity
+even after taking the supremum over finite budgets, whereas the joint
+capacity is positive at each positive budget.
+
+\section{A finite experiment and a coding theorem}\label{sec:finite}
+
+All inner products are conjugate-linear in their first argument. If
+$V:A\to B\otimes E'$ is an isometry we suppress $I_{E'}$ on receiver
+operators. A bounded test operator need not itself be a physical channel.
+It will enter the proof of existence of a code.
+
+\paragraph{Finite coding input.}
+For a finite trace-preserving Kraus family $K_i$ on nonzero input space,
+let $\Phi(T)=\sum_i K_i^\dagger T K_i$. The variance criterion
+\cite{goel} says that failure, for some complex matrix $T$, of
+\begin{equation}\label{eq:variance}
+   \Phi(T)^\dagger\Phi(T)\preceq
+       \Phi((T^\dagger T+TT^\dagger)/2)
+\end{equation}
+is sufficient for positive unassisted quantum capacity.
+The supplement includes a Lean proof of this finite-dimensional
+criterion (Appendix~\ref{app:lean}). More precisely, there is a number
+$s>0$ such that for every $\epsilon>0$ and every sufficiently large $j$
+there are local trace-preserving Kraus encoders and decoders on $j$ letters,
+$\log_2 D\ge sj$, with overlap at least $1-\epsilon$ on every unit input.
+The coding length $j$ is distinct from the physical block used to make
+the finite channel.
+
+\begin{lemma}[Strict test and energy]\label{lem:cut}
+Suppose that on a finite block of $b\ge1$ product uses there are
+finite-energy input vectors $u,w$ with $\norm w=1$, joint images
+$\Xi=Vu$, $Y_*=Vw$, and a bounded receiver operator $\OO$ satisfying
+\begin{equation}\label{eq:strict}
+      \norm{\OO\Xi}^2+\norm{\OO^\dagger\Xi}^2
+          < 2|\ip{Y_*}{\OO\Xi}|^2 .
+\end{equation}
+Then $Q_E>0$ for every $E>0$. Neither normalization of $u$ nor
+orthogonality of $w$ to $u$ is required.
+\end{lemma}
+\begin{proof}
+First assume finite alphabets. In receiver--environment coefficient
+matrices a column of $Vu$ is $K_i u$. Thus
+\[
+ \ip{Vw}{\OO Vu}=\ip w{\Phi(\OO)u},\qquad
+ \norm{\OO Vu}^2=\ip u{\Phi(\OO^\dagger\OO)u},
+\]
+and the adjoint gives the opposite order in the second identity.
+Cauchy--Schwarz bounds the absolute square of the first expression by
+$\norm{\Phi(\OO)u}^2$. The deficit in \eqref{eq:variance} has strictly
+negative expectation on $u$. In particular $u\ne0$.
+
+In the separable case include the input span $S=\operatorname{span}\{u,w\}$
+isometrically. On the receiver let $P_L$ project onto total photon number
+at most $L$. Use the \emph{channel}
+\begin{equation}\label{eq:flag}
+   \rho\longmapsto P_L\rho P_L\ \oplus\
+       \tr((I-P_L)\rho)\dyad{\perp}{\perp}.
+\end{equation}
+The success Kraus operator is the partial identity onto the retained
+space. The other Kraus operators send an orthonormal basis of its
+orthogonal complement to the flag, one vector per Kraus operator. The
+adjoint of this channel sends $A\oplus0$ to $P_L A P_L$. For
+$T_L=P_L\OO P_L\oplus0$, the adjoint sends $T_L^\dagger T_L$ to
+$P_L\OO^\dagger P_L\OO P_L$, and $T_LT_L^\dagger$ to the reverse product.
+Thus both squared norms in the finite test are the squared norms of
+the compressed operators acting on the original joint vector.
+
+Write $P=P_L\otimes I$. For every joint vector $\xi$,
+\[
+ \norm{P\OO P\xi-\OO\xi}
+ \le \norm{\OO}\norm{(I-P)\xi}+\norm{(I-P)\OO\xi}\longrightarrow0 .
+\]
+Here $P\to I$ strongly by density of finite sums of elementary tensors
+and uniform boundedness. Apply the same estimate to $\OO^\dagger$.
+Consequently strictness survives for a finite $L$. A positive Choi matrix
+on the finite input and retained receiver plus flag has rank at most
+their dimension product. Factoring it gives a finite Kraus family even if
+the original environment was infinite. We may apply the finite coding
+theorem.
+
+Let $\No$ denote total input number on the $b$ uses. On the finite span $S$
+its form is bounded by $M I_S$ with
+$M=\sum_\alpha\norm{\No^{1/2}s_\alpha}^2$ in any orthonormal basis of $S$,
+by Cauchy--Schwarz. For a correlated state on $S^{\otimes j}$ the expectation
+in each position depends only on its reduced density matrix, hence is at
+most $M$. The physical implementation composes the encoder with the
+inclusions and composes the receiver maps \eqref{eq:flag} with the decoder.
+The composite is exact also on off-diagonal input matrix units and in the
+presence of a reference. The projections are part of the channel to which
+the coding theorem is applied. No decoder commutation or projection of a
+previously constructed product code is assumed.
+
+For clarity about fidelity, let $\Psi$ be the adjoint of the effective
+decoded channel on dimension $D$, and $E_{ji}=\dyad j i$. With the above
+worst-vector guarantee the terms
+$\operatorname{Re}[\Psi(E_{ji})]_{ji}$ are at least $1-2\epsilon$ for
+$i\ne j$. Indeed sum the four tests on
+$(\ket i+z\ket j)/\sqrt2$, $z=1,-1,\ii,-\ii$. The sum equals the $ii$
+and $jj$ entries of $\Psi(E_{ii}+E_{jj})$ together with twice this real
+part. The two diagonal entries are at most one by unitality. Basis inputs
+give at least $1-\epsilon$ for $i=j$. Averaging all $D^2$ terms is exactly
+the entanglement fidelity for $I/D$, so $F_e\ge 1-2\epsilon$, independently
+of $D$. The familiar average fidelity formula gives an alternative
+\cite{nielsen}.
+
+Fix an integer $B\ge b$ with $BE\ge M$. At physical length $n$ take
+$j=\lfloor n/B\rfloor$ active blocks and fill the remaining slots with
+vacuum, tracing out the corresponding outputs. Then $jb\le n$,
+$jM\le nE$, and any $0<r<s/B$ works for all large $n$ since $rn\le sj$.
+The same argument covers a finite input space larger than $S$ as soon
+as its number form has a finite bound.
+\end{proof}
+
+\section{A comparison from the Gaussian test}\label{sec:seed}
+
+Call $a,k>0$ \emph{attainable} if a finite block of uses of the two
+channels, with finite-energy input span and optional local receiver
+processing, has orthonormal joint images $U,W$ of inputs $u,w$ and a
+bounded receiver operator $T_0$ such that
+\begin{equation}\label{eq:pair}
+ \ip U{T_0U}=0,\qquad \ip U{T_0W}=1,\qquad
+ \norm{T_0U}^2\le\ee^{-a},\qquad \norm{T_0^\dagger U}^2\le\ee^k .
+\end{equation}
+An unused factor is filled with vacuum and ignored. All finite local
+processing can be included in an isometric description by keeping its
+discarded systems in the environment. These comparisons need not give a
+capacity witness individually.
+
+\subsection{The starting sign and domains}
+For $R=(q_1,\ldots,q_s,p_1,\ldots,p_s)$ let
+$q_j=a_j+a_j^\dagger$, $p_j=(a_j-a_j^\dagger)/\ii$ in the number
+basis. Then $[q_j,p_l]=2\ii\delta_{jl}$, and
+$\bra0 R_i R_j\vac=(I+\ii J)_{ij}$. Suppose $G'$ fails the positive
+semidefinite test. Take a strictly negative direction $f$ of
+$\overline{G'}$ and put $A=\sum f_jR_{B,j}$. On input vacuum $u$,
+$U=Vu$, one has
+\begin{align}
+ \norm{AU}^2 &= f^\dagger(XX\T+Y+\ii J_B)f,\nonumber\\
+ \norm{\Phi(A)^\dagger u}^2 &= f^\dagger X(I-\ii J_A)X\T f .\label{eq:seed}
+\end{align}
+The mean formula holds on each finite number span by differentiation of
+\eqref{eq:weyl} and polarization. In the second line it represents the
+functional $v\mapsto\ip U{A Vv}$ there by the vacuum adjoint of the input
+linear form with coefficients $X\T f$. Its vector belongs to the
+one-excitation sector. The reversed product explains the minus sign.
+The difference is $f^\dagger\overline{G'}f<0$. Normalize this nonzero
+vector as $w$. Then $w\perp u$ and
+$|\ip U{A Vw}|^2>\norm{AU}^2$.
+
+No unbounded operator needs to be in the domain of an adjoint on bounded
+operators. The two inputs have finite second moments, so their images
+have finite receiver number expectation by the covariance rule. For
+$\xi=U,Vw$ the tail $(I-P_L)\xi$ tends to zero in the graph norm of
+$(I+\No_B)^{1/2}$ by summability of its weighted number probabilities.
+This norm controls all the ladder operators, since
+$\norm{a_j\xi}^2=\ip\xi{\No_j\xi}$ in form notation and
+$\norm{a_j^\dagger\xi}^2=\norm{a_j\xi}^2+\norm\xi^2$.
+Consequently $P_L A P_L\xi\to A\xi$ by separating input and output tails.
+For a large finite cutoff subtract the vacuum-output expectation, which
+tends to zero. This decreases the forward norm and preserves the
+transition to the orthogonal word. Divide by its nonzero amplitude.
+Then \eqref{eq:pair} holds for some $a,k>0$. No inverse of $X$ or $Y$
+was used.
+
+\subsection{Two examples needing no iteration}\label{sec:example}
+For the additive channel $(\tau,y)=(1,1)$ take input vacuum and a
+single photon. Write $b_{\rm out}=(q_B+\ii p_B)/2$ for the receiver
+annihilation operator. With $U=V\ket0$, $W=V\ket1$,
+the mean map gives $\ip U{b_{\rm out} W}=1$ and
+$\ip U{b_{\rm out} U}=0$. The output on vacuum has covariance $2I_2$,
+hence mean photon number $1/2$. The two squared norms are
+\[
+      \norm{b_{\rm out}U}^2=\tfrac12,\qquad
+      \norm{b_{\rm out}^\dagger U}^2=\tfrac32 .
+\]
+Their average is exactly one. The original comparison therefore does
+not by itself give the strict inequality of Lemma~\ref{lem:cut}.
+What matters is that their product is $3/4<1$.
+
+More generally use $b_{\rm out}/\sqrt\tau$ for $\GG_{\tau,y}$.
+The transition is one, and the two squared norms are
+\[
+  c_+=\frac{\tau+y-1}{2\tau},\qquad c_-=\frac{\tau+y+1}{2\tau}.
+\]
+Thus the limiting choices $a=-\ln c_+$ and $k=\ln c_-$ are
+$\ln 2,\ln(3/2)$ for $(1,1)$ and $\ln(4/3),\ln(5/4)$ for $(2,2)$.
+In each case $a>k>0$. The number cutoffs just proved converge for
+the test and its adjoint. Choose $k_1,a_1$ strictly between the
+limiting exponents with $k<k_1<a_1<a$. After centering and rescaling,
+a sufficiently large finite cutoff gives \eqref{eq:pair} with
+$a_1,k_1$. For every $0<\kappa\le1$ this gives $a_1>\kappa^2 k_1$.
+In particular for the original Smith--Smolin--Yard channel both
+examples can use Sections~\ref{sec:group}--\ref{sec:filter}
+and pass directly to Section~\ref{sec:last}.
+
+\subsection{A bounded construction with a finite readout}\label{sec:control}
+For a finite matrix proof put $M=X\T$, $J(v,w)=v\T Jw$,
+$Y(v,w)=v\T Yw$ and $[a]=\W(a)\vac$.
+The Weyl law
+\mbox{$\W(x)\W(y)=\ee^{-\ii J(x,y)}\W(x+y)$} follows by exponentiating
+the scalar commutator, or by direct translation and modulation in
+position space. Thus
+\begin{align}
+ \ip{[a]}{\Phi(\W(x)^\dagger\W(y))[b]}
+ &=\exp\left[-\tfrac12\{Y(t,t)+|Mt+b-a|^2\}\right]\nonumber\\
+ &\quad{}\cdot\exp\left[\ii\{J_B(x,y)+J_A(a,b)+J_A(a+b,Mt)\}\right],
+ \qquad t=y-x. \label{eq:kernel}
+\end{align}
+For a finite list $x_j$ prepare a receiver register uniformly over its
+labels, perform $\W(x_j)$ controlled by the register and discard the old
+output. On any finite orthonormal combinations of $[a]$ the new adjoint
+on $\dyad j l$ is given by \eqref{eq:kernel} divided by the register
+size. Complete positivity can also be read from the kernel. Up to
+diagonal factors the entries are the exponentials of the Gram form of
+$a+Mx$ for $I+\ii J_A$, plus the noise form $G$ on $x$. Entrywise
+exponentiation preserves positivity by the Schur product theorem and
+the exponential series. The diagonal blocks give trace preservation.
+Swapping the register labels replaces $J_B$ by $-J_B$ and uses controls
+$-x_j$. This gives the finite PPT test when $G'\succeq0$.
+
+Take $v_1,v_2$ to be the real and imaginary parts of $f$, and
+$c=(1,\ii)$. Put $x_j=t v_j$ for $t>0$,
+$\mu_j=\exp[-(Y(x_j,x_j)+|Mx_j|^2)/2]$, and
+\[
+ A_t=\sum_{j=1}^2 c_j(\W(x_j)/\mu_j-I).
+\]
+This operator is centered on the vacuum output. The vector
+$\Phi(A_t)^\dagger u$ belongs to the span of the three letters $[0]$,
+$[-Mx_1]$ and $[-Mx_2]$. Writing $C(v,w)=Y(v,w)+Mv\cdot Mw$, we obtain
+\begin{align*}
+ \norm{A_tU}^2
+ &=\sum_{i,j}\bar c_i c_j
+ \left(\exp[t^2\{C(v_i,v_j)+\ii J_B(v_i,v_j)\}]-1\right),\\
+ \norm{\Phi(A_t)^\dagger u}^2
+ &=\sum_{i,j}\bar c_i c_j
+ \left(\exp[t^2\{Mv_i\cdot Mv_j-\ii J_A(Mv_i,Mv_j)\}]-1\right).
+\end{align*}
+For the second equality the coefficients of the adjoint are conjugated,
+so interchange $i,j$ after taking the inner product. Divide the difference
+by $t^2$ and let $t$ decrease to zero. The limit is exactly the strict
+negative number in \eqref{eq:seed}. Fix a positive $t$ where the difference
+is negative and take $w$ along the pulled adjoint vector.
+
+For an integer $l>0$ use the square of controls
+$s_{ij}=ix_1+jx_2$, $0\le i,j\le l$. In each row $i,j<l$ of the register
+test put the constant coefficient of $A_t$ on the diagonal, and the
+two Weyl coefficients in the columns $(i+1,j),(i,j+1)$ respectively,
+multiplying the coefficient of $x_h$ by
+$\exp[-\ii J_B(s_{ij},x_h)]$. Leave the other rows zero. Acting on the
+joint image, the good rows are exactly $\W(s_{ij})A_t$ applied to the
+old image, divided by $l+1$. Hence the centered expectation remains zero.
+Both the transition amplitude and the forward squared norm are multiplied
+by $p_l=l^2/(l+1)^2$. Since $p_l\to1$, the squared transition still exceeds
+the forward squared norm for a finite $l$. Its adjoint cost is finite.
+This proves \eqref{eq:pair} directly on a finite channel. Repetitions
+of a control label cause no issue, since its register indices are distinct.
+
+\section{Grouping inputs by excitation number}\label{sec:group}
+Take $n\ge1$ copies of \eqref{eq:pair} in one group. Write
+$u_0=U^{\otimes n}$, $w_0=W^{\otimes n}$ and $J_0=T_0^{\otimes n}$.
+We call a group in state $w_0$ excited. Fix a positive integer $J$.
+For $M>J$ groups let $Z_i$ be the sum of the words with exactly $i$
+excited groups and the others in $u_0$, divided by $\binom Mi^{1/2}$.
+The $Z_i$ are orthonormal joint images. Put $Z_{-1}=0$ and
+$T=M^{-1/2}\sum_{j=1}^M (J_0)_j$.
+
+For each $n$ we can choose a finite $M$ such that, for $0\le i\le J$,
+\begin{equation}\label{eq:group}
+ \norm{T Z_i-\sqrt i\,Z_{i-1}}^2\le C_J\ee^{-an},\qquad
+ \norm{T^\dagger Z_i}^2\le C_J\ee^{kn},
+ \qquad C_J=4(J+1).
+\end{equation}
+In addition $\norm{TZ_0}^2\le\ee^{-an}$.
+To see this, let $L$ be $J_0$ or $J_0^\dagger$. Both are centered on
+$u_0$. In the normalized sum acting on $Z_i$, the coefficients on
+$Z_{i-1},Z_{i+1},Z_i$ are respectively
+\begin{align*}
+ &\sqrt{i(1-(i-1)/M)}\,\ip{u_0}{Lw_0},\\
+ &\sqrt{(i+1)(1-i/M)}\,\ip{w_0}{Lu_0},\qquad
+ (i/\sqrt M)\,\ip{w_0}{Lw_0}.
+\end{align*}
+For example each word with $i-1$ excitations has $M-i+1$ possible
+predecessors. Multiplying this count by
+$\sqrt{\binom M{i-1}/(M\binom Mi)}$ gives the first coefficient
+apart from its matrix entry. The other counts are $i+1$ and $i$.
+
+Let $\Pi$ project off the two letters. The remaining contributions
+have squared norms $(1-i/M)\norm{\Pi Lu_0}^2$ and
+$(i/M)\norm{\Pi Lw_0}^2$. Indeed two words with a perpendicular letter
+are orthogonal unless its site and all other letters agree. The two
+contributions differ in the number of other excitations.
+For $L=J_0$ the first matrix entry is one. After subtracting
+$\sqrt i\, Z_{i-1}$ the limiting squared error as $M\to\infty$
+is at most $(i+1)\norm{J_0u_0}^2\le(i+1)\ee^{-an}$.
+For the adjoint the lowering entry has modulus at most $\ee^{-an/2}$.
+The remaining limiting squared norm is at most
+$(i+1)\norm{J_0^\dagger u_0}^2\le(i+1)\ee^{kn}$.
+Choose $M$ for the whole finite list. At $i=0$ centering gives the
+additional bound directly. All these inputs have finite energy.
+
+\section{A fixed physical dilation}\label{sec:dilation}
+
+\subsection{Coordinates and signs}
+The axes below are chosen once. Suppress the canonical output change $L_B$
+for the moment. Let $r_A=(q_A,p_A)$ be the two inputs and $(q_0,p_0)$
+another two modes in vacuum. Put
+\[
+ C_0=\frac{K-J}{m}=\begin{pmatrix}0&T_c\\-T_c\T&0\end{pmatrix},
+ \qquad T_c=(\kappa R-I)/m,\qquad e=(q_0,T_c\T p_0).
+\]
+Since $T_c$ is orthogonal, $e$ has covariance $I$ and commutator $C_0$
+in units of $2\ii$. Take
+\begin{equation}\label{eq:dilation}
+       B=r_A+\sqrt m\,e,\qquad E_0=r_A+JC_0 e/\sqrt m .
+\end{equation}
+In canonical input coordinates these four vector equations are
+\begin{align*}
+ B_q&=q_A+\sqrt m\,q_0,&
+ B_p&=p_A-(I+\kappa R)p_0/\sqrt m,\\
+ E_q&=q_A+(I+\kappa R)q_0/m^{3/2},&
+ E_p&=p_A-p_0/\sqrt m .
+\end{align*}
+The cross position--momentum commutators vanish by $I-I=0$ and
+$(I+\kappa R)(I-\kappa R)=m^2 I$. All position--position and
+momentum--momentum commutators vanish. The local commutators are $K$
+and $(\kappa^2 J-K)/m^2$. The two output changes are $L_B$ and
+\[
+       L_E=\sqrt{m/\kappa}\,\operatorname{diag}(I,(\kappa I-R)/m).
+\]
+They give the canonical commutators on both sides. Thus the square map is
+symplectic. It acts separately on positions and momenta, so if its position
+part is $P$ its momentum part is $P^{-\mathrm T}$. A concrete implementation
+on joint wavefunctions is
+$\psi(v)\mapsto|\det P|^{-1/2}\psi(P^{-1}v)$. This fixes the relative
+phases for all position translations. Tracing out the environment in
+\eqref{eq:dilation} realizes exactly $X_H,Y_H$ of Theorem~\ref{thm:fixed}.
+
+\subsection{One squeezing parameter, chosen by the sender}
+Prepare the pure input with covariance
+$\operatorname{diag}(\omega I,\omega^{-1}I)$, $\omega>0$. In the
+precanonical variables the position covariances of $B,E_0$ and the
+receiver-first cross covariance are
+\[
+ (\omega+m)I,\quad(\omega+1/m)I,\quad
+ A_\omega=((m\omega+1)I-\kappa R)/m .
+\]
+There are no position--momentum correlations. The local canonical
+symplectic eigenvalue on both sides is
+\[
+ \nu=\sqrt{(\omega+m)(\omega^{-1}+m)}/\kappa>1,\quad
+ \gamma=\sqrt{\nu^2-1},\quad z=\sqrt{(\nu-1)/(\nu+1)},\quad
+ q=1-z^2 .
+\]
+Indeed $m^2(\omega+1/m)(\omega^{-1}+1/m)
+=(\omega+m)(\omega^{-1}+m)$. After canonical conversion, rescale
+positions to variance $\nu$ and momenta reciprocally. Apply on both
+environment quadratures the rotation
+\[
+ O_\omega=\frac{(m\omega+1)I-\kappa R}
+              {\sqrt{(m\omega+1)^2+\kappa^2}}.
+\]
+The position cross block is positive scalar because $A_\omega O_\omega\T$
+is. Its magnitude is $\gamma$, as follows either by substitution or by
+inverting the joint position covariance. In fact the momentum covariance
+of this pure real Gaussian is the inverse of its position covariance, so
+the momentum cross block is $-\gamma I$. These are two squeezed pairs.
+The rotation acts on the environment only as a basis choice. The receiver
+can do every one of its own coordinate changes locally.
+
+Write $W(r)$ for translation of positions by $2r$ and $k_r=W(r)\vac$
+for a real coherent vector on two modes. An input translation by
+$2\sqrt{(\omega+m)/\nu}\,r$ now gives the joint vector with real
+coefficient matrix
+\begin{equation}\label{eq:shift}
+ V(r)=W(r)C W(Dr)^\dagger,\qquad
+ C=q z^{\No_1+\No_2},\qquad
+ D=\sqrt{\frac{\omega+m}{\omega+1/m}}\, O_\omega .
+\end{equation}
+Rows label the receiver and columns the environment. A real local
+translation on the right subsystem acts by matrix transpose on the
+right, equal here to adjoint. This fixes the direction of the rotation.
+Real translations commute and have no Weyl phase. A common constant
+phase of the joint vacuum is immaterial. In number bases each pair has
+coefficients $\sqrt q\, z^j$ on $\ket{j,j}$. The geometric sum gives
+unit norm and the ladder moments give $\nu=(1+z^2)/q$ and
+$\gamma=2z/q$. Equivalently the pair wavefunction below satisfies the two
+annihilation equations $(a_B-za_E^\dagger)\psi=(a_E-za_B^\dagger)\psi=0$,
+which give the stated recurrence and normalization.
+
+A useful exact simplification is
+\begin{equation}\label{eq:D}
+ D=\alpha I+\beta R,\quad
+ \alpha=\frac{1+z^2}{2z}=\frac{\nu}{\gamma},\quad
+ \beta=-\frac{\kappa\alpha}{1+m\omega}.
+\end{equation}
+For example, the square of the $I$ coefficient in \eqref{eq:shift} is
+$m(\omega+m)(1+m\omega)/((1+m\omega)^2+\kappa^2)$.
+The numerator exceeds the denominator by $m\omega\kappa^2$,
+giving $\nu^2/(\nu^2-1)$. In particular $z\to1$ and
+$D\to I-\kappa R$ as $\omega\downarrow0$. The noise, canonical gain and
+vacuum environment of the physical channel have remained fixed.
+
+\subsection{Real Gaussian kernels and the flag}\label{sec:grams}
+Here are direct checks of the matrix elements used later. For a single pair
+use coordinates equal to half the position quadratures and measure
+$\sqrt{2/\pi}\ud x$ on each real axis. The coherent wave is
+$\exp[-(x-u)^2]$. Before translations the joint wave is
+\[
+    \psi(x,y)=\exp[-\nu(x^2+y^2)+2\gamma xy].
+\]
+Change variables to $(x+y,x-y)/\sqrt2$. The widths in the exponent
+are $\nu-\gamma,\nu+\gamma$ with product one. In this measure the
+overlap of normalized waves $a^{1/4}\exp[-a(x-u)^2]$ and
+$b^{1/4}\exp[-b(x-v)^2]$ is
+\[
+      (ab)^{1/4}\sqrt{2/(a+b)}\,\exp[-ab(u-v)^2/(a+b)] .
+\]
+This follows by completing the square and holds for all positive widths.
+Taking products, or integrating out the first coordinate, gives
+\begin{align}
+ \ip{k_p}{k_s}&=\exp(-|p-s|^2/2),\nonumber\\
+ (\bra{k_p}\otimes I)V(r)
+   &= q\,\exp(-q|p-r|^2/2)\, k_{Dr+z(p-r)},\label{eq:contract}\\
+ \ip{V(r)}{V(s)}
+   &=\exp[-(\omega+m)|r-s|^2/(2\omega\nu)].\label{eq:inputgram}
+\end{align}
+For \eqref{eq:inputgram} the quadratic coefficient before substitution is
+$\nu(1+\alpha^2+\beta^2)-2\gamma\alpha$.
+Equation~\eqref{eq:D} gives $(\omega+m)/(\omega\nu)$, exactly the input
+overlap coefficient. Each of these input states has finite photon number,
+namely $(\omega+\omega^{-1}-2)/2+(\omega+m)|r|^2/\nu$.
+The number form is bounded on any finite span as in Lemma~\ref{lem:cut}.
+
+We can retain a finite span of real coherent probes with the discard flag
+of \eqref{eq:flag}. This gives exact equations for every dyad in these
+probes. Here is the finite linear algebra behind that assertion. Choose
+orthonormal bases of the finite input span and the retained receiver span.
+For each input basis vector contract its image with each receiver basis
+bra. The resulting finite list spans the required success environment.
+Taking coordinates of these contractions gives Kraus matrices $K_l$.
+The residual $I-\sum_l K_l^\dagger K_l$ is a positive Gram matrix of
+the components orthogonal to the retained receiver span. Factor the
+residual as $D_0^\dagger D_0$ and use each row of $D_0$ as a Kraus
+operator into the flag. It is important to separate the success and
+discard Kraus labels. No orthogonality among the original translated
+inputs or the probes is required. Extending an operator on the retained
+space by zero on the flag leaves its two tested actions unchanged when
+both its range and the range of its adjoint lie in that space.
+
+One can check the transpose of this success block without a general PPT
+argument. Write $L=D-zI$. For input labels $r,s$ and probes $p,u$ the
+Gram of the contractions in \eqref{eq:contract} has kernel
+\[
+ q^2\exp\!\left[-\tfrac12\left(
+  q|p-r|^2+q|u-s|^2+|z(p-u)+L(r-s)|^2\right)\right].
+\]
+Swapping $p,u$ replaces the cross coefficient $zL$ between input and
+probe by $I-zD$. The diagonal cross coefficients within one pair of
+labels become the corresponding normalization factors. In the bilinear
+part the two diagonal blocks are $L\T L$ and $z^2 I$.
+Since $(I-zD)\T(I-zD)=z^2 L\T L$ by $2z\alpha=1+z^2$,
+this bilinear form is a Gram form. Its exponential is positive.
+The flag is a separate positive block.
+
+\section{Cancellation between adjacent levels}\label{sec:filter}
+
+Write $S=\kappa R$, $h=\kappa^2$. Take $b\in\R^2$ with
+$B_0=|b|^2>0$. The choice $\theta=1$ improves the ratio in
+\eqref{eq:pair}, while $\theta=0$ finishes the proof. Put
+\[
+ x=b+\theta Sb,\qquad y=Db+x-b,\qquad
+ g=Rx/\kappa,\qquad j=Dg .
+\]
+It is important to rotate the test center $x$ in choosing the
+displacement $g$. Then $Sg=-x$, $g\cdot Sb=B_0$ and $g\cdot x=0$.
+For $d>0$ set
+\[
+ \Lambda=|g|^2-2x\cdot g-d,\quad t=\sqrt{n/q},\quad
+ \lambda=\exp(n\Lambda/2),\quad
+ E_i=V(i t g),\quad V_*=V(tb).
+\]
+Here $i$ is an integer level and $E_0=C$. All packets use the same
+finite $\omega$. For the intermediate step take
+\begin{equation}\label{eq:ell}
+ u=k_{tx},\quad v=k_{ty},\quad
+ \ell=\ip{u}{V_*v}=q\exp[-(1-z)t^2|x-b|^2],\quad H_t=\dyad u v/\ell .
+\end{equation}
+Indeed the two displacements relative to the translated center are both
+$t(x-b)$. The Hilbert--Schmidt inner product $\ip{V_*}{H_t}$ equals one.
+
+\subsection{Bounded realizations of the filters}
+For a finite real linear combination $H_t$ of dyads define
+\begin{equation}\label{eq:filters}
+      L=H_t C^{-1},\qquad B^\dagger=E_1^{-\dagger} C H_t C^{-1}.
+\end{equation}
+These formulas specify bounded finite-rank operators. For each
+$\dyad u v$ the actual two matrices are
+$\dyad u{C^{-1}v}$ and $\dyad{u'}{C^{-1}v}$ with
+$u'=E_1^{-\dagger}Cu$. Inverses are applied only to individual
+coherent vectors in their domains. In fact for $N=\No_1+\No_2$
+the number series gives the norm-convergent identity
+\[
+          z^{\pm N} k_r
+           =\exp[(z^{\pm2}-1)|r|^2/2]\, k_{z^{\pm1}r}.
+\]
+The squared coefficient sum is finite for every fixed $0<z<1$ and
+every finite $r$. Real translations again take coherent vectors to
+coherent vectors. In particular $E_1^\dagger u'=Cu$ exactly.
+
+\subsection{An exact shift identity}
+We compute on a single dyad with real centers $tx,ty$. In this
+calculation the centers can have any fixed offsets, with $g$ held
+fixed. Put $Y=y/z$, $J_*=j/z$ and $A=|x-J_*|^2-|x|^2$.
+By the number series and translation,
+\begin{align*}
+ C^{-1}v&=q^{-1}\ee^{n|Y|^2/2}k_{tY},&
+ u'&=\ee^{n A/2}k_{t(x+g-J_*)},\\
+ E_i^\dagger k_{tr}
+   &=q\ee^{-n|r-ig|^2/2} k_{t(ij+z(r-ig))}.
+\end{align*}
+The labels in $E_i^\dagger u'$ and $E_{i-1}^\dagger u$ coincide
+because $zJ_*=j$. Their real scalar factors satisfy
+\[
+ A-|x+g-J_*-ig|^2+|x-(i-1)g|^2=-2(i-1)g\cdot J_* .
+\]
+Consequently, for $s_i=\exp[n i(i-1)g\cdot J_*/2]$,
+\begin{equation}\label{eq:cancellation}
+ LC=H_t,\qquad B s_i E_i=L^\dagger s_{i-1}E_{i-1}\quad(i\ge1).
+\end{equation}
+Indeed $BE_i$ is the dyad with vectors $C^{-1}v,E_i^\dagger u'$.
+The identity is linear over the real sums used below. This calculation
+avoids taking an inverse of a translated operator on an arbitrary
+vector. Neither of the filters needs to be a physical channel.
+
+Use one more helper with the main slot idle. Set
+\begin{equation}\label{eq:jointtest}
+ A_i=\frac{\lambda^i s_i}{\sqrt{i!}}E_i,\qquad
+ \Xi=\sum_{i=0}^J A_i\otimes Z_i,\qquad
+ Y_*=V_*\otimes Z_0,\qquad
+ \OO=L\otimes I-\lambda^{-1} B^\dagger\otimes T^\dagger .
+\end{equation}
+Both $\Xi$ and $Y_*$ are joint images of finite-energy inputs, and
+$\norm{Y_*}=1$. Equation~\eqref{eq:cancellation} gives
+$\lambda^{-1}\sqrt i\,BA_i=L^\dagger A_{i-1}$. Hence
+\begin{align}
+ \OO\Xi
+ &=\sum_{i=0}^J\bigl(LA_i\otimes Z_i
+       -\lambda^{-1} B^\dagger A_i\otimes T^\dagger Z_i\bigr),\nonumber\\
+ \OO^\dagger\Xi
+ &=L^\dagger A_J\otimes Z_J
+   -\sum_{i=0}^J\lambda^{-1} B A_i\otimes
+       (TZ_i-\sqrt i\,Z_{i-1}).\label{eq:actions}
+\end{align}
+All the interior levels cancel in the second line before we estimate
+any norms. Only the last level and the errors in \eqref{eq:group} remain.
+
+\subsection{Four estimates at a common finite width}\label{sec:table}
+We give upper exponents for squared Hilbert--Schmidt norms.
+An entry $c$ means the squared norm is at most $\exp[n(c+\epsilon)]$
+for any fixed $\epsilon>0$ with the finite choices below. Set
+$e=\theta^2 h B_0$ and $D_*=h(1-\theta)^2 B_0$. Then
+\begin{equation}\label{eq:table}
+\begin{array}{c|l}
+\text{helper term} &\text{upper exponent}\\ \hline
+ L A_i & e-i(2B_0+d)\\
+ \lambda^{-1}B^\dagger A_i & e-|x|^2+d-i(2B_0+d)\\
+ L^\dagger A_i & D_*-i d\\
+ \lambda^{-1}B A_i & D_*+(1-i)d .
+\end{array}
+\end{equation}
+Here is the calculation. For an unweighted dyad the scalar in $A_i$
+contributes $R_i=i\Lambda+i(i-1)g\cdot J_*$, apart from the constant
+$1/i!$. Before adding $R_i$, the first three exponents at fixed
+$\omega$ are
+\[
+ f_i=|Y|^2-|Y-ig|^2,\qquad f_i+A-\Lambda,\qquad
+ p_i=|Y|^2-|x-ig|^2 .
+\]
+These follow by inserting respectively $E_i^\dagger C^{-1}v$,
+the same vector paired with $u'$, and $E_i^\dagger u$.
+For the fourth term use \eqref{eq:cancellation} when $i>0$.
+At $i=0$ the exponent is $|Y|^2+A-|x+g-J_*|^2-\Lambda$.
+Division by $\ell$ in \eqref{eq:ell} adds $2|x-b|^2/(1+z)$
+to each exponent and multiplies the squared norm by the additional
+constant $q^{-2}$.
+
+As $\omega\downarrow0$, $Y\to x-Sb$, $J_*\to g+x$ and
+$g\cdot J_*\to |g|^2$. Thus $A-\Lambda\to -|x|^2+d$ and
+\begin{align*}
+ R_i+f_i&\to-i(2B_0+d),\\
+ R_i+p_i&\to |x-Sb|^2-|x|^2-id .
+\end{align*}
+The normalization exponent tends to $e$, and
+$e+|x-Sb|^2-|x|^2=D_*$. The fourth exponent at zero tends
+to $D_*+d$ after normalization. This proves the table.
+
+To implement the bounds, first fix $J$ and a strict tolerance.
+Continuity at $z=1$, $D=I-S$ gives one sufficiently small
+$\omega>0$ for all rows and levels. For the final step $\theta=0$
+we omit division by $\ell$ and use a finite sum with fixed offsets
+chosen after fixing $\omega$. Here $e=0$. Replacing $x,y$ in the
+unweighted dyad calculation by $x+u_l/t,y+v_l/t$ changes every
+exponent by a quantity tending to zero as $n\to\infty$.
+The displacements $g,j$ and weights stay fixed in this substitution.
+Choose $n$ sufficiently large for every offset. The triangle inequality
+absorbs fixed coefficients, factorials and finite sums into any further
+positive tolerance. Finally choose $M$ as in Section~\ref{sec:group}.
+No packet has zero width.
+
+\section{Improving the ratio}\label{sec:gain}
+Take $\theta=1$, $0<d<a$ and choose $B_0$ and $J$ so that
+\[
+ |x|^2=(1+h)B_0=k+d,\qquad Jd\ge a-d .
+\]
+Then $D_*=0$ and $e=h(k+d)/(1+h)$. In the first line of
+\eqref{eq:actions} the exponent for the terms with $T^\dagger$ is
+at most $e-|x|^2+d+k=e$, by \eqref{eq:group}. The other forward
+terms have exponent at most $e$ as well. In the second line the
+top term has exponent $-Jd$ and the errors have exponents at most
+$d-a$. Thus for every sufficiently small $\epsilon>0$ we can arrange
+\begin{equation}\label{eq:small}
+ 2\norm{\OO\Xi}\le\exp[n(e+\epsilon)/2],\quad
+ 2\norm{\OO^\dagger\Xi}\le\exp[-n(a-d-\epsilon)/2],\quad
+ \norm{\OO^\dagger\Xi}\le1/4 .
+\end{equation}
+
+A separate estimate is needed for the transition. Against $Y_*$,
+only $i=0$ contributes from the first sum of $LA_i\otimes Z_i$,
+giving exactly one by \eqref{eq:ell}. For the other sum use
+\[
+ |\ip{Z_0}{T^\dagger Z_i}|^2\le\norm{TZ_0}^2\le\ee^{-an}.
+\]
+The largest squared overlap exponent is at most
+$e-|x|^2+d-a=-B_0+d-a<0$. Hence
+$|\ip{Y_*}{\OO\Xi}|\ge3/4$ for the same sufficiently large $n$.
+
+\paragraph{Centering and normalization.}
+Let $s=\norm\Xi>0$, $U'=\Xi/s$, $c=\ip{U'}{\OO^\dagger U'}$, and
+$A_0=\OO^\dagger-cI$. Then
+\[
+ \norm{A_0 U'}\le\norm{\OO^\dagger U'},\qquad
+ \norm{A_0^\dagger U'}\le\norm{\OO U'},\qquad
+ |c|s\le\norm{\OO^\dagger\Xi}.
+\]
+The first two follow by orthogonal subtraction on $U'$.
+Consequently
+$|\ip{U'}{A_0Y_*}|\ge(3/4-1/4)/s=1/(2s)$.
+Let $Y_0=Y_*-\ip{U'}{Y_*}U'$. This subtraction leaves the transition
+unchanged, so $0<\norm{Y_0}\le1$. Put
+\[
+ W'=Y_0/\norm{Y_0},\qquad T'_0=A_0/\ip{U'}{A_0 W'} .
+\]
+These two orthonormal joint images remain in the span of $\Xi,Y_*$, so
+both preimages have finite energy. The new operator is centered with
+unit transition. Crucially
+\[
+ \norm{T'_0 U'}\le2\norm{\OO^\dagger\Xi},\qquad
+ \norm{(T'_0)^\dagger U'}\le2\norm{\OO\Xi}.
+\]
+Both factors $s$ have canceled. We obtain new exponents
+$k'=n(e+\epsilon)$ and $a'=n(a-d-\epsilon)$. Their ratio can be
+made arbitrarily close from below to
+\[
+ \frac{(a-d)(1+h)}{h(k+d)}.
+\]
+As $d\downarrow0$ this tends to $(1+1/h)a/k$.
+Choose $d$ first and then $\epsilon$ small enough that the gain
+factor exceeds $1+1/(2h)$. For example, with $\epsilon=d$ the ratio
+$(a-2d)/(e+d)$ exceeds $(1+3/(4h))a/k$ for all sufficiently small
+positive $d$, by the same strict limit. Each round uses only a finite number of
+levels and copies of the preceding finite block. Since $h>0$ is
+fixed, after finitely many rounds $a>hk$.
+
+\section{The final comparison}\label{sec:last}
+
+Now take $\theta=0$. Choose $d>0$ small enough that
+$h(k+d)<a-d$ and take
+\[
+ k+d<B_0<(a-d)/h,\qquad Jd>a .
+\]
+For instance take $d=(a-hk)/(4(1+h))$ and $B_0=k+2d$.
+Then $a-d-hB_0=(3+2h)d$, so the first two strict inequalities
+have room even for an exponent error of $d/2$.
+Here $e=0$ and $D_*=hB_0$. In \eqref{eq:actions} the exponents
+of the forward terms with $i>0$ in the first sum are at most
+$-2B_0-d$. All terms with $T^\dagger$ have exponent at most
+$k+d-B_0<0$. The adjoint terms have upper exponents
+$D_*-Jd<0$ and $D_*+d-a<0$. Only $LC\otimes Z_0$ remains.
+We need this vector to approximate $Y_*$. A single normalized dyad
+could still have a large constant norm.
+
+\begin{lemma}[Real-displacement approximation]\label{lem:density}
+Finite real linear combinations of $k_u\otimes k_v$, $u,v\in\R^2$,
+are dense in the real coefficient subspace of the two-pair Hilbert space.
+\end{lemma}
+\begin{proof}
+For a square-summable coefficient vector orthogonal to the products,
+multiply the coherent overlap by
+$\exp[(|u|^2+|v|^2)/2]$. The resulting power series has coefficients
+$c_\alpha/\sqrt{\alpha!}$, $\alpha\in\mathbb N^4$. It converges
+absolutely and locally uniformly for four complex arguments $t_j$ by
+Cauchy--Schwarz and
+$\sum_\alpha |t^\alpha|^2/\alpha!=\exp(\sum_j |t_j|^2)$.
+It vanishes on $\R^4$. The one-variable identity theorem successively
+in each variable gives vanishing of every coefficient. The same proof
+works in the complex Hilbert space using complex linear combinations.
+\end{proof}
+
+First fix a finite $\omega>0$ retaining the strict sign of all these
+entries, using Section~\ref{sec:table}. At this value of $\omega$ choose a
+finite real sum $H=\sum_l c_l\dyad{k_{u_l}}{k_{v_l}}$ with
+$\norm{H-C}_2<1/20$ in Hilbert--Schmidt norm. This is possible by
+Lemma~\ref{lem:density}. The real diagonal coefficients of $C$ have
+squared sum $q^2(\sum_{j\ge0}z^{2j})^2=1$.
+Use
+\[
+ H_t=W(tb)H W(tDb)^\dagger
+   =\sum_l c_l\dyad{k_{tb+u_l}}{k_{tDb+v_l}} .
+\]
+Then $\norm{H_t-V_*}_2<1/20$. Construct \eqref{eq:filters} term by
+term with this $H_t$, omitting the scalar division in \eqref{eq:ell}.
+All the bounds persist by Section~\ref{sec:table} and the adjacent
+terms still cancel exactly by \eqref{eq:cancellation}.
+
+Now $LC\otimes Z_0$ in \eqref{eq:actions} lies within $1/20$ of $Y_*$.
+Choose a finite $n$ for which the sum of the other forward norms is
+at most $1/20$ and the sum of reverse norms is at most $1/10$. Then
+\[
+ |\ip{Y_*}{\OO\Xi}|\ge9/10,\qquad \norm{\OO\Xi}\le11/10,\qquad
+ \norm{\OO^\dagger\Xi}\le1/10 .
+\]
+Since $(11/10)^2+(1/10)^2<2(9/10)^2$, Lemma~\ref{lem:cut} applies.
+All the receiver dyads used at this finite choice fit in the span of a
+finite list of coherent probes. If using finite readouts from the start,
+\eqref{eq:flag} on that span therefore gives the same dyad actions.
+For the distance estimate the flagged target is still a unit vector, and
+its inner product with the leading dyad sum is unchanged. The leading
+norm is also unchanged. This proves the positive direction of
+Theorem~\ref{thm:fixed}, and completes both the private implication and
+Corollary~\ref{cor:zoo}.
+
+\paragraph{Sensitivity to added noise.}
+Smith, Smolin and Yard noted that $\mathcal S$ lies on the PPT
+boundary \cite[p.~3]{ssy}. The singular PPT test in
+Section~\ref{sec:zero} gives the same conclusion for each $\HH_\kappa$.
+For a fixed non-PPT partner and fixed $\kappa$, joint transmission
+survives sufficiently small additional Gaussian displacement noise
+on the helper output. Indeed, fix the finite block, input space
+and receiver compression giving the strict violation in
+Lemma~\ref{lem:cut}. Displacements converge strongly to the identity
+as their amplitudes vanish. Conjugation therefore converges in trace
+norm on the image of each input matrix unit, first for finite-rank operators
+and then by trace-norm approximation. Averaging the displacements
+against a fixed Gaussian law scaled by $\sqrt{\epsilon}$ preserves
+this convergence by dominated convergence. After compression all
+entries of the finite channel thus converge as $\epsilon\downarrow0$.
+The strict violation of \eqref{eq:variance} persists by continuity,
+with the input energy bound unchanged. The helper remains PPT under
+this added noise. This argument gives no tolerance uniform in the
+partner.
+
+\appendix
+\section{From finite experiments to oscillator channels}\label{sec:correspondence}
+\subsection{The operational definition in phase space}\label{app:dictionary}
+
+The proof assistant uses quantum characteristic functions directly,
+including for non-Gaussian states. Here we identify this description
+with the usual trace-class description. The identification explains
+which operations the quantifiers in the capacity definitions allow.
+
+\paragraph{The matrix test.}
+For a finite label set let $f_{ij}$ be continuous functions on the
+real test space of all modes. Write $[x,y]=x\T Jy$. The positivity
+test, denoted by \texttt{Normal}, is
+\begin{equation}\label{eq:normal}
+ \left(\ee^{\ii[x_a,x_b]} f_{i_a i_b}(x_b-x_a)\right)_{a,b}
+       \succeq0
+ \quad\text{for every finite list }(i_a,x_a).
+\end{equation}
+Repeated labels are allowed. This is precisely the condition that
+$f_{ij}(x)=\tr(\rho_{ji}\W(x))$ for a positive trace-class block
+matrix $(\rho_{ij})$. The reversed indices agree with the convention
+$\ip{\xi_i}{\W(x)\xi_j}$ for a purification. To see this, take a
+Gram representation of \eqref{eq:normal} by vectors $v_i(x)$ on their
+closed linear span. On generators set
+\[
+ U(y)v_i(x)=\ee^{-\ii[y,x]}v_i(x+y).
+\]
+The Gram identity makes this rule isometric and $U(-y)$ inverts it.
+It gives $U(y)U(z)=\ee^{-\ii[y,z]}U(y+z)$. Continuity of the
+coefficients gives strong continuity on the generators and then
+on the whole span. The finite-mode Stone--von Neumann theorem with
+multiplicity \cite[Thm.~4]{derez} gives $U=\W\otimes I$ up to unitary
+equivalence. The commutator form in that theorem is scaled to our Weyl
+law. Take $\xi_i=v_i(0)$ and trace the multiplicity space out of
+$\dyad{\xi_i}{\xi_j}$ to obtain $\rho_{ij}$. The reverse implication
+follows by purifying the positive block matrix. The trace is read at
+zero. Uniqueness follows since the Weyl operators in the irreducible
+representation span an ultraweakly dense algebra. This includes zero
+modes, with scalar Weyl algebra. Tests with an arbitrary label set
+mean the same tests on every finite subfamily.
+
+For an encoder from dimension $D$, impose $f_{ij}(0)=\delta_{ij}$.
+The preceding vectors are then orthonormal. They define the Stinespring
+isometry of the encoder, with
+$f_{ij}(x)=\tr(\mathcal E(\dyad{j}{i})\W(x))$. This parametrizes
+all encoders, with no cutoff or finite Kraus rank requirement on the
+oscillator side. For private messages use one normalized scalar function
+per message. Tensor systems use the product multiplier, so that one
+matrix test on the entire block allows correlations between all slots.
+The channel acts entrywise by \eqref{eq:weyl}, with the factor
+$\exp(\ii d\T x)$ restored. Complete positivity in this picture also
+follows directly by Schur multiplication by the noise Gram matrix.
+
+\paragraph{Readouts.}
+The entry $b,c$ of the linear readout applied to the characteristic of
+$\rho$ is $\bra{c}\mathcal D(\rho)\ket{b}$. Thus the joint finite array
+after decoding is the \emph{full transpose} of the usual Choi matrix.
+For the effective Kraus operators $K_l$ its $(i,b),(j,c)$ entry is
+$\sum_l\overline{(K_l)_{bi}}(K_l)_{cj}$. The sum of its
+$(j,j),(i,i)$ entries divided by $D^2$ is the entanglement overlap.
+The readout preserves the trace and must preserve \eqref{eq:normal}
+with any retained system and finite reference. With the retained
+system trivial, this already gives ordinary complete positivity on
+trace class after undoing the entry convention. Positivity and trace
+preservation imply boundedness there by decomposing a trace-class
+operator into positive and negative real and imaginary parts.
+
+For clarity, the stronger-looking retained-system test in the code
+admits every physical decoder. Let $h$ pass the joint test with a retained
+system whose multiplier is $\chi$. For each finite list $(i_a,z_a)$ in
+that system the functions
+\[
+ g_{ab}(y)=\chi(z_a,z_b)h_{i_a i_b}(z_b-z_a,y)
+\]
+pass \eqref{eq:normal} on the decoded modes by substitution. Applying
+an arbitrary channel to the resulting positive block matrix gives the
+required positive array. This reasoning uses only the joint test,
+$|\chi|=1$ and $\chi(z,z)=1$. Continuity also holds with that generality.
+Take two labels and retained points $0,z$. The two diagonal blocks
+$A,B$ are independent of $z$. After removing a scalar phase the
+off-diagonal block has characteristic $h_{ij}(z,\cdot)$ and can be
+written $A^{1/2} C_z B^{1/2}$ up to the index convention, with
+$\norm{C_z}\le1$ by block positivity. Indeed the bound on the mixed
+form is Cauchy--Schwarz in the two diagonal seminorms, giving a
+contraction between the closures of the corresponding ranges.
+Finite-rank approximation of both square roots in Hilbert--Schmidt
+norm thus gives uniform finite-dimensional approximation in trace
+norm. The family is relatively compact. Pointwise continuity and
+uniqueness of the characteristic identify every subsequential limit,
+giving trace-norm continuity and hence continuity after decoding.
+The linear formulas in the formal definitions extend over all functions.
+Only the characteristic span is tested. On a vector-space complement
+one may return the value at zero times any fixed trace-one state.
+
+\paragraph{A simulator in the commutant.}
+Use $\W_{\rm op}(y)=\W(-y)\T$ for the opposite commutation law.
+The characteristic of $\sigma\T$ in this convention is the characteristic
+of $\sigma$ at $-y$. This explains the sign on the second test in
+the transposed version of the joint channel. A displacement is carried
+along with the same change of argument.
+
+The Gram construction above also works with the entire input Hilbert
+space as label set. Apply it to the output functions of the matrix
+elements $\ip{a}{\W(x)b}$. At zero their Gram is $\ip{a}{b}$, so
+the map $V$ from input labels to generating vectors is a linear
+isometry. With $R$ the resulting receiver representation, the
+$R(y)Va$ span a dense subspace. For the joint channel use $V'$ and
+the commuting representations $R_1,R_2$. Equality of the first
+marginal gives equality of the Gram matrices of $R(y)Va$ and
+$R_1(y)V'a$. The corresponding isometry $T$ intertwines $R$ with
+$R_1$, and $TV=V'$. Now
+\[
+                 M(z)=T^\dagger R_2(z)T
+\]
+is unital at zero, passes the matrix test on every family of vectors
+and commutes with $R(y)$ by intertwining, also at $-y$. Its
+compression by $V$ gives the second marginal. In the multiplicity
+representation the commutant of $\W\otimes I$ is $I\otimes
+\mathcal B(\mathcal K)$, where $\mathcal K$ is the environment.
+Thus the simulator acts there alone. Indeed its vector matrix elements
+give positive trace-class blocks by \eqref{eq:normal}. Polarization
+and trace preservation extend this assignment from finite-rank inputs
+to a channel on trace class. The same argument applies with an
+ordinary second copy in place of the transpose.
+
+\paragraph{Full side information.}
+A binary branch $\mathcal U$ in \texttt{Split} must preserve the
+matrix test, as must $\N-\mathcal U$. These are exactly completely
+positive subchannels below $\N$ in completely positive order. Their
+restrictions are bounded by positivity and trace nonincrease, and a
+linear extension off the characteristic span has no effect.
+The finite-mode oscillator spaces are separable, as are the finite
+ancillas and the minimal dilation space. The latter is generated by
+applying matrix units on the output to the images of a countable
+input basis and taking closed linear span. The Heisenberg maps are
+normal because they are adjoints of maps on trace class.
+By the Radon--Nikodym theorem for completely positive maps
+\cite[Cor.~3.2]{rag}, these branches correspond to effects $0\le M\le I$
+on a minimal complement, with
+$\mathcal U^*(A)=V^\dagger(A\otimes M)V$. Allowing any pure dilation
+gives the same probabilities by compression to its minimal subspace.
+For message $i$ write $\sigma_i$ for Eve's state and
+$\bar\sigma=D^{-1}\sum_i\sigma_i$. Maximizing independently over $M_i$
+gives
+\[
+ \sup_{(M_i)}D^{-2}\sum_{i,j}\tr M_i(\sigma_i-\sigma_j)
+ =\frac1{2D}\sum_i\norm{\sigma_i-\bar\sigma}_1 .
+\]
+This is exactly trace distance from the product of the message and
+environment marginals. In particular the physical split is taken
+\emph{before} any local receiver compression. For achievability each
+such split restricts to a binary decomposition of the finite channel
+after the local operations, since both branches remain completely
+positive. A secrecy bound for all those finite decompositions therefore
+suffices. In the converse the second output of \eqref{eq:joint}
+produces the requisite splits directly.
+
+\paragraph{Classical registers for one-way key.}
+We spell out how a normal protocol in Proposition~\ref{prop:key}
+gives the data in \texttt{OneWay.Register}. Write $A,B$ for the whole
+blocks and $v$ for the purifying vector on $ABE$. The commutants
+of the $A$ and $AB$ Weyl systems are the bounded operators on $BE$
+and on $E$, respectively, with identities understood. In particular,
+a simulator in the latter commutant acts on Eve alone. The opposite
+Weyl convention above reads the $AB'$ marginal at $(x,z)$ as the
+original characteristic at $(x,-z)$. The sign already accounts for
+the transpose.
+
+After deferring Bob's operations, let $\Lambda_k(S)$ be the positive
+trace-class operator on $BE$ obtained for key $k$ and public event
+$S$, discarding Alice's output. Pairing with a bounded $Q$ gives
+$\ip{v}{(F_k(S)\otimes Q)v}$. The measures are countably additive in
+trace norm by positivity and countable additivity of their traces.
+They sum over all outcomes to the original $BE$ marginal. Thus they
+are supported on its separable support, even for a nonminimal
+purification. In particular one may restrict Eve to the separable
+support of $\rho_E$.
+
+Let $\mu(S)=\sum_k\tr\Lambda_k(S)$ be the transcript law. Write
+$\Lambda_k(S)=\int_S L_k(t)\ud\mu(t)$. To obtain these densities
+on an arbitrary measurable space, take scalar Radon--Nikodym
+derivatives in a countable orthonormal basis of the support.
+Positivity on finite vectors with rational real and imaginary parts
+holds simultaneously almost everywhere. The sum of all diagonal
+entries over $k$ is one there, by monotone convergence. Thus every
+finite section is positive with norm at most one. The forms extend
+to positive operators of finite trace. Their finite sections converge
+in trace norm, proving measurability and the integral identity by
+matrix entries. This argument also applies to the simulated states.
+Equality of the measures in the proof, extended linearly from effects
+to matrix units, gives the asserted common exceptional set.
+
+For any uniformly bounded weakly measurable field $Q_k(t)$ of
+self-adjoint operators on $BE$, set
+\[
+    \mathcal L(Q)=\sum_k\int\tr[L_k(t)Q_k(t)]\ud\mu(t).
+\]
+The pairing is measurable by finite sections. This expectation is
+positive and real linear. On constant fields it is the original
+vector expectation. These are the only requirements in the formal
+argument, which reads a field through its real quadratic forms.
+For a finite transcript one may use the vectors
+$(F_k(\{t\})^{1/2}\otimes I)v$ directly. Bob's weakly measurable
+POVM gives a family of diagonal readouts by the readout argument
+above. Its probabilities on all positive trace-class inputs are
+measurable, again by finite sections.
+
+Put $D_k(t)=\tr_B L_k(t)$ and
+$\Delta_k(t)=D_k(t)-d^{-1}\sum_j D_j(t)$. The ideal comparison
+retains the actual $ET$ marginal. The classical--quantum trace
+distance is
+\[
+ \delta=\tfrac12\sum_k\int\norm{\Delta_k(t)}_1\ud\mu(t)
+       =\sup_{0\preceq P_k(t)\preceq I}
+          \sum_k\int\tr[P_k(t)\Delta_k(t)]\ud\mu(t).
+\]
+The tests are independent weakly measurable binary effects on $E$.
+Indeed $\sum_k\Delta_k(t)=0$. The positive parts give the pointwise
+supremum, whose trace sum is half the sum of the trace norms. On the
+separable support a countable family of effects suffices, by compressing
+to finite sections and taking norm-dense subsets there, extended by
+zero. For each $k$ the first effect within any fixed positive tolerance
+of the supremum is a measurable choice. Letting the tolerance decrease
+proves the equality, including for diffuse transcripts.
+
+\paragraph{Number form and rates.}
+For the quadrature axes $e_j$ in an orthonormal mode basis the formal
+number test on a characteristic $f$ takes the right limit at zero of
+\[
+ \frac14\sum_j\left(
+   \frac{2f(0)-f(te_j)-f(-te_j)}{t^2}-f(0)\right).
+\]
+For a positive trace-class operator the quotient integrates
+$2(1-\cos(tu))/t^2$ against the quadrature spectral measure.
+Fatou's lemma forces finite total second moment if the limit is
+finite. Conversely the integrand is dominated by $u^2$ and converges
+to it. This proves the photon formula, including its domain, without
+requiring a product of unbounded operators. The sum over the $D$
+diagonal inputs is compared to $DnE$. This is the average cost of
+the uniform message or maximally mixed logical input. A missing budget
+imposes no moment condition.
+
+A block may parenthesize $b\le n$ uses arbitrarily. Filling the remaining
+slots with vacuum and tracing out their outputs preserves the errors
+and cost, and tensors a fixed state onto Eve's system. Conversely one
+may take $b=n$. For each fixed positive tolerance the formal rate
+requires $\ln D\ge rn\ln 2$ at every sufficiently large $n$.
+Choosing successively smaller tolerances on increasing tails gives
+a vanishing-error sequence. Conversely a sequence with limit inferior
+at least $r$ meets this condition at every smaller rate. Taking the
+supremum therefore gives the capacities of Section~\ref{sec:main}.
+
+\subsection{The finite readout in characteristic functions}\label{app:readout}
+
+The following calculation connects the projection in
+Section~\ref{sec:grams} to the matrix test without a choice of
+oscillator basis. Work in the normalized receiver variables and write
+$x=(x_q,x_p)\in\R^4$. For $a,b\in\R^2$ put
+\[
+ m_{ab}=(0,b-a),\qquad
+ w_{ab}(x)=\exp\bigl(-|x|^2/2-\ii(a+b)\cdot x_q\bigr),\qquad
+ D_{ab}(f)=\pi^{-2}\int w_{ab}(x)f(x+m_{ab})\,\ud x .
+\]
+The functional is the expectation of $\dyad{k_a}{k_b}$.
+Indeed the Gaussian Weyl integral at $a=b=0$ is the vacuum
+projection. Its matrix element between $\W(u)\vac$ and
+$\W(v)\vac$ is $\exp[-(|u|^2+|v|^2)/2]$ by the Weyl law and
+the Fourier transform of a Gaussian. These coherent vectors are
+total. Translating on the left by $\W(0,-a)$ and on the right by
+$\W(0,b)$ gives the formula above.
+
+To prove positivity directly, use the Gram vectors of
+\eqref{eq:normal} and set
+\[
+ B_i(a,b)=\pi^{-2}\int w_{ab}(x)v_i(x+m_{ab})\,\ud x .
+\]
+Since $\|v_i(x)\|$ is independent of $x$, the integrals converge
+absolutely. Their inner products satisfy
+\begin{align*}
+ \ip{v_i(0)}{B_j(a,b)} &= D_{ab}(f_{ij}),\\
+ \ip{B_i(a,b)}{B_j(c,d)} &= \ip{k_a}{k_c}D_{bd}(f_{ij}).
+\end{align*}
+For the second equality let $h=m_{ca}$ and make the substitutions
+$y=z+x-h$, $x=l+(h-z)/2$ in the double integral. The argument of
+$f_{ij}$ becomes $z+m_{bd}$. The remaining integrand is
+\[
+ \exp(-|l|^2+\ii[l,h+z])\,
+ \exp(-|h-z|^2/4-\ii(b+d)\cdot z_q).
+\]
+The $l$ integral is $\pi^2\exp(-|h+z|^2/4)$, giving the assertion.
+Fubini applies by the Gaussian majorant before substitution.
+
+Extend the dyads linearly to an orthonormal basis $e_j$ of the chosen
+probe span. Write $B_i(A)$ for the vector obtained from a sum of dyads
+$A$, and $P$ for the span projection. Taking the Gram of
+$B_i(\dyad{k_0}{e_j})$ gives the success block. The residual
+vectors $v_i(0)-B_i(P)$ give the failure block, since $P^2=P=P^\dagger$.
+Put the two lists in orthogonal summands. This proves positivity and
+trace preservation with the flag. Applying the same calculation to
+the functions $g_{ab}$ above handles every retained system.
+The uniform bound from the two-by-two Gram test and dominated
+convergence give continuity.
+
+To evaluate this decoder on the helper, put
+$\rho^2=\nu/(\omega+m)$, $\lambda_0=1/(\omega\rho^2)$,
+$\Delta=r-s$, and $l_0=-\lambda_0 R\Delta/\kappa$.
+In the normalized receiver tests, \eqref{eq:weyl} on the input dyad
+with bra label $r$ and ket label $s$ gives
+\[
+ f_{rs}(x)=K_0\exp\bigl(l_0\cdot x_p-\nu|x|^2/2+
+                          \ii(r+s)\cdot x_q\bigr),\qquad
+ K_0=\exp(-\lambda_0|\Delta|^2/2).
+\]
+Indeed the gain on tests is $(\rho x_q,-R x_p/(\kappa\rho))$.
+The input shift is $2r/\rho$ and the two input variances are
+$\omega,\omega^{-1}$. With $d_0=a-b$ and $h_0=r+s-a-b$, the
+two Gaussian integrals give
+\[
+ D_{ab}(f_{rs})=K_0\left(\frac{2}{\nu+1}\right)^2
+ \exp\left(\frac{-|h_0|^2+|l_0|^2-\nu|d_0|^2-2d_0\cdot l_0}
+ {2(\nu+1)}\right).
+\]
+Substitute $2/(\nu+1)=q$, $l_0=(\gamma D-\nu I)\Delta$ and
+$(\nu+1)\lambda_0|\Delta|^2-|l_0|^2
+=|\Delta|^2+(\nu+1)|(D-zI)\Delta|^2$ from
+\eqref{eq:D}. This gives exactly the inner product of the two
+vectors in \eqref{eq:contract} for $(r,a)$ and $(s,b)$.
+Thus their Gram calculation, including all off-diagonal entries,
+is realized by one local decoder on the physical channel.
+
+\subsection{An alternative finite-experiment description}\label{app:finiteexperiments}
+We spell out an equivalent finite-alphabet formulation for the
+\emph{positivity} problem. This also explains the separation between
+the coding theorem and the physical representations.
+
+An elementary main experiment uses orthonormal combinations in a finite
+span of the coherent letters of Section~\ref{sec:control} and a finite
+controlled Weyl readout. An elementary helper experiment uses a finite
+span of the displaced inputs of \eqref{eq:shift} at one finite width
+and the projection onto any finite span of real coherent receiver probes
+with the discard flag. Allow the product of two experiments or the use
+of one arm with the other idle. A finite circuit tensors letters in
+disjoint slots and may group any finite number of such tensors.
+Arbitrary finite Kraus encoding and decoding before and after the
+whole circuit allow inter-slot entanglement. Each letter has a uniform
+finite number-form ceiling, so a sum of ceilings bounds every code in
+the chosen input space. Requiring a ceiling bound for a positive
+construction may lower the rate estimated by that construction.
+Conversely, an impossibility even after dropping all ceilings is
+sufficient.
+
+\paragraph{Completeness for the sign of the rate.}
+For a fixed code length the finite input spans above are dense. For
+the helper one may fix $\omega=1$ and use the argument of
+Lemma~\ref{lem:density} on the input modes. Receiver projections on
+the helper with the flag converge to the identity on finite families of
+trace-class operators after reinclusion and replacement of the flag by a
+fixed state. Indeed the assertion holds on finite sums of elementary
+rank-one operators and extends by trace-norm contraction. The same
+argument works with any fixed reference. At the input use trace-preserving
+projection and replacement on finite spans, which can be placed inside
+the encoder. We do not need these approximations to preserve any energy
+budget for an impossibility result.
+
+For the main receiver we record why retaining a coherent control register
+suffices. The complementary output of the register channel is a uniform
+mixture of Weyl conjugations. For every finite-dimensional signal
+subspace $S$ it is possible to make this mixture arbitrarily close to a
+constant channel on half of a maximally entangled state on $S$. To see
+this, average over a cube of radius $R$ in real phase space. The trace-norm
+difference of the averages of two coherent projectors is bounded by the
+relative volume of the symmetric difference of the cube and a fixed
+translate. It tends to zero as $R\to\infty$. Complex linear combinations
+of coherent projectors are trace-norm dense in trace class. In fact a
+bounded operator annihilating all of them has zero coherent diagonal.
+Multiplying that diagonal by $\exp(|z|^2)$ yields an absolutely locally
+convergent power series in $z,\bar z$ with coefficients the number-basis
+entries divided by factorial square roots. The real Taylor coefficients
+at zero, or equivalently the derivatives in $z,\bar z$, recover every
+entry. Trace-class duality and Hahn--Banach give density. The averages
+are contractions, so on each matrix unit of $S$ they approach its trace
+times the averaged vacuum projector. The latter may depend on $R$.
+Finite uniform grids in the chosen cube give the same approximation by
+trace-norm continuity for the finite list. There is no limit of a uniform
+probability distribution on the whole phase space involved.
+
+By purification fidelity \cite{uhlmann}, near decoupling of the complementary output
+from the finite reference permits a local recovery on the retained
+register. Purify the product target by the desired maximally entangled
+pair and an ancillary purification of the averaged vacuum. The purifying
+isometry on the register can be chosen to make the two purifications
+arbitrarily close, with unused local ancillas if necessary. For each finite grid the old output on $S$ lies in the span of
+finitely many translates of $S$, and the averaged vacuum target has finite
+rank. The finite-dimensional purification theorem suffices. Discard the
+ancilla. Convergence on the maximally entangled state of a fixed dimension
+gives convergence on all its matrix units and hence on that subspace
+with a reference. For a fixed physical code first approximate the receiver
+input by a finite subspace in trace norm, then choose this recovery for
+that subspace. The approximation by a subspace in this estimate is only
+a norm comparison on the state. No projection preceding the controlled
+Weyls is needed. For finitely many slots take a product of the
+approximations and sum their errors by telescoping. On the finite logical
+input uniformity follows from its finitely many matrix units. All maps
+between the resulting finite systems have finite Kraus representations.
+
+Thus a reliable unrestricted worst-vector code can be approximated at
+each fixed length by such finite experiments with the same logical
+dimension. Conversely all these experiments are local physical operations.
+To see why a reliable sequence of such experiments suffices, choose
+one finite experiment with a code of dimension at least two and small
+worst-vector error $\epsilon$. Regard the complete encoded and decoded
+experiment as a single finite channel with adjoint $\Psi$. Take
+$T=\dyad{1}{2}$. On $\ket{2}$, the right-hand side of
+\eqref{eq:variance} has expectation at most $1/2$, since
+$T^\dagger T+TT^\dagger\preceq I$. The left-hand side has expectation
+at least $(1-2\epsilon)^2$ by the four-phase estimate in
+Lemma~\ref{lem:cut}. For small enough $\epsilon$ this gives a strict
+violation. The selected experiment now has a fixed finite energy
+ceiling. Applying the finite coding theorem and padding as before
+gives a positive rate at every $E>0$.
+Section~\ref{sec:zero} already rules out arbitrary codes in the zero-capacity cases.
+
+\section{Why Gaussian inputs miss the effect}\label{app:obstruction}
+
+For the additive-noise and amplifier examples the input restriction
+can be tested without an optimization. In this appendix entropies
+use natural logarithms.
+
+\begin{theorem}\label{thm:no}
+Take any finite product of Gaussian PPT channels and channels
+$\GG_{\tau,y}$ with $y\ge\tau\ge1$. The coherent information of
+a Gaussian input is nonincreasing under an increase of its covariance
+in positive semidefinite order. In particular it is at most zero,
+even for inputs correlated across all factors.
+\end{theorem}
+\begin{proof}
+Write $X,Y$ for the product channel and $J,J_B$ for the input and
+output commutator forms. Here $Y>0$ by Section~\ref{sec:zero}.
+Define the real skew matrices
+\[
+ A=Y^{-1/2}J_B Y^{-1/2},\qquad
+ F_0=Y^{-1/2}XJX\T Y^{-1/2},\qquad D_0=A-F_0 .
+\]
+We first verify, for $0\le t<1$,
+\begin{equation}\label{eq:skew}
+ I+t^2 A^2>0,\qquad
+ (1-t^2)F_0\T(I+t^2 A^2)^{-1} F_0
+       \preceq I+t^2 D_0^2 .
+\end{equation}
+It suffices to check each summand. In the PPT case both $A\pm F_0$
+are contractions by \eqref{eq:cp}, whence
+$AA\T+F_0F_0\T\preceq I$. Thus $I+t^2 A^2\succeq F_0F_0\T$
+and $I+t^2 A^2,I+t^2D_0^2\succeq(1-t^2)I$. In particular
+$\norm{(I+t^2A^2)^{-1/2}F_0}\le1$, proving \eqref{eq:skew}.
+For $\GG_{\tau,y}$ the second test reads
+\[
+ (1-t^2)\tau^2/y^2\le(1-t^2/y^2)(1-t^2(\tau-1)^2/y^2).
+\]
+It is tightest at $y=\tau$. There the difference is
+$2t^2(\tau-1)/\tau^2+t^4(\tau-1)^2/\tau^4\ge0$.
+
+Take a Gaussian dilation with finitely many vacuum modes. For
+rectangular gains one can construct it directly. Factor
+$G=(U_0+\ii V_0)(U_0+\ii V_0)^\dagger$ with real $U_0,V_0$ and put
+$Z=(U_0,-V_0)$. With one vacuum mode per complex column, the rows of
+$(X,Z)$ have the receiver commutators and extend to a symplectic
+basis by adjoining a basis of their symplectic orthogonal. This gives
+the required pure dilation by \eqref{eq:weyl}. Write $C$ for the full
+complementary output. For $S=B,C$ put
+\[
+ V_S=X_S V X_S\T+Y_S,\qquad
+ R_S=\operatorname{Re}\big[X_S\T(V_S+\ii tJ_S)^{-1}X_S\big],
+ \qquad X_B=X,\quad Y_B=Y .
+\]
+We show $R_B\preceq R_C$. Each inverse exists for $0\le t<1$
+because $V_S+\ii tJ_S\succeq(1-t)V_S>0$. With $J_0$ the vacuum commutator form,
+the real and imaginary parts of the factorization give $ZZ\T=Y$ and
+$ZJ_0Z\T=J_B-XJX\T$. Set $M=Y-\ii t(J_B-XJX\T)$. Then
+\begin{equation}\label{eq:envinv}
+ X_C\T(V_C+\ii tJ_C)^{-1}X_C
+ =\left[V+\ii tJ+(1-t^2)J\T X\T M^{-1}XJ\right]^{-1}.
+\end{equation}
+Indeed the complementary rows span the symplectic orthogonal of the
+receiver rows. Thus a covector pair $(q,p)$ comes from that output
+exactly when $XJq+ZJ_0p=0$. Every complex $q$ is allowed since $Z$
+has full row rank. For fixed $q$ minimize $p^\dagger(I+\ii tJ_0)p$
+under this constraint. The constraint Gram matrix is
+$ZJ_0(I+\ii tJ_0)^{-1}J_0\T Z\T=M/(1-t^2)$.
+Adding $q^\dagger(V+\ii tJ)q$ gives the form in brackets.
+Equivalently one minimizes $w^\dagger(V_C+\ii tJ_C)w$ under
+$X_C\T w=q$. The formula for the minimum of $v^\dagger H v$
+under $Lv=q$ is $q^\dagger(LH^{-1}L^\dagger)^{-1}q$
+for $H>0$ and $L$ onto, by orthogonal projection.
+This proves \eqref{eq:envinv}.
+
+For real symmetric $H$ and skew $K$ with $H+\ii K>0$, the real block
+Schur complement gives
+$\operatorname{Re}[(H+\ii K)^{-1}]=(H+KH^{-1}K)^{-1}\succeq H^{-1}$.
+Consequently $R_C\succeq(V+P)^{-1}$ for
+$P=(1-t^2)J\T X\T\operatorname{Re}(M^{-1})XJ$.
+At the receiver $V_B^{-1}\preceq Y^{-1}$ and skew symmetry give
+\begin{align*}
+ R_B&\preceq X\T [Y+t^2J_BY^{-1}J_B+XVX\T]^{-1}X\\
+ &=L^{1/2}(I+L^{1/2}VL^{1/2})^{-1}L^{1/2},\\
+ L&=X\T Y^{-1/2}(I+t^2 A^2)^{-1}Y^{-1/2}X .
+\end{align*}
+The equality follows by moving the outer factors through the inverse
+using $(I+AB)^{-1}A=A(I+BA)^{-1}$. With $U=Y^{-1/2}X$,
+$\operatorname{Re}(M^{-1})=Y^{-1/2}(I+t^2 D_0^2)^{-1}Y^{-1/2}$.
+Thus \eqref{eq:skew} says precisely that
+\[
+ \sqrt{1-t^2}\,(I+t^2 A^2)^{-1/2}UJU\T(I+t^2D_0^2)^{-1/2}
+\]
+has operator norm at most one. To see the consequence, write the
+displayed matrix as $C_1 C_2\T$, where
+$C_1=(I+t^2 A^2)^{-1/2}U$ and
+$C_2=\sqrt{1-t^2}(I+t^2D_0^2)^{-1/2}UJ\T$.
+Since $C_1\T C_1=L$ and $C_2\T C_2=P$, we have
+$C_2 LC_2\T\preceq I$, or $L^{1/2} P L^{1/2}\preceq I$. Hence
+$L^{1/2}(V+P)L^{1/2}\preceq I+L^{1/2}VL^{1/2}$.
+Conjugating by the inverse square root of the right side and reversing
+the order of the factors in the contraction gives
+$R_B\preceq(V+P)^{-1}$. No inverse of $L$ is needed.
+
+Finally, for a Gaussian covariance $W$ on $r$ modes,
+\begin{equation}\label{eq:entropy}
+ S(W)=r(1-\ln2)+\tfrac12\int_0^1\ln\det(W+\ii tJ)\,\ud t .
+\end{equation}
+Williamson diagonalization reduces this to integrating
+$\ln(\nu^2-t^2)$ for each symplectic eigenvalue $\nu\ge1$. The
+integral is $(\nu+1)\ln(\nu+1)-(\nu-1)\ln(\nu-1)-2$ with
+$0\ln0=0$, giving the thermal entropy formula \cite{weed}.
+At fixed $t<1$ the derivative
+of the log determinant difference along $V+sH$, $H\succeq0$, is
+$\tr[H(R_B-R_C)]\le0$. Compare at fixed $t$ and then integrate.
+The endpoint logarithms are integrable even at $\nu=1$.
+Every physical covariance dominates a pure one by Williamson
+diagonalization. On a pure input the two entropies agree.
+\end{proof}
+
+The restriction $\tau\ge1$ matters. Pure loss has $y=1-\tau<1$,
+so the first inequality of \eqref{eq:skew} fails near $t=1$.
+The next appendix gives positive Gaussian examples in that regime.
+
+\section{What can be transmitted through pure loss?}\label{app:loss}
+Write $\mathcal L_\eta$ for pure loss of transmissivity
+$0<\eta\le1/2$ and $Q_{\rm fin}=\sup_{0<E<\infty}Q_E$.
+The general construction gives no practical block length. For pure
+loss we can use Gaussian inputs to obtain quantitative bounds.
+
+\subsection{Three finite-energy examples}
+Start with $\HH_\kappa$ and then $\mathcal L_\eta$ in the mode order.
+For $0<\ell<1$ set $s=\sqrt{1-\ell^2}$ and take the orthonormal basis
+\[
+ u=\frac{(\ell,-s,\sqrt\ell)\T}{\sqrt{1+\ell}},\quad
+ v=\frac{(-1,0,\sqrt\ell)\T}{\sqrt{1+\ell}},\quad w=u\times v.
+\]
+With $r\ge1$ use a centered Gaussian input of covariance
+$\operatorname{diag}(Q,P)$ where
+\[
+ Q=rI_3+(r^{-1}-r)uu\T,\qquad
+ P=rI_3+(r^{-1}-r)vv\T .
+\]
+In this basis the pairs of variances are $(1/r,r)$, $(r,1/r)$ and
+$(r,r)$. The input mixes two squeezed vacua and a thermal mode
+passively. The total mean photon number is $r-3/2+1/(2r)$.
+
+For $\eta=1/2$, Smith, Smolin and Yard report about $0.05$ bits of
+coherent information at about $60$ photons and over $0.06$ bits
+at about $812$ photons per use \cite[p.~3]{ssy}. The following
+table gives strict intervals for three particular inputs. Only the
+last row uses their helper up to a phase shift. These examples do
+not optimize the energy cost.
+\begin{center}
+\begin{tabular}{@{}cccrl@{}}
+\toprule
+$\kappa$ & $\ell$ & $r$ & Photons & Coherent information (bits)\\
+\midrule
+$1/2$ & $3/5$ & 4 & $2.625$ & $(0.05154,0.05156)$\\
+$1/2$ & $20/29$ & 8 & $6.5625$ & $(0.09068,0.09069)$\\
+$1$ & $7/25$ & 8 & $6.5625$ & $(0.02231,0.02233)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To verify the intervals, pull each output back to unit signal gain.
+Write $f=(1-\eta)/\eta$. From \eqref{eq:dilation} and the vacuum
+beam splitter, the noises in each quadrature block and the
+position--momentum commutator blocks for receiver and complement are
+\begin{align*}
+ Y_B&=\operatorname{diag}(m,m,f),
+ &L_B'&=\operatorname{diag}(\kappa R,1+f),\\
+ Y_C&=\operatorname{diag}(1/m,1/m,1/f),
+ &L_C'&=\operatorname{diag}((\kappa^2 I_2-\kappa R)/m^2,1+1/f).
+\end{align*}
+For either pair $(Y,L')$ the three symplectic eigenvalues are the
+positive roots, with multiplicities, of
+\[
+ p(t)=\det\begin{pmatrix}Q+Y&tL'\\ t(L')\T&P+Y\end{pmatrix}.
+\]
+A diagonal unitary removes the imaginary units in the determinant of
+the covariance plus $\ii t$ times the commutator form. The change back
+to canonical coordinates contributes a positive constant. The claim
+then follows by Williamson diagonalization.
+
+For $f=1$ the rows below give the left endpoints of root intervals
+of width $10^{-6}$, in the order of the three examples.
+\begin{center}\small
+\begin{tabular}{@{}rrr@{\qquad}rrr@{}}
+\toprule
+\multicolumn{3}{c}{Receiver}&\multicolumn{3}{c}{Complement}\\
+\midrule
+1.291076&5.451219&9.707017&1.079816&7.383293&9.009985\\
+1.373020&8.539669&16.809506&1.045098&13.408783&15.096738\\
+2.449455&2.723598&9.270779&1.133309&7.042351&8.720582\\
+\bottomrule
+\end{tabular}
+\end{center}
+The signs at the endpoints are $+,-$ then $-,+$ then $+,-$ on
+each side. These intervals exhaust the positive roots of the even
+sextic. Scaling the third position and momentum by $1/\sqrt\ell$
+preserves signs and leaves entries in $\mathbb Q(\sqrt5)$ for
+$\kappa=1/2$ and in $\mathbb Q(\sqrt2)$ for $\kappa=1$.
+
+For each output sum $g((\nu-1)/2)$ over its three roots, with
+$g(x)=(x+1)\log_2(x+1)-x\log_2 x$. Subtract the complementary
+entropy from the receiver entropy. Use monotonicity of $g$ and
+reduce logarithm arguments by powers of two to $1\le x\le2$.
+With $z=(x-1)/(x+1)$ sum $2z^j/j$ for odd $1\le j\le47$.
+The remainder is between zero and $2z^{49}/[49(1-z^2)]$.
+The script \texttt{check\_half\_loss.py} implements these calculations
+using only integers and fractions. A second script,
+\texttt{canonical\_half\_loss.py}, works directly with the canonical
+position and momentum output blocks $Q',P'$. It brackets the roots
+of $\det(Q'P'-t^2I)$, bisects each interval and encloses logarithms
+using 64 successive square roots and $(u-1)/u\le\ln u\le u-1$.
+Its outward rounding uses integer square roots. Both calculations
+give the intervals displayed above.
+
+\subsection{A rate for every positive transmissivity}
+For $1/2\le\kappa\le1$ we have
+\begin{equation}\label{eq:rate}
+ Q_{\rm fin}(\HH_\kappa\otimes\mathcal L_\eta)>
+ \frac{1}{\ln 2}
+ \exp\!\left(-1-\frac1\eta-\frac{\kappa^2(1-\eta^2)}{2\eta}\right).
+\end{equation}
+This is a lower bound in qubits per product use. The energy needed to
+attain it may depend on $\eta$. For the original channel the exponent
+is $-1-3/(2\eta)+\eta/2$. At $\kappa=1/2$ it is
+$-1-9/(8\eta)+\eta/8$.
+
+\begin{proof}
+Take $\ell=1/m$ and replace only the position variance on $w$ by
+$r^{-1}+\Lambda$, with $\Lambda>0$ fixed. At $\Lambda=0$ the input
+is pure. For each canonical output use the determinant in
+\eqref{eq:entropy} divided by $r^3$. As $r\to\infty$, scaling rows
+and columns of the three large directions by $r^{-1/2}$ leaves the
+compression of the remaining form onto $u,w$ in position and $v$
+in momentum. In the unit-gain coordinates above one must also
+multiply each determinant by the squared determinant of its physical
+gain. The ratio of these two factors is $1/(f^2m^4)$, from
+$L_B,L_E$ in Section~\ref{sec:dilation} and the two beam-splitter arms.
+
+At $\Lambda=0$ the two canonical determinants agree for each $r$
+because the joint output is pure with three modes on each side.
+Their limits are affine in $t^2$ since only one momentum direction
+remains. Adding $\Lambda$ adds $\Lambda$ times the principal minor
+on the $u,v$ directions to each limit. Before the gain factors the
+two minors are
+\[
+ \frac{A^2-t^2 B^2}{(1+\ell)^2},\qquad
+ \frac{C^2-t^2 D^2}{m^4(1+\ell)^2},
+\]
+where direct compression gives
+\begin{align*}
+ A&=m+f\ell,&B&=(1+f)\ell-\kappa s,\\
+ C&=m+m^2\ell/f,&D&=\ell+\kappa s+m^2\ell/f .
+\end{align*}
+Since $C=D$ at $\ell=1/m$, the complementary minor vanishes at
+$t=1$. The compressed form is positive semidefinite there, so the
+whole complementary determinant vanishes as well. Both unmodulated
+limits therefore equal $c(1-t^2)$ with $c>0$ by positive noise at zero.
+Including its gain factor, the complementary minor is $c'(1-t^2)$
+with $c'>0$.
+
+Put $w_0=\kappa^2/(1+\kappa^2)$, $A_0=1-(1-\eta)w_0$,
+$\zeta=4\eta w_0(1-w_0)$ and $x=\Lambda c'/(c+\Lambda c')$.
+The ratio of the two minors with their gain factors is
+$(A^2-t^2B^2)/(f^2(C^2-t^2 D^2))$. At $\ell=1/m$ we have
+\[
+ \frac{A}{fC}=\frac{1+\eta\kappa^2}{1+\kappa^2}=A_0,\qquad
+ \frac{B}{fC}=\frac{1-\eta\kappa^2}{1+\kappa^2},\qquad
+ \frac{A^2-B^2}{f^2 C^2}=\zeta .
+\]
+Adding the common unmodulated term gives the limiting ratio of
+the full determinants
+\[
+ 1-x+x\left(A_0^2+\frac{\zeta t^2}{1-t^2}\right),\qquad 0<x<1 .
+\]
+Each divided determinant is bounded above uniformly in $r$ by the
+row and column scaling. It is bounded below by a positive constant
+times $(1-t)^6$ since $W+\ii tJ\succeq(1-t)W$ and its divided value
+at zero is positive with positive limit. Thus dominated convergence
+applies to the logarithms.
+
+Let $\delta=1-A_0^2$ and choose $z$ with
+$4z(1-z)=\zeta x/(1-\delta x)$, $0<z<1/2$.
+By \eqref{eq:entropy} the limiting coherent information in nats is
+\[
+ -\tfrac12\ln(1+4\delta z(1-z)/\zeta)
+ +\frac{(1-z)\ln(1-z)-z\ln z}{1-2z}.
+\]
+Indeed the fraction is the integral of
+$\tfrac12\ln[(1-(1-2z)^2t^2)/(1-t^2)]$ from zero to one,
+by integration of the two linear factors. As $x$ runs from zero to
+one the attainable range is $0<z<\eta\kappa^2/(1+\eta\kappa^2)$,
+since $\eta\kappa^2\le1/2$. Choose $z=\exp(-2-2\delta/\zeta)$.
+This lies in the range because
+\[
+ 2+2\delta/\zeta=1+1/\eta+\kappa^2(1-\eta^2)/(2\eta)
+ >\ln(1+4/\eta)\ge\ln(1+1/(\eta\kappa^2)).
+\]
+The strict inequality follows by setting $u=1/\eta\ge2$ and
+differentiating $1+u-\ln(1+4u)$. Now $(1-z)\ln(1-z)>-z$,
+$z<1/\ee$ and $\ln(1+y)\le y$ give a limiting value strictly above
+$z(-1-\ln z-2\delta/\zeta)=z$.
+
+Choose a finite $r$ retaining strictness. To apply the finite coding
+theorem \cite{devetak}, purify the input with finitely many oscillator
+modes of finite energy. Project the input onto increasing total number
+sections and normalize the joint vector. The vectors converge in norm.
+The input and reference energies stay bounded, since the input
+projections commute with both number operators and their success
+probabilities tend to one. The receiver energy also stays bounded by
+the affine transformation of second moments. Project the receiver
+onto a finite number section, replacing failure by vacuum. This
+trace-preserving map converges on the receiver and reference state
+in trace norm and cannot increase the receiver energy.
+Energy-constrained entropy continuity \cite{winter} gives convergence
+of both $S(B)$ and $S(RB)$, with $R$ the reference. Their difference
+is the coherent information, so some finite channel still exceeds
+the bound. Every code on its finite input alphabet has a finite
+photon ceiling per use. The coding theorem therefore gives
+\eqref{eq:rate} after conversion to bits.
+\end{proof}
+
+\section{Scope of the formal proofs}\label{app:lean}
+
+\paragraph{Availability.}
+The \href{https://github.com/lucashuff/dscdl-quantum/releases/tag/GaussianActivation-v1.0.0}{GaussianActivation v1.0.0 supplement}
+contains the Lean sources, a theorem correspondence table, the
+verification report and the arithmetic scripts. The proofs were
+checked with Lean~4.35.0 and Mathlib revision
+\href{https://github.com/leanprover-community/mathlib4/commit/56a005855ea17e0b0958f73ec801ae140b0a1679}{\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}}.
+Across the audited declarations the only axioms reported were
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\paragraph{Operational theorems.}
+In the characteristic model of Appendix~\ref{app:dictionary},
+\texttt{GaussianActivation.Boson} contains the equivalences of
+Theorems~\ref{thm:fixed} and~\ref{thm:private} for each physical
+finite-mode partner and $E>0$. The declaration
+\texttt{universal\_all\_kappa} treats every $\kappa>0$ and
+\texttt{universal\_smith\_smolin\_yard} treats \cite[Eq.~(1)]{ssy}.
+The phase in \texttt{same\_budget\_product} preserves rates and cost
+in both directions. The stronger statements \texttt{universal\_uniform}
+and \texttt{ssy\_uniform} guarantee fidelity and cost on every
+unit vector of the code.
+
+The zero-rate proofs allow unrestricted energy.
+The transpose extension gives \texttt{ppt\_private\_zero}.
+The formal results include the Weyl representation theorem
+\texttt{matrix\_bochner}, minimal dilation and
+\texttt{Twin.minimal\_simulator}. The private converse also follows
+directly from binary branches.
+The declarations \texttt{superactivation\_strip} and \texttt{ssy\_strip}
+prove Corollary~\ref{cor:zoo}. The sources cover both Zoo tests,
+the suprema over finite budgets, \texttt{minimum\_size} via the
+covariance split, and \cite[Eq.~(A.6)]{lim} via
+\texttt{GaussianActivation.Lim.identification}.
+
+\paragraph{From finite matrices to a code.}
+The construction uses the bounded seed of Section~\ref{sec:control},
+symmetrized words, the readout of Appendix~\ref{app:readout} with its
+flag, the cancellation of Section~\ref{sec:filter} and the full
+input number form, including off-diagonal entries. Explicit finite
+readouts replace the general cutoff of Lemma~\ref{lem:cut}, the
+unbounded calculation in Section~\ref{sec:seed} and the alternative
+reduction of Appendix~\ref{app:finiteexperiments}.
+
+For a normalized finite Kraus family,
+\texttt{Variance.Transmission.capacity\_iff} proves the variance
+criterion \cite{goel}. Positive capacity is equivalent to failure of
+\eqref{eq:variance} at some positive finite tensor power. We test
+one copy of the constructed finite channel. The checked coding
+argument then uses arbitrarily many copies of this block.
+
+\newpage
+\paragraph{One-way secret key.}
+In \texttt{GaussianActivation.OneWay}, \texttt{gaussianPPT\_iff}
+identifies the two Gaussian state tests with the covariance conditions.
+For necessity remove the means and diagonal factors in \eqref{eq:normal}
+by congruence. On $0,\sqrt{s}\,x,\sqrt{s}\,y$ test the remaining
+exponential kernel with coefficients $-1-\ii,1,\ii$. Its value vanishes
+at zero, so its right derivative is nonnegative. This gives the
+uncertainty test on $x+\ii y$, for either commutator. For sufficiency,
+project the receiver's Gram vectors onto the complex span of the
+sender's vectors. Their projected Gram matrix is $D$. The same
+linear combinations of the sender's vectors cancel the projections
+in both tests, giving $G_\pm\succeq0$ even for singular $H$. The
+formal proof uses \eqref{eq:joint} to construct the Gaussian extension.
+It simulates this extension from any purifying representation by
+identifying the cyclic spaces for $AB$ and completing the map on
+the unused part.
+
+The formal argument handles the public variable directly. The
+receiver Weyls and their reflected simulations commute with
+Alice's Weyls and have equal mixed expectations against them. The
+Weyl law gives equal matrix elements on the closed span of $\W_A(x)v$.
+Thus every readout gives the same probabilities there at each $t$.
+Let $Z$ project onto the orthogonal complement. The difference $F$ of
+the real quadratic forms vanishes on this span, satisfies
+$|F(w)|\le c\norm{w}^2$ uniformly
+in the classical labels and, for $z=Zw$ and $r\ge0$, obeys
+\[
+ (1+r)F(w)=F(w+rz)-(r^2+r)F(z)
+ \le 2c\norm{w}^2+c(3r^2+r)\norm{Zw}^2.
+\]
+The register expectation of $Z$ is zero since $Zv=0$. Applying the
+expectation, letting $r$ grow and repeating with $-F$ gives equality
+for every register, even after restricting to a key and a measurable
+transcript event. This is \texttt{Extends.register\_simulation}.
+
+In the \texttt{GaussianPPT} namespace, \texttt{extension},
+\texttt{finite\_block}, \texttt{eventually\_one} and
+\texttt{one\_way\_zero} give the block extensions, error inequality,
+eventual singleton alphabet and zero rates in both directions.
+
+\paragraph{Interpretation and supporting results.}
+The physical interpretation uses the Gaussian channel criteria,
+Stone--von Neumann with multiplicity, spectral calculus for the
+number form and the correspondence between branches and environment
+effects. The trace-class interpretation and rate conventions in
+Appendix~\ref{app:dictionary} and the entanglement-breaking criterion
+\cite{holevo} are external to Lean.
+
+For Proposition~\ref{prop:key}, the reduction of normal local operations
+to measurements and the trace-class and measure identifications in
+Appendix~\ref{app:dictionary} are also external. The formal bound holds
+for every positive linear register expectation with the stated marginal,
+which includes the physical protocols. The secrecy test uses the full
+variational distance. There is no finiteness assumption on the transcript.
+
+The added-noise argument in
+Section~\ref{sec:last} and Appendices~\ref{app:obstruction}
+and~\ref{app:loss} are paper proofs. Two exact arithmetic checks
+support the three half-loss examples. A separate script checks the
+phase and block transformations, shift, exponents and strict margin.
+No numerical output enters the Lean proofs.
+
+\subsection*{Author contributions and AI use}
+Lucas Huff directed the research. OpenAI models, including GPT-6.3 Astra,
+were used in mathematical discovery, proof development, Lean
+formalization, computational verification and manuscript preparation.
+The accompanying verification report specifies the scope of the
+machine-checked results.
+I take full responsibility for the materials, results, and verification
+of this manuscript.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\preprintrefs
+\bibitem{sy} G. Smith and J. Yard.
+Quantum communication with zero-capacity channels.
+\href{https://doi.org/10.1126/science.1162242}{\emph{Science} \textbf{321}, 1812--1815 (2008)}.
+\bibitem{ssy} G. Smith, J. A. Smolin and J. Yard.
+Quantum communication with Gaussian channels of zero quantum capacity.
+\href{https://doi.org/10.1038/nphoton.2011.203}{\emph{Nature Photonics} \textbf{5}, 624--627 (2011)}. See also \href{https://arxiv.org/pdf/1102.4580}{arXiv:1102.4580}, Eq.~(1) and p.~5.
+\bibitem{nav} M. Navascu\'es, J. Bae, J. I. Cirac, M. Lewenstein,
+A. Sanpera and A. Ac\'in.
+Quantum key distillation from Gaussian states by Gaussian operations.
+\href{https://doi.org/10.1103/PhysRevLett.94.010502}{\emph{Phys. Rev. Lett.} \textbf{94}, 010502 (2005)}.
+\bibitem{navacin} M. Navascu\'es and A. Ac\'in.
+Gaussian operations and privacy.
+\href{https://doi.org/10.1103/PhysRevA.72.012303}{\emph{Phys. Rev. A} \textbf{72}, 012303 (2005)}.
+\bibitem{limlee} Y. Lim and S. Lee.
+Activation of the quantum capacity of Gaussian channels.
+\href{https://doi.org/10.1103/PhysRevA.98.012326}{\emph{Phys. Rev. A} \textbf{98}, 012326 (2018)}.
+\bibitem{lim} Y. Lim, R. Takagi, G. Adesso and S. Lee.
+Activation and superactivation of single-mode Gaussian quantum channels.
+\href{https://doi.org/10.1103/PhysRevA.99.032337}{\emph{Phys. Rev. A} \textbf{99}, 032337 (2019)}. See \href{https://arxiv.org/pdf/1901.03147}{arXiv:1901.03147}, Appendix~A.
+\bibitem{zoo} QIQCOP Zoo.
+\href{https://qiqc-op.com/problem/op_7388956ad5c7eb27/}{Finite-energy superactivation of Gaussian amplifiers and additive-noise channels}.
+Problem \texttt{op\_7388956ad5c7eb27}, accessed 15 December 2026.
+\bibitem{goel} D. Goel.
+A universal quadratic criterion and three-use witness prove positive
+depolarizing capacity and dimension-free distillation.
+Preprint, \href{https://hexagonmath.org/2612.01781v1}{Hexagon 2612.01781v1} (2026).
+\bibitem{vw} K. G. H. Vollbrecht and M. M. Wolf.
+Activating distillation with an infinitesimal amount of bound entanglement.
+\href{https://doi.org/10.1103/PhysRevLett.88.247901}{\emph{Phys. Rev. Lett.} \textbf{88}, 247901 (2002)}.
+\bibitem{gdc} G. Giedke, L.-M. Duan, J. I. Cirac and P. Zoller.
+Distillability criterion for all bipartite Gaussian states.
+\href{https://arxiv.org/abs/quant-ph/0104072}{\emph{Quantum Inf. Comput.} \textbf{1}, 79--86 (2001)}.
+\bibitem{lgw} D. Lercher, G. Giedke and M. M. Wolf.
+Standard super-activation for Gaussian channels requires squeezing.
+\href{https://doi.org/10.1088/1367-2630/15/12/123003}{\emph{New J. Phys.} \textbf{15}, 123003 (2013)}.
+\bibitem{zw} C. Zhu and X. Wang.
+Quantum incapacity from observable shadows.
+Preprint, \href{https://arxiv.org/abs/2607.24693v3}{arXiv:2607.24693v3} (2026).
+\bibitem{priv} C. Zhu and X. Wang.
+Private communication via zero-private-capacity quantum channels.
+Preprint, \href{https://arxiv.org/abs/2609.10520}{arXiv:2609.10520} (2026).
+\bibitem{uth} Uthirakalyani G, P. Halder and D. Elkouss.
+Private communication from Pauli channels with no privacy.
+Preprint, \href{https://arxiv.org/abs/2609.20133}{arXiv:2609.20133} (2026).
+\bibitem{ayachi} F. El Ayachi and Z. Rezki.
+Private-capacity superactivation with fully separable discordant inputs.
+Preprint, \href{https://arxiv.org/abs/2612.15078}{arXiv:2612.15078} (2026).
+\bibitem{caruso} F. Caruso, J. Eisert, V. Giovannetti and A. S. Holevo.
+Multi-mode bosonic Gaussian channels.
+\href{https://doi.org/10.1088/1367-2630/10/8/083030}{\emph{New J. Phys.} \textbf{10}, 083030 (2008)}.
+\bibitem{weed} C. Weedbrook, S. Pirandola, R. Garc\'ia-Patr\'on,
+N. J. Cerf, T. C. Ralph, J. H. Shapiro and S. Lloyd.
+Gaussian quantum information.
+\href{https://doi.org/10.1103/RevModPhys.84.621}{\emph{Rev. Mod. Phys.} \textbf{84}, 621--669 (2012)}.
+\bibitem{compat} T. Heinosaari and T. Miyadera.
+Incompatibility of quantum channels.
+\href{https://doi.org/10.1088/1751-8121/aa5f6b}{\emph{J. Phys. A} \textbf{50}, 135302 (2017)}.
+\bibitem{bradler} K. Br\'adler, N. Dutil, P. Hayden and A. Muhammad.
+Conjugate degradability and the quantum capacity of cloning channels.
+\href{https://doi.org/10.1063/1.3449555}{\emph{J. Math. Phys.} \textbf{51}, 072201 (2010)}.
+\bibitem{hirche} C. Hirche.
+Quantum estimation, channel orders, and private capacity.
+Preprint, \href{https://arxiv.org/abs/2610.03706}{arXiv:2610.03706} (2026).
+\bibitem{key} K. Horodecki, M. Horodecki, P. Horodecki and J. Oppenheim.
+Secure key from bound entanglement.
+\href{https://doi.org/10.1103/PhysRevLett.94.160502}{\emph{Phys. Rev. Lett.} \textbf{94}, 160502 (2005)}.
+\bibitem{onekey} K. Horodecki, {\L}. Pankowski, M. Horodecki and P. Horodecki.
+Low-dimensional bound entanglement with one-way distillable cryptographic key.
+\href{https://doi.org/10.1109/TIT.2008.921709}{\emph{IEEE Trans. Inf. Theory} \textbf{54}, 2621--2625 (2008)}.
+\bibitem{myhr} G. O. Myhr, J. M. Renes, A. C. Doherty and N. L\"utkenhaus.
+Symmetric extension in two-way quantum key distribution.
+\href{https://doi.org/10.1103/PhysRevA.79.042329}{\emph{Phys. Rev. A} \textbf{79}, 042329 (2009)}.
+\bibitem{ww} R. F. Werner and M. M. Wolf.
+Bound entangled Gaussian states.
+\href{https://doi.org/10.1103/PhysRevLett.86.3658}{\emph{Phys. Rev. Lett.} \textbf{86}, 3658--3661 (2001)}.
+\bibitem{extend} L. Lami, S. Khatri, G. Adesso and M. M. Wilde.
+Extendibility of bosonic Gaussian states.
+\href{https://doi.org/10.1103/PhysRevLett.123.050501}{\emph{Phys. Rev. Lett.} \textbf{123}, 050501 (2019)}. See \href{https://arxiv.org/pdf/1904.02692}{Supplement}, Proposition~8 and Eq.~(S55).
+\bibitem{lami} L. Lami, L. Mi\v{s}ta Jr. and G. Adesso.
+Fundamental limitations to key distillation from Gaussian states with Gaussian operations.
+\href{https://doi.org/10.1103/PhysRevResearch.5.033153}{\emph{Phys. Rev. Research} \textbf{5}, 033153 (2023)}.
+\bibitem{holevo} A. S. Holevo.
+Entanglement-breaking channels in infinite dimensions.
+\href{https://doi.org/10.1134/S0032946008030010}{\emph{Probl. Inf. Transm.} \textbf{44}, 171--184 (2008)}.
+See \href{https://arxiv.org/abs/0802.0235}{arXiv:0802.0235}, Theorem~2, Eq.~(30).
+\bibitem{hsw} A. S. Holevo, M. E. Shirokov and R. F. Werner.
+Separability and entanglement-breaking in infinite dimensions.
+\href{https://arxiv.org/abs/quant-ph/0504204}{arXiv:quant-ph/0504204} (2005).
+\bibitem{cg} F. Caruso and V. Giovannetti.
+Degradability of Bosonic Gaussian channels.
+\href{https://doi.org/10.1103/PhysRevA.74.062307}{\emph{Phys. Rev. A} \textbf{74}, 062307 (2006)}.
+\bibitem{nielsen} M. A. Nielsen.
+A simple formula for the average gate fidelity of a quantum dynamical operation.
+\href{https://doi.org/10.1016/S0375-9601(02)01272-0}{\emph{Phys. Lett. A} \textbf{303}, 249--252 (2002)}.
+\bibitem{uhlmann} J. Hou and X. Qi.
+Fidelity of states in infinite-dimensional quantum systems.
+\href{https://doi.org/10.1007/s11433-012-4840-4}{\emph{Sci. China Phys. Mech. Astron.} \textbf{55}, 1820--1827 (2012)}.
+\bibitem{derez} J. Derezi\'nski.
+Introduction to representations of the canonical commutation and
+anticommutation relations.
+\href{https://doi.org/10.1007/3-540-32579-4_3}{\emph{Lecture Notes in Physics} \textbf{695}, 63--143 (2006)}.
+See \href{https://arxiv.org/abs/math-ph/0511030}{arXiv:math-ph/0511030}, Theorem~4.
+\bibitem{rag} M. Raginsky.
+Radon--Nikodym derivatives of quantum operations.
+\href{https://doi.org/10.1063/1.1615697}{\emph{J. Math. Phys.} \textbf{44}, 5003--5020 (2003)}.
+See \href{https://arxiv.org/abs/math-ph/0303056}{arXiv:math-ph/0303056}, Corollary~3.2.
+\bibitem{devetak} I. Devetak.
+The private classical capacity and quantum capacity of a quantum channel.
+\href{https://doi.org/10.1109/TIT.2004.839515}{\emph{IEEE Trans. Inf. Theory} \textbf{51}, 44--55 (2005)}.
+\bibitem{winter} A. Winter.
+Tight uniform continuity bounds for quantum entropies: conditional entropy,
+relative entropy distance and energy constraints.
+\href{https://doi.org/10.1007/s00220-016-2609-8}{\emph{Commun. Math. Phys.} \textbf{347}, 291--313 (2016)}.
+\end{thebibliography}
+\end{document}
