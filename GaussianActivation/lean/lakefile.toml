@@ -1,6 +1,6 @@
 name = "GaussianActivation"
-version = "1.0.0"
-defaultTargets = ["GaussianActivation"]
+version = "1.1.0"
+defaultTargets = ["GaussianActivation", "GaussianActivationFull"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "GaussianActivation"
 
 [[lean_lib]]
 name = "Variance"
+
+[[lean_lib]]
+name = "GaussianActivationFull"

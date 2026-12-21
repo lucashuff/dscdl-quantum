@@ -1,6 +1,6 @@
 module
 
-import GaussianActivation
+import GaussianActivationFull
 
 set_option pp.universes false
 set_option pp.maxSteps 1000000
@@ -6808,3 +6808,4767 @@ set_option pp.maxSteps 1000000
 #print axioms GaussianActivation.Zoo.operational_all
 #check GaussianActivation.Zoo.operational_ssy
 #print axioms GaussianActivation.Zoo.operational_ssy
+
+-- GaussianActivationFull.CCR
+#check GaussianActivation.Oscillator.gaussian
+#print axioms GaussianActivation.Oscillator.gaussian
+#check GaussianActivation.Oscillator.phase
+#print axioms GaussianActivation.Oscillator.phase
+#check GaussianActivation.Oscillator.phase_std
+#print axioms GaussianActivation.Oscillator.phase_std
+#check GaussianActivation.Oscillator.gaussian_zero
+#print axioms GaussianActivation.Oscillator.gaussian_zero
+#check GaussianActivation.Oscillator.gaussian_conj
+#print axioms GaussianActivation.Oscillator.gaussian_conj
+#check GaussianActivation.Oscillator.phase_norm
+#print axioms GaussianActivation.Oscillator.phase_norm
+#check GaussianActivation.Oscillator.quarter
+#print axioms GaussianActivation.Oscillator.quarter
+#check GaussianActivation.Oscillator.gaussian_integrable
+#print axioms GaussianActivation.Oscillator.gaussian_integrable
+#check GaussianActivation.Oscillator.mass
+#print axioms GaussianActivation.Oscillator.mass
+#check GaussianActivation.Oscillator.window
+#print axioms GaussianActivation.Oscillator.window
+#check GaussianActivation.Oscillator.kernel
+#print axioms GaussianActivation.Oscillator.kernel
+#check GaussianActivation.Oscillator.complete
+#print axioms GaussianActivation.Oscillator.complete
+#check GaussianActivation.Oscillator.kernel_int
+#print axioms GaussianActivation.Oscillator.kernel_int
+#check GaussianActivation.Oscillator.translate_swap
+#print axioms GaussianActivation.Oscillator.translate_swap
+#check GaussianActivation.Oscillator.sandwich
+#print axioms GaussianActivation.Oscillator.sandwich
+#check GaussianActivation.Oscillator.mass_conj
+#print axioms GaussianActivation.Oscillator.mass_conj
+#check GaussianActivation.Oscillator.mass_ne_zero
+#print axioms GaussianActivation.Oscillator.mass_ne_zero
+#check GaussianActivation.Oscillator.Chart
+#print axioms GaussianActivation.Oscillator.Chart
+#check GaussianActivation.Oscillator.standard
+#print axioms GaussianActivation.Oscillator.standard
+#check GaussianActivation.Oscillator.Chart.project
+#print axioms GaussianActivation.Oscillator.Chart.project
+#check GaussianActivation.Oscillator.Chart.integrable
+#print axioms GaussianActivation.Oscillator.Chart.integrable
+#check GaussianActivation.Oscillator.Chart.pairing
+#print axioms GaussianActivation.Oscillator.Chart.pairing
+#check GaussianActivation.Oscillator.Chart.integral_first
+#print axioms GaussianActivation.Oscillator.Chart.integral_first
+#check GaussianActivation.Oscillator.Chart.compression
+#print axioms GaussianActivation.Oscillator.Chart.compression
+#check GaussianActivation.Oscillator.Chart.projection
+#print axioms GaussianActivation.Oscillator.Chart.projection
+#check GaussianActivation.Oscillator.Chart.vacuum_pair
+#print axioms GaussianActivation.Oscillator.Chart.vacuum_pair
+#check GaussianActivation.Oscillator.Chart.boosted
+#print axioms GaussianActivation.Oscillator.Chart.boosted
+#check GaussianActivation.Oscillator.Chart.phase_fourier
+#print axioms GaussianActivation.Oscillator.Chart.phase_fourier
+#check GaussianActivation.Oscillator.Chart.total
+#print axioms GaussianActivation.Oscillator.Chart.total
+#check GaussianActivation.Oscillator.Chart.ground
+#print axioms GaussianActivation.Oscillator.Chart.ground
+#check GaussianActivation.Oscillator.Chart.ground_closed
+#print axioms GaussianActivation.Oscillator.Chart.ground_closed
+#check GaussianActivation.Oscillator.Chart.instCompleteSpaceSubtypeMemSubmoduleComplexGround
+#print axioms GaussianActivation.Oscillator.Chart.instCompleteSpaceSubtypeMemSubmoduleComplexGround
+#check GaussianActivation.Oscillator.Chart.symmetric
+#print axioms GaussianActivation.Oscillator.Chart.symmetric
+#check GaussianActivation.Oscillator.Chart.fixed
+#print axioms GaussianActivation.Oscillator.Chart.fixed
+#check GaussianActivation.Oscillator.Chart.projected_mem
+#print axioms GaussianActivation.Oscillator.Chart.projected_mem
+#check GaussianActivation.Oscillator.Chart.ground_gram
+#print axioms GaussianActivation.Oscillator.Chart.ground_gram
+#check GaussianActivation.Oscillator.Chart.vac
+#print axioms GaussianActivation.Oscillator.Chart.vac
+#check GaussianActivation.Oscillator.Chart.vacuum_normal
+#print axioms GaussianActivation.Oscillator.Chart.vacuum_normal
+#check GaussianActivation.Oscillator.Chart.gram
+#print axioms GaussianActivation.Oscillator.Chart.gram
+#check GaussianActivation.Oscillator.Chart.positive
+#print axioms GaussianActivation.Oscillator.Chart.positive
+#check GaussianActivation.Oscillator.Chart.Space
+#print axioms GaussianActivation.Oscillator.Chart.Space
+#check GaussianActivation.Oscillator.Chart.ket
+#print axioms GaussianActivation.Oscillator.Chart.ket
+#check GaussianActivation.Oscillator.Chart.ket_inner
+#print axioms GaussianActivation.Oscillator.Chart.ket_inner
+#check GaussianActivation.Oscillator.Chart.ket_self
+#print axioms GaussianActivation.Oscillator.Chart.ket_self
+#check GaussianActivation.Oscillator.Chart.by_kets
+#print axioms GaussianActivation.Oscillator.Chart.by_kets
+#check GaussianActivation.Oscillator.Chart.weyl
+#print axioms GaussianActivation.Oscillator.Chart.weyl
+#check GaussianActivation.Oscillator.Chart.generate
+#print axioms GaussianActivation.Oscillator.Chart.generate
+#check GaussianActivation.Oscillator.Chart.weyl_ket
+#print axioms GaussianActivation.Oscillator.Chart.weyl_ket
+#check GaussianActivation.Oscillator.Chart.vac_eval
+#print axioms GaussianActivation.Oscillator.Chart.vac_eval
+#check GaussianActivation.Oscillator.Chart.ext_kets
+#print axioms GaussianActivation.Oscillator.Chart.ext_kets
+#check GaussianActivation.Oscillator.Chart.eq_on_kets
+#print axioms GaussianActivation.Oscillator.Chart.eq_on_kets
+#check GaussianActivation.Oscillator.Chart.copy
+#print axioms GaussianActivation.Oscillator.Chart.copy
+#check GaussianActivation.Oscillator.Chart.separate
+#print axioms GaussianActivation.Oscillator.Chart.separate
+#check GaussianActivation.Oscillator.Chart.ground_unit
+#print axioms GaussianActivation.Oscillator.Chart.ground_unit
+#check GaussianActivation.Oscillator.Chart.ground_total
+#print axioms GaussianActivation.Oscillator.Chart.ground_total
+#check GaussianActivation.Oscillator.Chart.sum_copies
+#print axioms GaussianActivation.Oscillator.Chart.sum_copies
+#check GaussianActivation.Oscillator.Tensor
+#print axioms GaussianActivation.Oscillator.Tensor
+#check GaussianActivation.Oscillator.transfer_inner
+#print axioms GaussianActivation.Oscillator.transfer_inner
+#check GaussianActivation.Oscillator.weyl_adjoint
+#print axioms GaussianActivation.Oscillator.weyl_adjoint
+#check GaussianActivation.Oscillator.stone_von_neumann
+#print axioms GaussianActivation.Oscillator.stone_von_neumann
+#check GaussianActivation.Oscillator.Chart.vacuum_overlap
+#print axioms GaussianActivation.Oscillator.Chart.vacuum_overlap
+#check GaussianActivation.Oscillator.Chart.vacuum_fixed
+#print axioms GaussianActivation.Oscillator.Chart.vacuum_fixed
+#check GaussianActivation.Oscillator.Chart.vacuum_rank_one
+#print axioms GaussianActivation.Oscillator.Chart.vacuum_rank_one
+#check GaussianActivation.Oscillator.Chart.scalar_commutant
+#print axioms GaussianActivation.Oscillator.Chart.scalar_commutant
+#check GaussianActivation.Oscillator.Op
+#print axioms GaussianActivation.Oscillator.Op
+#check GaussianActivation.Oscillator.Tensor.ext
+#print axioms GaussianActivation.Oscillator.Tensor.ext
+#check GaussianActivation.Oscillator.Tensor.mapped
+#print axioms GaussianActivation.Oscillator.Tensor.mapped
+#check GaussianActivation.Oscillator.Tensor.amplify
+#print axioms GaussianActivation.Oscillator.Tensor.amplify
+#check GaussianActivation.Oscillator.Tensor.apply_amp
+#print axioms GaussianActivation.Oscillator.Tensor.apply_amp
+#check GaussianActivation.Oscillator.Tensor.single
+#print axioms GaussianActivation.Oscillator.Tensor.single
+#check GaussianActivation.Oscillator.Tensor.incl
+#print axioms GaussianActivation.Oscillator.Tensor.incl
+#check GaussianActivation.Oscillator.Tensor.coord
+#print axioms GaussianActivation.Oscillator.Tensor.coord
+#check GaussianActivation.Oscillator.Tensor.coord_apply
+#print axioms GaussianActivation.Oscillator.Tensor.coord_apply
+#check GaussianActivation.Oscillator.Tensor.incl_apply
+#print axioms GaussianActivation.Oscillator.Tensor.incl_apply
+#check GaussianActivation.Oscillator.Tensor.inner_sum
+#print axioms GaussianActivation.Oscillator.Tensor.inner_sum
+#check GaussianActivation.Oscillator.Tensor.norm_sum
+#print axioms GaussianActivation.Oscillator.Tensor.norm_sum
+#check GaussianActivation.Oscillator.Tensor.lifts
+#print axioms GaussianActivation.Oscillator.Tensor.lifts
+#check GaussianActivation.Oscillator.Tensor.lifts_apply
+#print axioms GaussianActivation.Oscillator.Tensor.lifts_apply
+#check GaussianActivation.Oscillator.Tensor.ext_single
+#print axioms GaussianActivation.Oscillator.Tensor.ext_single
+#check GaussianActivation.Oscillator.Tensor.one
+#print axioms GaussianActivation.Oscillator.Tensor.one
+#check GaussianActivation.Oscillator.Tensor.add
+#print axioms GaussianActivation.Oscillator.Tensor.add
+#check GaussianActivation.Oscillator.Tensor.scale
+#print axioms GaussianActivation.Oscillator.Tensor.scale
+#check GaussianActivation.Oscillator.Tensor.comp
+#print axioms GaussianActivation.Oscillator.Tensor.comp
+#check GaussianActivation.Oscillator.commutant_blocks
+#print axioms GaussianActivation.Oscillator.commutant_blocks
+#check GaussianActivation.Oscillator.commutant
+#print axioms GaussianActivation.Oscillator.commutant
+#check GaussianActivation.Oscillator.Orbit.annihilator
+#print axioms GaussianActivation.Oscillator.Orbit.annihilator
+#check GaussianActivation.Oscillator.Orbit.closed
+#print axioms GaussianActivation.Oscillator.Orbit.closed
+#check GaussianActivation.Oscillator.Orbit.stable
+#print axioms GaussianActivation.Oscillator.Orbit.stable
+#check GaussianActivation.Oscillator.Orbit.complete
+#print axioms GaussianActivation.Oscillator.Orbit.complete
+#check GaussianActivation.Oscillator.Orbit.intertwines
+#print axioms GaussianActivation.Oscillator.Orbit.intertwines
+#check GaussianActivation.Oscillator.separates
+#print axioms GaussianActivation.Oscillator.separates
+
+-- GaussianActivationFull.Trace
+#check GaussianActivation.Oscillator.pair
+#print axioms GaussianActivation.Oscillator.pair
+#check GaussianActivation.Oscillator.pair_eval
+#print axioms GaussianActivation.Oscillator.pair_eval
+#check GaussianActivation.Oscillator.pair_one
+#print axioms GaussianActivation.Oscillator.pair_one
+#check GaussianActivation.Oscillator.pair_scale
+#print axioms GaussianActivation.Oscillator.pair_scale
+#check GaussianActivation.Oscillator.Tensor.mem
+#print axioms GaussianActivation.Oscillator.Tensor.mem
+#check GaussianActivation.Oscillator.Tensor.cat
+#print axioms GaussianActivation.Oscillator.Tensor.cat
+#check GaussianActivation.Oscillator.pair_cat
+#print axioms GaussianActivation.Oscillator.pair_cat
+#check GaussianActivation.Oscillator.Trace
+#print axioms GaussianActivation.Oscillator.Trace
+#check GaussianActivation.Oscillator.dyad
+#print axioms GaussianActivation.Oscillator.dyad
+#check GaussianActivation.Oscillator.expansion
+#print axioms GaussianActivation.Oscillator.expansion
+#check GaussianActivation.Oscillator.tr
+#print axioms GaussianActivation.Oscillator.tr
+#check GaussianActivation.Oscillator.tr_dyad
+#print axioms GaussianActivation.Oscillator.tr_dyad
+#check GaussianActivation.Oscillator.PositiveBlock
+#print axioms GaussianActivation.Oscillator.PositiveBlock
+#check GaussianActivation.Oscillator.Chart.symbol
+#print axioms GaussianActivation.Oscillator.Chart.symbol
+#check GaussianActivation.Oscillator.Chart.symbol_dyad
+#print axioms GaussianActivation.Oscillator.Chart.symbol_dyad
+#check GaussianActivation.Oscillator.Chart.symbol_zero
+#print axioms GaussianActivation.Oscillator.Chart.symbol_zero
+#check GaussianActivation.Oscillator.Chart.injective
+#print axioms GaussianActivation.Oscillator.Chart.injective
+#check GaussianActivation.Oscillator.Chart.symbols
+#print axioms GaussianActivation.Oscillator.Chart.symbols
+#check GaussianActivation.Oscillator.Chart.normal
+#print axioms GaussianActivation.Oscillator.Chart.normal
+#check GaussianActivation.Oscillator.matrix_trace_bochner
+#print axioms GaussianActivation.Oscillator.matrix_trace_bochner
+#check GaussianActivation.Oscillator.nuclear_sum
+#print axioms GaussianActivation.Oscillator.nuclear_sum
+#check GaussianActivation.Oscillator.realization
+#print axioms GaussianActivation.Oscillator.realization
+#check GaussianActivation.Oscillator.operator
+#print axioms GaussianActivation.Oscillator.operator
+#check GaussianActivation.Oscillator.matrix_element
+#print axioms GaussianActivation.Oscillator.matrix_element
+#check GaussianActivation.Oscillator.dyad_elements
+#print axioms GaussianActivation.Oscillator.dyad_elements
+#check GaussianActivation.Oscillator.positive_iff
+#print axioms GaussianActivation.Oscillator.positive_iff
+#check GaussianActivation.Oscillator.operator_positive
+#print axioms GaussianActivation.Oscillator.operator_positive
+#check GaussianActivation.Oscillator.parseval
+#print axioms GaussianActivation.Oscillator.parseval
+#check GaussianActivation.Oscillator.swap_sums
+#print axioms GaussianActivation.Oscillator.swap_sums
+#check GaussianActivation.Oscillator.coeff_sum
+#print axioms GaussianActivation.Oscillator.coeff_sum
+#check GaussianActivation.Oscillator.basis_pair
+#print axioms GaussianActivation.Oscillator.basis_pair
+#check GaussianActivation.Oscillator.left_product
+#print axioms GaussianActivation.Oscillator.left_product
+#check GaussianActivation.Oscillator.basis_trace
+#print axioms GaussianActivation.Oscillator.basis_trace
+#check GaussianActivation.Oscillator.operator_injective
+#print axioms GaussianActivation.Oscillator.operator_injective
+#check GaussianActivation.Oscillator.positive_kernel
+#print axioms GaussianActivation.Oscillator.positive_kernel
+#check GaussianActivation.Oscillator.ray_ext
+#print axioms GaussianActivation.Oscillator.ray_ext
+#check GaussianActivation.Oscillator.positive_factor
+#print axioms GaussianActivation.Oscillator.positive_factor
+#check GaussianActivation.Oscillator.FiniteTrace
+#print axioms GaussianActivation.Oscillator.FiniteTrace
+#check GaussianActivation.Oscillator.finite_trace
+#print axioms GaussianActivation.Oscillator.finite_trace
+#check GaussianActivation.Oscillator.adjoint_hilbert_schmidt
+#print axioms GaussianActivation.Oscillator.adjoint_hilbert_schmidt
+#check GaussianActivation.Oscillator.positive_trace_class
+#print axioms GaussianActivation.Oscillator.positive_trace_class
+#check GaussianActivation.Oscillator.Tensor.pack
+#print axioms GaussianActivation.Oscillator.Tensor.pack
+#check GaussianActivation.Oscillator.Tensor.pack_apply
+#print axioms GaussianActivation.Oscillator.Tensor.pack_apply
+#check GaussianActivation.Oscillator.Tensor.cut
+#print axioms GaussianActivation.Oscillator.Tensor.cut
+#check GaussianActivation.Oscillator.Tensor.cut_apply
+#print axioms GaussianActivation.Oscillator.Tensor.cut_apply
+#check GaussianActivation.Oscillator.Tensor.cut_pack
+#print axioms GaussianActivation.Oscillator.Tensor.cut_pack
+#check GaussianActivation.Oscillator.Tensor.pack_cut
+#print axioms GaussianActivation.Oscillator.Tensor.pack_cut
+#check GaussianActivation.Oscillator.Tensor.pack_inner
+#print axioms GaussianActivation.Oscillator.Tensor.pack_inner
+#check GaussianActivation.Oscillator.block_elements
+#print axioms GaussianActivation.Oscillator.block_elements
+#check GaussianActivation.Oscillator.Blocks
+#print axioms GaussianActivation.Oscillator.Blocks
+#check GaussianActivation.Oscillator.Blocks.unique
+#print axioms GaussianActivation.Oscillator.Blocks.unique
+#check GaussianActivation.Oscillator.Blocks.exists_columns
+#print axioms GaussianActivation.Oscillator.Blocks.exists_columns
+#check GaussianActivation.Oscillator.block_iff
+#print axioms GaussianActivation.Oscillator.block_iff
+#check GaussianActivation.Oscillator.block_trace
+#print axioms GaussianActivation.Oscillator.block_trace
+#check GaussianActivation.Oscillator.operator_bochner
+#print axioms GaussianActivation.Oscillator.operator_bochner
+
+-- GaussianActivationFull.Channels
+#check GaussianActivation.Oscillator.dyad_add
+#print axioms GaussianActivation.Oscillator.dyad_add
+#check GaussianActivation.Oscillator.dyad_scale
+#print axioms GaussianActivation.Oscillator.dyad_scale
+#check GaussianActivation.Oscillator.dyad_zero
+#print axioms GaussianActivation.Oscillator.dyad_zero
+#check GaussianActivation.Oscillator.Readout
+#print axioms GaussianActivation.Oscillator.Readout
+#check GaussianActivation.Oscillator.Readout.array_pos
+#print axioms GaussianActivation.Oscillator.Readout.array_pos
+#check GaussianActivation.Oscillator.Readout.kernel
+#print axioms GaussianActivation.Oscillator.Readout.kernel
+#check GaussianActivation.Oscillator.Readout.bound
+#print axioms GaussianActivation.Oscillator.Readout.bound
+#check GaussianActivation.Oscillator.Readout.entry
+#print axioms GaussianActivation.Oscillator.Readout.entry
+#check GaussianActivation.Oscillator.continuousTests
+#print axioms GaussianActivation.Oscillator.continuousTests
+#check GaussianActivation.Oscillator.continuousTests_closed
+#print axioms GaussianActivation.Oscillator.continuousTests_closed
+#check GaussianActivation.Oscillator.readout_continuity
+#print axioms GaussianActivation.Oscillator.readout_continuity
+#check GaussianActivation.Oscillator.tagged
+#print axioms GaussianActivation.Oscillator.tagged
+#check GaussianActivation.Oscillator.tagged_normal
+#print axioms GaussianActivation.Oscillator.tagged_normal
+#check GaussianActivation.Oscillator.Agrees
+#print axioms GaussianActivation.Oscillator.Agrees
+#check GaussianActivation.Oscillator.retained_cp
+#print axioms GaussianActivation.Oscillator.retained_cp
+#check GaussianActivation.Oscillator.pure
+#print axioms GaussianActivation.Oscillator.pure
+#check GaussianActivation.Oscillator.pure_eval
+#print axioms GaussianActivation.Oscillator.pure_eval
+#check GaussianActivation.Oscillator.pure_tr
+#print axioms GaussianActivation.Oscillator.pure_tr
+#check GaussianActivation.Oscillator.Chart.vacuum
+#print axioms GaussianActivation.Oscillator.Chart.vacuum
+#check GaussianActivation.Oscillator.Chart.tr_vacuum
+#print axioms GaussianActivation.Oscillator.Chart.tr_vacuum
+#check GaussianActivation.Oscillator.traceMap
+#print axioms GaussianActivation.Oscillator.traceMap
+#check GaussianActivation.Oscillator.trace_retraction
+#print axioms GaussianActivation.Oscillator.trace_retraction
+#check GaussianActivation.Oscillator.decoder_of_readout
+#print axioms GaussianActivation.Oscillator.decoder_of_readout
+#check GaussianActivation.Oscillator.readout
+#print axioms GaussianActivation.Oscillator.readout
+#check GaussianActivation.Oscillator.readout_of_decoder
+#print axioms GaussianActivation.Oscillator.readout_of_decoder
+#check GaussianActivation.Oscillator.Encoder
+#print axioms GaussianActivation.Oscillator.Encoder
+#check GaussianActivation.Oscillator.units
+#print axioms GaussianActivation.Oscillator.units
+#check GaussianActivation.Oscillator.encoder_units
+#print axioms GaussianActivation.Oscillator.encoder_units
+#check GaussianActivation.Oscillator.encoder_tp
+#print axioms GaussianActivation.Oscillator.encoder_tp
+#check GaussianActivation.Oscillator.from_units
+#print axioms GaussianActivation.Oscillator.from_units
+#check GaussianActivation.Oscillator.units_apply
+#print axioms GaussianActivation.Oscillator.units_apply
+#check GaussianActivation.Oscillator.from_units_tp
+#print axioms GaussianActivation.Oscillator.from_units_tp
+#check GaussianActivation.Oscillator.symbols_iff
+#print axioms GaussianActivation.Oscillator.symbols_iff
+#check GaussianActivation.Oscillator.from_units_cp
+#print axioms GaussianActivation.Oscillator.from_units_cp
+#check GaussianActivation.Oscillator.encoder_equivalence
+#print axioms GaussianActivation.Oscillator.encoder_equivalence
+#check GaussianActivation.Oscillator.CP
+#print axioms GaussianActivation.Oscillator.CP
+#check GaussianActivation.Oscillator.Channel
+#print axioms GaussianActivation.Oscillator.Channel
+#check GaussianActivation.Oscillator.cp_all
+#print axioms GaussianActivation.Oscillator.cp_all
+#check GaussianActivation.Oscillator.IsAction
+#print axioms GaussianActivation.Oscillator.IsAction
+#check GaussianActivation.Oscillator.onFunctions
+#print axioms GaussianActivation.Oscillator.onFunctions
+#check GaussianActivation.Oscillator.mixed
+#print axioms GaussianActivation.Oscillator.mixed
+#check GaussianActivation.Oscillator.channel_exists
+#print axioms GaussianActivation.Oscillator.channel_exists
+#check GaussianActivation.Oscillator.Preserves
+#print axioms GaussianActivation.Oscillator.Preserves
+#check GaussianActivation.Oscillator.preserves_of_channel
+#print axioms GaussianActivation.Oscillator.preserves_of_channel
+#check GaussianActivation.Oscillator.residual
+#print axioms GaussianActivation.Oscillator.residual
+#check GaussianActivation.Oscillator.cancel
+#print axioms GaussianActivation.Oscillator.cancel
+#check GaussianActivation.Oscillator.residual_normal
+#print axioms GaussianActivation.Oscillator.residual_normal
+#check GaussianActivation.Oscillator.opposite
+#print axioms GaussianActivation.Oscillator.opposite
+#check GaussianActivation.Oscillator.cp_necessary
+#print axioms GaussianActivation.Oscillator.cp_necessary
+#check GaussianActivation.Oscillator.ppt_necessary
+#print axioms GaussianActivation.Oscillator.ppt_necessary
+#check GaussianActivation.Oscillator.ppt_valid
+#print axioms GaussianActivation.Oscillator.ppt_valid
+#check GaussianActivation.Oscillator.cp_iff_physical
+#print axioms GaussianActivation.Oscillator.cp_iff_physical
+#check GaussianActivation.Oscillator.mirror
+#print axioms GaussianActivation.Oscillator.mirror
+#check GaussianActivation.Oscillator.mirror_repr
+#print axioms GaussianActivation.Oscillator.mirror_repr
+#check GaussianActivation.Oscillator.mirror_inner
+#print axioms GaussianActivation.Oscillator.mirror_inner
+#check GaussianActivation.Oscillator.mirror_invol
+#print axioms GaussianActivation.Oscillator.mirror_invol
+#check GaussianActivation.Oscillator.mirror_norm
+#print axioms GaussianActivation.Oscillator.mirror_norm
+#check GaussianActivation.Oscillator.mirror_add
+#print axioms GaussianActivation.Oscillator.mirror_add
+#check GaussianActivation.Oscillator.mirror_scale
+#print axioms GaussianActivation.Oscillator.mirror_scale
+#check GaussianActivation.Oscillator.flip
+#print axioms GaussianActivation.Oscillator.flip
+#check GaussianActivation.Oscillator.flip_inner
+#print axioms GaussianActivation.Oscillator.flip_inner
+#check GaussianActivation.Oscillator.conjugates
+#print axioms GaussianActivation.Oscillator.conjugates
+#check GaussianActivation.Oscillator.conjugates_apply
+#print axioms GaussianActivation.Oscillator.conjugates_apply
+#check GaussianActivation.Oscillator.mirror_expect
+#print axioms GaussianActivation.Oscillator.mirror_expect
+#check GaussianActivation.Oscillator.transpose_exists
+#print axioms GaussianActivation.Oscillator.transpose_exists
+#check GaussianActivation.Oscillator.trans
+#print axioms GaussianActivation.Oscillator.trans
+#check GaussianActivation.Oscillator.trans_eval
+#print axioms GaussianActivation.Oscillator.trans_eval
+#check GaussianActivation.Oscillator.trans_dyad
+#print axioms GaussianActivation.Oscillator.trans_dyad
+#check GaussianActivation.Oscillator.trans_trans
+#print axioms GaussianActivation.Oscillator.trans_trans
+#check GaussianActivation.Oscillator.mirror_basis
+#print axioms GaussianActivation.Oscillator.mirror_basis
+#check GaussianActivation.Oscillator.trans_elements
+#print axioms GaussianActivation.Oscillator.trans_elements
+#check GaussianActivation.Oscillator.transpose_matrix
+#print axioms GaussianActivation.Oscillator.transpose_matrix
+#check GaussianActivation.Oscillator.trans_block
+#print axioms GaussianActivation.Oscillator.trans_block
+#check GaussianActivation.Oscillator.oppositeWeyl
+#print axioms GaussianActivation.Oscillator.oppositeWeyl
+#check GaussianActivation.Oscillator.opposite_expect
+#print axioms GaussianActivation.Oscillator.opposite_expect
+#check GaussianActivation.Oscillator.trans_cp
+#print axioms GaussianActivation.Oscillator.trans_cp
+#check GaussianActivation.Oscillator.ppt_iff_physical
+#print axioms GaussianActivation.Oscillator.ppt_iff_physical
+#check GaussianActivation.Oscillator.choiMatrix
+#print axioms GaussianActivation.Oscillator.choiMatrix
+#check GaussianActivation.Oscillator.maximallyEntangled
+#print axioms GaussianActivation.Oscillator.maximallyEntangled
+#check GaussianActivation.Oscillator.entanglementFidelity
+#print axioms GaussianActivation.Oscillator.entanglementFidelity
+#check GaussianActivation.Oscillator.entanglement_overlap
+#print axioms GaussianActivation.Oscillator.entanglement_overlap
+#check GaussianActivation.Oscillator.full_transpose
+#print axioms GaussianActivation.Oscillator.full_transpose
+#check GaussianActivation.Oscillator.fidelity_eq
+#print axioms GaussianActivation.Oscillator.fidelity_eq
+
+-- GaussianActivationFull.Dilation
+#check GaussianActivation.Oscillator.Tensor.flat
+#print axioms GaussianActivation.Oscillator.Tensor.flat
+#check GaussianActivation.Oscillator.Tensor.flat_apply
+#print axioms GaussianActivation.Oscillator.Tensor.flat_apply
+#check GaussianActivation.Oscillator.Tensor.nest
+#print axioms GaussianActivation.Oscillator.Tensor.nest
+#check GaussianActivation.Oscillator.Tensor.nest_apply
+#print axioms GaussianActivation.Oscillator.Tensor.nest_apply
+#check GaussianActivation.Oscillator.Tensor.flat_nest
+#print axioms GaussianActivation.Oscillator.Tensor.flat_nest
+#check GaussianActivation.Oscillator.Tensor.nest_flat
+#print axioms GaussianActivation.Oscillator.Tensor.nest_flat
+#check GaussianActivation.Oscillator.Tensor.flat_inner
+#print axioms GaussianActivation.Oscillator.Tensor.flat_inner
+#check GaussianActivation.Oscillator.Tensor.flatten
+#print axioms GaussianActivation.Oscillator.Tensor.flatten
+#check GaussianActivation.Oscillator.Tensor.permute
+#print axioms GaussianActivation.Oscillator.Tensor.permute
+#check GaussianActivation.Oscillator.Tensor.permute_apply
+#print axioms GaussianActivation.Oscillator.Tensor.permute_apply
+#check GaussianActivation.Oscillator.Tensor.permute_inner
+#print axioms GaussianActivation.Oscillator.Tensor.permute_inner
+#check GaussianActivation.Oscillator.Tensor.swap
+#print axioms GaussianActivation.Oscillator.Tensor.swap
+#check GaussianActivation.Oscillator.Tensor.swap_apply
+#print axioms GaussianActivation.Oscillator.Tensor.swap_apply
+#check GaussianActivation.Oscillator.Tensor.swap_inner
+#print axioms GaussianActivation.Oscillator.Tensor.swap_inner
+#check GaussianActivation.Oscillator.flat_pair
+#print axioms GaussianActivation.Oscillator.flat_pair
+#check GaussianActivation.Oscillator.reduce_exists
+#print axioms GaussianActivation.Oscillator.reduce_exists
+#check GaussianActivation.Oscillator.reduce
+#print axioms GaussianActivation.Oscillator.reduce
+#check GaussianActivation.Oscillator.reduce_eval
+#print axioms GaussianActivation.Oscillator.reduce_eval
+#check GaussianActivation.Oscillator.reduce_dyad
+#print axioms GaussianActivation.Oscillator.reduce_dyad
+#check GaussianActivation.Oscillator.reduce_pure
+#print axioms GaussianActivation.Oscillator.reduce_pure
+#check GaussianActivation.Oscillator.partialTrace
+#print axioms GaussianActivation.Oscillator.partialTrace
+#check GaussianActivation.Oscillator.push_pair
+#print axioms GaussianActivation.Oscillator.push_pair
+#check GaussianActivation.Oscillator.push_exists
+#print axioms GaussianActivation.Oscillator.push_exists
+#check GaussianActivation.Oscillator.push
+#print axioms GaussianActivation.Oscillator.push
+#check GaussianActivation.Oscillator.push_eval
+#print axioms GaussianActivation.Oscillator.push_eval
+#check GaussianActivation.Oscillator.push_dyad
+#print axioms GaussianActivation.Oscillator.push_dyad
+#check GaussianActivation.Oscillator.push_pure
+#print axioms GaussianActivation.Oscillator.push_pure
+#check GaussianActivation.Oscillator.push_cp
+#print axioms GaussianActivation.Oscillator.push_cp
+#check GaussianActivation.Oscillator.isometric
+#print axioms GaussianActivation.Oscillator.isometric
+#check GaussianActivation.Oscillator.Tensor.rotate
+#print axioms GaussianActivation.Oscillator.Tensor.rotate
+#check GaussianActivation.Oscillator.Tensor.rotate_apply
+#print axioms GaussianActivation.Oscillator.Tensor.rotate_apply
+#check GaussianActivation.Oscillator.Tensor.act
+#print axioms GaussianActivation.Oscillator.Tensor.act
+#check GaussianActivation.Oscillator.Tensor.rotate_act
+#print axioms GaussianActivation.Oscillator.Tensor.rotate_act
+#check GaussianActivation.Oscillator.Tensor.act_inner
+#print axioms GaussianActivation.Oscillator.Tensor.act_inner
+#check GaussianActivation.Oscillator.Tensor.place
+#print axioms GaussianActivation.Oscillator.Tensor.place
+#check GaussianActivation.Oscillator.Tensor.place_apply
+#print axioms GaussianActivation.Oscillator.Tensor.place_apply
+#check GaussianActivation.Oscillator.Tensor.place_single
+#print axioms GaussianActivation.Oscillator.Tensor.place_single
+#check GaussianActivation.Oscillator.Tensor.rotate_place
+#print axioms GaussianActivation.Oscillator.Tensor.rotate_place
+#check GaussianActivation.Oscillator.Tensor.act_place
+#print axioms GaussianActivation.Oscillator.Tensor.act_place
+#check GaussianActivation.Oscillator.Tensor.act_incl
+#print axioms GaussianActivation.Oscillator.Tensor.act_incl
+#check GaussianActivation.Oscillator.Tensor.act_commutes
+#print axioms GaussianActivation.Oscillator.Tensor.act_commutes
+#check GaussianActivation.Oscillator.Effect
+#print axioms GaussianActivation.Oscillator.Effect
+#check GaussianActivation.Oscillator.effect_bounds
+#print axioms GaussianActivation.Oscillator.effect_bounds
+#check GaussianActivation.Oscillator.amplify_positive
+#print axioms GaussianActivation.Oscillator.amplify_positive
+#check GaussianActivation.Oscillator.act_positive
+#print axioms GaussianActivation.Oscillator.act_positive
+#check GaussianActivation.Oscillator.act_compl
+#print axioms GaussianActivation.Oscillator.act_compl
+#check GaussianActivation.Oscillator.compress
+#print axioms GaussianActivation.Oscillator.compress
+#check GaussianActivation.Oscillator.compress_inner
+#print axioms GaussianActivation.Oscillator.compress_inner
+#check GaussianActivation.Oscillator.Effect.pull
+#print axioms GaussianActivation.Oscillator.Effect.pull
+#check GaussianActivation.Oscillator.embedVac
+#print axioms GaussianActivation.Oscillator.embedVac
+#check GaussianActivation.Oscillator.embedVac_coeff
+#print axioms GaussianActivation.Oscillator.embedVac_coeff
+#check GaussianActivation.Oscillator.effect_on_ancilla
+#print axioms GaussianActivation.Oscillator.effect_on_ancilla
+#check GaussianActivation.Oscillator.serial
+#print axioms GaussianActivation.Oscillator.serial
+#check GaussianActivation.Oscillator.marginal
+#print axioms GaussianActivation.Oscillator.marginal
+#check GaussianActivation.Oscillator.complement
+#print axioms GaussianActivation.Oscillator.complement
+#check GaussianActivation.Oscillator.marginal_eval
+#print axioms GaussianActivation.Oscillator.marginal_eval
+#check GaussianActivation.Oscillator.complement_eval
+#print axioms GaussianActivation.Oscillator.complement_eval
+#check GaussianActivation.Oscillator.physical_dilation
+#print axioms GaussianActivation.Oscillator.physical_dilation
+#check GaussianActivation.Oscillator.minimal_dilation
+#print axioms GaussianActivation.Oscillator.minimal_dilation
+#check GaussianActivation.Oscillator.weighted_normal
+#print axioms GaussianActivation.Oscillator.weighted_normal
+#check GaussianActivation.Oscillator.testBranch
+#print axioms GaussianActivation.Oscillator.testBranch
+#check GaussianActivation.Oscillator.testBranch_pure
+#print axioms GaussianActivation.Oscillator.testBranch_pure
+#check GaussianActivation.Oscillator.testBranch_normal
+#print axioms GaussianActivation.Oscillator.testBranch_normal
+#check GaussianActivation.Oscillator.commutant_branch
+#print axioms GaussianActivation.Oscillator.commutant_branch
+#check GaussianActivation.Oscillator.environment_split
+#print axioms GaussianActivation.Oscillator.environment_split
+#check GaussianActivation.Oscillator.Tensor.mask
+#print axioms GaussianActivation.Oscillator.Tensor.mask
+#check GaussianActivation.Oscillator.Tensor.mask_eval
+#print axioms GaussianActivation.Oscillator.Tensor.mask_eval
+#check GaussianActivation.Oscillator.Tensor.mask_effect
+#print axioms GaussianActivation.Oscillator.Tensor.mask_effect
+#check GaussianActivation.Oscillator.Tensor.flag
+#print axioms GaussianActivation.Oscillator.Tensor.flag
+#check GaussianActivation.Oscillator.Tensor.flag_commutes
+#print axioms GaussianActivation.Oscillator.Tensor.flag_commutes
+#check GaussianActivation.Oscillator.Tensor.flag_cat
+#print axioms GaussianActivation.Oscillator.Tensor.flag_cat
+#check GaussianActivation.Oscillator.Tensor.cat_amp
+#print axioms GaussianActivation.Oscillator.Tensor.cat_amp
+#check GaussianActivation.Oscillator.Tensor.cat_inner
+#print axioms GaussianActivation.Oscillator.Tensor.cat_inner
+#check GaussianActivation.Oscillator.columns
+#print axioms GaussianActivation.Oscillator.columns
+#check GaussianActivation.Oscillator.purify_branch
+#print axioms GaussianActivation.Oscillator.purify_branch
+#check GaussianActivation.Oscillator.adjoint_intertwines
+#print axioms GaussianActivation.Oscillator.adjoint_intertwines
+#check GaussianActivation.Oscillator.sandwich_effect
+#print axioms GaussianActivation.Oscillator.sandwich_effect
+#check GaussianActivation.Oscillator.isometry_adjoint
+#print axioms GaussianActivation.Oscillator.isometry_adjoint
+#check GaussianActivation.Oscillator.adjoint_contraction
+#print axioms GaussianActivation.Oscillator.adjoint_contraction
+#check GaussianActivation.Oscillator.dilation_link
+#print axioms GaussianActivation.Oscillator.dilation_link
+#check GaussianActivation.Oscillator.transfer_effect
+#print axioms GaussianActivation.Oscillator.transfer_effect
+#check GaussianActivation.Oscillator.dyad_swap
+#print axioms GaussianActivation.Oscillator.dyad_swap
+#check GaussianActivation.Oscillator.dyad_add_left
+#print axioms GaussianActivation.Oscillator.dyad_add_left
+#check GaussianActivation.Oscillator.dyad_scale_left
+#print axioms GaussianActivation.Oscillator.dyad_scale_left
+#check GaussianActivation.Oscillator.incl_dyad
+#print axioms GaussianActivation.Oscillator.incl_dyad
+#check GaussianActivation.Oscillator.DyadBound
+#print axioms GaussianActivation.Oscillator.DyadBound
+#check GaussianActivation.Oscillator.DyadBound.right
+#print axioms GaussianActivation.Oscillator.DyadBound.right
+#check GaussianActivation.Oscillator.DyadBound.left
+#print axioms GaussianActivation.Oscillator.DyadBound.left
+#check GaussianActivation.Oscillator.trace_determination
+#print axioms GaussianActivation.Oscillator.trace_determination
+#check GaussianActivation.Oscillator.branch_bound
+#print axioms GaussianActivation.Oscillator.branch_bound
+#check GaussianActivation.Oscillator.branches_agree
+#print axioms GaussianActivation.Oscillator.branches_agree
+#check GaussianActivation.Oscillator.split_environment
+#print axioms GaussianActivation.Oscillator.split_environment
+#check GaussianActivation.Oscillator.Represents
+#print axioms GaussianActivation.Oscillator.Represents
+#check GaussianActivation.Oscillator.split_of_dominated
+#print axioms GaussianActivation.Oscillator.split_of_dominated
+#check GaussianActivation.Oscillator.dominated_extension
+#print axioms GaussianActivation.Oscillator.dominated_extension
+#check GaussianActivation.Oscillator.dominated_iff
+#print axioms GaussianActivation.Oscillator.dominated_iff
+
+-- GaussianActivationFull.Distance
+#check GaussianActivation.Oscillator.Positive
+#print axioms GaussianActivation.Oscillator.Positive
+#check GaussianActivation.Oscillator.State
+#print axioms GaussianActivation.Oscillator.State
+#check GaussianActivation.Oscillator.Contractive
+#print axioms GaussianActivation.Oscillator.Contractive
+#check GaussianActivation.Oscillator.normTests
+#print axioms GaussianActivation.Oscillator.normTests
+#check GaussianActivation.Oscillator.traceNorm
+#print axioms GaussianActivation.Oscillator.traceNorm
+#check GaussianActivation.Oscillator.amp_contract
+#print axioms GaussianActivation.Oscillator.amp_contract
+#check GaussianActivation.Oscillator.dyad_bound
+#print axioms GaussianActivation.Oscillator.dyad_bound
+#check GaussianActivation.Oscillator.zero_test
+#print axioms GaussianActivation.Oscillator.zero_test
+#check GaussianActivation.Oscillator.normTests_bdd
+#print axioms GaussianActivation.Oscillator.normTests_bdd
+#check GaussianActivation.Oscillator.eval_le_traceNorm
+#print axioms GaussianActivation.Oscillator.eval_le_traceNorm
+#check GaussianActivation.Oscillator.traceNorm_nonneg
+#print axioms GaussianActivation.Oscillator.traceNorm_nonneg
+#check GaussianActivation.Oscillator.traceNorm_le
+#print axioms GaussianActivation.Oscillator.traceNorm_le
+#check GaussianActivation.Oscillator.traceNorm_dyad
+#print axioms GaussianActivation.Oscillator.traceNorm_dyad
+#check GaussianActivation.Oscillator.Positive.traceNorm_eq
+#print axioms GaussianActivation.Oscillator.Positive.traceNorm_eq
+#check GaussianActivation.Oscillator.abs_eval
+#print axioms GaussianActivation.Oscillator.abs_eval
+#check GaussianActivation.Oscillator.Hermitian
+#print axioms GaussianActivation.Oscillator.Hermitian
+#check GaussianActivation.Oscillator.Positive.hermitian
+#print axioms GaussianActivation.Oscillator.Positive.hermitian
+#check GaussianActivation.Oscillator.Channel.positive
+#print axioms GaussianActivation.Oscillator.Channel.positive
+#check GaussianActivation.Oscillator.effect_sq
+#print axioms GaussianActivation.Oscillator.effect_sq
+#check GaussianActivation.Oscillator.reflection_contracts
+#print axioms GaussianActivation.Oscillator.reflection_contracts
+#check GaussianActivation.Oscillator.binaryOf
+#print axioms GaussianActivation.Oscillator.binaryOf
+#check GaussianActivation.Oscillator.binary_form
+#print axioms GaussianActivation.Oscillator.binary_form
+#check GaussianActivation.Oscillator.is_effect
+#print axioms GaussianActivation.Oscillator.is_effect
+#check GaussianActivation.Oscillator.half_traceNorm_iff
+#print axioms GaussianActivation.Oscillator.half_traceNorm_iff
+#check GaussianActivation.Oscillator.independent_tests
+#print axioms GaussianActivation.Oscillator.independent_tests
+#check GaussianActivation.Oscillator.zeroEffect
+#print axioms GaussianActivation.Oscillator.zeroEffect
+#check GaussianActivation.Oscillator.eval_sum
+#print axioms GaussianActivation.Oscillator.eval_sum
+#check GaussianActivation.Oscillator.eval_sub
+#print axioms GaussianActivation.Oscillator.eval_sub
+#check GaussianActivation.Oscillator.eval_smul
+#print axioms GaussianActivation.Oscillator.eval_smul
+#check GaussianActivation.Oscillator.average
+#print axioms GaussianActivation.Oscillator.average
+#check GaussianActivation.Oscillator.secrecyError
+#print axioms GaussianActivation.Oscillator.secrecyError
+#check GaussianActivation.Oscillator.average_tr
+#print axioms GaussianActivation.Oscillator.average_tr
+#check GaussianActivation.Oscillator.average_hermitian
+#print axioms GaussianActivation.Oscillator.average_hermitian
+#check GaussianActivation.Oscillator.average_sum
+#print axioms GaussianActivation.Oscillator.average_sum
+#check GaussianActivation.Oscillator.security_tests
+#print axioms GaussianActivation.Oscillator.security_tests
+#check GaussianActivation.Oscillator.secrecy_iff
+#print axioms GaussianActivation.Oscillator.secrecy_iff
+#check GaussianActivation.Oscillator.Quantum
+#print axioms GaussianActivation.Oscillator.Quantum
+#check GaussianActivation.Oscillator.Private
+#print axioms GaussianActivation.Oscillator.Private
+#check GaussianActivation.Oscillator.symbolBudget
+#print axioms GaussianActivation.Oscillator.symbolBudget
+#check GaussianActivation.Oscillator.quantum_iff
+#print axioms GaussianActivation.Oscillator.quantum_iff
+#check GaussianActivation.Oscillator.state_iff
+#print axioms GaussianActivation.Oscillator.state_iff
+#check GaussianActivation.Oscillator.correct_iff
+#print axioms GaussianActivation.Oscillator.correct_iff
+#check GaussianActivation.Oscillator.private_iff
+#print axioms GaussianActivation.Oscillator.private_iff
+
+-- GaussianActivationFull.Fock
+#check GaussianActivation.Oscillator.Fock.kernel
+#print axioms GaussianActivation.Oscillator.Fock.kernel
+#check GaussianActivation.Oscillator.Fock.positive
+#print axioms GaussianActivation.Oscillator.Fock.positive
+#check GaussianActivation.Oscillator.Fock.Sector
+#print axioms GaussianActivation.Oscillator.Fock.Sector
+#check GaussianActivation.Oscillator.Fock.SumSpace
+#print axioms GaussianActivation.Oscillator.Fock.SumSpace
+#check GaussianActivation.Oscillator.Fock.power
+#print axioms GaussianActivation.Oscillator.Fock.power
+#check GaussianActivation.Oscillator.Fock.power_inner
+#print axioms GaussianActivation.Oscillator.Fock.power_inner
+#check GaussianActivation.Oscillator.Fock.ext_power
+#print axioms GaussianActivation.Oscillator.Fock.ext_power
+#check GaussianActivation.Oscillator.Fock.power_scale
+#print axioms GaussianActivation.Oscillator.Fock.power_scale
+#check GaussianActivation.Oscillator.Fock.power_sum
+#print axioms GaussianActivation.Oscillator.Fock.power_sum
+#check GaussianActivation.Oscillator.Fock.coherent
+#print axioms GaussianActivation.Oscillator.Fock.coherent
+#check GaussianActivation.Oscillator.Fock.coherent_apply
+#print axioms GaussianActivation.Oscillator.Fock.coherent_apply
+#check GaussianActivation.Oscillator.Fock.coherent_inner
+#print axioms GaussianActivation.Oscillator.Fock.coherent_inner
+#check GaussianActivation.Oscillator.Fock.coefficients_unique
+#print axioms GaussianActivation.Oscillator.Fock.coefficients_unique
+#check GaussianActivation.Oscillator.Fock.total
+#print axioms GaussianActivation.Oscillator.Fock.total
+#check GaussianActivation.Oscillator.Fock.total_of_scale
+#print axioms GaussianActivation.Oscillator.Fock.total_of_scale
+#check GaussianActivation.Oscillator.Fock.coherent_total
+#print axioms GaussianActivation.Oscillator.Fock.coherent_total
+#check GaussianActivation.Oscillator.Chart.gaussian_ip
+#print axioms GaussianActivation.Oscillator.Chart.gaussian_ip
+#check GaussianActivation.Oscillator.Chart.test_phase
+#print axioms GaussianActivation.Oscillator.Chart.test_phase
+#check GaussianActivation.Oscillator.Chart.ket_overlap
+#print axioms GaussianActivation.Oscillator.Chart.ket_overlap
+#check GaussianActivation.Oscillator.Chart.ket_characteristic
+#print axioms GaussianActivation.Oscillator.Chart.ket_characteristic
+#check GaussianActivation.Oscillator.Chart.fock_gram
+#print axioms GaussianActivation.Oscillator.Chart.fock_gram
+#check GaussianActivation.Oscillator.Chart.fock_exists
+#print axioms GaussianActivation.Oscillator.Chart.fock_exists
+#check GaussianActivation.Oscillator.Chart.fock
+#print axioms GaussianActivation.Oscillator.Chart.fock
+#check GaussianActivation.Oscillator.Chart.fock_ket
+#print axioms GaussianActivation.Oscillator.Chart.fock_ket
+#check GaussianActivation.Oscillator.Fock.Applies
+#print axioms GaussianActivation.Oscillator.Fock.Applies
+#check GaussianActivation.Oscillator.Fock.Applies.unique
+#print axioms GaussianActivation.Oscillator.Fock.Applies.unique
+#check GaussianActivation.Oscillator.Fock.Applies.add
+#print axioms GaussianActivation.Oscillator.Fock.Applies.add
+#check GaussianActivation.Oscillator.Fock.Applies.smul
+#print axioms GaussianActivation.Oscillator.Fock.Applies.smul
+#check GaussianActivation.Oscillator.Fock.Applies.symm
+#print axioms GaussianActivation.Oscillator.Fock.Applies.symm
+#check GaussianActivation.Oscillator.Fock.single_applies
+#print axioms GaussianActivation.Oscillator.Fock.single_applies
+#check GaussianActivation.Oscillator.Fock.graph_selfadjoint
+#print axioms GaussianActivation.Oscillator.Fock.graph_selfadjoint
+#check GaussianActivation.Oscillator.Fock.graph_mem
+#print axioms GaussianActivation.Oscillator.Fock.graph_mem
+#check GaussianActivation.Oscillator.Fock.graph_domain
+#print axioms GaussianActivation.Oscillator.Fock.graph_domain
+#check GaussianActivation.Oscillator.Fock.numberGraph
+#print axioms GaussianActivation.Oscillator.Fock.numberGraph
+#check GaussianActivation.Oscillator.Fock.sector_sum
+#print axioms GaussianActivation.Oscillator.Fock.sector_sum
+#check GaussianActivation.Oscillator.Fock.spectral
+#print axioms GaussianActivation.Oscillator.Fock.spectral
+#check GaussianActivation.Oscillator.Fock.spectral_applies
+#print axioms GaussianActivation.Oscillator.Fock.spectral_applies
+#check GaussianActivation.Oscillator.Fock.weight
+#print axioms GaussianActivation.Oscillator.Fock.weight
+#check GaussianActivation.Oscillator.Fock.weight_one
+#print axioms GaussianActivation.Oscillator.Fock.weight_one
+#check GaussianActivation.Oscillator.Fock.weight_pos
+#print axioms GaussianActivation.Oscillator.Fock.weight_pos
+#check GaussianActivation.Oscillator.Fock.weight_le
+#print axioms GaussianActivation.Oscillator.Fock.weight_le
+#check GaussianActivation.Oscillator.Fock.shifted
+#print axioms GaussianActivation.Oscillator.Fock.shifted
+#check GaussianActivation.Oscillator.Fock.shift_apply
+#print axioms GaussianActivation.Oscillator.Fock.shift_apply
+#check GaussianActivation.Oscillator.Fock.shifted_total
+#print axioms GaussianActivation.Oscillator.Fock.shifted_total
+#check GaussianActivation.Oscillator.Fock.n_exp_sum
+#print axioms GaussianActivation.Oscillator.Fock.n_exp_sum
+#check GaussianActivation.Oscillator.Fock.shift_inner
+#print axioms GaussianActivation.Oscillator.Fock.shift_inner
+#check GaussianActivation.Oscillator.Fock.damp
+#print axioms GaussianActivation.Oscillator.Fock.damp
+#check GaussianActivation.Oscillator.Fock.damp_pos
+#print axioms GaussianActivation.Oscillator.Fock.damp_pos
+#check GaussianActivation.Oscillator.Fock.damp_le
+#print axioms GaussianActivation.Oscillator.Fock.damp_le
+#check GaussianActivation.Oscillator.Fock.damp_mul
+#print axioms GaussianActivation.Oscillator.Fock.damp_mul
+#check GaussianActivation.Oscillator.Fock.smooth
+#print axioms GaussianActivation.Oscillator.Fock.smooth
+#check GaussianActivation.Oscillator.Fock.smooth_apply
+#print axioms GaussianActivation.Oscillator.Fock.smooth_apply
+#check GaussianActivation.Oscillator.Fock.smooth_pair
+#print axioms GaussianActivation.Oscillator.Fock.smooth_pair
+#check GaussianActivation.Oscillator.Fock.smooth_shift
+#print axioms GaussianActivation.Oscillator.Fock.smooth_shift
+#check GaussianActivation.Oscillator.Fock.half_total
+#print axioms GaussianActivation.Oscillator.Fock.half_total
+#check GaussianActivation.Oscillator.axesOf
+#print axioms GaussianActivation.Oscillator.axesOf
+#check GaussianActivation.Oscillator.Axes
+#print axioms GaussianActivation.Oscillator.Axes
+#check GaussianActivation.Oscillator.ordinary
+#print axioms GaussianActivation.Oscillator.ordinary
+#check GaussianActivation.Oscillator.Axes.axis
+#print axioms GaussianActivation.Oscillator.Axes.axis
+#check GaussianActivation.Oscillator.Axes.unit
+#print axioms GaussianActivation.Oscillator.Axes.unit
+#check GaussianActivation.Oscillator.Axes.photon_reindex
+#print axioms GaussianActivation.Oscillator.Axes.photon_reindex
+#check GaussianActivation.Oscillator.Axes.energy_iff
+#print axioms GaussianActivation.Oscillator.Axes.energy_iff
+#check GaussianActivation.Oscillator.Axes.ket_energy
+#print axioms GaussianActivation.Oscillator.Axes.ket_energy
+#check GaussianActivation.Oscillator.Chart.jump
+#print axioms GaussianActivation.Oscillator.Chart.jump
+#check GaussianActivation.Oscillator.Chart.difference
+#print axioms GaussianActivation.Oscillator.Chart.difference
+#check GaussianActivation.Oscillator.Chart.form
+#print axioms GaussianActivation.Oscillator.Chart.form
+#check GaussianActivation.Oscillator.Chart.jump_eval
+#print axioms GaussianActivation.Oscillator.Chart.jump_eval
+#check GaussianActivation.Oscillator.Chart.difference_pair
+#print axioms GaussianActivation.Oscillator.Chart.difference_pair
+#check GaussianActivation.Oscillator.Chart.form_pair
+#print axioms GaussianActivation.Oscillator.Chart.form_pair
+#check GaussianActivation.Oscillator.Chart.form_eval
+#print axioms GaussianActivation.Oscillator.Chart.form_eval
+#check GaussianActivation.Oscillator.Chart.form_positive
+#print axioms GaussianActivation.Oscillator.Chart.form_positive
+#check GaussianActivation.Oscillator.Chart.cost
+#print axioms GaussianActivation.Oscillator.Chart.cost
+#check GaussianActivation.Oscillator.Chart.cost_eval
+#print axioms GaussianActivation.Oscillator.Chart.cost_eval
+#check GaussianActivation.Oscillator.Chart.line_neg
+#print axioms GaussianActivation.Oscillator.Chart.line_neg
+#check GaussianActivation.Oscillator.Chart.jump_inner
+#print axioms GaussianActivation.Oscillator.Chart.jump_inner
+#check GaussianActivation.Oscillator.Chart.photon_pair
+#print axioms GaussianActivation.Oscillator.Chart.photon_pair
+#check GaussianActivation.Oscillator.Chart.group
+#print axioms GaussianActivation.Oscillator.Chart.group
+#check GaussianActivation.Oscillator.Chart.jump_n
+#print axioms GaussianActivation.Oscillator.Chart.jump_n
+#check GaussianActivation.Oscillator.Chart.subdivision
+#print axioms GaussianActivation.Oscillator.Chart.subdivision
+#check GaussianActivation.Oscillator.Chart.cost_le_limit
+#print axioms GaussianActivation.Oscillator.Chart.cost_le_limit
+#check GaussianActivation.Oscillator.Chart.jump_star
+#print axioms GaussianActivation.Oscillator.Chart.jump_star
+#check GaussianActivation.Oscillator.Chart.laplacian
+#print axioms GaussianActivation.Oscillator.Chart.laplacian
+#check GaussianActivation.Oscillator.Chart.double_ket
+#print axioms GaussianActivation.Oscillator.Chart.double_ket
+#check GaussianActivation.Oscillator.Chart.double_estimate
+#print axioms GaussianActivation.Oscillator.Chart.double_estimate
+#check GaussianActivation.Oscillator.Chart.double_on_line
+#print axioms GaussianActivation.Oscillator.Chart.double_on_line
+#check GaussianActivation.Oscillator.Chart.variance
+#print axioms GaussianActivation.Oscillator.Chart.variance
+#check GaussianActivation.Oscillator.Chart.second_difference_norm
+#print axioms GaussianActivation.Oscillator.Chart.second_difference_norm
+#check GaussianActivation.Oscillator.Chart.coherent_bound
+#print axioms GaussianActivation.Oscillator.Chart.coherent_bound
+
+-- GaussianActivationFull.Photons
+#check GaussianActivation.Oscillator.weak_closed
+#print axioms GaussianActivation.Oscillator.weak_closed
+#check GaussianActivation.Oscillator.Chart.target
+#print axioms GaussianActivation.Oscillator.Chart.target
+#check GaussianActivation.Oscillator.Chart.target_inner
+#print axioms GaussianActivation.Oscillator.Chart.target_inner
+#check GaussianActivation.Oscillator.Chart.coherent_limit
+#print axioms GaussianActivation.Oscillator.Chart.coherent_limit
+#check GaussianActivation.Oscillator.Chart.coherent_uniform
+#print axioms GaussianActivation.Oscillator.Chart.coherent_uniform
+#check GaussianActivation.Oscillator.Chart.weak_ket
+#print axioms GaussianActivation.Oscillator.Chart.weak_ket
+#check GaussianActivation.Oscillator.Fock.dense_total
+#print axioms GaussianActivation.Oscillator.Fock.dense_total
+#check GaussianActivation.Oscillator.Chart.offset
+#print axioms GaussianActivation.Oscillator.Chart.offset
+#check GaussianActivation.Oscillator.Chart.root
+#print axioms GaussianActivation.Oscillator.Chart.root
+#check GaussianActivation.Oscillator.Chart.weak
+#print axioms GaussianActivation.Oscillator.Chart.weak
+#check GaussianActivation.Oscillator.Chart.weak_add
+#print axioms GaussianActivation.Oscillator.Chart.weak_add
+#check GaussianActivation.Oscillator.Chart.weak_scale
+#print axioms GaussianActivation.Oscillator.Chart.weak_scale
+#check GaussianActivation.Oscillator.Chart.core
+#print axioms GaussianActivation.Oscillator.Chart.core
+#check GaussianActivation.Oscillator.Chart.shifted_mem
+#print axioms GaussianActivation.Oscillator.Chart.shifted_mem
+#check GaussianActivation.Oscillator.Chart.dense_core
+#print axioms GaussianActivation.Oscillator.Chart.dense_core
+#check GaussianActivation.Oscillator.Chart.dense_root
+#print axioms GaussianActivation.Oscillator.Chart.dense_root
+#check GaussianActivation.Oscillator.Chart.root_upper
+#print axioms GaussianActivation.Oscillator.Chart.root_upper
+#check GaussianActivation.Oscillator.Chart.trial
+#print axioms GaussianActivation.Oscillator.Chart.trial
+#check GaussianActivation.Oscillator.Chart.root_lower
+#print axioms GaussianActivation.Oscillator.Chart.root_lower
+#check GaussianActivation.Oscillator.Fock.massAt
+#print axioms GaussianActivation.Oscillator.Fock.massAt
+#check GaussianActivation.Oscillator.Fock.mass_nonneg
+#print axioms GaussianActivation.Oscillator.Fock.mass_nonneg
+#check GaussianActivation.Oscillator.Fock.cutoff
+#print axioms GaussianActivation.Oscillator.Fock.cutoff
+#check GaussianActivation.Oscillator.Fock.cutoff_apply
+#print axioms GaussianActivation.Oscillator.Fock.cutoff_apply
+#check GaussianActivation.Oscillator.Fock.cutoff_pair
+#print axioms GaussianActivation.Oscillator.Fock.cutoff_pair
+#check GaussianActivation.Oscillator.Fock.cutoff_norm
+#print axioms GaussianActivation.Oscillator.Fock.cutoff_norm
+#check GaussianActivation.Oscillator.Fock.smooth_range
+#print axioms GaussianActivation.Oscillator.Fock.smooth_range
+#check GaussianActivation.Oscillator.Chart.spectralMass
+#print axioms GaussianActivation.Oscillator.Chart.spectralMass
+#check GaussianActivation.Oscillator.Chart.mass_lower
+#print axioms GaussianActivation.Oscillator.Chart.mass_lower
+#check GaussianActivation.Oscillator.Chart.cost_upper
+#print axioms GaussianActivation.Oscillator.Chart.cost_upper
+#check GaussianActivation.Oscillator.Chart.limit_of_sum
+#print axioms GaussianActivation.Oscillator.Chart.limit_of_sum
+#check GaussianActivation.Oscillator.Chart.sum_of_bounded
+#print axioms GaussianActivation.Oscillator.Chart.sum_of_bounded
+#check GaussianActivation.Oscillator.Chart.spectral_limit
+#print axioms GaussianActivation.Oscillator.Chart.spectral_limit
+#check GaussianActivation.Oscillator.Chart.infinite_mean
+#print axioms GaussianActivation.Oscillator.Chart.infinite_mean
+#check GaussianActivation.Oscillator.monotone_series_limit
+#print axioms GaussianActivation.Oscillator.monotone_series_limit
+#check GaussianActivation.Oscillator.Chart.level
+#print axioms GaussianActivation.Oscillator.Chart.level
+#check GaussianActivation.Oscillator.Chart.level_eval
+#print axioms GaussianActivation.Oscillator.Chart.level_eval
+#check GaussianActivation.Oscillator.Chart.level_pair
+#print axioms GaussianActivation.Oscillator.Chart.level_pair
+#check GaussianActivation.Oscillator.Chart.weightAt
+#print axioms GaussianActivation.Oscillator.Chart.weightAt
+#check GaussianActivation.Oscillator.Chart.Mean
+#print axioms GaussianActivation.Oscillator.Chart.Mean
+#check GaussianActivation.Oscillator.Chart.weightAt_sum
+#print axioms GaussianActivation.Oscillator.Chart.weightAt_sum
+#check GaussianActivation.Oscillator.Chart.mass_sum
+#print axioms GaussianActivation.Oscillator.Chart.mass_sum
+#check GaussianActivation.Oscillator.nonnegative_fubini
+#print axioms GaussianActivation.Oscillator.nonnegative_fubini
+#check GaussianActivation.Oscillator.Chart.mixedCost
+#print axioms GaussianActivation.Oscillator.Chart.mixedCost
+#check GaussianActivation.Oscillator.Chart.mixedCost_sum
+#print axioms GaussianActivation.Oscillator.Chart.mixedCost_sum
+#check GaussianActivation.Oscillator.Chart.cost_nonneg
+#print axioms GaussianActivation.Oscillator.Chart.cost_nonneg
+#check GaussianActivation.Oscillator.Chart.mixed_columns
+#print axioms GaussianActivation.Oscillator.Chart.mixed_columns
+#check GaussianActivation.Oscillator.Chart.mixed_limit
+#print axioms GaussianActivation.Oscillator.Chart.mixed_limit
+#check GaussianActivation.Oscillator.Chart.photon_trace
+#print axioms GaussianActivation.Oscillator.Chart.photon_trace
+#check GaussianActivation.Oscillator.Chart.weighted_iff
+#print axioms GaussianActivation.Oscillator.Chart.weighted_iff
+#check GaussianActivation.Oscillator.Chart.spectral_mean
+#print axioms GaussianActivation.Oscillator.Chart.spectral_mean
+#check GaussianActivation.Oscillator.Chart.real_eval
+#print axioms GaussianActivation.Oscillator.Chart.real_eval
+#check GaussianActivation.Oscillator.Chart.photon_criterion
+#print axioms GaussianActivation.Oscillator.Chart.photon_criterion
+#check GaussianActivation.Oscillator.Positive.zero
+#print axioms GaussianActivation.Oscillator.Positive.zero
+#check GaussianActivation.Oscillator.Positive.add
+#print axioms GaussianActivation.Oscillator.Positive.add
+#check GaussianActivation.Oscillator.Positive.sum
+#print axioms GaussianActivation.Oscillator.Positive.sum
+#check GaussianActivation.Oscillator.numberBudget
+#print axioms GaussianActivation.Oscillator.numberBudget
+#check GaussianActivation.Oscillator.budget_iff
+#print axioms GaussianActivation.Oscillator.budget_iff
+#check GaussianActivation.Oscillator.quantum_physical
+#print axioms GaussianActivation.Oscillator.quantum_physical
+#check GaussianActivation.Oscillator.private_physical
+#print axioms GaussianActivation.Oscillator.private_physical
+
+-- GaussianActivationFull.Capacity
+#check GaussianActivation.Oscillator.Chart.prod
+#print axioms GaussianActivation.Oscillator.Chart.prod
+#check GaussianActivation.Oscillator.Chart.prod_test
+#print axioms GaussianActivation.Oscillator.Chart.prod_test
+#check GaussianActivation.Oscillator.Axes.prod
+#print axioms GaussianActivation.Oscillator.Axes.prod
+#check GaussianActivation.Oscillator.trivial
+#print axioms GaussianActivation.Oscillator.trivial
+#check GaussianActivation.Oscillator.trivialAxes
+#print axioms GaussianActivation.Oscillator.trivialAxes
+#check GaussianActivation.Oscillator.Modes
+#print axioms GaussianActivation.Oscillator.Modes
+#check GaussianActivation.Oscillator.Modes.unit
+#print axioms GaussianActivation.Oscillator.Modes.unit
+#check GaussianActivation.Oscillator.Modes.standard
+#print axioms GaussianActivation.Oscillator.Modes.standard
+#check GaussianActivation.Oscillator.Modes.prod
+#print axioms GaussianActivation.Oscillator.Modes.prod
+#check GaussianActivation.Oscillator.Modes.grouped
+#print axioms GaussianActivation.Oscillator.Modes.grouped
+#check GaussianActivation.Oscillator.Tensor.inner_place
+#print axioms GaussianActivation.Oscillator.Tensor.inner_place
+#check GaussianActivation.Oscillator.Tensor.norm_place
+#print axioms GaussianActivation.Oscillator.Tensor.norm_place
+#check GaussianActivation.Oscillator.Tensor.embed
+#print axioms GaussianActivation.Oscillator.Tensor.embed
+#check GaussianActivation.Oscillator.Tensor.embed_apply
+#print axioms GaussianActivation.Oscillator.Tensor.embed_apply
+#check GaussianActivation.Oscillator.Chart.prod_inner
+#print axioms GaussianActivation.Oscillator.Chart.prod_inner
+#check GaussianActivation.Oscillator.Chart.ket_total
+#print axioms GaussianActivation.Oscillator.Chart.ket_total
+#check GaussianActivation.Oscillator.Chart.tensor_exists
+#print axioms GaussianActivation.Oscillator.Chart.tensor_exists
+#check GaussianActivation.Oscillator.Chart.tensor
+#print axioms GaussianActivation.Oscillator.Chart.tensor
+#check GaussianActivation.Oscillator.Chart.tensor_ket
+#print axioms GaussianActivation.Oscillator.Chart.tensor_ket
+#check GaussianActivation.Oscillator.Chart.tensor_weyl
+#print axioms GaussianActivation.Oscillator.Chart.tensor_weyl
+#check GaussianActivation.Oscillator.Chart.vector
+#print axioms GaussianActivation.Oscillator.Chart.vector
+#check GaussianActivation.Oscillator.Chart.vector_inner
+#print axioms GaussianActivation.Oscillator.Chart.vector_inner
+#check GaussianActivation.Oscillator.Chart.product
+#print axioms GaussianActivation.Oscillator.Chart.product
+#check GaussianActivation.Oscillator.Chart.product_symbol
+#print axioms GaussianActivation.Oscillator.Chart.product_symbol
+#check GaussianActivation.Oscillator.Chart.product_pure
+#print axioms GaussianActivation.Oscillator.Chart.product_pure
+#check GaussianActivation.Oscillator.parallel_action
+#print axioms GaussianActivation.Oscillator.parallel_action
+#check GaussianActivation.Oscillator.fill
+#print axioms GaussianActivation.Oscillator.fill
+#check GaussianActivation.Oscillator.omitRight
+#print axioms GaussianActivation.Oscillator.omitRight
+#check GaussianActivation.Oscillator.omit_normal
+#print axioms GaussianActivation.Oscillator.omit_normal
+#check GaussianActivation.Oscillator.fill_normal
+#print axioms GaussianActivation.Oscillator.fill_normal
+#check GaussianActivation.Oscillator.fill_cost
+#print axioms GaussianActivation.Oscillator.fill_cost
+#check GaussianActivation.Oscillator.fill_action
+#print axioms GaussianActivation.Oscillator.fill_action
+#check GaussianActivation.Oscillator.padding
+#print axioms GaussianActivation.Oscillator.padding
+#check GaussianActivation.Oscillator.pad_read
+#print axioms GaussianActivation.Oscillator.pad_read
+#check GaussianActivation.Oscillator.pad_split
+#print axioms GaussianActivation.Oscillator.pad_split
+#check GaussianActivation.Oscillator.pad_quantum
+#print axioms GaussianActivation.Oscillator.pad_quantum
+#check GaussianActivation.Oscillator.pad_private
+#print axioms GaussianActivation.Oscillator.pad_private
+#check GaussianActivation.Oscillator.Modes.vacuum
+#print axioms GaussianActivation.Oscillator.Modes.vacuum
+#check GaussianActivation.Oscillator.Purpose
+#print axioms GaussianActivation.Oscillator.Purpose
+#check GaussianActivation.Oscillator.Purpose.task
+#print axioms GaussianActivation.Oscillator.Purpose.task
+#check GaussianActivation.Oscillator.Purpose.realizes
+#print axioms GaussianActivation.Oscillator.Purpose.realizes
+#check GaussianActivation.Oscillator.Purpose.mono
+#print axioms GaussianActivation.Oscillator.Purpose.mono
+#check GaussianActivation.Oscillator.Purpose.physical
+#print axioms GaussianActivation.Oscillator.Purpose.physical
+#check GaussianActivation.Oscillator.Purpose.copies
+#print axioms GaussianActivation.Oscillator.Purpose.copies
+#check GaussianActivation.Oscillator.Purpose.exact_length
+#print axioms GaussianActivation.Oscillator.Purpose.exact_length
+#check GaussianActivation.Oscillator.Purpose.diagonal
+#print axioms GaussianActivation.Oscillator.Purpose.diagonal
+#check GaussianActivation.Oscillator.Purpose.cost
+#print axioms GaussianActivation.Oscillator.Purpose.cost
+#check GaussianActivation.Oscillator.Purpose.legacy
+#print axioms GaussianActivation.Oscillator.Purpose.legacy
+#check GaussianActivation.Oscillator.Purpose.achievable
+#print axioms GaussianActivation.Oscillator.Purpose.achievable
+#check GaussianActivation.Oscillator.Purpose.to_sequence
+#print axioms GaussianActivation.Oscillator.Purpose.to_sequence
+#check GaussianActivation.Oscillator.Purpose.of_sequence
+#print axioms GaussianActivation.Oscillator.Purpose.of_sequence
+#check GaussianActivation.Oscillator.Purpose.supremum
+#print axioms GaussianActivation.Oscillator.Purpose.supremum
+#check GaussianActivation.Oscillator.Purpose.finite
+#print axioms GaussianActivation.Oscillator.Purpose.finite
+#check GaussianActivation.Oscillator.Purpose.capacity_eq
+#print axioms GaussianActivation.Oscillator.Purpose.capacity_eq
+#check GaussianActivation.Oscillator.Purpose.unrestricted_zero
+#print axioms GaussianActivation.Oscillator.Purpose.unrestricted_zero
+#check GaussianActivation.Oscillator.vanishes
+#print axioms GaussianActivation.Oscillator.vanishes
+#check GaussianActivation.Oscillator.activates
+#print axioms GaussianActivation.Oscillator.activates
+#check GaussianActivation.Oscillator.zero_iff
+#print axioms GaussianActivation.Oscillator.zero_iff
+#check GaussianActivation.Oscillator.activates_iff
+#print axioms GaussianActivation.Oscillator.activates_iff
+#check GaussianActivation.Oscillator.finiteModes
+#print axioms GaussianActivation.Oscillator.finiteModes
+#check GaussianActivation.Oscillator.pairModes
+#print axioms GaussianActivation.Oscillator.pairModes
+#check GaussianActivation.Oscillator.process_valid
+#print axioms GaussianActivation.Oscillator.process_valid
+#check GaussianActivation.Oscillator.universal
+#print axioms GaussianActivation.Oscillator.universal
+#check GaussianActivation.Oscillator.same_budget
+#print axioms GaussianActivation.Oscillator.same_budget
+#check GaussianActivation.Oscillator.universal_ssy
+#print axioms GaussianActivation.Oscillator.universal_ssy
+#check GaussianActivation.Oscillator.ppt_zero
+#print axioms GaussianActivation.Oscillator.ppt_zero
+#check GaussianActivation.Oscillator.product_vanishes
+#print axioms GaussianActivation.Oscillator.product_vanishes
+#check GaussianActivation.Oscillator.helper_vanishes
+#print axioms GaussianActivation.Oscillator.helper_vanishes
+#check GaussianActivation.Oscillator.universal_operator
+#print axioms GaussianActivation.Oscillator.universal_operator
+#check GaussianActivation.Oscillator.zoo
+#print axioms GaussianActivation.Oscillator.zoo
+
+-- GaussianActivationFull.Continuity
+#check GaussianActivation.Oscillator.Chart.lift_project
+#print axioms GaussianActivation.Oscillator.Chart.lift_project
+#check GaussianActivation.Oscillator.Chart.translateSymbol
+#print axioms GaussianActivation.Oscillator.Chart.translateSymbol
+#check GaussianActivation.Oscillator.Chart.translate_dyad
+#print axioms GaussianActivation.Oscillator.Chart.translate_dyad
+#check GaussianActivation.Oscillator.Chart.coherent_unit
+#print axioms GaussianActivation.Oscillator.Chart.coherent_unit
+#check GaussianActivation.Oscillator.Chart.limit_coherent
+#print axioms GaussianActivation.Oscillator.Chart.limit_coherent
+#check GaussianActivation.Oscillator.norm_of_pairing
+#print axioms GaussianActivation.Oscillator.norm_of_pairing
+#check GaussianActivation.Oscillator.ampl_bound
+#print axioms GaussianActivation.Oscillator.ampl_bound
+#check GaussianActivation.Oscillator.Positive.nn
+#print axioms GaussianActivation.Oscillator.Positive.nn
+#check GaussianActivation.Oscillator.Positive.eval_le
+#print axioms GaussianActivation.Oscillator.Positive.eval_le
+#check GaussianActivation.Oscillator.Positive.bound
+#print axioms GaussianActivation.Oscillator.Positive.bound
+#check GaussianActivation.Oscillator.Chart.weak_limit
+#print axioms GaussianActivation.Oscillator.Chart.weak_limit
+#check GaussianActivation.Oscillator.DyadBound.represent
+#print axioms GaussianActivation.Oscillator.DyadBound.represent
+#check GaussianActivation.Oscillator.cutoff
+#print axioms GaussianActivation.Oscillator.cutoff
+#check GaussianActivation.Oscillator.rest
+#print axioms GaussianActivation.Oscillator.rest
+#check GaussianActivation.Oscillator.rest_orthogonal
+#print axioms GaussianActivation.Oscillator.rest_orthogonal
+#check GaussianActivation.Oscillator.rest_inner
+#print axioms GaussianActivation.Oscillator.rest_inner
+#check GaussianActivation.Oscillator.rest_mass
+#print axioms GaussianActivation.Oscillator.rest_mass
+#check GaussianActivation.Oscillator.partial_trace_eval
+#print axioms GaussianActivation.Oscillator.partial_trace_eval
+#check GaussianActivation.Oscillator.tail_sum
+#print axioms GaussianActivation.Oscillator.tail_sum
+#check GaussianActivation.Oscillator.rest_symm
+#print axioms GaussianActivation.Oscillator.rest_symm
+#check GaussianActivation.Oscillator.rest_bound
+#print axioms GaussianActivation.Oscillator.rest_bound
+#check GaussianActivation.Oscillator.tight_limit
+#print axioms GaussianActivation.Oscillator.tight_limit
+#check GaussianActivation.Oscillator.from_positive
+#print axioms GaussianActivation.Oscillator.from_positive
+#check GaussianActivation.Oscillator.converging
+#print axioms GaussianActivation.Oscillator.converging
+#check GaussianActivation.Oscillator.Chart.normal_limit
+#print axioms GaussianActivation.Oscillator.Chart.normal_limit
+#check GaussianActivation.Oscillator.Chart.finite_limit
+#print axioms GaussianActivation.Oscillator.Chart.finite_limit
+
+-- GaussianActivationFull.Sensitivity
+#check GaussianActivation.Sensitivity.Path
+#print axioms GaussianActivation.Sensitivity.Path
+#check GaussianActivation.Sensitivity.Path.constant
+#print axioms GaussianActivation.Sensitivity.Path.constant
+#check GaussianActivation.Sensitivity.Path.prod
+#print axioms GaussianActivation.Sensitivity.Path.prod
+#check GaussianActivation.Sensitivity.Path.block
+#print axioms GaussianActivation.Sensitivity.Path.block
+#check GaussianActivation.Sensitivity.Path.run
+#print axioms GaussianActivation.Sensitivity.Path.run
+#check GaussianActivation.Sensitivity.Path.read
+#print axioms GaussianActivation.Sensitivity.Path.read
+#check GaussianActivation.Sensitivity.regroup
+#print axioms GaussianActivation.Sensitivity.regroup
+#check GaussianActivation.Sensitivity.larger_budget
+#print axioms GaussianActivation.Sensitivity.larger_budget
+#check GaussianActivation.Sensitivity.block_rate
+#print axioms GaussianActivation.Sensitivity.block_rate
+#check GaussianActivation.Sensitivity.strict_gate
+#print axioms GaussianActivation.Sensitivity.strict_gate
+#check GaussianActivation.Sensitivity.form
+#print axioms GaussianActivation.Sensitivity.form
+#check GaussianActivation.Sensitivity.margin
+#print axioms GaussianActivation.Sensitivity.margin
+#check GaussianActivation.Sensitivity.form_choi
+#print axioms GaussianActivation.Sensitivity.form_choi
+#check GaussianActivation.Sensitivity.margin_iff
+#print axioms GaussianActivation.Sensitivity.margin_iff
+#check GaussianActivation.Sensitivity.form_limit
+#print axioms GaussianActivation.Sensitivity.form_limit
+#check GaussianActivation.Sensitivity.margin_limit
+#print axioms GaussianActivation.Sensitivity.margin_limit
+#check GaussianActivation.Sensitivity.Experiment
+#print axioms GaussianActivation.Sensitivity.Experiment
+#check GaussianActivation.Sensitivity.Experiment.matrix
+#print axioms GaussianActivation.Sensitivity.Experiment.matrix
+#check GaussianActivation.Sensitivity.Experiment.capacity
+#print axioms GaussianActivation.Sensitivity.Experiment.capacity
+#check GaussianActivation.Sensitivity.Path.persist
+#print axioms GaussianActivation.Sensitivity.Path.persist
+#check GaussianActivation.Sensitivity.stability
+#print axioms GaussianActivation.Sensitivity.stability
+#check GaussianActivation.Sensitivity.Noise
+#print axioms GaussianActivation.Sensitivity.Noise
+#check GaussianActivation.Sensitivity.Noise.isotropic
+#print axioms GaussianActivation.Sensitivity.Noise.isotropic
+#check GaussianActivation.Sensitivity.Noise.scale
+#print axioms GaussianActivation.Sensitivity.Noise.scale
+#check GaussianActivation.Sensitivity.Noise.add
+#print axioms GaussianActivation.Sensitivity.Noise.add
+#check GaussianActivation.Sensitivity.Noise.cov
+#print axioms GaussianActivation.Sensitivity.Noise.cov
+#check GaussianActivation.Sensitivity.Noise.cov_le
+#print axioms GaussianActivation.Sensitivity.Noise.cov_le
+#check GaussianActivation.Sensitivity.Noise.cp
+#print axioms GaussianActivation.Sensitivity.Noise.cp
+#check GaussianActivation.Sensitivity.Noise.ppt
+#print axioms GaussianActivation.Sensitivity.Noise.ppt
+#check GaussianActivation.Sensitivity.Noise.displacement
+#print axioms GaussianActivation.Sensitivity.Noise.displacement
+#check GaussianActivation.Sensitivity.Noise.amplitude
+#print axioms GaussianActivation.Sensitivity.Noise.amplitude
+#check GaussianActivation.Sensitivity.Noise.path
+#print axioms GaussianActivation.Sensitivity.Noise.path
+#check GaussianActivation.Sensitivity.helper
+#print axioms GaussianActivation.Sensitivity.helper
+#check GaussianActivation.Sensitivity.helper_valid
+#print axioms GaussianActivation.Sensitivity.helper_valid
+#check GaussianActivation.Sensitivity.helper_zero
+#print axioms GaussianActivation.Sensitivity.helper_zero
+#check GaussianActivation.Sensitivity.survives
+#print axioms GaussianActivation.Sensitivity.survives
+#check GaussianActivation.Sensitivity.added_noise
+#print axioms GaussianActivation.Sensitivity.added_noise
+#check GaussianActivation.Oscillator.Chart.displace
+#print axioms GaussianActivation.Oscillator.Chart.displace
+#check GaussianActivation.Oscillator.Chart.displace_symbol
+#print axioms GaussianActivation.Oscillator.Chart.displace_symbol
+#check GaussianActivation.Sensitivity.Noise.ClassicalSpace
+#print axioms GaussianActivation.Sensitivity.Noise.ClassicalSpace
+#check GaussianActivation.Sensitivity.Noise.positive
+#print axioms GaussianActivation.Sensitivity.Noise.positive
+#check GaussianActivation.Sensitivity.Noise.linear
+#print axioms GaussianActivation.Sensitivity.Noise.linear
+#check GaussianActivation.Sensitivity.Noise.linear_inner
+#print axioms GaussianActivation.Sensitivity.Noise.linear_inner
+#check GaussianActivation.Sensitivity.Noise.shift
+#print axioms GaussianActivation.Sensitivity.Noise.shift
+#check GaussianActivation.Sensitivity.Noise.phase_shift
+#print axioms GaussianActivation.Sensitivity.Noise.phase_shift
+#check GaussianActivation.Sensitivity.Noise.noise_gaussian
+#print axioms GaussianActivation.Sensitivity.Noise.noise_gaussian
+#check GaussianActivation.Oscillator.density
+#print axioms GaussianActivation.Oscillator.density
+#check GaussianActivation.Oscillator.density_pos
+#print axioms GaussianActivation.Oscillator.density_pos
+#check GaussianActivation.Oscillator.density_complex
+#print axioms GaussianActivation.Oscillator.density_complex
+#check GaussianActivation.Oscillator.density_transform
+#print axioms GaussianActivation.Oscillator.density_transform
+#check GaussianActivation.Oscillator.density_mass
+#print axioms GaussianActivation.Oscillator.density_mass
+#check GaussianActivation.Oscillator.density_integrable
+#print axioms GaussianActivation.Oscillator.density_integrable
+#check GaussianActivation.Sensitivity.Noise.random_shift
+#print axioms GaussianActivation.Sensitivity.Noise.random_shift
+#check GaussianActivation.Sensitivity.Noise.shift_channel
+#print axioms GaussianActivation.Sensitivity.Noise.shift_channel
+
+-- GaussianActivationFull.Modulus
+#check GaussianActivation.Oscillator.retract_contract
+#print axioms GaussianActivation.Oscillator.retract_contract
+#check GaussianActivation.Oscillator.same_gram
+#print axioms GaussianActivation.Oscillator.same_gram
+#check GaussianActivation.Oscillator.modulus
+#print axioms GaussianActivation.Oscillator.modulus
+#check GaussianActivation.Oscillator.modulus_positive
+#print axioms GaussianActivation.Oscillator.modulus_positive
+#check GaussianActivation.Oscillator.modulus_square
+#print axioms GaussianActivation.Oscillator.modulus_square
+#check GaussianActivation.Oscillator.polar
+#print axioms GaussianActivation.Oscillator.polar
+#check GaussianActivation.Oscillator.left_exists
+#print axioms GaussianActivation.Oscillator.left_exists
+#check GaussianActivation.Oscillator.left
+#print axioms GaussianActivation.Oscillator.left
+#check GaussianActivation.Oscillator.left_eval
+#print axioms GaussianActivation.Oscillator.left_eval
+#check GaussianActivation.Oscillator.operator_left
+#print axioms GaussianActivation.Oscillator.operator_left
+#check GaussianActivation.Oscillator.positive_operator
+#print axioms GaussianActivation.Oscillator.positive_operator
+#check GaussianActivation.Oscillator.trace_modulus
+#print axioms GaussianActivation.Oscillator.trace_modulus
+#check GaussianActivation.Oscillator.traceNorm_spectral
+#print axioms GaussianActivation.Oscillator.traceNorm_spectral
+
+-- GaussianActivationFull.TraceDensity
+#check GaussianActivation.Oscillator.RN
+#print axioms GaussianActivation.Oscillator.RN
+#check GaussianActivation.Oscillator.Series
+#print axioms GaussianActivation.Oscillator.Series
+#check GaussianActivation.Oscillator.Series.density_real
+#print axioms GaussianActivation.Oscillator.Series.density_real
+#check GaussianActivation.Oscillator.Series.density
+#print axioms GaussianActivation.Oscillator.Series.density
+#check GaussianActivation.Oscillator.RN.mul
+#print axioms GaussianActivation.Oscillator.RN.mul
+#check GaussianActivation.Oscillator.RN.sum
+#print axioms GaussianActivation.Oscillator.RN.sum
+#check GaussianActivation.Oscillator.RN.nonneg
+#print axioms GaussianActivation.Oscillator.RN.nonneg
+#check GaussianActivation.Oscillator.RN.unit_bound
+#print axioms GaussianActivation.Oscillator.RN.unit_bound
+#check GaussianActivation.Oscillator.RN.unique
+#print axioms GaussianActivation.Oscillator.RN.unique
+#check GaussianActivation.Oscillator.RN.conjugate
+#print axioms GaussianActivation.Oscillator.RN.conjugate
+#check GaussianActivation.Oscillator.RN.psd
+#print axioms GaussianActivation.Oscillator.RN.psd
+#check GaussianActivation.Oscillator.RN.kernel
+#print axioms GaussianActivation.Oscillator.RN.kernel
+#check GaussianActivation.Oscillator.square_swap
+#print axioms GaussianActivation.Oscillator.square_swap
+#check GaussianActivation.Oscillator.gram_trace
+#print axioms GaussianActivation.Oscillator.gram_trace
+#check GaussianActivation.Oscillator.Supported
+#print axioms GaussianActivation.Oscillator.Supported
+#check GaussianActivation.Oscillator.Positive.kill
+#print axioms GaussianActivation.Oscillator.Positive.kill
+#check GaussianActivation.Oscillator.basis_support
+#print axioms GaussianActivation.Oscillator.basis_support
+#check GaussianActivation.Oscillator.Supported.series
+#print axioms GaussianActivation.Oscillator.Supported.series
+#check GaussianActivation.Oscillator.kernel_trace
+#print axioms GaussianActivation.Oscillator.kernel_trace
+#check GaussianActivation.Oscillator.RN.limit
+#print axioms GaussianActivation.Oscillator.RN.limit
+#check GaussianActivation.Oscillator.cutoff_contract
+#print axioms GaussianActivation.Oscillator.cutoff_contract
+#check GaussianActivation.Oscillator.restrictSet
+#print axioms GaussianActivation.Oscillator.restrictSet
+#check GaussianActivation.Oscillator.inner_cutoff
+#print axioms GaussianActivation.Oscillator.inner_cutoff
+#check GaussianActivation.Oscillator.Supported.vector_series
+#print axioms GaussianActivation.Oscillator.Supported.vector_series
+#check GaussianActivation.Oscillator.Supported.pair_formula
+#print axioms GaussianActivation.Oscillator.Supported.pair_formula
+#check GaussianActivation.Oscillator.DensityEntries
+#print axioms GaussianActivation.Oscillator.DensityEntries
+#check GaussianActivation.Oscillator.DensityEntries.column
+#print axioms GaussianActivation.Oscillator.DensityEntries.column
+#check GaussianActivation.Oscillator.DensityEntries.pair
+#print axioms GaussianActivation.Oscillator.DensityEntries.pair
+#check GaussianActivation.Oscillator.TraceMeasure
+#print axioms GaussianActivation.Oscillator.TraceMeasure
+#check GaussianActivation.Oscillator.Positive.null
+#print axioms GaussianActivation.Oscillator.Positive.null
+#check GaussianActivation.Oscillator.TraceMeasure.null
+#print axioms GaussianActivation.Oscillator.TraceMeasure.null
+#check GaussianActivation.Oscillator.Positive.diagonal
+#print axioms GaussianActivation.Oscillator.Positive.diagonal
+#check GaussianActivation.Oscillator.TraceMeasure.entries
+#print axioms GaussianActivation.Oscillator.TraceMeasure.entries
+#check GaussianActivation.Oscillator.RN.replace
+#print axioms GaussianActivation.Oscillator.RN.replace
+#check GaussianActivation.Oscillator.TraceMeasure.derivative
+#print axioms GaussianActivation.Oscillator.TraceMeasure.derivative
+#check GaussianActivation.Oscillator.TraceMeasure.ae_order
+#print axioms GaussianActivation.Oscillator.TraceMeasure.ae_order
+#check GaussianActivation.Oscillator.TraceMeasure.support
+#print axioms GaussianActivation.Oscillator.TraceMeasure.support
+#check GaussianActivation.Oscillator.TraceMeasure.radon_nikodym
+#print axioms GaussianActivation.Oscillator.TraceMeasure.radon_nikodym
+
+-- GaussianActivationFull.Register
+#check GaussianActivation.Oscillator.measure_eq
+#print axioms GaussianActivation.Oscillator.measure_eq
+#check GaussianActivation.Oscillator.Weak
+#print axioms GaussianActivation.Oscillator.Weak
+#check GaussianActivation.Oscillator.weak_of_real
+#print axioms GaussianActivation.Oscillator.weak_of_real
+#check GaussianActivation.Oscillator.weak_of_symm
+#print axioms GaussianActivation.Oscillator.weak_of_symm
+#check GaussianActivation.Oscillator.Distributed
+#print axioms GaussianActivation.Oscillator.Distributed
+#check GaussianActivation.Oscillator.Distributed.pair
+#print axioms GaussianActivation.Oscillator.Distributed.pair
+#check GaussianActivation.Oscillator.Distributed.real
+#print axioms GaussianActivation.Oscillator.Distributed.real
+#check GaussianActivation.Oscillator.Quadratic
+#print axioms GaussianActivation.Oscillator.Quadratic
+#check GaussianActivation.Oscillator.expect
+#print axioms GaussianActivation.Oscillator.expect
+#check GaussianActivation.Oscillator.expect_sum
+#print axioms GaussianActivation.Oscillator.expect_sum
+#check GaussianActivation.Oscillator.expect_eval
+#print axioms GaussianActivation.Oscillator.expect_eval
+#check GaussianActivation.Oscillator.expect_bound
+#print axioms GaussianActivation.Oscillator.expect_bound
+#check GaussianActivation.Oscillator.expect_nonneg
+#print axioms GaussianActivation.Oscillator.expect_nonneg
+#check GaussianActivation.Oscillator.expect_sub
+#print axioms GaussianActivation.Oscillator.expect_sub
+#check GaussianActivation.Oscillator.expect_scale
+#print axioms GaussianActivation.Oscillator.expect_scale
+#check GaussianActivation.Oscillator.quadratic
+#print axioms GaussianActivation.Oscillator.quadratic
+#check GaussianActivation.Oscillator.Distributed.observable
+#print axioms GaussianActivation.Oscillator.Distributed.observable
+#check GaussianActivation.Oscillator.Ensemble
+#print axioms GaussianActivation.Oscillator.Ensemble
+#check GaussianActivation.Oscillator.Ensemble.register
+#print axioms GaussianActivation.Oscillator.Ensemble.register
+#check GaussianActivation.Oscillator.ensemble
+#print axioms GaussianActivation.Oscillator.ensemble
+#check GaussianActivation.Oscillator.Positive.effect
+#print axioms GaussianActivation.Oscillator.Positive.effect
+#check GaussianActivation.Oscillator.effect_contract
+#print axioms GaussianActivation.Oscillator.effect_contract
+#check GaussianActivation.Oscillator.binary_max
+#print axioms GaussianActivation.Oscillator.binary_max
+
+-- GaussianActivationFull.Transcript
+#check GaussianActivation.Oscillator.bias
+#print axioms GaussianActivation.Oscillator.bias
+#check GaussianActivation.Oscillator.keyDistance
+#print axioms GaussianActivation.Oscillator.keyDistance
+#check GaussianActivation.Oscillator.bias_eq
+#print axioms GaussianActivation.Oscillator.bias_eq
+#check GaussianActivation.Oscillator.keyDistance_iff
+#print axioms GaussianActivation.Oscillator.keyDistance_iff
+#check GaussianActivation.Oscillator.Supported.tail
+#print axioms GaussianActivation.Oscillator.Supported.tail
+#check GaussianActivation.Oscillator.cutoff_symm
+#print axioms GaussianActivation.Oscillator.cutoff_symm
+#check GaussianActivation.Oscillator.double_bound
+#print axioms GaussianActivation.Oscillator.double_bound
+#check GaussianActivation.Oscillator.Supported.limit
+#print axioms GaussianActivation.Oscillator.Supported.limit
+#check GaussianActivation.Oscillator.approximate
+#print axioms GaussianActivation.Oscillator.approximate
+#check GaussianActivation.Oscillator.countable_tests
+#print axioms GaussianActivation.Oscillator.countable_tests
+#check GaussianActivation.Oscillator.improve
+#print axioms GaussianActivation.Oscillator.improve
+#check GaussianActivation.Oscillator.choose_integral
+#print axioms GaussianActivation.Oscillator.choose_integral
+#check GaussianActivation.Oscillator.localEffect
+#print axioms GaussianActivation.Oscillator.localEffect
+#check GaussianActivation.Oscillator.Accessible
+#print axioms GaussianActivation.Oscillator.Accessible
+#check GaussianActivation.Oscillator.Allowed
+#print axioms GaussianActivation.Oscillator.Allowed
+#check GaussianActivation.Oscillator.Ensemble.score
+#print axioms GaussianActivation.Oscillator.Ensemble.score
+#check GaussianActivation.Oscillator.Ensemble.eve
+#print axioms GaussianActivation.Oscillator.Ensemble.eve
+#check GaussianActivation.Oscillator.Ensemble.optimum
+#print axioms GaussianActivation.Oscillator.Ensemble.optimum
+#check GaussianActivation.Oscillator.Ensemble.entry
+#print axioms GaussianActivation.Oscillator.Ensemble.entry
+#check GaussianActivation.Oscillator.Ensemble.score_bound
+#print axioms GaussianActivation.Oscillator.Ensemble.score_bound
+#check GaussianActivation.Oscillator.Ensemble.score_dense
+#print axioms GaussianActivation.Oscillator.Ensemble.score_dense
+#check GaussianActivation.Oscillator.Ensemble.score_measurable
+#print axioms GaussianActivation.Oscillator.Ensemble.score_measurable
+#check GaussianActivation.Oscillator.Ensemble.advantage
+#print axioms GaussianActivation.Oscillator.Ensemble.advantage
+#check GaussianActivation.Oscillator.Ensemble.variational
+#print axioms GaussianActivation.Oscillator.Ensemble.variational
+#check GaussianActivation.Oscillator.compress_equiv
+#print axioms GaussianActivation.Oscillator.compress_equiv
+#check GaussianActivation.Oscillator.Multiplicity
+#print axioms GaussianActivation.Oscillator.Multiplicity
+#check GaussianActivation.Oscillator.multiplicity
+#print axioms GaussianActivation.Oscillator.multiplicity
+#check GaussianActivation.Oscillator.pull_commutes
+#print axioms GaussianActivation.Oscillator.pull_commutes
+#check GaussianActivation.Oscillator.lift_commutes
+#print axioms GaussianActivation.Oscillator.lift_commutes
+#check GaussianActivation.Oscillator.accessible
+#print axioms GaussianActivation.Oscillator.accessible
+#check GaussianActivation.Oscillator.transcript_distance
+#print axioms GaussianActivation.Oscillator.transcript_distance
+
+-- GaussianActivationFull.Instruments
+#check GaussianActivation.Oscillator.Operation
+#print axioms GaussianActivation.Oscillator.Operation
+#check GaussianActivation.Oscillator.Operation.positive
+#print axioms GaussianActivation.Oscillator.Operation.positive
+#check GaussianActivation.Oscillator.Operation.dyad_bound
+#print axioms GaussianActivation.Oscillator.Operation.dyad_bound
+#check GaussianActivation.Oscillator.Operation.represented
+#print axioms GaussianActivation.Oscillator.Operation.represented
+#check GaussianActivation.Oscillator.Operation.test
+#print axioms GaussianActivation.Oscillator.Operation.test
+#check GaussianActivation.Oscillator.Operation.test_eval
+#print axioms GaussianActivation.Oscillator.Operation.test_eval
+#check GaussianActivation.Oscillator.Instrument
+#print axioms GaussianActivation.Oscillator.Instrument
+#check GaussianActivation.Oscillator.Series.measure
+#print axioms GaussianActivation.Oscillator.Series.measure
+#check GaussianActivation.Oscillator.Series.sum
+#print axioms GaussianActivation.Oscillator.Series.sum
+#check GaussianActivation.Oscillator.common_measure
+#print axioms GaussianActivation.Oscillator.common_measure
+#check GaussianActivation.Oscillator.postVector
+#print axioms GaussianActivation.Oscillator.postVector
+#check GaussianActivation.Oscillator.post
+#print axioms GaussianActivation.Oscillator.post
+#check GaussianActivation.Oscillator.post_positive
+#print axioms GaussianActivation.Oscillator.post_positive
+#check GaussianActivation.Oscillator.post_eval
+#print axioms GaussianActivation.Oscillator.post_eval
+#check GaussianActivation.Oscillator.reset
+#print axioms GaussianActivation.Oscillator.reset
+#check GaussianActivation.Oscillator.reset_basis
+#print axioms GaussianActivation.Oscillator.reset_basis
+#check GaussianActivation.Oscillator.reset_commuting
+#print axioms GaussianActivation.Oscillator.reset_commuting
+#check GaussianActivation.Oscillator.outcome
+#print axioms GaussianActivation.Oscillator.outcome
+#check GaussianActivation.Oscillator.outcome_eval
+#print axioms GaussianActivation.Oscillator.outcome_eval
+#check GaussianActivation.Oscillator.outcome_additive
+#print axioms GaussianActivation.Oscillator.outcome_additive
+#check GaussianActivation.Oscillator.outcome_law
+#print axioms GaussianActivation.Oscillator.outcome_law
+#check GaussianActivation.Oscillator.outcome_total
+#print axioms GaussianActivation.Oscillator.outcome_total
+#check GaussianActivation.Oscillator.POVM
+#print axioms GaussianActivation.Oscillator.POVM
+#check GaussianActivation.Oscillator.ofOperations
+#print axioms GaussianActivation.Oscillator.ofOperations
+#check GaussianActivation.Oscillator.POVM.diagonal
+#print axioms GaussianActivation.Oscillator.POVM.diagonal
+#check GaussianActivation.Oscillator.POVM.diag
+#print axioms GaussianActivation.Oscillator.POVM.diag
+#check GaussianActivation.Oscillator.POVM.diagonal_cp
+#print axioms GaussianActivation.Oscillator.POVM.diagonal_cp
+#check GaussianActivation.Oscillator.POVM.readout
+#print axioms GaussianActivation.Oscillator.POVM.readout
+#check GaussianActivation.Oscillator.scalar_bochner
+#print axioms GaussianActivation.Oscillator.scalar_bochner
+#check GaussianActivation.Oscillator.fixed_measurable
+#print axioms GaussianActivation.Oscillator.fixed_measurable
+#check GaussianActivation.Oscillator.receiver
+#print axioms GaussianActivation.Oscillator.receiver
+#check GaussianActivation.Oscillator.success
+#print axioms GaussianActivation.Oscillator.success
+#check GaussianActivation.Oscillator.receiver_success
+#print axioms GaussianActivation.Oscillator.receiver_success
+#check GaussianActivation.Oscillator.Outcomes
+#print axioms GaussianActivation.Oscillator.Outcomes
+#check GaussianActivation.Oscillator.outcomes
+#print axioms GaussianActivation.Oscillator.outcomes
+#check GaussianActivation.Oscillator.Outcomes.toEnsemble
+#print axioms GaussianActivation.Oscillator.Outcomes.toEnsemble
+
+-- GaussianActivationFull.KeyRate
+#check GaussianActivation.Oscillator.Replicas
+#print axioms GaussianActivation.Oscillator.Replicas
+#check GaussianActivation.Oscillator.Chart.copies
+#print axioms GaussianActivation.Oscillator.Chart.copies
+#check GaussianActivation.Oscillator.reduced_purification
+#print axioms GaussianActivation.Oscillator.reduced_purification
+#check GaussianActivation.Oscillator.vector_purification
+#print axioms GaussianActivation.Oscillator.vector_purification
+#check GaussianActivation.Oscillator.integratedError
+#print axioms GaussianActivation.Oscillator.integratedError
+#check GaussianActivation.Oscillator.OperatorProtocol
+#print axioms GaussianActivation.Oscillator.OperatorProtocol
+#check GaussianActivation.Oscillator.Block
+#print axioms GaussianActivation.Oscillator.Block
+#check GaussianActivation.Oscillator.Block.attains
+#print axioms GaussianActivation.Oscillator.Block.attains
+#check GaussianActivation.Oscillator.KeyAchievable
+#print axioms GaussianActivation.Oscillator.KeyAchievable
+#check GaussianActivation.Oscillator.keyCapacity
+#print axioms GaussianActivation.Oscillator.keyCapacity
+#check GaussianActivation.Oscillator.capacity_le
+#print axioms GaussianActivation.Oscillator.capacity_le
+
+-- GaussianActivationFull.PartialTranspose
+#check GaussianActivation.Oscillator.reflection
+#print axioms GaussianActivation.Oscillator.reflection
+#check GaussianActivation.Oscillator.isometry_reflection
+#print axioms GaussianActivation.Oscillator.isometry_reflection
+#check GaussianActivation.Oscillator.conjugationBasis
+#print axioms GaussianActivation.Oscillator.conjugationBasis
+#check GaussianActivation.Oscillator.Chart.op
+#print axioms GaussianActivation.Oscillator.Chart.op
+#check GaussianActivation.Oscillator.Chart.op_inner
+#print axioms GaussianActivation.Oscillator.Chart.op_inner
+#check GaussianActivation.Oscillator.reflection_unitary
+#print axioms GaussianActivation.Oscillator.reflection_unitary
+#check GaussianActivation.Oscillator.reflectWeyl
+#print axioms GaussianActivation.Oscillator.reflectWeyl
+#check GaussianActivation.Oscillator.reflect_ket
+#print axioms GaussianActivation.Oscillator.reflect_ket
+#check GaussianActivation.Oscillator.adjoint_weyl
+#print axioms GaussianActivation.Oscillator.adjoint_weyl
+#check GaussianActivation.Oscillator.reflection_action
+#print axioms GaussianActivation.Oscillator.reflection_action
+#check GaussianActivation.Oscillator.Chart.factorA
+#print axioms GaussianActivation.Oscillator.Chart.factorA
+#check GaussianActivation.Oscillator.Chart.factorB
+#print axioms GaussianActivation.Oscillator.Chart.factorB
+#check GaussianActivation.Oscillator.Chart.joint
+#print axioms GaussianActivation.Oscillator.Chart.joint
+#check GaussianActivation.Oscillator.Chart.factorA_vector
+#print axioms GaussianActivation.Oscillator.Chart.factorA_vector
+#check GaussianActivation.Oscillator.Chart.factorB_vector
+#print axioms GaussianActivation.Oscillator.Chart.factorB_vector
+#check GaussianActivation.Oscillator.Chart.joint_vector
+#print axioms GaussianActivation.Oscillator.Chart.joint_vector
+#check GaussianActivation.Oscillator.Chart.by_vectors
+#print axioms GaussianActivation.Oscillator.Chart.by_vectors
+#check GaussianActivation.Oscillator.Chart.joint_commute
+#print axioms GaussianActivation.Oscillator.Chart.joint_commute
+#check GaussianActivation.Oscillator.Chart.joint_weyl
+#print axioms GaussianActivation.Oscillator.Chart.joint_weyl
+#check GaussianActivation.Oscillator.Functional
+#print axioms GaussianActivation.Oscillator.Functional
+#check GaussianActivation.Oscillator.functional
+#print axioms GaussianActivation.Oscillator.functional
+#check GaussianActivation.Oscillator.Functional.eq
+#print axioms GaussianActivation.Oscillator.Functional.eq
+#check GaussianActivation.Oscillator.Functional.pull
+#print axioms GaussianActivation.Oscillator.Functional.pull
+#check GaussianActivation.Oscillator.Functional.transpose
+#print axioms GaussianActivation.Oscillator.Functional.transpose
+#check GaussianActivation.Oscillator.Functional.first
+#print axioms GaussianActivation.Oscillator.Functional.first
+#check GaussianActivation.Oscillator.Functional.second
+#print axioms GaussianActivation.Oscillator.Functional.second
+#check GaussianActivation.Oscillator.Functional.mult
+#print axioms GaussianActivation.Oscillator.Functional.mult
+#check GaussianActivation.Oscillator.Functional.sliceA
+#print axioms GaussianActivation.Oscillator.Functional.sliceA
+#check GaussianActivation.Oscillator.Functional.sliceB
+#print axioms GaussianActivation.Oscillator.Functional.sliceB
+#check GaussianActivation.Oscillator.switched
+#print axioms GaussianActivation.Oscillator.switched
+#check GaussianActivation.Oscillator.switched_weyl
+#print axioms GaussianActivation.Oscillator.switched_weyl
+#check GaussianActivation.Oscillator.Functional.switched_test
+#print axioms GaussianActivation.Oscillator.Functional.switched_test
+#check GaussianActivation.Oscillator.HasPPT
+#print axioms GaussianActivation.Oscillator.HasPPT
+#check GaussianActivation.Oscillator.state_ppt_iff
+#print axioms GaussianActivation.Oscillator.state_ppt_iff
+
+-- GaussianActivationFull.PhysicalOneWay
+#check GaussianActivation.Oscillator.Chart.first_weyl
+#print axioms GaussianActivation.Oscillator.Chart.first_weyl
+#check GaussianActivation.Oscillator.TransposedExtension
+#print axioms GaussianActivation.Oscillator.TransposedExtension
+#check GaussianActivation.Oscillator.extension_of_symbols
+#print axioms GaussianActivation.Oscillator.extension_of_symbols
+#check GaussianActivation.Oscillator.GaussianState
+#print axioms GaussianActivation.Oscillator.GaussianState
+#check GaussianActivation.Oscillator.gaussian_ppt
+#print axioms GaussianActivation.Oscillator.gaussian_ppt
+#check GaussianActivation.Oscillator.Extensible
+#print axioms GaussianActivation.Oscillator.Extensible
+#check GaussianActivation.Oscillator.extensible
+#print axioms GaussianActivation.Oscillator.extensible
+#check GaussianActivation.Oscillator.both_extensions
+#print axioms GaussianActivation.Oscillator.both_extensions
+#check GaussianActivation.Oscillator.physical_finite_block
+#print axioms GaussianActivation.Oscillator.physical_finite_block
+#check GaussianActivation.Oscillator.physical_eventually_one
+#print axioms GaussianActivation.Oscillator.physical_eventually_one
+#check GaussianActivation.Oscillator.physical_one_way_zero
+#print axioms GaussianActivation.Oscillator.physical_one_way_zero
+
+-- GaussianActivationFull.TraceTopology
+#check GaussianActivation.Oscillator.traceNorm_scalar
+#print axioms GaussianActivation.Oscillator.traceNorm_scalar
+#check GaussianActivation.Oscillator.scalar_norm
+#print axioms GaussianActivation.Oscillator.scalar_norm
+#check GaussianActivation.Oscillator.eval_op
+#print axioms GaussianActivation.Oscillator.eval_op
+#check GaussianActivation.Oscillator.TraceTopology.instNormSubtypeLinearMapComplexIdOpMemSubmoduleTrace
+#print axioms GaussianActivation.Oscillator.TraceTopology.instNormSubtypeLinearMapComplexIdOpMemSubmoduleTrace
+#check GaussianActivation.Oscillator.TraceTopology.core
+#print axioms GaussianActivation.Oscillator.TraceTopology.core
+#check GaussianActivation.Oscillator.TraceTopology.instNormedAddCommGroupSubtypeLinearMapComplexIdOpMemSubmoduleTrace
+#print axioms GaussianActivation.Oscillator.TraceTopology.instNormedAddCommGroupSubtypeLinearMapComplexIdOpMemSubmoduleTrace
+#check GaussianActivation.Oscillator.TraceTopology.instNormedSpaceComplexSubtypeLinearMapIdOpMemSubmoduleTrace
+#print axioms GaussianActivation.Oscillator.TraceTopology.instNormedSpaceComplexSubtypeLinearMapIdOpMemSubmoduleTrace
+#check GaussianActivation.Oscillator.trace_norm
+#print axioms GaussianActivation.Oscillator.trace_norm
+#check GaussianActivation.Oscillator.atOp
+#print axioms GaussianActivation.Oscillator.atOp
+#check GaussianActivation.Oscillator.atOp_apply
+#print axioms GaussianActivation.Oscillator.atOp_apply
+#check GaussianActivation.Oscillator.balanced
+#print axioms GaussianActivation.Oscillator.balanced
+#check GaussianActivation.Oscillator.branches_lp
+#print axioms GaussianActivation.Oscillator.branches_lp
+#check GaussianActivation.Oscillator.absolute_weak
+#print axioms GaussianActivation.Oscillator.absolute_weak
+#check GaussianActivation.Oscillator.absolute
+#print axioms GaussianActivation.Oscillator.absolute
+#check GaussianActivation.Oscillator.TraceTopology.instCompleteSpaceSubtypeLinearMapComplexIdOpMemSubmoduleTrace
+#print axioms GaussianActivation.Oscillator.TraceTopology.instCompleteSpaceSubtypeLinearMapComplexIdOpMemSubmoduleTrace
+#check GaussianActivation.Oscillator.trace_integral
+#print axioms GaussianActivation.Oscillator.trace_integral
+
+-- GaussianActivationFull.Plancherel
+#check GaussianActivation.Oscillator.Spectral.Waves
+#print axioms GaussianActivation.Oscillator.Spectral.Waves
+#check GaussianActivation.Oscillator.Spectral.shift
+#print axioms GaussianActivation.Oscillator.Spectral.shift
+#check GaussianActivation.Oscillator.Spectral.shift_ae
+#print axioms GaussianActivation.Oscillator.Spectral.shift_ae
+#check GaussianActivation.Oscillator.Spectral.freq
+#print axioms GaussianActivation.Oscillator.Spectral.freq
+#check GaussianActivation.Oscillator.Spectral.shift_schwartz
+#print axioms GaussianActivation.Oscillator.Spectral.shift_schwartz
+#check GaussianActivation.Oscillator.Spectral.shift_fourier_schwartz
+#print axioms GaussianActivation.Oscillator.Spectral.shift_fourier_schwartz
+#check GaussianActivation.Oscillator.Spectral.shift_fourier
+#print axioms GaussianActivation.Oscillator.Spectral.shift_fourier
+#check GaussianActivation.Oscillator.Spectral.overlap
+#print axioms GaussianActivation.Oscillator.Spectral.overlap
+#check GaussianActivation.Oscillator.Spectral.flat
+#print axioms GaussianActivation.Oscillator.Spectral.flat
+#check GaussianActivation.Oscillator.Spectral.flat_law
+#print axioms GaussianActivation.Oscillator.Spectral.flat_law
+#check GaussianActivation.Oscillator.Spectral.window_identity
+#print axioms GaussianActivation.Oscillator.Spectral.window_identity
+#check GaussianActivation.Oscillator.Spectral.window
+#print axioms GaussianActivation.Oscillator.Spectral.window
+#check GaussianActivation.Oscillator.Spectral.window_lp
+#print axioms GaussianActivation.Oscillator.Spectral.window_lp
+#check GaussianActivation.Oscillator.Spectral.wave
+#print axioms GaussianActivation.Oscillator.Spectral.wave
+#check GaussianActivation.Oscillator.Spectral.wave_ae
+#print axioms GaussianActivation.Oscillator.Spectral.wave_ae
+#check GaussianActivation.Oscillator.Spectral.damp
+#print axioms GaussianActivation.Oscillator.Spectral.damp
+#check GaussianActivation.Oscillator.Spectral.damp_zero
+#print axioms GaussianActivation.Oscillator.Spectral.damp_zero
+#check GaussianActivation.Oscillator.Spectral.wave_formula
+#print axioms GaussianActivation.Oscillator.Spectral.wave_formula
+#check GaussianActivation.Oscillator.Spectral.classical_spectrum
+#print axioms GaussianActivation.Oscillator.Spectral.classical_spectrum
+
+-- GaussianActivationFull.Separable
+#check GaussianActivation.Oscillator.complex_dual
+#print axioms GaussianActivation.Oscillator.complex_dual
+#check GaussianActivation.Oscillator.real_dual
+#print axioms GaussianActivation.Oscillator.real_dual
+#check GaussianActivation.Oscillator.Separable
+#print axioms GaussianActivation.Oscillator.Separable
+#check GaussianActivation.Oscillator.BlockPositive
+#print axioms GaussianActivation.Oscillator.BlockPositive
+#check GaussianActivation.Oscillator.separable_iff
+#print axioms GaussianActivation.Oscillator.separable_iff
+#check GaussianActivation.Oscillator.Linked
+#print axioms GaussianActivation.Oscillator.Linked
+#check GaussianActivation.Oscillator.EntanglementBreaking
+#print axioms GaussianActivation.Oscillator.EntanglementBreaking
+#check GaussianActivation.Oscillator.Linked.unique
+#print axioms GaussianActivation.Oscillator.Linked.unique
+#check GaussianActivation.Oscillator.linked_exists
+#print axioms GaussianActivation.Oscillator.linked_exists
+#check GaussianActivation.Oscillator.action_linked
+#print axioms GaussianActivation.Oscillator.action_linked
+#check GaussianActivation.Oscillator.ProductTest
+#print axioms GaussianActivation.Oscillator.ProductTest
+#check GaussianActivation.Oscillator.BreaksFinite
+#print axioms GaussianActivation.Oscillator.BreaksFinite
+#check GaussianActivation.Oscillator.entry
+#print axioms GaussianActivation.Oscillator.entry
+#check GaussianActivation.Oscillator.entry_apply
+#print axioms GaussianActivation.Oscillator.entry_apply
+#check GaussianActivation.Oscillator.entry_test
+#print axioms GaussianActivation.Oscillator.entry_test
+#check GaussianActivation.Oscillator.amp_entry
+#print axioms GaussianActivation.Oscillator.amp_entry
+#check GaussianActivation.Oscillator.reference_sum
+#print axioms GaussianActivation.Oscillator.reference_sum
+#check GaussianActivation.Oscillator.BreaksFinite.all
+#print axioms GaussianActivation.Oscillator.BreaksFinite.all
+
+-- GaussianActivationFull.BreakingTests
+#check GaussianActivation.Oscillator.sample
+#print axioms GaussianActivation.Oscillator.sample
+#check GaussianActivation.Oscillator.sample_dyad
+#print axioms GaussianActivation.Oscillator.sample_dyad
+#check GaussianActivation.Oscillator.sample_product
+#print axioms GaussianActivation.Oscillator.sample_product
+#check GaussianActivation.Oscillator.separable_swap
+#print axioms GaussianActivation.Oscillator.separable_swap
+#check GaussianActivation.Oscillator.breaking_ppt
+#print axioms GaussianActivation.Oscillator.breaking_ppt
+#check GaussianActivation.Oscillator.symmetricForm
+#print axioms GaussianActivation.Oscillator.symmetricForm
+#check GaussianActivation.Oscillator.withReal
+#print axioms GaussianActivation.Oscillator.withReal
+#check GaussianActivation.Oscillator.withReal_re
+#print axioms GaussianActivation.Oscillator.withReal_re
+#check GaussianActivation.Oscillator.withReal_im
+#print axioms GaussianActivation.Oscillator.withReal_im
+#check GaussianActivation.Oscillator.withReal_diag
+#print axioms GaussianActivation.Oscillator.withReal_diag
+#check GaussianActivation.Oscillator.withReal_positive
+#print axioms GaussianActivation.Oscillator.withReal_positive
+#check GaussianActivation.Oscillator.measured
+#print axioms GaussianActivation.Oscillator.measured
+#check GaussianActivation.Oscillator.measured_valid
+#print axioms GaussianActivation.Oscillator.measured_valid
+#check GaussianActivation.Oscillator.measured_action
+#print axioms GaussianActivation.Oscillator.measured_action
+#check GaussianActivation.Oscillator.prepared
+#print axioms GaussianActivation.Oscillator.prepared
+#check GaussianActivation.Oscillator.split_action
+#print axioms GaussianActivation.Oscillator.split_action
+
+-- GaussianActivationFull.EntanglementBreaking
+#check GaussianActivation.Oscillator.continuous_dyad
+#print axioms GaussianActivation.Oscillator.continuous_dyad
+#check GaussianActivation.Oscillator.Chart.continuous_displace
+#print axioms GaussianActivation.Oscillator.Chart.continuous_displace
+#check GaussianActivation.Oscillator.Chart.displace_state
+#print axioms GaussianActivation.Oscillator.Chart.displace_state
+#check GaussianActivation.Oscillator.Chart.modulate
+#print axioms GaussianActivation.Oscillator.Chart.modulate
+#check GaussianActivation.Oscillator.Chart.modulate_symbol
+#print axioms GaussianActivation.Oscillator.Chart.modulate_symbol
+#check GaussianActivation.Oscillator.ProductTest.mixed
+#print axioms GaussianActivation.Oscillator.ProductTest.mixed
+#check GaussianActivation.Oscillator.ProductTest.gram
+#print axioms GaussianActivation.Oscillator.ProductTest.gram
+#check GaussianActivation.Oscillator.mixture
+#print axioms GaussianActivation.Oscillator.mixture
+#check GaussianActivation.Oscillator.mixture_integrable
+#print axioms GaussianActivation.Oscillator.mixture_integrable
+#check GaussianActivation.Oscillator.mixture_eval
+#print axioms GaussianActivation.Oscillator.mixture_eval
+#check GaussianActivation.Oscillator.prepared_test
+#print axioms GaussianActivation.Oscillator.prepared_test
+#check GaussianActivation.Oscillator.soften
+#print axioms GaussianActivation.Oscillator.soften
+#check GaussianActivation.Oscillator.soften_act
+#print axioms GaussianActivation.Oscillator.soften_act
+#check GaussianActivation.Oscillator.soften_family
+#print axioms GaussianActivation.Oscillator.soften_family
+#check GaussianActivation.Oscillator.mixture_symbol
+#print axioms GaussianActivation.Oscillator.mixture_symbol
+#check GaussianActivation.Oscillator.smoothed_finite
+#print axioms GaussianActivation.Oscillator.smoothed_finite
+#check GaussianActivation.Oscillator.Chart.operator_limit
+#print axioms GaussianActivation.Oscillator.Chart.operator_limit
+#check GaussianActivation.Oscillator.split_breaking
+#print axioms GaussianActivation.Oscillator.split_breaking
+#check GaussianActivation.Oscillator.one_mode_breaking
+#print axioms GaussianActivation.Oscillator.one_mode_breaking
+#check GaussianActivation.Oscillator.breaking_criterion
+#print axioms GaussianActivation.Oscillator.breaking_criterion
+#check GaussianActivation.Oscillator.minimum
+#print axioms GaussianActivation.Oscillator.minimum
+
+-- GaussianActivationFull.Occupation
+#check GaussianActivation.Oscillator.Chart.translate_diag
+#print axioms GaussianActivation.Oscillator.Chart.translate_diag
+#check GaussianActivation.Oscillator.Chart.diagonal_formula
+#print axioms GaussianActivation.Oscillator.Chart.diagonal_formula
+#check GaussianActivation.Oscillator.Chart.tomography
+#print axioms GaussianActivation.Oscillator.Chart.tomography
+#check GaussianActivation.Oscillator.Thermal.exponent
+#print axioms GaussianActivation.Oscillator.Thermal.exponent
+#check GaussianActivation.Oscillator.Thermal.scale
+#print axioms GaussianActivation.Oscillator.Thermal.scale
+#check GaussianActivation.Oscillator.Thermal.scale_ge
+#print axioms GaussianActivation.Oscillator.Thermal.scale_ge
+#check GaussianActivation.Oscillator.Thermal.scale_pos
+#print axioms GaussianActivation.Oscillator.Thermal.scale_pos
+#check GaussianActivation.Oscillator.Thermal.diag_weight
+#print axioms GaussianActivation.Oscillator.Thermal.diag_weight
+#check GaussianActivation.Oscillator.Thermal.thermal_diag
+#print axioms GaussianActivation.Oscillator.Thermal.thermal_diag
+#check GaussianActivation.Oscillator.Thermal.ray
+#print axioms GaussianActivation.Oscillator.Thermal.ray
+#check GaussianActivation.Oscillator.Thermal.ray_one
+#print axioms GaussianActivation.Oscillator.Thermal.ray_one
+#check GaussianActivation.Oscillator.Thermal.occupation
+#print axioms GaussianActivation.Oscillator.Thermal.occupation
+#check GaussianActivation.Oscillator.Thermal.orthogonal
+#print axioms GaussianActivation.Oscillator.Thermal.orthogonal
+#check GaussianActivation.Oscillator.Thermal.spans
+#print axioms GaussianActivation.Oscillator.Thermal.spans
+#check GaussianActivation.Oscillator.Thermal.numbers
+#print axioms GaussianActivation.Oscillator.Thermal.numbers
+#check GaussianActivation.Oscillator.Thermal.number_eq
+#print axioms GaussianActivation.Oscillator.Thermal.number_eq
+#check GaussianActivation.Oscillator.Thermal.sector_pair
+#print axioms GaussianActivation.Oscillator.Thermal.sector_pair
+#check GaussianActivation.Oscillator.Thermal.poisson
+#print axioms GaussianActivation.Oscillator.Thermal.poisson
+#check GaussianActivation.Oscillator.Diagonal
+#print axioms GaussianActivation.Oscillator.Diagonal
+#check GaussianActivation.Oscillator.column
+#print axioms GaussianActivation.Oscillator.column
+#check GaussianActivation.Oscillator.diagonal_operator
+#print axioms GaussianActivation.Oscillator.diagonal_operator
+#check GaussianActivation.Oscillator.Diagonal.pairing
+#print axioms GaussianActivation.Oscillator.Diagonal.pairing
+#check GaussianActivation.Oscillator.Diagonal.mass
+#print axioms GaussianActivation.Oscillator.Diagonal.mass
+#check GaussianActivation.Oscillator.Diagonal.probability
+#print axioms GaussianActivation.Oscillator.Diagonal.probability
+#check GaussianActivation.Oscillator.Diagonal.nonneg
+#print axioms GaussianActivation.Oscillator.Diagonal.nonneg
+#check GaussianActivation.Oscillator.Diagonal.le_one
+#print axioms GaussianActivation.Oscillator.Diagonal.le_one
+
+-- GaussianActivationFull.Entropy
+#check GaussianActivation.Oscillator.Thermal.ratio
+#print axioms GaussianActivation.Oscillator.Thermal.ratio
+#check GaussianActivation.Oscillator.Thermal.weight
+#print axioms GaussianActivation.Oscillator.Thermal.weight
+#check GaussianActivation.Oscillator.Thermal.ratio_mem
+#print axioms GaussianActivation.Oscillator.Thermal.ratio_mem
+#check GaussianActivation.Oscillator.Thermal.weight_pos
+#print axioms GaussianActivation.Oscillator.Thermal.weight_pos
+#check GaussianActivation.Oscillator.Thermal.weight_sum
+#print axioms GaussianActivation.Oscillator.Thermal.weight_sum
+#check GaussianActivation.Oscillator.Thermal.weighted_poisson
+#print axioms GaussianActivation.Oscillator.Thermal.weighted_poisson
+#check GaussianActivation.Oscillator.Thermal.thermal_spectrum
+#print axioms GaussianActivation.Oscillator.Thermal.thermal_spectrum
+#check GaussianActivation.Oscillator.Thermal.entropy
+#print axioms GaussianActivation.Oscillator.Thermal.entropy
+#check GaussianActivation.Oscillator.Thermal.count_sum
+#print axioms GaussianActivation.Oscillator.Thermal.count_sum
+#check GaussianActivation.Oscillator.Thermal.entropy_ratio
+#print axioms GaussianActivation.Oscillator.Thermal.entropy_ratio
+#check GaussianActivation.Oscillator.Thermal.entropy_sum
+#print axioms GaussianActivation.Oscillator.Thermal.entropy_sum
+#check GaussianActivation.Oscillator.HasEntropy
+#print axioms GaussianActivation.Oscillator.HasEntropy
+#check GaussianActivation.Oscillator.hasSum_joint
+#print axioms GaussianActivation.Oscillator.hasSum_joint
+#check GaussianActivation.Oscillator.entropy_transfer
+#print axioms GaussianActivation.Oscillator.entropy_transfer
+#check GaussianActivation.Oscillator.Diagonal.hasSum_entropy
+#print axioms GaussianActivation.Oscillator.Diagonal.hasSum_entropy
+#check GaussianActivation.Oscillator.HasEntropy.unique
+#print axioms GaussianActivation.Oscillator.HasEntropy.unique
+#check GaussianActivation.Oscillator.HasEntropy.nonneg
+#print axioms GaussianActivation.Oscillator.HasEntropy.nonneg
+#check GaussianActivation.Oscillator.Thermal.thermal_entropy
+#print axioms GaussianActivation.Oscillator.Thermal.thermal_entropy
+#check GaussianActivation.Oscillator.entropy_add
+#print axioms GaussianActivation.Oscillator.entropy_add
+
+-- GaussianActivationFull.TensorEntropy
+#check GaussianActivation.Oscillator.Tensor.double_orthogonal
+#print axioms GaussianActivation.Oscillator.Tensor.double_orthogonal
+#check GaussianActivation.Oscillator.Tensor.double_total
+#print axioms GaussianActivation.Oscillator.Tensor.double_total
+#check GaussianActivation.Oscillator.Tensor.double
+#print axioms GaussianActivation.Oscillator.Tensor.double
+#check GaussianActivation.Oscillator.Tensor.double_apply
+#print axioms GaussianActivation.Oscillator.Tensor.double_apply
+#check GaussianActivation.Oscillator.transport
+#print axioms GaussianActivation.Oscillator.transport
+#check GaussianActivation.Oscillator.transport_apply
+#print axioms GaussianActivation.Oscillator.transport_apply
+#check GaussianActivation.Oscillator.Diagonal.unitary
+#print axioms GaussianActivation.Oscillator.Diagonal.unitary
+#check GaussianActivation.Oscillator.HasEntropy.unitary
+#print axioms GaussianActivation.Oscillator.HasEntropy.unitary
+#check GaussianActivation.Oscillator.Chart.jointBasis
+#print axioms GaussianActivation.Oscillator.Chart.jointBasis
+#check GaussianActivation.Oscillator.Chart.jointBasis_apply
+#print axioms GaussianActivation.Oscillator.Chart.jointBasis_apply
+#check GaussianActivation.Oscillator.Chart.jointBasis_expectation
+#print axioms GaussianActivation.Oscillator.Chart.jointBasis_expectation
+#check GaussianActivation.Oscillator.Chart.symbol_sum
+#print axioms GaussianActivation.Oscillator.Chart.symbol_sum
+#check GaussianActivation.Oscillator.Chart.pairing_product
+#print axioms GaussianActivation.Oscillator.Chart.pairing_product
+#check GaussianActivation.Oscillator.Chart.product_spectrum
+#print axioms GaussianActivation.Oscillator.Chart.product_spectrum
+#check GaussianActivation.Oscillator.Chart.product_state
+#print axioms GaussianActivation.Oscillator.Chart.product_state
+#check GaussianActivation.Oscillator.Chart.product_entropy
+#print axioms GaussianActivation.Oscillator.Chart.product_entropy
+
+-- GaussianActivationFull.Implementation
+#check GaussianActivation.Oscillator.Chart.Relabel
+#print axioms GaussianActivation.Oscillator.Chart.Relabel
+#check GaussianActivation.Oscillator.Chart.Relabel.offset
+#print axioms GaussianActivation.Oscillator.Chart.Relabel.offset
+#check GaussianActivation.Oscillator.Chart.Relabel.norm_offset
+#print axioms GaussianActivation.Oscillator.Chart.Relabel.norm_offset
+#check GaussianActivation.Oscillator.Chart.Relabel.unit
+#print axioms GaussianActivation.Oscillator.Chart.Relabel.unit
+#check GaussianActivation.Oscillator.Chart.Relabel.twist
+#print axioms GaussianActivation.Oscillator.Chart.Relabel.twist
+#check GaussianActivation.Oscillator.Chart.intertwining_isometry
+#print axioms GaussianActivation.Oscillator.Chart.intertwining_isometry
+#check GaussianActivation.Oscillator.Chart.Relabel.surjective
+#print axioms GaussianActivation.Oscillator.Chart.Relabel.surjective
+#check GaussianActivation.Oscillator.Chart.implement
+#print axioms GaussianActivation.Oscillator.Chart.implement
+#check GaussianActivation.Oscillator.Chart.Implements
+#print axioms GaussianActivation.Oscillator.Chart.Implements
+#check GaussianActivation.Oscillator.Chart.implemented_symbol
+#print axioms GaussianActivation.Oscillator.Chart.implemented_symbol
+#check GaussianActivation.Oscillator.Chart.relabel_entropy
+#print axioms GaussianActivation.Oscillator.Chart.relabel_entropy
+
+-- GaussianActivationFull.Exchange
+#check GaussianActivation.Oscillator.Tensor.reverse
+#print axioms GaussianActivation.Oscillator.Tensor.reverse
+#check GaussianActivation.Oscillator.reverse_coord
+#print axioms GaussianActivation.Oscillator.reverse_coord
+#check GaussianActivation.Oscillator.reverse_gram
+#print axioms GaussianActivation.Oscillator.reverse_gram
+#check GaussianActivation.Oscillator.reverse_pair
+#print axioms GaussianActivation.Oscillator.reverse_pair
+#check GaussianActivation.Oscillator.gram_eigen
+#print axioms GaussianActivation.Oscillator.gram_eigen
+#check GaussianActivation.Oscillator.schmidt_entropy
+#print axioms GaussianActivation.Oscillator.schmidt_entropy
+#check GaussianActivation.Oscillator.Chart.left_weyl
+#print axioms GaussianActivation.Oscillator.Chart.left_weyl
+#check GaussianActivation.Oscillator.Chart.right_weyl
+#print axioms GaussianActivation.Oscillator.Chart.right_weyl
+#check GaussianActivation.Oscillator.Chart.pure_outputs
+#print axioms GaussianActivation.Oscillator.Chart.pure_outputs
+#check GaussianActivation.Oscillator.adjoint_left_inverse
+#print axioms GaussianActivation.Oscillator.adjoint_left_inverse
+#check GaussianActivation.Oscillator.match_gram
+#print axioms GaussianActivation.Oscillator.match_gram
+#check GaussianActivation.Oscillator.dyad_map
+#print axioms GaussianActivation.Oscillator.dyad_map
+#check GaussianActivation.Oscillator.dyad_range
+#print axioms GaussianActivation.Oscillator.dyad_range
+
+-- GaussianActivationFull.Information
+#check GaussianActivation.Oscillator.mass_through
+#print axioms GaussianActivation.Oscillator.mass_through
+#check GaussianActivation.Oscillator.same_gram_entropy
+#print axioms GaussianActivation.Oscillator.same_gram_entropy
+#check GaussianActivation.Oscillator.complement_basis
+#print axioms GaussianActivation.Oscillator.complement_basis
+#check GaussianActivation.Oscillator.exchangeColumns
+#print axioms GaussianActivation.Oscillator.exchangeColumns
+#check GaussianActivation.Oscillator.complement_columns
+#print axioms GaussianActivation.Oscillator.complement_columns
+#check GaussianActivation.Oscillator.exchange_gram
+#print axioms GaussianActivation.Oscillator.exchange_gram
+#check GaussianActivation.Oscillator.Information
+#print axioms GaussianActivation.Oscillator.Information
+#check GaussianActivation.Oscillator.exchange_unique
+#print axioms GaussianActivation.Oscillator.exchange_unique
+#check GaussianActivation.Oscillator.Information.unique
+#print axioms GaussianActivation.Oscillator.Information.unique
+#check GaussianActivation.Oscillator.Chart.stinespringMap
+#print axioms GaussianActivation.Oscillator.Chart.stinespringMap
+#check GaussianActivation.Oscillator.Chart.receiver_symbol
+#print axioms GaussianActivation.Oscillator.Chart.receiver_symbol
+#check GaussianActivation.Oscillator.Chart.environment_symbol
+#print axioms GaussianActivation.Oscillator.Chart.environment_symbol
+#check GaussianActivation.Oscillator.Chart.undo
+#print axioms GaussianActivation.Oscillator.Chart.undo
+#check GaussianActivation.Oscillator.Chart.joint_information
+#print axioms GaussianActivation.Oscillator.Chart.joint_information
+
+-- GaussianActivationFull.Area
+#check GaussianActivation.Williamson.Canonical
+#print axioms GaussianActivation.Williamson.Canonical
+#check GaussianActivation.Williamson.Definite
+#print axioms GaussianActivation.Williamson.Definite
+#check GaussianActivation.Williamson.Definite.nonneg
+#print axioms GaussianActivation.Williamson.Definite.nonneg
+#check GaussianActivation.Williamson.cov_nonneg
+#print axioms GaussianActivation.Williamson.cov_nonneg
+#check GaussianActivation.Williamson.double_nonneg
+#print axioms GaussianActivation.Williamson.double_nonneg
+#check GaussianActivation.Williamson.definite_of_covers
+#print axioms GaussianActivation.Williamson.definite_of_covers
+#check GaussianActivation.Williamson.scalar_alt
+#print axioms GaussianActivation.Williamson.scalar_alt
+#check GaussianActivation.Williamson.scaled_cover
+#print axioms GaussianActivation.Williamson.scaled_cover
+#check GaussianActivation.Williamson.double_definite
+#print axioms GaussianActivation.Williamson.double_definite
+#check GaussianActivation.Williamson.continuous_form
+#print axioms GaussianActivation.Williamson.continuous_form
+#check GaussianActivation.Williamson.size
+#print axioms GaussianActivation.Williamson.size
+#check GaussianActivation.Williamson.size_pos
+#print axioms GaussianActivation.Williamson.size_pos
+#check GaussianActivation.Williamson.area
+#print axioms GaussianActivation.Williamson.area
+#check GaussianActivation.Williamson.area_scale
+#print axioms GaussianActivation.Williamson.area_scale
+#check GaussianActivation.Williamson.area_max
+#print axioms GaussianActivation.Williamson.area_max
+#check GaussianActivation.Williamson.Pair
+#print axioms GaussianActivation.Williamson.Pair
+#check GaussianActivation.Williamson.sharp_bound
+#print axioms GaussianActivation.Williamson.sharp_bound
+#check GaussianActivation.Williamson.pair_exists
+#print axioms GaussianActivation.Williamson.pair_exists
+#check GaussianActivation.Williamson.Pair.ge
+#print axioms GaussianActivation.Williamson.Pair.ge
+
+-- GaussianActivationFull.Plane
+#check GaussianActivation.Williamson.axes
+#print axioms GaussianActivation.Williamson.axes
+#check GaussianActivation.Williamson.axes_re
+#print axioms GaussianActivation.Williamson.axes_re
+#check GaussianActivation.Williamson.axes_im
+#print axioms GaussianActivation.Williamson.axes_im
+#check GaussianActivation.Williamson.place
+#print axioms GaussianActivation.Williamson.place
+#check GaussianActivation.Williamson.place_apply
+#print axioms GaussianActivation.Williamson.place_apply
+#check GaussianActivation.Williamson.Pair.coordinates
+#print axioms GaussianActivation.Williamson.Pair.coordinates
+#check GaussianActivation.Williamson.split
+#print axioms GaussianActivation.Williamson.split
+#check GaussianActivation.Williamson.planeKer
+#print axioms GaussianActivation.Williamson.planeKer
+#check GaussianActivation.Williamson.Pair.splitOff
+#print axioms GaussianActivation.Williamson.Pair.splitOff
+#check GaussianActivation.Williamson.Pair.dimension
+#print axioms GaussianActivation.Williamson.Pair.dimension
+#check GaussianActivation.Williamson.from_ker
+#print axioms GaussianActivation.Williamson.from_ker
+#check GaussianActivation.Williamson.ker_zero
+#print axioms GaussianActivation.Williamson.ker_zero
+#check GaussianActivation.Williamson.restrict
+#print axioms GaussianActivation.Williamson.restrict
+#check GaussianActivation.Williamson.Definite.restrict
+#print axioms GaussianActivation.Williamson.Definite.restrict
+#check GaussianActivation.Williamson.Pair.canonical_restrict
+#print axioms GaussianActivation.Williamson.Pair.canonical_restrict
+#check GaussianActivation.Williamson.Pair.J_place
+#print axioms GaussianActivation.Williamson.Pair.J_place
+#check GaussianActivation.Williamson.Pair.W_place
+#print axioms GaussianActivation.Williamson.Pair.W_place
+#check GaussianActivation.Williamson.Pair.W_zero
+#print axioms GaussianActivation.Williamson.Pair.W_zero
+#check GaussianActivation.Williamson.Pair.split_gram
+#print axioms GaussianActivation.Williamson.Pair.split_gram
+
+-- GaussianActivationFull.Reduction
+#check GaussianActivation.Williamson.Reduction
+#print axioms GaussianActivation.Williamson.Reduction
+#check GaussianActivation.Williamson.prepend
+#print axioms GaussianActivation.Williamson.prepend
+#check GaussianActivation.Williamson.prepend_zero
+#print axioms GaussianActivation.Williamson.prepend_zero
+#check GaussianActivation.Williamson.prepend_succ
+#print axioms GaussianActivation.Williamson.prepend_succ
+#check GaussianActivation.Williamson.reduce_step
+#print axioms GaussianActivation.Williamson.reduce_step
+#check GaussianActivation.Williamson.reduction_aux
+#print axioms GaussianActivation.Williamson.reduction_aux
+#check GaussianActivation.Williamson.williamson
+#print axioms GaussianActivation.Williamson.williamson
+#check GaussianActivation.Williamson.darboux
+#print axioms GaussianActivation.Williamson.darboux
+
+-- GaussianActivationFull.Symplectic
+#check GaussianActivation.Williamson.metric
+#print axioms GaussianActivation.Williamson.metric
+#check GaussianActivation.Williamson.omega
+#print axioms GaussianActivation.Williamson.omega
+#check GaussianActivation.Williamson.metric_eq
+#print axioms GaussianActivation.Williamson.metric_eq
+#check GaussianActivation.Williamson.omega_eq
+#print axioms GaussianActivation.Williamson.omega_eq
+#check GaussianActivation.Williamson.metric_self
+#print axioms GaussianActivation.Williamson.metric_self
+#check GaussianActivation.Williamson.metric_definite
+#print axioms GaussianActivation.Williamson.metric_definite
+#check GaussianActivation.Williamson.omega_canonical
+#print axioms GaussianActivation.Williamson.omega_canonical
+#check GaussianActivation.Williamson.vacuum_cover
+#print axioms GaussianActivation.Williamson.vacuum_cover
+#check GaussianActivation.Williamson.Quad
+#print axioms GaussianActivation.Williamson.Quad
+#check GaussianActivation.Williamson.unpack
+#print axioms GaussianActivation.Williamson.unpack
+#check GaussianActivation.Williamson.omega_quad
+#print axioms GaussianActivation.Williamson.omega_quad
+#check GaussianActivation.Williamson.metric_quad
+#print axioms GaussianActivation.Williamson.metric_quad
+#check GaussianActivation.Williamson.dimension
+#print axioms GaussianActivation.Williamson.dimension
+#check GaussianActivation.Williamson.Reduction.quad
+#print axioms GaussianActivation.Williamson.Reduction.quad
+#check GaussianActivation.Williamson.Reduction.canonical
+#print axioms GaussianActivation.Williamson.Reduction.canonical
+#check GaussianActivation.Williamson.Reduction.floor
+#print axioms GaussianActivation.Williamson.Reduction.floor
+#check GaussianActivation.Williamson.Reduction.floor_le
+#print axioms GaussianActivation.Williamson.Reduction.floor_le
+#check GaussianActivation.Williamson.Reduction.floor_cover
+#print axioms GaussianActivation.Williamson.Reduction.floor_cover
+
+-- GaussianActivationFull.GaussianState
+#check GaussianActivation.Oscillator.pure_entropy
+#print axioms GaussianActivation.Oscillator.pure_entropy
+#check GaussianActivation.Williamson.change
+#print axioms GaussianActivation.Williamson.change
+#check GaussianActivation.Williamson.change_gain
+#print axioms GaussianActivation.Williamson.change_gain
+#check GaussianActivation.Williamson.change_shift
+#print axioms GaussianActivation.Williamson.change_shift
+#check GaussianActivation.Williamson.characteristic
+#print axioms GaussianActivation.Williamson.characteristic
+#check GaussianActivation.Williamson.HasGaussian
+#print axioms GaussianActivation.Williamson.HasGaussian
+#check GaussianActivation.Williamson.gaussian_exists
+#print axioms GaussianActivation.Williamson.gaussian_exists
+#check GaussianActivation.Williamson.entropy_move
+#print axioms GaussianActivation.Williamson.entropy_move
+#check GaussianActivation.Williamson.thermal_state
+#print axioms GaussianActivation.Williamson.thermal_state
+
+-- GaussianActivationFull.GaussianSpectrum
+#check GaussianActivation.Williamson.quadChart
+#print axioms GaussianActivation.Williamson.quadChart
+#check GaussianActivation.Williamson.oneChart
+#print axioms GaussianActivation.Williamson.oneChart
+#check GaussianActivation.Williamson.splitModes
+#print axioms GaussianActivation.Williamson.splitModes
+#check GaussianActivation.Williamson.split_zero
+#print axioms GaussianActivation.Williamson.split_zero
+#check GaussianActivation.Williamson.split_succ
+#print axioms GaussianActivation.Williamson.split_succ
+#check GaussianActivation.Williamson.split_omega
+#print axioms GaussianActivation.Williamson.split_omega
+#check GaussianActivation.Williamson.thermalValue
+#print axioms GaussianActivation.Williamson.thermalValue
+#check GaussianActivation.Williamson.thermal_split
+#print axioms GaussianActivation.Williamson.thermal_split
+#check GaussianActivation.Williamson.vacuum_entropy
+#print axioms GaussianActivation.Williamson.vacuum_entropy
+#check GaussianActivation.Williamson.vacuum_characteristic
+#print axioms GaussianActivation.Williamson.vacuum_characteristic
+#check GaussianActivation.Williamson.Diag
+#print axioms GaussianActivation.Williamson.Diag
+#check GaussianActivation.Williamson.diag_step
+#print axioms GaussianActivation.Williamson.diag_step
+#check GaussianActivation.Williamson.empty_diag
+#print axioms GaussianActivation.Williamson.empty_diag
+#check GaussianActivation.Williamson.diagonal_exists
+#print axioms GaussianActivation.Williamson.diagonal_exists
+#check GaussianActivation.Williamson.entropy_of_reduction
+#print axioms GaussianActivation.Williamson.entropy_of_reduction
+#check GaussianActivation.Williamson.pure_change
+#print axioms GaussianActivation.Williamson.pure_change
+#check GaussianActivation.Williamson.pure_floor
+#print axioms GaussianActivation.Williamson.pure_floor
+#check GaussianActivation.Williamson.smaller_pure
+#print axioms GaussianActivation.Williamson.smaller_pure
+
+-- GaussianActivationFull.ThermalIntegral
+#check GaussianActivation.Williamson.interval
+#print axioms GaussianActivation.Williamson.interval
+#check GaussianActivation.Williamson.logPair
+#print axioms GaussianActivation.Williamson.logPair
+#check GaussianActivation.Williamson.sub_integrable
+#print axioms GaussianActivation.Williamson.sub_integrable
+#check GaussianActivation.Williamson.add_integrable
+#print axioms GaussianActivation.Williamson.add_integrable
+#check GaussianActivation.Williamson.pair_integrable
+#print axioms GaussianActivation.Williamson.pair_integrable
+#check GaussianActivation.Williamson.integral_pair
+#print axioms GaussianActivation.Williamson.integral_pair
+#check GaussianActivation.Williamson.split_log
+#print axioms GaussianActivation.Williamson.split_log
+#check GaussianActivation.Williamson.entropy_pair
+#print axioms GaussianActivation.Williamson.entropy_pair
+#check GaussianActivation.Williamson.poly
+#print axioms GaussianActivation.Williamson.poly
+#check GaussianActivation.Williamson.piece_positive
+#print axioms GaussianActivation.Williamson.piece_positive
+#check GaussianActivation.Williamson.poly_positive
+#print axioms GaussianActivation.Williamson.poly_positive
+#check GaussianActivation.Williamson.log_poly
+#print axioms GaussianActivation.Williamson.log_poly
+#check GaussianActivation.Williamson.integrable_poly
+#print axioms GaussianActivation.Williamson.integrable_poly
+#check GaussianActivation.Williamson.entropy_integral
+#print axioms GaussianActivation.Williamson.entropy_integral
+
+-- GaussianActivationFull.Pencil
+#check GaussianActivation.Williamson.combine
+#print axioms GaussianActivation.Williamson.combine
+#check GaussianActivation.Williamson.pencil
+#print axioms GaussianActivation.Williamson.pencil
+#check GaussianActivation.Williamson.skewMatrix
+#print axioms GaussianActivation.Williamson.skewMatrix
+#check GaussianActivation.Williamson.pencil_apply
+#print axioms GaussianActivation.Williamson.pencil_apply
+#check GaussianActivation.Williamson.cell
+#print axioms GaussianActivation.Williamson.cell
+#check GaussianActivation.Williamson.parts
+#print axioms GaussianActivation.Williamson.parts
+#check GaussianActivation.Williamson.det_cell
+#print axioms GaussianActivation.Williamson.det_cell
+#check GaussianActivation.Williamson.cell_pair
+#print axioms GaussianActivation.Williamson.cell_pair
+#check GaussianActivation.Williamson.components
+#print axioms GaussianActivation.Williamson.components
+#check GaussianActivation.Williamson.factor
+#print axioms GaussianActivation.Williamson.factor
+#check GaussianActivation.Williamson.det_full
+#print axioms GaussianActivation.Williamson.det_full
+#check GaussianActivation.Williamson.det_coord
+#print axioms GaussianActivation.Williamson.det_coord
+#check GaussianActivation.Williamson.det_pencil
+#print axioms GaussianActivation.Williamson.det_pencil
+#check GaussianActivation.Williamson.det_skew_ne
+#print axioms GaussianActivation.Williamson.det_skew_ne
+
+-- GaussianActivationFull.Response
+#check GaussianActivation.Williamson.Solve
+#print axioms GaussianActivation.Williamson.Solve
+#check GaussianActivation.Williamson.Definite.surj
+#print axioms GaussianActivation.Williamson.Definite.surj
+#check GaussianActivation.Williamson.solve
+#print axioms GaussianActivation.Williamson.solve
+#check GaussianActivation.Williamson.Solve.imag
+#print axioms GaussianActivation.Williamson.Solve.imag
+#check GaussianActivation.Williamson.Solve.self
+#print axioms GaussianActivation.Williamson.Solve.self
+#check GaussianActivation.Williamson.Solve.maximal
+#print axioms GaussianActivation.Williamson.Solve.maximal
+#check GaussianActivation.Williamson.addDirection
+#print axioms GaussianActivation.Williamson.addDirection
+#check GaussianActivation.Williamson.addDirection_val
+#print axioms GaussianActivation.Williamson.addDirection_val
+#check GaussianActivation.Williamson.addDirection_cover
+#print axioms GaussianActivation.Williamson.addDirection_cover
+#check GaussianActivation.Williamson.det_update
+#print axioms GaussianActivation.Williamson.det_update
+#check GaussianActivation.Williamson.recombine
+#print axioms GaussianActivation.Williamson.recombine
+#check GaussianActivation.Williamson.expansion
+#print axioms GaussianActivation.Williamson.expansion
+#check GaussianActivation.Williamson.expand_pair
+#print axioms GaussianActivation.Williamson.expand_pair
+#check GaussianActivation.Williamson.Solve.expanded
+#print axioms GaussianActivation.Williamson.Solve.expanded
+#check GaussianActivation.Williamson.Solve.ratio
+#print axioms GaussianActivation.Williamson.Solve.ratio
+
+-- GaussianActivationFull.Projection
+#check GaussianActivation.Williamson.directions
+#print axioms GaussianActivation.Williamson.directions
+#check GaussianActivation.Williamson.increasing
+#print axioms GaussianActivation.Williamson.increasing
+#check GaussianActivation.Williamson.Canonical.bijective
+#print axioms GaussianActivation.Williamson.Canonical.bijective
+#check GaussianActivation.Williamson.proj
+#print axioms GaussianActivation.Williamson.proj
+#check GaussianActivation.Williamson.proj_val
+#print axioms GaussianActivation.Williamson.proj_val
+#check GaussianActivation.Williamson.proj_right
+#print axioms GaussianActivation.Williamson.proj_right
+#check GaussianActivation.Williamson.orthKer
+#print axioms GaussianActivation.Williamson.orthKer
+#check GaussianActivation.Williamson.orth_right
+#print axioms GaussianActivation.Williamson.orth_right
+#check GaussianActivation.Williamson.orth_iff
+#print axioms GaussianActivation.Williamson.orth_iff
+#check GaussianActivation.Williamson.orth_canonical
+#print axioms GaussianActivation.Williamson.orth_canonical
+
+-- GaussianActivationFull.GaussianDilation
+#check GaussianActivation.Williamson.PairSpace
+#print axioms GaussianActivation.Williamson.PairSpace
+#check GaussianActivation.Williamson.pair
+#print axioms GaussianActivation.Williamson.pair
+#check GaussianActivation.Williamson.left
+#print axioms GaussianActivation.Williamson.left
+#check GaussianActivation.Williamson.right
+#print axioms GaussianActivation.Williamson.right
+#check GaussianActivation.Williamson.pairMap
+#print axioms GaussianActivation.Williamson.pairMap
+#check GaussianActivation.Williamson.pairMap_val
+#print axioms GaussianActivation.Williamson.pairMap_val
+#check GaussianActivation.Williamson.omega_pair
+#print axioms GaussianActivation.Williamson.omega_pair
+#check GaussianActivation.Williamson.omega_parts
+#print axioms GaussianActivation.Williamson.omega_parts
+#check GaussianActivation.Williamson.complete_rows
+#print axioms GaussianActivation.Williamson.complete_rows
+#check GaussianActivation.Williamson.Dilation
+#print axioms GaussianActivation.Williamson.Dilation
+#check GaussianActivation.Williamson.gram_parts
+#print axioms GaussianActivation.Williamson.gram_parts
+#check GaussianActivation.Williamson.dilation
+#print axioms GaussianActivation.Williamson.dilation
+#check GaussianActivation.Williamson.Dilation.env
+#print axioms GaussianActivation.Williamson.Dilation.env
+#check GaussianActivation.Williamson.Dilation.input
+#print axioms GaussianActivation.Williamson.Dilation.input
+#check GaussianActivation.Williamson.Dilation.extra
+#print axioms GaussianActivation.Williamson.Dilation.extra
+#check GaussianActivation.Williamson.Dilation.test
+#print axioms GaussianActivation.Williamson.Dilation.test
+#check GaussianActivation.Williamson.Dilation.canonical
+#print axioms GaussianActivation.Williamson.Dilation.canonical
+#check GaussianActivation.Williamson.Dilation.imag
+#print axioms GaussianActivation.Williamson.Dilation.imag
+#check GaussianActivation.Williamson.Dilation.onto
+#print axioms GaussianActivation.Williamson.Dilation.onto
+#check GaussianActivation.Williamson.output
+#print axioms GaussianActivation.Williamson.output
+#check GaussianActivation.Williamson.output_apply
+#print axioms GaussianActivation.Williamson.output_apply
+#check GaussianActivation.Williamson.output_cover
+#print axioms GaussianActivation.Williamson.output_cover
+#check GaussianActivation.Williamson.Dilation.receiver
+#print axioms GaussianActivation.Williamson.Dilation.receiver
+#check GaussianActivation.Williamson.Dilation.environment
+#print axioms GaussianActivation.Williamson.Dilation.environment
+#check GaussianActivation.Williamson.Dilation.rc
+#print axioms GaussianActivation.Williamson.Dilation.rc
+#check GaussianActivation.Williamson.Dilation.ec
+#print axioms GaussianActivation.Williamson.Dilation.ec
+#check GaussianActivation.Williamson.output_add
+#print axioms GaussianActivation.Williamson.output_add
+
+-- GaussianActivationFull.GaussianIsometry
+#check GaussianActivation.Williamson.extend_tests
+#print axioms GaussianActivation.Williamson.extend_tests
+#check GaussianActivation.Williamson.withVac
+#print axioms GaussianActivation.Williamson.withVac
+#check GaussianActivation.Williamson.withVac_apply
+#print axioms GaussianActivation.Williamson.withVac_apply
+#check GaussianActivation.Williamson.vacuum_isometry
+#print axioms GaussianActivation.Williamson.vacuum_isometry
+#check GaussianActivation.Williamson.Acts
+#print axioms GaussianActivation.Williamson.Acts
+#check GaussianActivation.Williamson.acts_iff
+#print axioms GaussianActivation.Williamson.acts_iff
+#check GaussianActivation.Williamson.acts_exists
+#print axioms GaussianActivation.Williamson.acts_exists
+#check GaussianActivation.Williamson.Dilation.gain_noise
+#print axioms GaussianActivation.Williamson.Dilation.gain_noise
+#check GaussianActivation.Williamson.Dilation.gaussian_output
+#print axioms GaussianActivation.Williamson.Dilation.gaussian_output
+#check GaussianActivation.Williamson.Dilation.two_symbols
+#print axioms GaussianActivation.Williamson.Dilation.two_symbols
+#check GaussianActivation.Williamson.Dilation.extra_symbol
+#print axioms GaussianActivation.Williamson.Dilation.extra_symbol
+
+-- GaussianActivationFull.GaussianInformation
+#check GaussianActivation.Williamson.count
+#print axioms GaussianActivation.Williamson.count
+#check GaussianActivation.Williamson.spec
+#print axioms GaussianActivation.Williamson.spec
+#check GaussianActivation.Williamson.spec_ge
+#print axioms GaussianActivation.Williamson.spec_ge
+#check GaussianActivation.Williamson.count_eq
+#print axioms GaussianActivation.Williamson.count_eq
+#check GaussianActivation.Williamson.spectralEntropy
+#print axioms GaussianActivation.Williamson.spectralEntropy
+#check GaussianActivation.Williamson.discriminant
+#print axioms GaussianActivation.Williamson.discriminant
+#check GaussianActivation.Williamson.spectral
+#print axioms GaussianActivation.Williamson.spectral
+#check GaussianActivation.Williamson.spectral_integral
+#print axioms GaussianActivation.Williamson.spectral_integral
+#check GaussianActivation.Williamson.integrable_discriminant
+#print axioms GaussianActivation.Williamson.integrable_discriminant
+#check GaussianActivation.Williamson.discriminant_pos
+#print axioms GaussianActivation.Williamson.discriminant_pos
+#check GaussianActivation.Williamson.Dilation.info
+#print axioms GaussianActivation.Williamson.Dilation.info
+#check GaussianActivation.Williamson.Dilation.physical
+#print axioms GaussianActivation.Williamson.Dilation.physical
+#check GaussianActivation.Williamson.Dilation.pure_zero
+#print axioms GaussianActivation.Williamson.Dilation.pure_zero
+
+-- GaussianActivationFull.Skew
+#check GaussianActivation.Williamson.HasGaussian.uncertainty
+#print axioms GaussianActivation.Williamson.HasGaussian.uncertainty
+#check GaussianActivation.GaussianInputs.cost
+#print axioms GaussianActivation.GaussianInputs.cost
+#check GaussianActivation.GaussianInputs.pull
+#print axioms GaussianActivation.GaussianInputs.pull
+#check GaussianActivation.GaussianInputs.defect
+#print axioms GaussianActivation.GaussianInputs.defect
+#check GaussianActivation.GaussianInputs.pull_val
+#print axioms GaussianActivation.GaussianInputs.pull_val
+#check GaussianActivation.GaussianInputs.defect_val
+#print axioms GaussianActivation.GaussianInputs.defect_val
+#check GaussianActivation.GaussianInputs.pull_alt
+#print axioms GaussianActivation.GaussianInputs.pull_alt
+#check GaussianActivation.GaussianInputs.defect_alt
+#print axioms GaussianActivation.GaussianInputs.defect_alt
+#check GaussianActivation.GaussianInputs.cp_cover
+#print axioms GaussianActivation.GaussianInputs.cp_cover
+#check GaussianActivation.GaussianInputs.ppt_cover
+#print axioms GaussianActivation.GaussianInputs.ppt_cover
+#check GaussianActivation.GaussianInputs.ppt_noise
+#print axioms GaussianActivation.GaussianInputs.ppt_noise
+#check GaussianActivation.GaussianInputs.SkewTest
+#print axioms GaussianActivation.GaussianInputs.SkewTest
+#check GaussianActivation.GaussianInputs.Good
+#print axioms GaussianActivation.GaussianInputs.Good
+#check GaussianActivation.GaussianInputs.ppt_skew
+#print axioms GaussianActivation.GaussianInputs.ppt_skew
+#check GaussianActivation.GaussianInputs.good_ppt
+#print axioms GaussianActivation.GaussianInputs.good_ppt
+
+-- GaussianActivationFull.Products
+#check GaussianActivation.GaussianInputs.quadratic
+#print axioms GaussianActivation.GaussianInputs.quadratic
+#check GaussianActivation.GaussianInputs.contraction
+#print axioms GaussianActivation.GaussianInputs.contraction
+#check GaussianActivation.GaussianInputs.scalar_skew
+#print axioms GaussianActivation.GaussianInputs.scalar_skew
+#check GaussianActivation.GaussianInputs.omega_le
+#print axioms GaussianActivation.GaussianInputs.omega_le
+#check GaussianActivation.GaussianInputs.scalar_area
+#print axioms GaussianActivation.GaussianInputs.scalar_area
+#check GaussianActivation.GaussianInputs.phase_pull
+#print axioms GaussianActivation.GaussianInputs.phase_pull
+#check GaussianActivation.GaussianInputs.phase_diag
+#print axioms GaussianActivation.GaussianInputs.phase_diag
+#check GaussianActivation.GaussianInputs.good_phase
+#print axioms GaussianActivation.GaussianInputs.good_phase
+#check GaussianActivation.GaussianInputs.box
+#print axioms GaussianActivation.GaussianInputs.box
+#check GaussianActivation.GaussianInputs.box_gain
+#print axioms GaussianActivation.GaussianInputs.box_gain
+#check GaussianActivation.GaussianInputs.box_noise
+#print axioms GaussianActivation.GaussianInputs.box_noise
+#check GaussianActivation.GaussianInputs.box_pull
+#print axioms GaussianActivation.GaussianInputs.box_pull
+#check GaussianActivation.GaussianInputs.box_defect
+#print axioms GaussianActivation.GaussianInputs.box_defect
+#check GaussianActivation.GaussianInputs.box_cp
+#print axioms GaussianActivation.GaussianInputs.box_cp
+#check GaussianActivation.GaussianInputs.Good.prod
+#print axioms GaussianActivation.GaussianInputs.Good.prod
+#check GaussianActivation.GaussianInputs.Factors
+#print axioms GaussianActivation.GaussianInputs.Factors
+#check GaussianActivation.GaussianInputs.Factors.good
+#print axioms GaussianActivation.GaussianInputs.Factors.good
+
+-- GaussianActivationFull.ResponseOrder
+#check GaussianActivation.GaussianInputs.p
+#print axioms GaussianActivation.GaussianInputs.p
+#check GaussianActivation.GaussianInputs.q
+#print axioms GaussianActivation.GaussianInputs.q
+#check GaussianActivation.GaussianInputs.p_val
+#print axioms GaussianActivation.GaussianInputs.p_val
+#check GaussianActivation.GaussianInputs.q_val
+#print axioms GaussianActivation.GaussianInputs.q_val
+#check GaussianActivation.GaussianInputs.vacuum_cost
+#print axioms GaussianActivation.GaussianInputs.vacuum_cost
+#check GaussianActivation.GaussianInputs.in_interval
+#print axioms GaussianActivation.GaussianInputs.in_interval
+#check GaussianActivation.GaussianInputs.Dilation_imag
+#print axioms GaussianActivation.GaussianInputs.Dilation_imag
+#check GaussianActivation.GaussianInputs.vacuum_trial
+#print axioms GaussianActivation.GaussianInputs.vacuum_trial
+#check GaussianActivation.GaussianInputs.cost_smul
+#print axioms GaussianActivation.GaussianInputs.cost_smul
+#check GaussianActivation.GaussianInputs.bound_trial
+#print axioms GaussianActivation.GaussianInputs.bound_trial
+#check GaussianActivation.GaussianInputs.trial
+#print axioms GaussianActivation.GaussianInputs.trial
+#check GaussianActivation.GaussianInputs.responses
+#print axioms GaussianActivation.GaussianInputs.responses
+#check GaussianActivation.GaussianInputs.single_ratio
+#print axioms GaussianActivation.GaussianInputs.single_ratio
+#check GaussianActivation.GaussianInputs.ratio_step
+#print axioms GaussianActivation.GaussianInputs.ratio_step
+
+-- GaussianActivationFull.GaussianInputs
+#check GaussianActivation.GaussianInputs.information_step
+#print axioms GaussianActivation.GaussianInputs.information_step
+#check GaussianActivation.GaussianInputs.monotone_info
+#print axioms GaussianActivation.GaussianInputs.monotone_info
+#check GaussianActivation.GaussianInputs.information_exists
+#print axioms GaussianActivation.GaussianInputs.information_exists
+#check GaussianActivation.GaussianInputs.gaussian_monotonicity
+#print axioms GaussianActivation.GaussianInputs.gaussian_monotonicity
+#check GaussianActivation.GaussianInputs.gaussian_nonpositive
+#print axioms GaussianActivation.GaussianInputs.gaussian_nonpositive
+
+-- GaussianActivationFull.GaussianEnergy
+#check GaussianActivation.GaussianInputs.channel_amp
+#print axioms GaussianActivation.GaussianInputs.channel_amp
+#check GaussianActivation.GaussianInputs.product_amp
+#print axioms GaussianActivation.GaussianInputs.product_amp
+#check GaussianActivation.GaussianInputs.box_action
+#print axioms GaussianActivation.GaussianInputs.box_action
+#check GaussianActivation.Williamson.energy
+#print axioms GaussianActivation.Williamson.energy
+#check GaussianActivation.Williamson.axis_photons
+#print axioms GaussianActivation.Williamson.axis_photons
+#check GaussianActivation.Williamson.gaussian_energy
+#print axioms GaussianActivation.Williamson.gaussian_energy
+
+-- GaussianActivationFull.LossPorts
+#check GaussianActivation.Loss.Ports
+#print axioms GaussianActivation.Loss.Ports
+#check GaussianActivation.Loss.rows
+#print axioms GaussianActivation.Loss.rows
+#check GaussianActivation.Loss.rows_val
+#print axioms GaussianActivation.Loss.rows_val
+#check GaussianActivation.Loss.Ports.symp
+#print axioms GaussianActivation.Loss.Ports.symp
+#check GaussianActivation.Loss.Ports.bijective
+#print axioms GaussianActivation.Loss.Ports.bijective
+#check GaussianActivation.Loss.Ports.dil
+#print axioms GaussianActivation.Loss.Ports.dil
+#check GaussianActivation.Loss.Ports.ports
+#print axioms GaussianActivation.Loss.Ports.ports
+#check GaussianActivation.Loss.joinMap
+#print axioms GaussianActivation.Loss.joinMap
+#check GaussianActivation.Loss.join_val
+#print axioms GaussianActivation.Loss.join_val
+#check GaussianActivation.Loss.metric_parts
+#print axioms GaussianActivation.Loss.metric_parts
+#check GaussianActivation.Loss.Ports.boxed
+#print axioms GaussianActivation.Loss.Ports.boxed
+#check GaussianActivation.Loss.attenuation
+#print axioms GaussianActivation.Loss.attenuation
+#check GaussianActivation.Loss.loss
+#print axioms GaussianActivation.Loss.loss
+#check GaussianActivation.Loss.attenuation_val
+#print axioms GaussianActivation.Loss.attenuation_val
+#check GaussianActivation.Loss.scaled
+#print axioms GaussianActivation.Loss.scaled
+#check GaussianActivation.Loss.beam
+#print axioms GaussianActivation.Loss.beam
+#check GaussianActivation.Loss.helper_ports
+#print axioms GaussianActivation.Loss.helper_ports
+#check GaussianActivation.Loss.Three
+#print axioms GaussianActivation.Loss.Three
+#check GaussianActivation.Loss.device
+#print axioms GaussianActivation.Loss.device
+#check GaussianActivation.Loss.received
+#print axioms GaussianActivation.Loss.received
+#check GaussianActivation.Loss.middle
+#print axioms GaussianActivation.Loss.middle
+#check GaussianActivation.Loss.reflected
+#print axioms GaussianActivation.Loss.reflected
+#check GaussianActivation.Loss.combined
+#print axioms GaussianActivation.Loss.combined
+
+-- GaussianActivationFull.Triad
+#check GaussianActivation.Loss.Vec
+#print axioms GaussianActivation.Loss.Vec
+#check GaussianActivation.Loss.vec
+#print axioms GaussianActivation.Loss.vec
+#check GaussianActivation.Loss.dot
+#print axioms GaussianActivation.Loss.dot
+#check GaussianActivation.Loss.Q
+#print axioms GaussianActivation.Loss.Q
+#check GaussianActivation.Loss.P
+#print axioms GaussianActivation.Loss.P
+#check GaussianActivation.Loss.join
+#print axioms GaussianActivation.Loss.join
+#check GaussianActivation.Loss.Q_join
+#print axioms GaussianActivation.Loss.Q_join
+#check GaussianActivation.Loss.P_join
+#print axioms GaussianActivation.Loss.P_join
+#check GaussianActivation.Loss.dot_comm
+#print axioms GaussianActivation.Loss.dot_comm
+#check GaussianActivation.Loss.omega_three
+#print axioms GaussianActivation.Loss.omega_three
+#check GaussianActivation.Loss.metric_three
+#print axioms GaussianActivation.Loss.metric_three
+#check GaussianActivation.Loss.pos
+#print axioms GaussianActivation.Loss.pos
+#check GaussianActivation.Loss.mom
+#print axioms GaussianActivation.Loss.mom
+#check GaussianActivation.Loss.pos_val
+#print axioms GaussianActivation.Loss.pos_val
+#check GaussianActivation.Loss.mom_val
+#print axioms GaussianActivation.Loss.mom_val
+#check GaussianActivation.Loss.Triad
+#print axioms GaussianActivation.Loss.Triad
+#check GaussianActivation.Loss.triad
+#print axioms GaussianActivation.Loss.triad
+#check GaussianActivation.Loss.basisAt
+#print axioms GaussianActivation.Loss.basisAt
+#check GaussianActivation.Loss.express
+#print axioms GaussianActivation.Loss.express
+#check GaussianActivation.Loss.synth
+#print axioms GaussianActivation.Loss.synth
+#check GaussianActivation.Loss.synth_val
+#print axioms GaussianActivation.Loss.synth_val
+#check GaussianActivation.Loss.dot_add
+#print axioms GaussianActivation.Loss.dot_add
+#check GaussianActivation.Loss.dot_smul
+#print axioms GaussianActivation.Loss.dot_smul
+#check GaussianActivation.Loss.express_synth
+#print axioms GaussianActivation.Loss.express_synth
+#check GaussianActivation.Loss.synth_express
+#print axioms GaussianActivation.Loss.synth_express
+#check GaussianActivation.Loss.dot_express
+#print axioms GaussianActivation.Loss.dot_express
+
+-- GaussianActivationFull.ThreeModes
+#check GaussianActivation.Loss.single
+#print axioms GaussianActivation.Loss.single
+#check GaussianActivation.Loss.single_val
+#print axioms GaussianActivation.Loss.single_val
+#check GaussianActivation.Loss.single_sym
+#print axioms GaussianActivation.Loss.single_sym
+#check GaussianActivation.Loss.input
+#print axioms GaussianActivation.Loss.input
+#check GaussianActivation.Loss.weighted
+#print axioms GaussianActivation.Loss.weighted
+#check GaussianActivation.Loss.input_physical
+#print axioms GaussianActivation.Loss.input_physical
+#check GaussianActivation.Loss.position
+#print axioms GaussianActivation.Loss.position
+#check GaussianActivation.Loss.momentum
+#print axioms GaussianActivation.Loss.momentum
+#check GaussianActivation.Loss.crossed
+#print axioms GaussianActivation.Loss.crossed
+#check GaussianActivation.Loss.one
+#print axioms GaussianActivation.Loss.one
+#check GaussianActivation.Loss.chart
+#print axioms GaussianActivation.Loss.chart
+#check GaussianActivation.Loss.threeAxes
+#print axioms GaussianActivation.Loss.threeAxes
+#check GaussianActivation.Loss.wire
+#print axioms GaussianActivation.Loss.wire
+#check GaussianActivation.Loss.loss_valid
+#print axioms GaussianActivation.Loss.loss_valid
+#check GaussianActivation.Loss.wire_valid
+#print axioms GaussianActivation.Loss.wire_valid
+#check GaussianActivation.Loss.physical_device
+#print axioms GaussianActivation.Loss.physical_device
+#check GaussianActivation.Loss.Labels
+#print axioms GaussianActivation.Loss.Labels
+#check GaussianActivation.Loss.path
+#print axioms GaussianActivation.Loss.path
+#check GaussianActivation.Loss.axis_path
+#print axioms GaussianActivation.Loss.axis_path
+#check GaussianActivation.Loss.first
+#print axioms GaussianActivation.Loss.first
+#check GaussianActivation.Loss.third
+#print axioms GaussianActivation.Loss.third
+#check GaussianActivation.Loss.sumAxis
+#print axioms GaussianActivation.Loss.sumAxis
+#check GaussianActivation.Loss.single_sum
+#print axioms GaussianActivation.Loss.single_sum
+#check GaussianActivation.Loss.sumAxis_add
+#print axioms GaussianActivation.Loss.sumAxis_add
+#check GaussianActivation.Loss.three_energy
+#print axioms GaussianActivation.Loss.three_energy
+#check GaussianActivation.Loss.input_energy
+#print axioms GaussianActivation.Loss.input_energy
+#check GaussianActivation.Loss.input_state
+#print axioms GaussianActivation.Loss.input_state
+#check GaussianActivation.Loss.exampleInput
+#print axioms GaussianActivation.Loss.exampleInput
+#check GaussianActivation.Loss.thermal_parameter
+#print axioms GaussianActivation.Loss.thermal_parameter
+#check GaussianActivation.Loss.example_state
+#print axioms GaussianActivation.Loss.example_state
+
+-- GaussianActivationFull.UnitGain
+#check GaussianActivation.Loss.Data
+#print axioms GaussianActivation.Loss.Data
+#check GaussianActivation.Loss.Data.Y
+#print axioms GaussianActivation.Loss.Data.Y
+#check GaussianActivation.Loss.Data.L
+#print axioms GaussianActivation.Loss.Data.L
+#check GaussianActivation.Loss.Data.noise
+#print axioms GaussianActivation.Loss.Data.noise
+#check GaussianActivation.Loss.Data.skew
+#print axioms GaussianActivation.Loss.Data.skew
+#check GaussianActivation.Loss.odds
+#print axioms GaussianActivation.Loss.odds
+#check GaussianActivation.Loss.Bob
+#print axioms GaussianActivation.Loss.Bob
+#check GaussianActivation.Loss.Other
+#print axioms GaussianActivation.Loss.Other
+#check GaussianActivation.Loss.block
+#print axioms GaussianActivation.Loss.block
+#check GaussianActivation.Loss.bracket
+#print axioms GaussianActivation.Loss.bracket
+#check GaussianActivation.Loss.noise_parts
+#print axioms GaussianActivation.Loss.noise_parts
+#check GaussianActivation.Loss.skew_parts
+#print axioms GaussianActivation.Loss.skew_parts
+#check GaussianActivation.Loss.gain_metric
+#print axioms GaussianActivation.Loss.gain_metric
+#check GaussianActivation.Loss.env_metric
+#print axioms GaussianActivation.Loss.env_metric
+#check GaussianActivation.Loss.gain_noise
+#print axioms GaussianActivation.Loss.gain_noise
+#check GaussianActivation.Loss.env_noise
+#print axioms GaussianActivation.Loss.env_noise
+#check GaussianActivation.Loss.gain_skew
+#print axioms GaussianActivation.Loss.gain_skew
+#check GaussianActivation.Loss.other_skew
+#print axioms GaussianActivation.Loss.other_skew
+#check GaussianActivation.Loss.attenuation_metric
+#print axioms GaussianActivation.Loss.attenuation_metric
+#check GaussianActivation.Loss.odds_pos
+#print axioms GaussianActivation.Loss.odds_pos
+#check GaussianActivation.Loss.UnitGain
+#print axioms GaussianActivation.Loss.UnitGain
+#check GaussianActivation.Loss.receiver_gain
+#print axioms GaussianActivation.Loss.receiver_gain
+#check GaussianActivation.Loss.other_gain
+#print axioms GaussianActivation.Loss.other_gain
+
+-- GaussianActivationFull.RealPencil
+#check GaussianActivation.Loss.UnitGain.onto
+#print axioms GaussianActivation.Loss.UnitGain.onto
+#check GaussianActivation.Loss.tests
+#print axioms GaussianActivation.Loss.tests
+#check GaussianActivation.Loss.picks
+#print axioms GaussianActivation.Loss.picks
+#check GaussianActivation.Loss.picked
+#print axioms GaussianActivation.Loss.picked
+#check GaussianActivation.Loss.pulled
+#print axioms GaussianActivation.Loss.pulled
+#check GaussianActivation.Loss.pulled_skew
+#print axioms GaussianActivation.Loss.pulled_skew
+#check GaussianActivation.Loss.three_finrank
+#print axioms GaussianActivation.Loss.three_finrank
+#check GaussianActivation.Loss.skew_det
+#print axioms GaussianActivation.Loss.skew_det
+#check GaussianActivation.Loss.imaginary
+#print axioms GaussianActivation.Loss.imaginary
+#check GaussianActivation.Loss.remove_i
+#print axioms GaussianActivation.Loss.remove_i
+#check GaussianActivation.Loss.sextic
+#print axioms GaussianActivation.Loss.sextic
+#check GaussianActivation.Loss.cast
+#print axioms GaussianActivation.Loss.cast
+#check GaussianActivation.Loss.cast_val
+#print axioms GaussianActivation.Loss.cast_val
+#check GaussianActivation.Loss.cast_det
+#print axioms GaussianActivation.Loss.cast_det
+#check GaussianActivation.Loss.cast_sextic
+#print axioms GaussianActivation.Loss.cast_sextic
+#check GaussianActivation.Loss.LR
+#print axioms GaussianActivation.Loss.LR
+#check GaussianActivation.Loss.QQ
+#print axioms GaussianActivation.Loss.QQ
+#check GaussianActivation.Loss.PP
+#print axioms GaussianActivation.Loss.PP
+#check GaussianActivation.Loss.L_zero
+#print axioms GaussianActivation.Loss.L_zero
+#check GaussianActivation.Loss.zero_L
+#print axioms GaussianActivation.Loss.zero_L
+#check GaussianActivation.Loss.Y_zero
+#print axioms GaussianActivation.Loss.Y_zero
+#check GaussianActivation.Loss.zero_Y
+#print axioms GaussianActivation.Loss.zero_Y
+#check GaussianActivation.Loss.skew_blocks
+#print axioms GaussianActivation.Loss.skew_blocks
+#check GaussianActivation.Loss.pencil_blocks
+#print axioms GaussianActivation.Loss.pencil_blocks
+#check GaussianActivation.Loss.reduced_determinant
+#print axioms GaussianActivation.Loss.reduced_determinant
+
+-- GaussianActivationFull.ReflectedDeterminant
+#check GaussianActivation.Loss.split_det
+#print axioms GaussianActivation.Loss.split_det
+#check GaussianActivation.Loss.M3
+#print axioms GaussianActivation.Loss.M3
+#check GaussianActivation.Loss.reflection
+#print axioms GaussianActivation.Loss.reflection
+#check GaussianActivation.Loss.base
+#print axioms GaussianActivation.Loss.base
+#check GaussianActivation.Loss.twist
+#print axioms GaussianActivation.Loss.twist
+#check GaussianActivation.Loss.rankQ
+#print axioms GaussianActivation.Loss.rankQ
+#check GaussianActivation.Loss.rankP
+#print axioms GaussianActivation.Loss.rankP
+#check GaussianActivation.Loss.base_L
+#print axioms GaussianActivation.Loss.base_L
+#check GaussianActivation.Loss.twist_det
+#print axioms GaussianActivation.Loss.twist_det
+#check GaussianActivation.Loss.refl_square
+#print axioms GaussianActivation.Loss.refl_square
+#check GaussianActivation.Loss.refl_twist
+#print axioms GaussianActivation.Loss.refl_twist
+#check GaussianActivation.Loss.refl_P
+#print axioms GaussianActivation.Loss.refl_P
+#check GaussianActivation.Loss.minor
+#print axioms GaussianActivation.Loss.minor
+#check GaussianActivation.Loss.symmat
+#print axioms GaussianActivation.Loss.symmat
+#check GaussianActivation.Loss.sym_twist
+#print axioms GaussianActivation.Loss.sym_twist
+#check GaussianActivation.Loss.det_aux
+#print axioms GaussianActivation.Loss.det_aux
+#check GaussianActivation.Loss.det_plus
+#print axioms GaussianActivation.Loss.det_plus
+#check GaussianActivation.Loss.symmetric_det
+#print axioms GaussianActivation.Loss.symmetric_det
+#check GaussianActivation.Loss.base_Q
+#print axioms GaussianActivation.Loss.base_Q
+#check GaussianActivation.Loss.base_P
+#print axioms GaussianActivation.Loss.base_P
+#check GaussianActivation.Loss.side
+#print axioms GaussianActivation.Loss.side
+#check GaussianActivation.Loss.even
+#print axioms GaussianActivation.Loss.even
+#check GaussianActivation.Loss.three_count
+#print axioms GaussianActivation.Loss.three_count
+#check GaussianActivation.Loss.example_det
+#print axioms GaussianActivation.Loss.example_det
+
+-- GaussianActivationFull.RootBrackets
+#check GaussianActivation.Loss.discr_continuous
+#print axioms GaussianActivation.Loss.discr_continuous
+#check GaussianActivation.Loss.freq_of_root
+#print axioms GaussianActivation.Loss.freq_of_root
+#check GaussianActivation.Loss.bracket_root
+#print axioms GaussianActivation.Loss.bracket_root
+#check GaussianActivation.Loss.step
+#print axioms GaussianActivation.Loss.step
+#check GaussianActivation.Loss.step_pos
+#print axioms GaussianActivation.Loss.step_pos
+#check GaussianActivation.Loss.Ordered
+#print axioms GaussianActivation.Loss.Ordered
+#check GaussianActivation.Loss.Crossings
+#print axioms GaussianActivation.Loss.Crossings
+#check GaussianActivation.Loss.Isolated
+#print axioms GaussianActivation.Loss.Isolated
+#check GaussianActivation.Loss.isolate
+#print axioms GaussianActivation.Loss.isolate
+#check GaussianActivation.Loss.thermal_mono
+#print axioms GaussianActivation.Loss.thermal_mono
+#check GaussianActivation.Loss.sumEntropy
+#print axioms GaussianActivation.Loss.sumEntropy
+#check GaussianActivation.Loss.entropy_bounds
+#print axioms GaussianActivation.Loss.entropy_bounds
+
+-- GaussianActivationFull.QuadraticSigns
+#check GaussianActivation.Loss.Example
+#print axioms GaussianActivation.Loss.Example
+#check GaussianActivation.Loss.Example.q
+#print axioms GaussianActivation.Loss.Example.q
+#check GaussianActivation.Loss.Example.data
+#print axioms GaussianActivation.Loss.Example.data
+#check GaussianActivation.Loss.Example.α
+#print axioms GaussianActivation.Loss.Example.α
+#check GaussianActivation.Loss.Example.β
+#print axioms GaussianActivation.Loss.Example.β
+#check GaussianActivation.Loss.Example.scale
+#print axioms GaussianActivation.Loss.Example.scale
+#check GaussianActivation.Loss.Example.c
+#print axioms GaussianActivation.Loss.Example.c
+#check GaussianActivation.Loss.Example.q_val
+#print axioms GaussianActivation.Loss.Example.q_val
+#check GaussianActivation.Loss.Example.data_val
+#print axioms GaussianActivation.Loss.Example.data_val
+#check GaussianActivation.Loss.Example.factor
+#print axioms GaussianActivation.Loss.Example.factor
+#check GaussianActivation.Loss.Example.factor_eval
+#print axioms GaussianActivation.Loss.Example.factor_eval
+#check GaussianActivation.Loss.Example.coeff
+#print axioms GaussianActivation.Loss.Example.coeff
+#check GaussianActivation.Loss.Example.evaluate
+#print axioms GaussianActivation.Loss.Example.evaluate
+#check GaussianActivation.Loss.positive
+#print axioms GaussianActivation.Loss.positive
+#check GaussianActivation.Loss.positive_eval
+#print axioms GaussianActivation.Loss.positive_eval
+#check GaussianActivation.Loss.signed
+#print axioms GaussianActivation.Loss.signed
+#check GaussianActivation.Loss.signed_eval
+#print axioms GaussianActivation.Loss.signed_eval
+#check GaussianActivation.Loss.tick
+#print axioms GaussianActivation.Loss.tick
+#check GaussianActivation.Loss.signFlip
+#print axioms GaussianActivation.Loss.signFlip
+#check GaussianActivation.Loss.signFlip_ok
+#print axioms GaussianActivation.Loss.signFlip_ok
+#check GaussianActivation.Loss.ex1
+#print axioms GaussianActivation.Loss.ex1
+#check GaussianActivation.Loss.ex2
+#print axioms GaussianActivation.Loss.ex2
+#check GaussianActivation.Loss.ex3
+#print axioms GaussianActivation.Loss.ex3
+
+-- GaussianActivationFull.IsolatingIntervals
+#check GaussianActivation.Loss.Row
+#print axioms GaussianActivation.Loss.Row
+#check GaussianActivation.Loss.Row.left
+#print axioms GaussianActivation.Loss.Row.left
+#check GaussianActivation.Loss.Checked
+#print axioms GaussianActivation.Loss.Checked
+#check GaussianActivation.Loss.cast_tick
+#print axioms GaussianActivation.Loss.cast_tick
+#check GaussianActivation.Loss.Checked.ord
+#print axioms GaussianActivation.Loss.Checked.ord
+#check GaussianActivation.Loss.Checked.roots
+#print axioms GaussianActivation.Loss.Checked.roots
+#check GaussianActivation.Loss.rec1
+#print axioms GaussianActivation.Loss.rec1
+#check GaussianActivation.Loss.rec1_ok
+#print axioms GaussianActivation.Loss.rec1_ok
+#check GaussianActivation.Loss.env1
+#print axioms GaussianActivation.Loss.env1
+#check GaussianActivation.Loss.env1_ok
+#print axioms GaussianActivation.Loss.env1_ok
+#check GaussianActivation.Loss.rec2
+#print axioms GaussianActivation.Loss.rec2
+#check GaussianActivation.Loss.rec2_ok
+#print axioms GaussianActivation.Loss.rec2_ok
+#check GaussianActivation.Loss.env2
+#print axioms GaussianActivation.Loss.env2
+#check GaussianActivation.Loss.env2_ok
+#print axioms GaussianActivation.Loss.env2_ok
+#check GaussianActivation.Loss.rec3
+#print axioms GaussianActivation.Loss.rec3
+#check GaussianActivation.Loss.rec3_ok
+#print axioms GaussianActivation.Loss.rec3_ok
+#check GaussianActivation.Loss.env3
+#print axioms GaussianActivation.Loss.env3
+#check GaussianActivation.Loss.env3_ok
+#print axioms GaussianActivation.Loss.env3_ok
+
+-- GaussianActivationFull.LogBounds
+#check GaussianActivation.Loss.partialLog
+#print axioms GaussianActivation.Loss.partialLog
+#check GaussianActivation.Loss.remLog
+#print axioms GaussianActivation.Loss.remLog
+#check GaussianActivation.Loss.eval_series
+#print axioms GaussianActivation.Loss.eval_series
+#check GaussianActivation.Loss.approx
+#print axioms GaussianActivation.Loss.approx
+#check GaussianActivation.Loss.spread
+#print axioms GaussianActivation.Loss.spread
+#check GaussianActivation.Loss.reduced_log
+#print axioms GaussianActivation.Loss.reduced_log
+#check GaussianActivation.Loss.low2
+#print axioms GaussianActivation.Loss.low2
+#check GaussianActivation.Loss.high2
+#print axioms GaussianActivation.Loss.high2
+#check GaussianActivation.Loss.log2_bounds
+#print axioms GaussianActivation.Loss.log2_bounds
+#check GaussianActivation.Loss.lowerPower
+#print axioms GaussianActivation.Loss.lowerPower
+#check GaussianActivation.Loss.upperPower
+#print axioms GaussianActivation.Loss.upperPower
+#check GaussianActivation.Loss.power_bounds
+#print axioms GaussianActivation.Loss.power_bounds
+#check GaussianActivation.Loss.shift
+#print axioms GaussianActivation.Loss.shift
+#check GaussianActivation.Loss.zed
+#print axioms GaussianActivation.Loss.zed
+#check GaussianActivation.Loss.lowerLog
+#print axioms GaussianActivation.Loss.lowerLog
+#check GaussianActivation.Loss.upperLog
+#print axioms GaussianActivation.Loss.upperLog
+#check GaussianActivation.Loss.reduced_ratio
+#print axioms GaussianActivation.Loss.reduced_ratio
+#check GaussianActivation.Loss.GoodArg
+#print axioms GaussianActivation.Loss.GoodArg
+#check GaussianActivation.Loss.log_bounds
+#print axioms GaussianActivation.Loss.log_bounds
+#check GaussianActivation.Loss.args
+#print axioms GaussianActivation.Loss.args
+#check GaussianActivation.Loss.lowerS
+#print axioms GaussianActivation.Loss.lowerS
+#check GaussianActivation.Loss.upperS
+#print axioms GaussianActivation.Loss.upperS
+#check GaussianActivation.Loss.arg_pos
+#print axioms GaussianActivation.Loss.arg_pos
+#check GaussianActivation.Loss.thermal_bracket
+#print axioms GaussianActivation.Loss.thermal_bracket
+
+-- GaussianActivationFull.BitIntervals
+#check GaussianActivation.Loss.Row.ready
+#print axioms GaussianActivation.Loss.Row.ready
+#check GaussianActivation.Loss.Row.lower
+#print axioms GaussianActivation.Loss.Row.lower
+#check GaussianActivation.Loss.Row.upper
+#print axioms GaussianActivation.Loss.Row.upper
+#check GaussianActivation.Loss.Row.bounds
+#print axioms GaussianActivation.Loss.Row.bounds
+#check GaussianActivation.Loss.WithinBits
+#print axioms GaussianActivation.Loss.WithinBits
+#check GaussianActivation.Loss.ex1_bits
+#print axioms GaussianActivation.Loss.ex1_bits
+#check GaussianActivation.Loss.ex2_bits
+#print axioms GaussianActivation.Loss.ex2_bits
+#check GaussianActivation.Loss.ex3_bits
+#print axioms GaussianActivation.Loss.ex3_bits
+#check GaussianActivation.Loss.WithinBits.evaluate
+#print axioms GaussianActivation.Loss.WithinBits.evaluate
+
+-- GaussianActivationFull.HalfLoss
+#check GaussianActivation.Loss.OutputPair
+#print axioms GaussianActivation.Loss.OutputPair
+#check GaussianActivation.Loss.pair_cov
+#print axioms GaussianActivation.Loss.pair_cov
+#check GaussianActivation.Loss.difference
+#print axioms GaussianActivation.Loss.difference
+#check GaussianActivation.Loss.same_entropy
+#print axioms GaussianActivation.Loss.same_entropy
+#check GaussianActivation.Loss.computed
+#print axioms GaussianActivation.Loss.computed
+#check GaussianActivation.Loss.Parameters
+#print axioms GaussianActivation.Loss.Parameters
+#check GaussianActivation.Loss.locate
+#print axioms GaussianActivation.Loss.locate
+#check GaussianActivation.Loss.VerifiedExample
+#print axioms GaussianActivation.Loss.VerifiedExample
+#check GaussianActivation.Loss.checked_table
+#print axioms GaussianActivation.Loss.checked_table
+#check GaussianActivation.Loss.half_loss_first
+#print axioms GaussianActivation.Loss.half_loss_first
+#check GaussianActivation.Loss.half_loss_second
+#print axioms GaussianActivation.Loss.half_loss_second
+#check GaussianActivation.Loss.half_loss_original
+#print axioms GaussianActivation.Loss.half_loss_original
+
+-- GaussianActivationFull.DeterminantLimit
+#check GaussianActivation.Loss.list
+#print axioms GaussianActivation.Loss.list
+#check GaussianActivation.Loss.col
+#print axioms GaussianActivation.Loss.col
+#check GaussianActivation.Loss.changeAxes
+#print axioms GaussianActivation.Loss.changeAxes
+#check GaussianActivation.Loss.row_dot
+#print axioms GaussianActivation.Loss.row_dot
+#check GaussianActivation.Loss.orthogonality
+#print axioms GaussianActivation.Loss.orthogonality
+#check GaussianActivation.Loss.twist_form
+#print axioms GaussianActivation.Loss.twist_form
+#check GaussianActivation.Loss.rotated_L
+#print axioms GaussianActivation.Loss.rotated_L
+#check GaussianActivation.Loss.rotated_det
+#print axioms GaussianActivation.Loss.rotated_det
+#check GaussianActivation.Loss.Six
+#print axioms GaussianActivation.Loss.Six
+#check GaussianActivation.Loss.rearrange
+#print axioms GaussianActivation.Loss.rearrange
+#check GaussianActivation.Loss.order
+#print axioms GaussianActivation.Loss.order
+#check GaussianActivation.Loss.compressed
+#print axioms GaussianActivation.Loss.compressed
+#check GaussianActivation.Loss.noiseMatrix
+#print axioms GaussianActivation.Loss.noiseMatrix
+#check GaussianActivation.Loss.pencil6
+#print axioms GaussianActivation.Loss.pencil6
+#check GaussianActivation.Loss.turned
+#print axioms GaussianActivation.Loss.turned
+#check GaussianActivation.Loss.signal
+#print axioms GaussianActivation.Loss.signal
+#check GaussianActivation.Loss.turned_pencil
+#print axioms GaussianActivation.Loss.turned_pencil
+#check GaussianActivation.Loss.small
+#print axioms GaussianActivation.Loss.small
+#check GaussianActivation.Loss.compression
+#print axioms GaussianActivation.Loss.compression
+#check GaussianActivation.Loss.weight
+#print axioms GaussianActivation.Loss.weight
+#check GaussianActivation.Loss.weight_det
+#print axioms GaussianActivation.Loss.weight_det
+#check GaussianActivation.Loss.regularized
+#print axioms GaussianActivation.Loss.regularized
+#check GaussianActivation.Loss.rescaled
+#print axioms GaussianActivation.Loss.rescaled
+#check GaussianActivation.Loss.scaled_det
+#print axioms GaussianActivation.Loss.scaled_det
+#check GaussianActivation.Loss.zero_rows
+#print axioms GaussianActivation.Loss.zero_rows
+#check GaussianActivation.Loss.regular_cont
+#print axioms GaussianActivation.Loss.regular_cont
+#check GaussianActivation.Loss.limit_det
+#print axioms GaussianActivation.Loss.limit_det
+
+-- GaussianActivationFull.Compression
+#check GaussianActivation.Loss.planeForm
+#print axioms GaussianActivation.Loss.planeForm
+#check GaussianActivation.Loss.plane_det
+#print axioms GaussianActivation.Loss.plane_det
+#check GaussianActivation.Loss.Aligned
+#print axioms GaussianActivation.Loss.Aligned
+#check GaussianActivation.Loss.corner
+#print axioms GaussianActivation.Loss.corner
+#check GaussianActivation.Loss.transverse
+#print axioms GaussianActivation.Loss.transverse
+#check GaussianActivation.Loss.mixedPair
+#print axioms GaussianActivation.Loss.mixedPair
+#check GaussianActivation.Loss.y_dot
+#print axioms GaussianActivation.Loss.y_dot
+#check GaussianActivation.Loss.d_val
+#print axioms GaussianActivation.Loss.d_val
+#check GaussianActivation.Loss.n_sq
+#print axioms GaussianActivation.Loss.n_sq
+#check GaussianActivation.Loss.corner_id
+#print axioms GaussianActivation.Loss.corner_id
+#check GaussianActivation.Loss.angle_id
+#print axioms GaussianActivation.Loss.angle_id
+#check GaussianActivation.Loss.y_diag
+#print axioms GaussianActivation.Loss.y_diag
+#check GaussianActivation.Loss.y_uw
+#print axioms GaussianActivation.Loss.y_uw
+#check GaussianActivation.Loss.l_uv
+#print axioms GaussianActivation.Loss.l_uv
+#check GaussianActivation.Loss.l_wv
+#print axioms GaussianActivation.Loss.l_wv
+#check GaussianActivation.Loss.plane_eq
+#print axioms GaussianActivation.Loss.plane_eq
+#check GaussianActivation.Loss.unscaled_compressed
+#print axioms GaussianActivation.Loss.unscaled_compressed
+#check GaussianActivation.Loss.gainDet
+#print axioms GaussianActivation.Loss.gainDet
+#check GaussianActivation.Loss.determinantLimit
+#print axioms GaussianActivation.Loss.determinantLimit
+#check GaussianActivation.Loss.mass_large
+#print axioms GaussianActivation.Loss.mass_large
+#check GaussianActivation.Loss.chosen
+#print axioms GaussianActivation.Loss.chosen
+#check GaussianActivation.Loss.sine
+#print axioms GaussianActivation.Loss.sine
+#check GaussianActivation.Loss.chosen_pos
+#print axioms GaussianActivation.Loss.chosen_pos
+#check GaussianActivation.Loss.chosen_lt
+#print axioms GaussianActivation.Loss.chosen_lt
+#check GaussianActivation.Loss.sine_sq
+#print axioms GaussianActivation.Loss.sine_sq
+#check GaussianActivation.Loss.align_b
+#print axioms GaussianActivation.Loss.align_b
+#check GaussianActivation.Loss.align_c
+#print axioms GaussianActivation.Loss.align_c
+#check GaussianActivation.Loss.det_B
+#print axioms GaussianActivation.Loss.det_B
+#check GaussianActivation.Loss.det_C
+#print axioms GaussianActivation.Loss.det_C
+#check GaussianActivation.Loss.divided
+#print axioms GaussianActivation.Loss.divided
+#check GaussianActivation.Loss.divided_eq
+#print axioms GaussianActivation.Loss.divided_eq
+#check GaussianActivation.Loss.divided_limit
+#print axioms GaussianActivation.Loss.divided_limit
+
+-- GaussianActivationFull.ScaledLimits
+#check GaussianActivation.Loss.ratioA
+#print axioms GaussianActivation.Loss.ratioA
+#check GaussianActivation.Loss.ratioB
+#print axioms GaussianActivation.Loss.ratioB
+#check GaussianActivation.Loss.gauge
+#print axioms GaussianActivation.Loss.gauge
+#check GaussianActivation.Loss.gauge_pos
+#print axioms GaussianActivation.Loss.gauge_pos
+#check GaussianActivation.Loss.nonzero_B
+#print axioms GaussianActivation.Loss.nonzero_B
+#check GaussianActivation.Loss.nonzero_C
+#print axioms GaussianActivation.Loss.nonzero_C
+#check GaussianActivation.Loss.bob_corner
+#print axioms GaussianActivation.Loss.bob_corner
+#check GaussianActivation.Loss.bob_mixed
+#print axioms GaussianActivation.Loss.bob_mixed
+#check GaussianActivation.Loss.bob_transverse
+#print axioms GaussianActivation.Loss.bob_transverse
+#check GaussianActivation.Loss.other_corner
+#print axioms GaussianActivation.Loss.other_corner
+#check GaussianActivation.Loss.other_mixed
+#print axioms GaussianActivation.Loss.other_mixed
+#check GaussianActivation.Loss.other_transverse
+#print axioms GaussianActivation.Loss.other_transverse
+#check GaussianActivation.Loss.expandLimit
+#print axioms GaussianActivation.Loss.expandLimit
+#check GaussianActivation.Loss.limitB
+#print axioms GaussianActivation.Loss.limitB
+#check GaussianActivation.Loss.limitC
+#print axioms GaussianActivation.Loss.limitC
+#check GaussianActivation.Loss.limitB_eq
+#print axioms GaussianActivation.Loss.limitB_eq
+#check GaussianActivation.Loss.limitC_eq
+#print axioms GaussianActivation.Loss.limitC_eq
+#check GaussianActivation.Loss.rateTriad
+#print axioms GaussianActivation.Loss.rateTriad
+#check GaussianActivation.Loss.limitB_tendsto
+#print axioms GaussianActivation.Loss.limitB_tendsto
+#check GaussianActivation.Loss.limitC_tendsto
+#print axioms GaussianActivation.Loss.limitC_tendsto
+
+-- GaussianActivationFull.LogConvergence
+#check GaussianActivation.Loss.poly_sandwich
+#print axioms GaussianActivation.Loss.poly_sandwich
+#check GaussianActivation.Loss.Envelope
+#print axioms GaussianActivation.Loss.Envelope
+#check GaussianActivation.Loss.variable_log_const
+#print axioms GaussianActivation.Loss.variable_log_const
+#check GaussianActivation.Loss.finite_interval
+#print axioms GaussianActivation.Loss.finite_interval
+#check GaussianActivation.Loss.spectral_envelope
+#print axioms GaussianActivation.Loss.spectral_envelope
+#check GaussianActivation.Loss.Envelope.point
+#print axioms GaussianActivation.Loss.Envelope.point
+#check GaussianActivation.Loss.Envelope.majorant
+#print axioms GaussianActivation.Loss.Envelope.majorant
+#check GaussianActivation.Loss.logdiff
+#print axioms GaussianActivation.Loss.logdiff
+#check GaussianActivation.Loss.bound_at_zero
+#print axioms GaussianActivation.Loss.bound_at_zero
+#check GaussianActivation.Loss.int_log_gap
+#print axioms GaussianActivation.Loss.int_log_gap
+#check GaussianActivation.Loss.dominated_log
+#print axioms GaussianActivation.Loss.dominated_log
+
+-- GaussianActivationFull.RateLimit
+#check GaussianActivation.Loss.logRate
+#print axioms GaussianActivation.Loss.logRate
+#check GaussianActivation.Loss.rate
+#print axioms GaussianActivation.Loss.rate
+#check GaussianActivation.Loss.cancel_scale
+#print axioms GaussianActivation.Loss.cancel_scale
+#check GaussianActivation.Loss.rate_eq
+#print axioms GaussianActivation.Loss.rate_eq
+#check GaussianActivation.Loss.envelopes
+#print axioms GaussianActivation.Loss.envelopes
+#check GaussianActivation.Loss.ratioA_pos
+#print axioms GaussianActivation.Loss.ratioA_pos
+#check GaussianActivation.Loss.ratios_diff
+#print axioms GaussianActivation.Loss.ratios_diff
+#check GaussianActivation.Loss.limits_pos
+#print axioms GaussianActivation.Loss.limits_pos
+#check GaussianActivation.Loss.rate_limit
+#print axioms GaussianActivation.Loss.rate_limit
+
+-- GaussianActivationFull.Modulation
+#check GaussianActivation.Loss.constant_volume
+#print axioms GaussianActivation.Loss.constant_volume
+#check GaussianActivation.Loss.pair_log
+#print axioms GaussianActivation.Loss.pair_log
+#check GaussianActivation.Loss.quotient
+#print axioms GaussianActivation.Loss.quotient
+#check GaussianActivation.Loss.pair_difference
+#print axioms GaussianActivation.Loss.pair_difference
+#check GaussianActivation.Loss.evaluate_rate
+#print axioms GaussianActivation.Loss.evaluate_rate
+#check GaussianActivation.Loss.weightZ
+#print axioms GaussianActivation.Loss.weightZ
+#check GaussianActivation.Loss.factorZ
+#print axioms GaussianActivation.Loss.factorZ
+#check GaussianActivation.Loss.modulation
+#print axioms GaussianActivation.Loss.modulation
+#check GaussianActivation.Loss.Eligible
+#print axioms GaussianActivation.Loss.Eligible
+#check GaussianActivation.Loss.Eligible.zw
+#print axioms GaussianActivation.Loss.Eligible.zw
+#check GaussianActivation.Loss.Eligible.gap
+#print axioms GaussianActivation.Loss.Eligible.gap
+#check GaussianActivation.Loss.Eligible.mp
+#print axioms GaussianActivation.Loss.Eligible.mp
+#check GaussianActivation.Loss.Eligible.deficit
+#print axioms GaussianActivation.Loss.Eligible.deficit
+#check GaussianActivation.Loss.Eligible.fp
+#print axioms GaussianActivation.Loss.Eligible.fp
+#check GaussianActivation.Loss.modulated_left
+#print axioms GaussianActivation.Loss.modulated_left
+#check GaussianActivation.Loss.modulated_right
+#print axioms GaussianActivation.Loss.modulated_right
+#check GaussianActivation.Loss.modulated
+#print axioms GaussianActivation.Loss.modulated
+#check GaussianActivation.Loss.log_scale
+#print axioms GaussianActivation.Loss.log_scale
+#check GaussianActivation.Loss.log_identity
+#print axioms GaussianActivation.Loss.log_identity
+#check GaussianActivation.Loss.exact_rate
+#print axioms GaussianActivation.Loss.exact_rate
+
+-- GaussianActivationFull.FiniteParameters
+#check GaussianActivation.Loss.penalty
+#print axioms GaussianActivation.Loss.penalty
+#check GaussianActivation.Loss.weighted_log
+#print axioms GaussianActivation.Loss.weighted_log
+#check GaussianActivation.Loss.Eligible.cost
+#print axioms GaussianActivation.Loss.Eligible.cost
+#check GaussianActivation.Loss.margin
+#print axioms GaussianActivation.Loss.margin
+#check GaussianActivation.Loss.exponent
+#print axioms GaussianActivation.Loss.exponent
+#check GaussianActivation.Loss.target
+#print axioms GaussianActivation.Loss.target
+#check GaussianActivation.Loss.exponent_val
+#print axioms GaussianActivation.Loss.exponent_val
+#check GaussianActivation.Loss.exp_estimate
+#print axioms GaussianActivation.Loss.exp_estimate
+#check GaussianActivation.Loss.threshold
+#print axioms GaussianActivation.Loss.threshold
+#check GaussianActivation.Loss.ratio_formula
+#print axioms GaussianActivation.Loss.ratio_formula
+#check GaussianActivation.Loss.eligible_target
+#print axioms GaussianActivation.Loss.eligible_target
+#check GaussianActivation.Loss.strict_limit
+#print axioms GaussianActivation.Loss.strict_limit
+#check GaussianActivation.Loss.finite_parameters
+#print axioms GaussianActivation.Loss.finite_parameters
+#check GaussianActivation.Loss.quantitative_input
+#print axioms GaussianActivation.Loss.quantitative_input
+
+-- GaussianActivationFull.EnsembleBound
+#check GaussianActivation.Truncation.cost_mono
+#print axioms GaussianActivation.Truncation.cost_mono
+#check GaussianActivation.Truncation.subadditive
+#print axioms GaussianActivation.Truncation.subadditive
+#check GaussianActivation.Truncation.entropy_diag
+#print axioms GaussianActivation.Truncation.entropy_diag
+#check GaussianActivation.Truncation.outer
+#print axioms GaussianActivation.Truncation.outer
+#check GaussianActivation.Truncation.outer_psd
+#print axioms GaussianActivation.Truncation.outer_psd
+#check GaussianActivation.Truncation.tr_outer
+#print axioms GaussianActivation.Truncation.tr_outer
+#check GaussianActivation.Truncation.entropy_outer
+#print axioms GaussianActivation.Truncation.entropy_outer
+#check GaussianActivation.Truncation.sum_form
+#print axioms GaussianActivation.Truncation.sum_form
+#check GaussianActivation.Truncation.sum_trace
+#print axioms GaussianActivation.Truncation.sum_trace
+#check GaussianActivation.Truncation.sum_energy
+#print axioms GaussianActivation.Truncation.sum_energy
+#check GaussianActivation.Truncation.ensemble_order
+#print axioms GaussianActivation.Truncation.ensemble_order
+#check GaussianActivation.Truncation.ensemble_budget
+#print axioms GaussianActivation.Truncation.ensemble_budget
+#check GaussianActivation.Truncation.diagonal_upper
+#print axioms GaussianActivation.Truncation.diagonal_upper
+
+-- GaussianActivationFull.FiniteCompression
+#check GaussianActivation.Truncation.mul_adj_entry
+#print axioms GaussianActivation.Truncation.mul_adj_entry
+#check GaussianActivation.Truncation.push_entry
+#print axioms GaussianActivation.Truncation.push_entry
+#check GaussianActivation.Truncation.push_mass
+#print axioms GaussianActivation.Truncation.push_mass
+#check GaussianActivation.Truncation.normalized
+#print axioms GaussianActivation.Truncation.normalized
+#check GaussianActivation.Truncation.split_root
+#print axioms GaussianActivation.Truncation.split_root
+#check GaussianActivation.Truncation.accepted
+#print axioms GaussianActivation.Truncation.accepted
+#check GaussianActivation.Truncation.erased
+#print axioms GaussianActivation.Truncation.erased
+#check GaussianActivation.Truncation.split_gram
+#print axioms GaussianActivation.Truncation.split_gram
+#check GaussianActivation.Truncation.erased_mass
+#print axioms GaussianActivation.Truncation.erased_mass
+#check GaussianActivation.Truncation.accepted_entry
+#print axioms GaussianActivation.Truncation.accepted_entry
+#check GaussianActivation.Truncation.environment_upper
+#print axioms GaussianActivation.Truncation.environment_upper
+
+-- GaussianActivationFull.EntropyTails
+#check GaussianActivation.Truncation.small_entropy
+#print axioms GaussianActivation.Truncation.small_entropy
+#check GaussianActivation.Truncation.receiver_lower
+#print axioms GaussianActivation.Truncation.receiver_lower
+#check GaussianActivation.Truncation.uniform_tail
+#print axioms GaussianActivation.Truncation.uniform_tail
+#check GaussianActivation.Truncation.select
+#print axioms GaussianActivation.Truncation.select
+
+-- GaussianActivationFull.SpectralReadout
+#check GaussianActivation.Truncation.test
+#print axioms GaussianActivation.Truncation.test
+#check GaussianActivation.Truncation.test_tp
+#print axioms GaussianActivation.Truncation.test_tp
+#check GaussianActivation.Truncation.test_good
+#print axioms GaussianActivation.Truncation.test_good
+#check GaussianActivation.Truncation.test_bad
+#print axioms GaussianActivation.Truncation.test_bad
+#check GaussianActivation.Truncation.test_cp
+#print axioms GaussianActivation.Truncation.test_cp
+#check GaussianActivation.Truncation.scan
+#print axioms GaussianActivation.Truncation.scan
+#check GaussianActivation.Truncation.scan_positive
+#print axioms GaussianActivation.Truncation.scan_positive
+#check GaussianActivation.Truncation.tail
+#print axioms GaussianActivation.Truncation.tail
+#check GaussianActivation.Truncation.tail_pos
+#print axioms GaussianActivation.Truncation.tail_pos
+#check GaussianActivation.Truncation.measured
+#print axioms GaussianActivation.Truncation.measured
+#check GaussianActivation.Truncation.scan_diag
+#print axioms GaussianActivation.Truncation.scan_diag
+#check GaussianActivation.Truncation.measured_mass
+#print axioms GaussianActivation.Truncation.measured_mass
+#check GaussianActivation.Truncation.measured_bound
+#print axioms GaussianActivation.Truncation.measured_bound
+
+-- GaussianActivationFull.SpectralEnergy
+#check GaussianActivation.Truncation.portion
+#print axioms GaussianActivation.Truncation.portion
+#check GaussianActivation.Truncation.portion_pair
+#print axioms GaussianActivation.Truncation.portion_pair
+#check GaussianActivation.Truncation.portion_remainder
+#print axioms GaussianActivation.Truncation.portion_remainder
+#check GaussianActivation.Truncation.columns
+#print axioms GaussianActivation.Truncation.columns
+#check GaussianActivation.Truncation.diagonal_cost
+#print axioms GaussianActivation.Truncation.diagonal_cost
+#check GaussianActivation.Truncation.bounded
+#print axioms GaussianActivation.Truncation.bounded
+#check GaussianActivation.Truncation.eigen_bounded
+#print axioms GaussianActivation.Truncation.eigen_bounded
+#check GaussianActivation.Truncation.bounded_add
+#print axioms GaussianActivation.Truncation.bounded_add
+#check GaussianActivation.Truncation.bounded_scale
+#print axioms GaussianActivation.Truncation.bounded_scale
+#check GaussianActivation.Truncation.diagonal_limit
+#print axioms GaussianActivation.Truncation.diagonal_limit
+#check GaussianActivation.Truncation.cross_limit
+#print axioms GaussianActivation.Truncation.cross_limit
+#check GaussianActivation.Truncation.cross_energy
+#print axioms GaussianActivation.Truncation.cross_energy
+
+-- GaussianActivationFull.SpectralGate
+#check GaussianActivation.Truncation.device
+#print axioms GaussianActivation.Truncation.device
+#check GaussianActivation.Truncation.spectral_gate
+#print axioms GaussianActivation.Truncation.spectral_gate
+#check GaussianActivation.Truncation.Records
+#print axioms GaussianActivation.Truncation.Records
+#check GaussianActivation.Truncation.records_push
+#print axioms GaussianActivation.Truncation.records_push
+#check GaussianActivation.Truncation.receiver_estimate
+#print axioms GaussianActivation.Truncation.receiver_estimate
+
+-- GaussianActivationFull.ExchangeBound
+#check GaussianActivation.Truncation.weighted_gram
+#print axioms GaussianActivation.Truncation.weighted_gram
+#check GaussianActivation.Truncation.section_bound
+#print axioms GaussianActivation.Truncation.section_bound
+#check GaussianActivation.Truncation.fail
+#print axioms GaussianActivation.Truncation.fail
+#check GaussianActivation.Truncation.state_at
+#print axioms GaussianActivation.Truncation.state_at
+#check GaussianActivation.Truncation.fail_small
+#print axioms GaussianActivation.Truncation.fail_small
+#check GaussianActivation.Truncation.exchange_estimate
+#print axioms GaussianActivation.Truncation.exchange_estimate
+
+-- GaussianActivationFull.QuantitativeLoss
+#check GaussianActivation.Truncation.gate_rate
+#print axioms GaussianActivation.Truncation.gate_rate
+#check GaussianActivation.Truncation.finite_rate
+#print axioms GaussianActivation.Truncation.finite_rate
+#check GaussianActivation.Loss.loss_rate
+#print axioms GaussianActivation.Loss.loss_rate
+#check GaussianActivation.Loss.quantitative_loss
+#print axioms GaussianActivation.Loss.quantitative_loss
+
+-- GaussianActivationFull.SeparableWitness
+#check GaussianActivation.Oscillator.Cut
+#print axioms GaussianActivation.Oscillator.Cut
+#check GaussianActivation.Oscillator.Cut.add
+#print axioms GaussianActivation.Oscillator.Cut.add
+#check GaussianActivation.Oscillator.Cut.scale
+#print axioms GaussianActivation.Oscillator.Cut.scale
+#check GaussianActivation.Oscillator.entry_trace
+#print axioms GaussianActivation.Oscillator.entry_trace
+#check GaussianActivation.Oscillator.cut_closed
+#print axioms GaussianActivation.Oscillator.cut_closed
+#check GaussianActivation.Oscillator.grams
+#print axioms GaussianActivation.Oscillator.grams
+#check GaussianActivation.Oscillator.grams_pos
+#print axioms GaussianActivation.Oscillator.grams_pos
+#check GaussianActivation.Oscillator.grams_sum
+#print axioms GaussianActivation.Oscillator.grams_sum
+#check GaussianActivation.Oscillator.cut_product
+#print axioms GaussianActivation.Oscillator.cut_product
+#check GaussianActivation.Oscillator.moment
+#print axioms GaussianActivation.Oscillator.moment
+#check GaussianActivation.Oscillator.moment_add
+#print axioms GaussianActivation.Oscillator.moment_add
+#check GaussianActivation.Oscillator.moment_scale
+#print axioms GaussianActivation.Oscillator.moment_scale
+#check GaussianActivation.Oscillator.moment_continuous
+#print axioms GaussianActivation.Oscillator.moment_continuous
+#check GaussianActivation.Oscillator.moment_pure
+#print axioms GaussianActivation.Oscillator.moment_pure
+#check GaussianActivation.Oscillator.moment_cut
+#print axioms GaussianActivation.Oscillator.moment_cut
+#check GaussianActivation.Oscillator.moment_dyad
+#print axioms GaussianActivation.Oscillator.moment_dyad
+#check GaussianActivation.Oscillator.observed
+#print axioms GaussianActivation.Oscillator.observed
+#check GaussianActivation.Oscillator.corrected
+#print axioms GaussianActivation.Oscillator.corrected
+#check GaussianActivation.Oscillator.imaginary_product
+#print axioms GaussianActivation.Oscillator.imaginary_product
+#check GaussianActivation.Oscillator.separable_cut
+#print axioms GaussianActivation.Oscillator.separable_cut
+#check GaussianActivation.Oscillator.dyad_product
+#print axioms GaussianActivation.Oscillator.dyad_product
+#check GaussianActivation.Oscillator.observed_cut
+#print axioms GaussianActivation.Oscillator.observed_cut
+
+-- GaussianActivationFull.WeylProbes
+#check GaussianActivation.Oscillator.centered
+#print axioms GaussianActivation.Oscillator.centered
+#check GaussianActivation.Oscillator.response
+#print axioms GaussianActivation.Oscillator.response
+#check GaussianActivation.Oscillator.response_val
+#print axioms GaussianActivation.Oscillator.response_val
+#check GaussianActivation.Oscillator.centered_pair
+#print axioms GaussianActivation.Oscillator.centered_pair
+#check GaussianActivation.Oscillator.centered_adj
+#print axioms GaussianActivation.Oscillator.centered_adj
+#check GaussianActivation.Oscillator.reflected_corr
+#print axioms GaussianActivation.Oscillator.reflected_corr
+#check GaussianActivation.Oscillator.centered_product
+#print axioms GaussianActivation.Oscillator.centered_product
+#check GaussianActivation.Oscillator.observed_corr
+#print axioms GaussianActivation.Oscillator.observed_corr
+#check GaussianActivation.Oscillator.sineOp
+#print axioms GaussianActivation.Oscillator.sineOp
+#check GaussianActivation.Oscillator.oddVector
+#print axioms GaussianActivation.Oscillator.oddVector
+#check GaussianActivation.Oscillator.sine_imaginary
+#print axioms GaussianActivation.Oscillator.sine_imaginary
+#check GaussianActivation.Oscillator.odd_response
+#print axioms GaussianActivation.Oscillator.odd_response
+#check GaussianActivation.Oscillator.oddKernel
+#print axioms GaussianActivation.Oscillator.oddKernel
+#check GaussianActivation.Oscillator.odd_reflected
+#print axioms GaussianActivation.Oscillator.odd_reflected
+#check GaussianActivation.Oscillator.odd_observed
+#print axioms GaussianActivation.Oscillator.odd_observed
+#check GaussianActivation.Oscillator.samples
+#print axioms GaussianActivation.Oscillator.samples
+#check GaussianActivation.Oscillator.eb_probes
+#print axioms GaussianActivation.Oscillator.eb_probes
+
+-- GaussianActivationFull.NoiseSplitting
+#check GaussianActivation.Oscillator.odd_slope
+#print axioms GaussianActivation.Oscillator.odd_slope
+#check GaussianActivation.Oscillator.sample_limit
+#print axioms GaussianActivation.Oscillator.sample_limit
+#check GaussianActivation.Oscillator.breaking_tangent
+#print axioms GaussianActivation.Oscillator.breaking_tangent
+#check GaussianActivation.Oscillator.extend_positive
+#print axioms GaussianActivation.Oscillator.extend_positive
+#check GaussianActivation.Oscillator.noise_splitting
+#print axioms GaussianActivation.Oscillator.noise_splitting
+#check GaussianActivation.Oscillator.entanglement_breaking_iff
+#print axioms GaussianActivation.Oscillator.entanglement_breaking_iff
+
+-- GaussianActivationFull.OperationKernel
+#check GaussianActivation.Oscillator.trace_class_iff
+#print axioms GaussianActivation.Oscillator.trace_class_iff
+#check GaussianActivation.Oscillator.Operation.contraction
+#print axioms GaussianActivation.Oscillator.Operation.contraction
+#check GaussianActivation.Oscillator.Operation.bounded
+#print axioms GaussianActivation.Oscillator.Operation.bounded
+#check GaussianActivation.Oscillator.Operation.adjoint_exists
+#print axioms GaussianActivation.Oscillator.Operation.adjoint_exists
+#check GaussianActivation.Oscillator.Operation.adj
+#print axioms GaussianActivation.Oscillator.Operation.adj
+#check GaussianActivation.Oscillator.Operation.adj_eval
+#print axioms GaussianActivation.Oscillator.Operation.adj_eval
+#check GaussianActivation.Oscillator.Operation.determined
+#print axioms GaussianActivation.Oscillator.Operation.determined
+#check GaussianActivation.Oscillator.Operation.kernel
+#print axioms GaussianActivation.Oscillator.Operation.kernel
+#check GaussianActivation.Oscillator.Operation.kernel_positive
+#print axioms GaussianActivation.Oscillator.Operation.kernel_positive
+#check GaussianActivation.Oscillator.Operation.factor_kernel
+#print axioms GaussianActivation.Oscillator.Operation.factor_kernel
+#check GaussianActivation.Oscillator.Operation.vectors
+#print axioms GaussianActivation.Oscillator.Operation.vectors
+
+-- GaussianActivationFull.Stinespring
+#check GaussianActivation.Oscillator.Operation.columns
+#print axioms GaussianActivation.Oscillator.Operation.columns
+#check GaussianActivation.Oscillator.Operation.reverse_element
+#print axioms GaussianActivation.Oscillator.Operation.reverse_element
+#check GaussianActivation.Oscillator.Operation.rev_norm
+#print axioms GaussianActivation.Oscillator.Operation.rev_norm
+#check GaussianActivation.Oscillator.Operation.basis_eq
+#print axioms GaussianActivation.Oscillator.Operation.basis_eq
+#check GaussianActivation.Oscillator.Operation.basis_identifies
+#print axioms GaussianActivation.Oscillator.Operation.basis_identifies
+#check GaussianActivation.Oscillator.Operation.representation
+#print axioms GaussianActivation.Oscillator.Operation.representation
+#check GaussianActivation.Oscillator.Operation.branch
+#print axioms GaussianActivation.Oscillator.Operation.branch
+#check GaussianActivation.Oscillator.Operation.branch_pure
+#print axioms GaussianActivation.Oscillator.Operation.branch_pure
+#check GaussianActivation.Oscillator.Operation.stinespring
+#print axioms GaussianActivation.Oscillator.Operation.stinespring
+#check GaussianActivation.Oscillator.Channel.toOperation
+#print axioms GaussianActivation.Oscillator.Channel.toOperation
+#check GaussianActivation.Oscillator.Channel.stinespring
+#print axioms GaussianActivation.Oscillator.Channel.stinespring
+#check GaussianActivation.Oscillator.Channel.general_linked
+#print axioms GaussianActivation.Oscillator.Channel.general_linked
+
+-- GaussianActivationFull.ReferenceOperation
+#check GaussianActivation.Oscillator.matrix_slices
+#print axioms GaussianActivation.Oscillator.matrix_slices
+#check GaussianActivation.Oscillator.slice
+#print axioms GaussianActivation.Oscillator.slice
+#check GaussianActivation.Oscillator.slice_eval
+#print axioms GaussianActivation.Oscillator.slice_eval
+#check GaussianActivation.Oscillator.slice_dyad
+#print axioms GaussianActivation.Oscillator.slice_dyad
+#check GaussianActivation.Oscillator.slice_blocks
+#print axioms GaussianActivation.Oscillator.slice_blocks
+#check GaussianActivation.Oscillator.slice_unique
+#print axioms GaussianActivation.Oscillator.slice_unique
+#check GaussianActivation.Oscillator.Operation.over
+#print axioms GaussianActivation.Oscillator.Operation.over
+#check GaussianActivation.Oscillator.Operation.over_norm
+#print axioms GaussianActivation.Oscillator.Operation.over_norm
+#check GaussianActivation.Oscillator.Operation.Lifts
+#print axioms GaussianActivation.Oscillator.Operation.Lifts
+#check GaussianActivation.Oscillator.Operation.branch_dyad
+#print axioms GaussianActivation.Oscillator.Operation.branch_dyad
+#check GaussianActivation.Oscillator.Operation.over_lifts
+#print axioms GaussianActivation.Oscillator.Operation.over_lifts
+#check GaussianActivation.Oscillator.Operation.amplification
+#print axioms GaussianActivation.Oscillator.Operation.amplification
+#check GaussianActivation.Oscillator.Operation.extension
+#print axioms GaussianActivation.Oscillator.Operation.extension
+#check GaussianActivation.Oscillator.Operation.extension_lifts
+#print axioms GaussianActivation.Oscillator.Operation.extension_lifts
+#check GaussianActivation.Oscillator.Operation.reference
+#print axioms GaussianActivation.Oscillator.Operation.reference
+#check GaussianActivation.Oscillator.Operation.over_act
+#print axioms GaussianActivation.Oscillator.Operation.over_act
+#check GaussianActivation.Oscillator.Operation.branch_dual
+#print axioms GaussianActivation.Oscillator.Operation.branch_dual
+#check GaussianActivation.Oscillator.Operation.extension_dual
+#print axioms GaussianActivation.Oscillator.Operation.extension_dual
+
+-- GaussianActivationFull.Heisenberg
+#check GaussianActivation.Oscillator.Observables.PositiveMatrix
+#print axioms GaussianActivation.Oscillator.Observables.PositiveMatrix
+#check GaussianActivation.Oscillator.Observables.rank_positive
+#print axioms GaussianActivation.Oscillator.Observables.rank_positive
+#check GaussianActivation.Oscillator.Observables.PositiveMatrix.amp
+#print axioms GaussianActivation.Oscillator.Observables.PositiveMatrix.amp
+#check GaussianActivation.Oscillator.Observables.positive_block
+#print axioms GaussianActivation.Oscillator.Observables.positive_block
+#check GaussianActivation.Oscillator.Observables.NormalBranch
+#print axioms GaussianActivation.Oscillator.Observables.NormalBranch
+#check GaussianActivation.Oscillator.Observables.by_adjoint
+#print axioms GaussianActivation.Oscillator.Observables.by_adjoint
+#check GaussianActivation.Oscillator.Observables.NormalBranch.predual
+#print axioms GaussianActivation.Oscillator.Observables.NormalBranch.predual
+#check GaussianActivation.Oscillator.Observables.duality
+#print axioms GaussianActivation.Oscillator.Observables.duality
+#check GaussianActivation.Oscillator.Observables.matrix_order
+#print axioms GaussianActivation.Oscillator.Observables.matrix_order
+
+-- GaussianActivationFull.NormalInstrument
+#check GaussianActivation.Oscillator.branch_probability
+#print axioms GaussianActivation.Oscillator.branch_probability
+#check GaussianActivation.Oscillator.Outcomes.on_purification
+#print axioms GaussianActivation.Oscillator.Outcomes.on_purification
+#check GaussianActivation.Oscillator.Operation.act_one
+#print axioms GaussianActivation.Oscillator.Operation.act_one
+#check GaussianActivation.Oscillator.Operation.extension_trace
+#print axioms GaussianActivation.Oscillator.Operation.extension_trace
+#check GaussianActivation.Oscillator.Operation.branch_norm
+#print axioms GaussianActivation.Oscillator.Operation.branch_norm
+#check GaussianActivation.Oscillator.Instrument.extension_sum
+#print axioms GaussianActivation.Oscillator.Instrument.extension_sum
+#check GaussianActivation.Oscillator.Instrument.extension
+#print axioms GaussianActivation.Oscillator.Instrument.extension
+#check GaussianActivation.Oscillator.Observables.IsInstrument
+#print axioms GaussianActivation.Oscillator.Observables.IsInstrument
+#check GaussianActivation.Oscillator.Observables.instrument_iff
+#print axioms GaussianActivation.Oscillator.Observables.instrument_iff
+
+-- GaussianActivationFull.Layout
+#check GaussianActivation.Oscillator.Layout
+#print axioms GaussianActivation.Oscillator.Layout
+#check GaussianActivation.Oscillator.Layout.id
+#print axioms GaussianActivation.Oscillator.Layout.id
+#check GaussianActivation.Oscillator.Layout.zero
+#print axioms GaussianActivation.Oscillator.Layout.zero
+#check GaussianActivation.Oscillator.Layout.comp
+#print axioms GaussianActivation.Oscillator.Layout.comp
+#check GaussianActivation.Oscillator.Layout.tensor
+#print axioms GaussianActivation.Oscillator.Layout.tensor
+#check GaussianActivation.Oscillator.Layout.omitLeft
+#print axioms GaussianActivation.Oscillator.Layout.omitLeft
+#check GaussianActivation.Oscillator.Layout.addLeft
+#print axioms GaussianActivation.Oscillator.Layout.addLeft
+#check GaussianActivation.Oscillator.Layout.omitRight
+#print axioms GaussianActivation.Oscillator.Layout.omitRight
+#check GaussianActivation.Oscillator.Layout.addRight
+#print axioms GaussianActivation.Oscillator.Layout.addRight
+#check GaussianActivation.Oscillator.Layout.assoc
+#print axioms GaussianActivation.Oscillator.Layout.assoc
+#check GaussianActivation.Oscillator.Layout.unassoc
+#print axioms GaussianActivation.Oscillator.Layout.unassoc
+#check GaussianActivation.Oscillator.Layout.pull
+#print axioms GaussianActivation.Oscillator.Layout.pull
+#check GaussianActivation.Oscillator.Layout.pull_eval
+#print axioms GaussianActivation.Oscillator.Layout.pull_eval
+#check GaussianActivation.Oscillator.Layout.normal
+#print axioms GaussianActivation.Oscillator.Layout.normal
+#check GaussianActivation.Oscillator.Layout.photon
+#print axioms GaussianActivation.Oscillator.Layout.photon
+#check GaussianActivation.Oscillator.Layout.budget
+#print axioms GaussianActivation.Oscillator.Layout.budget
+#check GaussianActivation.Oscillator.Layout.decoder
+#print axioms GaussianActivation.Oscillator.Layout.decoder
+
+-- GaussianActivationFull.Regrouping
+#check GaussianActivation.Oscillator.Transfer
+#print axioms GaussianActivation.Oscillator.Transfer
+#check GaussianActivation.Oscillator.Transfer.refl
+#print axioms GaussianActivation.Oscillator.Transfer.refl
+#check GaussianActivation.Oscillator.Transfer.trans
+#print axioms GaussianActivation.Oscillator.Transfer.trans
+#check GaussianActivation.Oscillator.Transfer.prod
+#print axioms GaussianActivation.Oscillator.Transfer.prod
+#check GaussianActivation.Oscillator.Transfer.pulled
+#print axioms GaussianActivation.Oscillator.Transfer.pulled
+#check GaussianActivation.Oscillator.Transfer.read
+#print axioms GaussianActivation.Oscillator.Transfer.read
+#check GaussianActivation.Oscillator.Transfer.split
+#print axioms GaussianActivation.Oscillator.Transfer.split
+#check GaussianActivation.Oscillator.Transfer.codes
+#print axioms GaussianActivation.Oscillator.Transfer.codes
+#check GaussianActivation.Oscillator.Parallel.space
+#print axioms GaussianActivation.Oscillator.Parallel.space
+#check GaussianActivation.Oscillator.Parallel.wire
+#print axioms GaussianActivation.Oscillator.Parallel.wire
+#check GaussianActivation.Oscillator.Parallel.modes
+#print axioms GaussianActivation.Oscillator.Parallel.modes
+#check GaussianActivation.Oscillator.Parallel.block
+#print axioms GaussianActivation.Oscillator.Parallel.block
+#check GaussianActivation.Oscillator.Parallel.combine
+#print axioms GaussianActivation.Oscillator.Parallel.combine
+#check GaussianActivation.Oscillator.Parallel.regroup
+#print axioms GaussianActivation.Oscillator.Parallel.regroup
+#check GaussianActivation.Oscillator.Parallel.fixed_order
+#print axioms GaussianActivation.Oscillator.Parallel.fixed_order
+
+-- GaussianActivationFull.OperatorCapacity
+#check GaussianActivation.Oscillator.Parallel.Process
+#print axioms GaussianActivation.Oscillator.Parallel.Process
+#check GaussianActivation.Oscillator.Parallel.Product
+#print axioms GaussianActivation.Oscillator.Parallel.Product
+#check GaussianActivation.Oscillator.Parallel.by_coherent_dyads
+#print axioms GaussianActivation.Oscillator.Parallel.by_coherent_dyads
+#check GaussianActivation.Oscillator.Parallel.Product.unique
+#print axioms GaussianActivation.Oscillator.Parallel.Product.unique
+#check GaussianActivation.Oscillator.Parallel.emptyChannel
+#print axioms GaussianActivation.Oscillator.Parallel.emptyChannel
+#check GaussianActivation.Oscillator.Parallel.Power
+#print axioms GaussianActivation.Oscillator.Parallel.Power
+#check GaussianActivation.Oscillator.Parallel.Power.unique
+#print axioms GaussianActivation.Oscillator.Parallel.Power.unique
+#check GaussianActivation.Oscillator.Parallel.power_action
+#print axioms GaussianActivation.Oscillator.Parallel.power_action
+#check GaussianActivation.Oscillator.Parallel.experiment
+#print axioms GaussianActivation.Oscillator.Parallel.experiment
+#check GaussianActivation.Oscillator.Parallel.code
+#print axioms GaussianActivation.Oscillator.Parallel.code
+#check GaussianActivation.Oscillator.Parallel.transmits
+#print axioms GaussianActivation.Oscillator.Parallel.transmits
+#check GaussianActivation.Oscillator.Parallel.capacity
+#print axioms GaussianActivation.Oscillator.Parallel.capacity
+#check GaussianActivation.Oscillator.Parallel.finite
+#print axioms GaussianActivation.Oscillator.Parallel.finite
+#check GaussianActivation.Oscillator.Parallel.experiment_iff
+#print axioms GaussianActivation.Oscillator.Parallel.experiment_iff
+#check GaussianActivation.Oscillator.Parallel.code_iff
+#print axioms GaussianActivation.Oscillator.Parallel.code_iff
+#check GaussianActivation.Oscillator.Parallel.transmits_iff
+#print axioms GaussianActivation.Oscillator.Parallel.transmits_iff
+#check GaussianActivation.Oscillator.Parallel.capacity_eq
+#print axioms GaussianActivation.Oscillator.Parallel.capacity_eq
+#check GaussianActivation.Oscillator.Parallel.finite_eq
+#print axioms GaussianActivation.Oscillator.Parallel.finite_eq
+
+-- GaussianActivationFull.TensorChannels
+#check GaussianActivation.Oscillator.Parallel.product_pair
+#print axioms GaussianActivation.Oscillator.Parallel.product_pair
+#check GaussianActivation.Oscillator.Parallel.joint_eq
+#print axioms GaussianActivation.Oscillator.Parallel.joint_eq
+#check GaussianActivation.Oscillator.Parallel.joint_formula
+#print axioms GaussianActivation.Oscillator.Parallel.joint_formula
+#check GaussianActivation.Oscillator.Channel.comp
+#print axioms GaussianActivation.Oscillator.Channel.comp
+#check GaussianActivation.Oscillator.Channel.extension
+#print axioms GaussianActivation.Oscillator.Channel.extension
+#check GaussianActivation.Oscillator.Channel.reverse_compress
+#print axioms GaussianActivation.Oscillator.Channel.reverse_compress
+#check GaussianActivation.Oscillator.Parallel.right_tensor
+#print axioms GaussianActivation.Oscillator.Parallel.right_tensor
+#check GaussianActivation.Oscillator.Parallel.exchange
+#print axioms GaussianActivation.Oscillator.Parallel.exchange
+#check GaussianActivation.Oscillator.Parallel.tensor_exists
+#print axioms GaussianActivation.Oscillator.Parallel.tensor_exists
+#check GaussianActivation.Oscillator.Parallel.power_exists
+#print axioms GaussianActivation.Oscillator.Parallel.power_exists
+#check GaussianActivation.Oscillator.Parallel.tensor_acts
+#print axioms GaussianActivation.Oscillator.Parallel.tensor_acts
+
+-- GaussianActivationFull.UniversalCapacity
+#check GaussianActivation.Oscillator.Parallel.realize
+#print axioms GaussianActivation.Oscillator.Parallel.realize
+#check GaussianActivation.Oscillator.Parallel.realize_acts
+#print axioms GaussianActivation.Oscillator.Parallel.realize_acts
+#check GaussianActivation.Oscillator.Parallel.tensor
+#print axioms GaussianActivation.Oscillator.Parallel.tensor
+#check GaussianActivation.Oscillator.Parallel.tensor_product
+#print axioms GaussianActivation.Oscillator.Parallel.tensor_product
+#check GaussianActivation.Oscillator.Parallel.tensor_capacity
+#print axioms GaussianActivation.Oscillator.Parallel.tensor_capacity
+#check GaussianActivation.Oscillator.Parallel.Zero
+#print axioms GaussianActivation.Oscillator.Parallel.Zero
+#check GaussianActivation.Oscillator.Parallel.zero_iff
+#print axioms GaussianActivation.Oscillator.Parallel.zero_iff
+#check GaussianActivation.Oscillator.Parallel.optical
+#print axioms GaussianActivation.Oscillator.Parallel.optical
+#check GaussianActivation.Oscillator.Parallel.optical_action
+#print axioms GaussianActivation.Oscillator.Parallel.optical_action
+#check GaussianActivation.Oscillator.Parallel.helper
+#print axioms GaussianActivation.Oscillator.Parallel.helper
+#check GaussianActivation.Oscillator.Parallel.helper_action
+#print axioms GaussianActivation.Oscillator.Parallel.helper_action
+#check GaussianActivation.Oscillator.Parallel.ssy
+#print axioms GaussianActivation.Oscillator.Parallel.ssy
+#check GaussianActivation.Oscillator.Parallel.ssy_action
+#print axioms GaussianActivation.Oscillator.Parallel.ssy_action
+#check GaussianActivation.Oscillator.Parallel.zero_helper
+#print axioms GaussianActivation.Oscillator.Parallel.zero_helper
+#check GaussianActivation.Oscillator.Parallel.zero_ssy
+#print axioms GaussianActivation.Oscillator.Parallel.zero_ssy
+#check GaussianActivation.Oscillator.Parallel.zero_ppt
+#print axioms GaussianActivation.Oscillator.Parallel.zero_ppt
+#check GaussianActivation.Oscillator.Parallel.jointCapacity
+#print axioms GaussianActivation.Oscillator.Parallel.jointCapacity
+#check GaussianActivation.Oscillator.Parallel.universal
+#print axioms GaussianActivation.Oscillator.Parallel.universal
+#check GaussianActivation.Oscillator.Parallel.universal_physical
+#print axioms GaussianActivation.Oscillator.Parallel.universal_physical
+#check GaussianActivation.Oscillator.Parallel.universal_ssy
+#print axioms GaussianActivation.Oscillator.Parallel.universal_ssy
+#check GaussianActivation.Oscillator.Parallel.same_budget
+#print axioms GaussianActivation.Oscillator.Parallel.same_budget
+#check GaussianActivation.Oscillator.Parallel.Activates
+#print axioms GaussianActivation.Oscillator.Parallel.Activates
+#check GaussianActivation.Oscillator.Parallel.activates_iff
+#print axioms GaussianActivation.Oscillator.Parallel.activates_iff
+#check GaussianActivation.Oscillator.Parallel.zoo
+#print axioms GaussianActivation.Oscillator.Parallel.zoo
+#check GaussianActivation.Oscillator.Parallel.perturbed
+#print axioms GaussianActivation.Oscillator.Parallel.perturbed
+#check GaussianActivation.Oscillator.Parallel.added_noise
+#print axioms GaussianActivation.Oscillator.Parallel.added_noise
+#check GaussianActivation.Oscillator.Parallel.single
+#print axioms GaussianActivation.Oscillator.Parallel.single
+#check GaussianActivation.Oscillator.Parallel.attenuator
+#print axioms GaussianActivation.Oscillator.Parallel.attenuator
+#check GaussianActivation.Oscillator.Parallel.quantitative_loss
+#print axioms GaussianActivation.Oscillator.Parallel.quantitative_loss
+
+-- GaussianActivationFull.ExponentialVectors
+#check GaussianActivation.Oscillator.Occupations.expVec
+#print axioms GaussianActivation.Oscillator.Occupations.expVec
+#check GaussianActivation.Oscillator.Occupations.fock_exponential
+#print axioms GaussianActivation.Oscillator.Occupations.fock_exponential
+#check GaussianActivation.Oscillator.Occupations.scaled_exp
+#print axioms GaussianActivation.Oscillator.Occupations.scaled_exp
+#check GaussianActivation.Oscillator.Occupations.homogeneous
+#print axioms GaussianActivation.Oscillator.Occupations.homogeneous
+#check GaussianActivation.Oscillator.Occupations.passive
+#print axioms GaussianActivation.Oscillator.Occupations.passive
+#check GaussianActivation.Oscillator.Occupations.change_basis
+#print axioms GaussianActivation.Oscillator.Occupations.change_basis
+#check GaussianActivation.Oscillator.Occupations.tensor_exponential
+#print axioms GaussianActivation.Oscillator.Occupations.tensor_exponential
+#check GaussianActivation.Oscillator.Occupations.mono
+#print axioms GaussianActivation.Oscillator.Occupations.mono
+#check GaussianActivation.Oscillator.Occupations.one_coeff
+#print axioms GaussianActivation.Oscillator.Occupations.one_coeff
+
+-- GaussianActivationFull.OccupationNumbers
+#check GaussianActivation.Oscillator.Occupations.empty
+#print axioms GaussianActivation.Oscillator.Occupations.empty
+#check GaussianActivation.Oscillator.Occupations.quad
+#print axioms GaussianActivation.Oscillator.Occupations.quad
+#check GaussianActivation.Oscillator.Occupations.basis
+#print axioms GaussianActivation.Oscillator.Occupations.basis
+#check GaussianActivation.Oscillator.Occupations.occupation_basis
+#print axioms GaussianActivation.Oscillator.Occupations.occupation_basis
+
+-- GaussianActivationFull.NumberGraph
+#check GaussianActivation.Oscillator.Occupations.select_level
+#print axioms GaussianActivation.Oscillator.Occupations.select_level
+#check GaussianActivation.Oscillator.Occupations.diagonal_observable
+#print axioms GaussianActivation.Oscillator.Occupations.diagonal_observable
+#check GaussianActivation.Oscillator.Occupations.total_count
+#print axioms GaussianActivation.Oscillator.Occupations.total_count
+#check GaussianActivation.Oscillator.Occupations.diagonal_applies
+#print axioms GaussianActivation.Oscillator.Occupations.diagonal_applies
+#check GaussianActivation.Oscillator.Occupations.occupation_calculus
+#print axioms GaussianActivation.Oscillator.Occupations.occupation_calculus
+#check GaussianActivation.Oscillator.Occupations.photon_number
+#print axioms GaussianActivation.Oscillator.Occupations.photon_number
+
+-- GaussianActivationFull.DisplacementIntegral
+#check GaussianActivation.Sensitivity.Noise.sample
+#print axioms GaussianActivation.Sensitivity.Noise.sample
+#check GaussianActivation.Sensitivity.Noise.sample_bound
+#print axioms GaussianActivation.Sensitivity.Noise.sample_bound
+#check GaussianActivation.Sensitivity.Noise.sample_measurable
+#print axioms GaussianActivation.Sensitivity.Noise.sample_measurable
+#check GaussianActivation.Sensitivity.Noise.integrable
+#print axioms GaussianActivation.Sensitivity.Noise.integrable
+#check GaussianActivation.Sensitivity.Noise.bochner_channel
+#print axioms GaussianActivation.Sensitivity.Noise.bochner_channel
+#check GaussianActivation.Sensitivity.Noise.average_continuous
+#print axioms GaussianActivation.Sensitivity.Noise.average_continuous
+#check GaussianActivation.Sensitivity.Noise.average_limit
+#print axioms GaussianActivation.Sensitivity.Noise.average_limit
+
+-- GaussianActivationFull.NoiseNeighborhood
+#check GaussianActivation.Sensitivity.Small
+#print axioms GaussianActivation.Sensitivity.Small
+#check GaussianActivation.Sensitivity.perturbed
+#print axioms GaussianActivation.Sensitivity.perturbed
+#check GaussianActivation.Sensitivity.perturbed_path
+#print axioms GaussianActivation.Sensitivity.perturbed_path
+#check GaussianActivation.Sensitivity.covariance_ball
+#print axioms GaussianActivation.Sensitivity.covariance_ball
+#check GaussianActivation.Sensitivity.noise_neighborhood
+#print axioms GaussianActivation.Sensitivity.noise_neighborhood
+
+-- GaussianActivationFull.UniformKeys
+#check GaussianActivation.Oscillator.KeyModel.scale_dyad
+#print axioms GaussianActivation.Oscillator.KeyModel.scale_dyad
+#check GaussianActivation.Oscillator.KeyModel.coin
+#print axioms GaussianActivation.Oscillator.KeyModel.coin
+#check GaussianActivation.Oscillator.KeyModel.coinBranch
+#print axioms GaussianActivation.Oscillator.KeyModel.coinBranch
+#check GaussianActivation.Oscillator.KeyModel.coin_eval
+#print axioms GaussianActivation.Oscillator.KeyModel.coin_eval
+#check GaussianActivation.Oscillator.KeyModel.randomKey
+#print axioms GaussianActivation.Oscillator.KeyModel.randomKey
+#check GaussianActivation.Oscillator.KeyModel.alwaysGuess
+#print axioms GaussianActivation.Oscillator.KeyModel.alwaysGuess
+#check GaussianActivation.Oscillator.KeyModel.fraction
+#print axioms GaussianActivation.Oscillator.KeyModel.fraction
+#check GaussianActivation.Oscillator.KeyModel.fraction_trace
+#print axioms GaussianActivation.Oscillator.KeyModel.fraction_trace
+#check GaussianActivation.Oscillator.KeyModel.uniform_outcomes
+#print axioms GaussianActivation.Oscillator.KeyModel.uniform_outcomes
+
+-- GaussianActivationFull.KeyExamples
+#check GaussianActivation.Oscillator.KeyModel.uniform_secrecy
+#print axioms GaussianActivation.Oscillator.KeyModel.uniform_secrecy
+#check GaussianActivation.Oscillator.KeyModel.uniform_success
+#print axioms GaussianActivation.Oscillator.KeyModel.uniform_success
+#check GaussianActivation.Oscillator.KeyModel.attains_equality
+#print axioms GaussianActivation.Oscillator.KeyModel.attains_equality
+#check GaussianActivation.Oscillator.KeyModel.copies
+#print axioms GaussianActivation.Oscillator.KeyModel.copies
+#check GaussianActivation.Oscillator.KeyModel.block_equality
+#print axioms GaussianActivation.Oscillator.KeyModel.block_equality
+#check GaussianActivation.Oscillator.KeyModel.zero_achievable
+#print axioms GaussianActivation.Oscillator.KeyModel.zero_achievable
+
+-- GaussianActivationFull.TensorGaussian
+#check GaussianActivation.GaussianInputs.exists_output
+#print axioms GaussianActivation.GaussianInputs.exists_output
+#check GaussianActivation.GaussianInputs.physical_output
+#print axioms GaussianActivation.GaussianInputs.physical_output
+#check GaussianActivation.GaussianInputs.box_product
+#print axioms GaussianActivation.GaussianInputs.box_product
+
+-- GaussianActivationFull.ManyUses
+#check GaussianActivation.GaussianInputs.empty
+#print axioms GaussianActivation.GaussianInputs.empty
+#check GaussianActivation.GaussianInputs.empty_valid
+#print axioms GaussianActivation.GaussianInputs.empty_valid
+#check GaussianActivation.GaussianInputs.power_factors
+#print axioms GaussianActivation.GaussianInputs.power_factors
+#check GaussianActivation.GaussianInputs.Ordered
+#print axioms GaussianActivation.GaussianInputs.Ordered
+#check GaussianActivation.GaussianInputs.ordered
+#print axioms GaussianActivation.GaussianInputs.ordered
+#check GaussianActivation.GaussianInputs.block_obstruction
+#print axioms GaussianActivation.GaussianInputs.block_obstruction
+#check GaussianActivation.GaussianInputs.finite_product
+#print axioms GaussianActivation.GaussianInputs.finite_product
+
+-- GaussianActivationFull.CompactSpectrum
+#check GaussianActivation.Oscillator.compact_rank
+#print axioms GaussianActivation.Oscillator.compact_rank
+#check GaussianActivation.Oscillator.operator_compact
+#print axioms GaussianActivation.Oscillator.operator_compact
+#check GaussianActivation.Oscillator.spectral_subspace
+#print axioms GaussianActivation.Oscillator.spectral_subspace
+#check GaussianActivation.Oscillator.spectral_basis
+#print axioms GaussianActivation.Oscillator.spectral_basis
+
+-- GaussianActivationFull.ExchangeEntropy
+#check GaussianActivation.Oscillator.admits_diagonal
+#print axioms GaussianActivation.Oscillator.admits_diagonal
+#check GaussianActivation.Oscillator.transfer_gram_entropy
+#print axioms GaussianActivation.Oscillator.transfer_gram_entropy
+#check GaussianActivation.Oscillator.exchange_entropy
+#print axioms GaussianActivation.Oscillator.exchange_entropy
+#check GaussianActivation.Oscillator.Information.every_environment
+#print axioms GaussianActivation.Oscillator.Information.every_environment
+#check GaussianActivation.Oscillator.basis_determines
+#print axioms GaussianActivation.Oscillator.basis_determines
+#check GaussianActivation.Oscillator.transpose_gram
+#print axioms GaussianActivation.Oscillator.transpose_gram
+
+-- GaussianActivationFull.PurifiedInformation
+#check GaussianActivation.Oscillator.schmidt_sum
+#print axioms GaussianActivation.Oscillator.schmidt_sum
+#check GaussianActivation.Oscillator.column_entropy
+#print axioms GaussianActivation.Oscillator.column_entropy
+#check GaussianActivation.Oscillator.Channel.withReference
+#print axioms GaussianActivation.Oscillator.Channel.withReference
+#check GaussianActivation.Oscillator.slice_pure
+#print axioms GaussianActivation.Oscillator.slice_pure
+#check GaussianActivation.Oscillator.reference_gram
+#print axioms GaussianActivation.Oscillator.reference_gram
+#check GaussianActivation.Oscillator.entropy_iff_columns
+#print axioms GaussianActivation.Oscillator.entropy_iff_columns
+#check GaussianActivation.Oscillator.reference_entropy
+#print axioms GaussianActivation.Oscillator.reference_entropy
+#check GaussianActivation.Oscillator.information_iff_reference
+#print axioms GaussianActivation.Oscillator.information_iff_reference
+#check GaussianActivation.Oscillator.reference_exists
+#print axioms GaussianActivation.Oscillator.reference_exists
+
+-- GaussianActivationFull.ExchangeFactors
+#check GaussianActivation.Oscillator.Layout.exchange
+#print axioms GaussianActivation.Oscillator.Layout.exchange
+#check GaussianActivation.Oscillator.Transfer.exchange
+#print axioms GaussianActivation.Oscillator.Transfer.exchange
+#check GaussianActivation.Oscillator.Transfer.power
+#print axioms GaussianActivation.Oscillator.Transfer.power
+#check GaussianActivation.Oscillator.Transfer.achievable
+#print axioms GaussianActivation.Oscillator.Transfer.achievable
+#check GaussianActivation.Oscillator.exchange_capacity
+#print axioms GaussianActivation.Oscillator.exchange_capacity
+#check GaussianActivation.Oscillator.Parallel.exchange_order
+#print axioms GaussianActivation.Oscillator.Parallel.exchange_order
+#check GaussianActivation.Oscillator.Parallel.loss_ssy_equal
+#print axioms GaussianActivation.Oscillator.Parallel.loss_ssy_equal
+#check GaussianActivation.Oscillator.Parallel.quantitative_ssy
+#print axioms GaussianActivation.Oscillator.Parallel.quantitative_ssy
+
+-- GaussianActivationFull.Strip
+#check GaussianActivation.Oscillator.Parallel.strip
+#print axioms GaussianActivation.Oscillator.Parallel.strip
+#check GaussianActivation.Oscillator.Parallel.upper
+#print axioms GaussianActivation.Oscillator.Parallel.upper
+#check GaussianActivation.Oscillator.Parallel.breaking
+#print axioms GaussianActivation.Oscillator.Parallel.breaking
+#check GaussianActivation.Oscillator.Parallel.least_modes
+#print axioms GaussianActivation.Oscillator.Parallel.least_modes
+
+-- GaussianActivationFull.VectorFidelity
+#check GaussianActivation.Oscillator.Strong.pure_sum
+#print axioms GaussianActivation.Oscillator.Strong.pure_sum
+#check GaussianActivation.Oscillator.Strong.vector_symbol
+#print axioms GaussianActivation.Oscillator.Strong.vector_symbol
+#check GaussianActivation.Oscillator.Strong.vector_pos
+#print axioms GaussianActivation.Oscillator.Strong.vector_pos
+#check GaussianActivation.Oscillator.Strong.dual_vector
+#print axioms GaussianActivation.Oscillator.Strong.dual_vector
+#check GaussianActivation.Oscillator.Strong.experiment
+#print axioms GaussianActivation.Oscillator.Strong.experiment
+#check GaussianActivation.Oscillator.Strong.realize
+#print axioms GaussianActivation.Oscillator.Strong.realize
+
+-- GaussianActivationFull.StrongCapacity
+#check GaussianActivation.Oscillator.Strong.transfer
+#print axioms GaussianActivation.Oscillator.Strong.transfer
+#check GaussianActivation.Oscillator.Strong.pad
+#print axioms GaussianActivation.Oscillator.Strong.pad
+#check GaussianActivation.Oscillator.Strong.Sends
+#print axioms GaussianActivation.Oscillator.Strong.Sends
+#check GaussianActivation.Oscillator.Strong.strong_sequence
+#print axioms GaussianActivation.Oscillator.Strong.strong_sequence
+#check GaussianActivation.Oscillator.Strong.to_transmits
+#print axioms GaussianActivation.Oscillator.Strong.to_transmits
+#check GaussianActivation.Oscillator.Parallel.positive_of_strong
+#print axioms GaussianActivation.Oscillator.Parallel.positive_of_strong
+#check GaussianActivation.Oscillator.Parallel.universal_strong
+#print axioms GaussianActivation.Oscillator.Parallel.universal_strong
+#check GaussianActivation.Oscillator.Parallel.ssy_strong
+#print axioms GaussianActivation.Oscillator.Parallel.ssy_strong
+
+-- GaussianActivationFull.PositionBasis
+#check GaussianActivation.Oscillator.Occupations.unit_basis
+#print axioms GaussianActivation.Oscillator.Occupations.unit_basis
+#check GaussianActivation.Oscillator.Occupations.position_basis
+#print axioms GaussianActivation.Oscillator.Occupations.position_basis
+#check GaussianActivation.Oscillator.Occupations.reflectMomentum
+#print axioms GaussianActivation.Oscillator.Occupations.reflectMomentum
+#check GaussianActivation.Oscillator.Occupations.reflect_coord
+#print axioms GaussianActivation.Oscillator.Occupations.reflect_coord
+#check GaussianActivation.Oscillator.Occupations.reflect_add
+#print axioms GaussianActivation.Oscillator.Occupations.reflect_add
+#check GaussianActivation.Oscillator.Occupations.reflect_neg
+#print axioms GaussianActivation.Oscillator.Occupations.reflect_neg
+#check GaussianActivation.Oscillator.Occupations.reflect_twice
+#print axioms GaussianActivation.Oscillator.Occupations.reflect_twice
+#check GaussianActivation.Oscillator.Occupations.reflect_inner
+#print axioms GaussianActivation.Oscillator.Occupations.reflect_inner
+#check GaussianActivation.Oscillator.Occupations.reflect_real
+#print axioms GaussianActivation.Oscillator.Occupations.reflect_real
+#check GaussianActivation.Oscillator.Occupations.reflect_imaginary
+#print axioms GaussianActivation.Oscillator.Occupations.reflect_imaginary
+
+-- GaussianActivationFull.MomentumReflection
+#check GaussianActivation.Oscillator.Occupations.conjugate_ket
+#print axioms GaussianActivation.Oscillator.Occupations.conjugate_ket
+#check GaussianActivation.Oscillator.Occupations.adjoint_weyl
+#print axioms GaussianActivation.Oscillator.Occupations.adjoint_weyl
+#check GaussianActivation.Oscillator.Occupations.conjugate_phase
+#print axioms GaussianActivation.Oscillator.Occupations.conjugate_phase
+#check GaussianActivation.Oscillator.Occupations.transpose_action
+#print axioms GaussianActivation.Oscillator.Occupations.transpose_action
+#check GaussianActivation.Oscillator.Occupations.transpose_characteristic
+#print axioms GaussianActivation.Oscillator.Occupations.transpose_characteristic
+
+-- GaussianActivationFull.Divergence
+#check GaussianActivation.Oscillator.Chart.finite_of_frequent_bound
+#print axioms GaussianActivation.Oscillator.Chart.finite_of_frequent_bound
+#check GaussianActivation.Oscillator.Chart.infinite_photons
+#print axioms GaussianActivation.Oscillator.Chart.infinite_photons
+
+-- GaussianActivationFull.Ultraweak
+#check GaussianActivation.Oscillator.Observables.UltraContinuous
+#print axioms GaussianActivation.Oscillator.Observables.UltraContinuous
+#check GaussianActivation.Oscillator.Observables.finite_probes
+#print axioms GaussianActivation.Oscillator.Observables.finite_probes
+#check GaussianActivation.Oscillator.Observables.ultraweak_iff
+#print axioms GaussianActivation.Oscillator.Observables.ultraweak_iff
+#check GaussianActivation.Oscillator.Observables.ultraweak_duality
+#print axioms GaussianActivation.Oscillator.Observables.ultraweak_duality
+
+-- GaussianActivationFull.Field
+#check GaussianActivation.Oscillator.Quadrature.orbit
+#print axioms GaussianActivation.Oscillator.Quadrature.orbit
+#check GaussianActivation.Oscillator.Quadrature.zero_time
+#print axioms GaussianActivation.Oscillator.Quadrature.zero_time
+#check GaussianActivation.Oscillator.Quadrature.continuous_orbit
+#print axioms GaussianActivation.Oscillator.Quadrature.continuous_orbit
+#check GaussianActivation.Oscillator.Quadrature.orbit_add
+#print axioms GaussianActivation.Oscillator.Quadrature.orbit_add
+#check GaussianActivation.Oscillator.Quadrature.adjoint_orbit
+#print axioms GaussianActivation.Oscillator.Quadrature.adjoint_orbit
+#check GaussianActivation.Oscillator.Quadrature.Field
+#print axioms GaussianActivation.Oscillator.Quadrature.Field
+#check GaussianActivation.Oscillator.Quadrature.primitive
+#print axioms GaussianActivation.Oscillator.Quadrature.primitive
+#check GaussianActivation.Oscillator.Quadrature.deriv_primitive
+#print axioms GaussianActivation.Oscillator.Quadrature.deriv_primitive
+#check GaussianActivation.Oscillator.Quadrature.translate_primitive
+#print axioms GaussianActivation.Oscillator.Quadrature.translate_primitive
+#check GaussianActivation.Oscillator.Quadrature.field_primitive
+#print axioms GaussianActivation.Oscillator.Quadrature.field_primitive
+#check GaussianActivation.Oscillator.Quadrature.adjoint_primitive
+#print axioms GaussianActivation.Oscillator.Quadrature.adjoint_primitive
+#check GaussianActivation.Oscillator.Quadrature.Field.unique
+#print axioms GaussianActivation.Oscillator.Quadrature.Field.unique
+#check GaussianActivation.Oscillator.Quadrature.Field.symmetric
+#print axioms GaussianActivation.Oscillator.Quadrature.Field.symmetric
+#check GaussianActivation.Oscillator.Quadrature.selfadjoint
+#print axioms GaussianActivation.Oscillator.Quadrature.selfadjoint
+
+-- GaussianActivationFull.Differential
+#check GaussianActivation.Oscillator.Quadrature.step
+#print axioms GaussianActivation.Oscillator.Quadrature.step
+#check GaussianActivation.Oscillator.Quadrature.field_iff
+#print axioms GaussianActivation.Oscillator.Quadrature.field_iff
+#check GaussianActivation.Oscillator.Quadrature.step_inner
+#print axioms GaussianActivation.Oscillator.Quadrature.step_inner
+#check GaussianActivation.Oscillator.Quadrature.of_inner_limit
+#print axioms GaussianActivation.Oscillator.Quadrature.of_inner_limit
+#check GaussianActivation.Oscillator.Quadrature.slope_limit
+#print axioms GaussianActivation.Oscillator.Quadrature.slope_limit
+#check GaussianActivation.Oscillator.Quadrature.exp_limit
+#print axioms GaussianActivation.Oscillator.Quadrature.exp_limit
+#check GaussianActivation.Oscillator.Quadrature.near
+#print axioms GaussianActivation.Oscillator.Quadrature.near
+#check GaussianActivation.Oscillator.Quadrature.grid
+#print axioms GaussianActivation.Oscillator.Quadrature.grid
+#check GaussianActivation.Oscillator.Quadrature.along
+#print axioms GaussianActivation.Oscillator.Quadrature.along
+#check GaussianActivation.Oscillator.Quadrature.atPair
+#print axioms GaussianActivation.Oscillator.Quadrature.atPair
+#check GaussianActivation.Oscillator.Quadrature.apart
+#print axioms GaussianActivation.Oscillator.Quadrature.apart
+#check GaussianActivation.Oscillator.Quadrature.covDiff
+#print axioms GaussianActivation.Oscillator.Quadrature.covDiff
+#check GaussianActivation.Oscillator.Quadrature.Differential
+#print axioms GaussianActivation.Oscillator.Quadrature.Differential
+#check GaussianActivation.Oscillator.Quadrature.nearby_left
+#print axioms GaussianActivation.Oscillator.Quadrature.nearby_left
+#check GaussianActivation.Oscillator.Quadrature.nearby_right
+#print axioms GaussianActivation.Oscillator.Quadrature.nearby_right
+#check GaussianActivation.Oscillator.Quadrature.pair_limit
+#print axioms GaussianActivation.Oscillator.Quadrature.pair_limit
+#check GaussianActivation.Oscillator.Quadrature.apart_limit
+#print axioms GaussianActivation.Oscillator.Quadrature.apart_limit
+#check GaussianActivation.Oscillator.Quadrature.Differential.mul
+#print axioms GaussianActivation.Oscillator.Quadrature.Differential.mul
+#check GaussianActivation.Oscillator.Quadrature.Differential.pull
+#print axioms GaussianActivation.Oscillator.Quadrature.Differential.pull
+
+-- GaussianActivationFull.WeakCCR
+#check GaussianActivation.Oscillator.Quadrature.char_along
+#print axioms GaussianActivation.Oscillator.Quadrature.char_along
+#check GaussianActivation.Oscillator.Quadrature.split_pair
+#print axioms GaussianActivation.Oscillator.Quadrature.split_pair
+#check GaussianActivation.Oscillator.Quadrature.gaussian_differential
+#print axioms GaussianActivation.Oscillator.Quadrature.gaussian_differential
+#check GaussianActivation.Oscillator.Quadrature.coeff
+#print axioms GaussianActivation.Oscillator.Quadrature.coeff
+#check GaussianActivation.Oscillator.Quadrature.continuous_coeff
+#print axioms GaussianActivation.Oscillator.Quadrature.continuous_coeff
+#check GaussianActivation.Oscillator.Quadrature.inner_pair
+#print axioms GaussianActivation.Oscillator.Quadrature.inner_pair
+#check GaussianActivation.Oscillator.Quadrature.adjustment
+#print axioms GaussianActivation.Oscillator.Quadrature.adjustment
+#check GaussianActivation.Oscillator.Quadrature.step_expansion
+#print axioms GaussianActivation.Oscillator.Quadrature.step_expansion
+#check GaussianActivation.Oscillator.Quadrature.correction
+#print axioms GaussianActivation.Oscillator.Quadrature.correction
+#check GaussianActivation.Oscillator.Quadrature.Field.cross_limit
+#print axioms GaussianActivation.Oscillator.Quadrature.Field.cross_limit
+#check GaussianActivation.Oscillator.Quadrature.neg_near
+#print axioms GaussianActivation.Oscillator.Quadrature.neg_near
+#check GaussianActivation.Oscillator.Quadrature.reversed_grid
+#print axioms GaussianActivation.Oscillator.Quadrature.reversed_grid
+#check GaussianActivation.Oscillator.Quadrature.commutator_difference
+#print axioms GaussianActivation.Oscillator.Quadrature.commutator_difference
+#check GaussianActivation.Oscillator.Quadrature.weak_ccr
+#print axioms GaussianActivation.Oscillator.Quadrature.weak_ccr
+
+-- GaussianActivationFull.Moments
+#check GaussianActivation.Oscillator.Quadrature.VectorMoments
+#print axioms GaussianActivation.Oscillator.Quadrature.VectorMoments
+#check GaussianActivation.Oscillator.Quadrature.Field.first
+#print axioms GaussianActivation.Oscillator.Quadrature.Field.first
+#check GaussianActivation.Oscillator.Quadrature.Field.moment_pair
+#print axioms GaussianActivation.Oscillator.Quadrature.Field.moment_pair
+#check GaussianActivation.Oscillator.Quadrature.VectorMoments.diff
+#print axioms GaussianActivation.Oscillator.Quadrature.VectorMoments.diff
+#check GaussianActivation.Oscillator.Quadrature.Differential.moments
+#print axioms GaussianActivation.Oscillator.Quadrature.Differential.moments
+#check GaussianActivation.Oscillator.Quadrature.differential_iff
+#print axioms GaussianActivation.Oscillator.Quadrature.differential_iff
+#check GaussianActivation.Oscillator.Quadrature.Moments
+#print axioms GaussianActivation.Oscillator.Quadrature.Moments
+#check GaussianActivation.Oscillator.Quadrature.read
+#print axioms GaussianActivation.Oscillator.Quadrature.read
+#check GaussianActivation.Oscillator.Quadrature.read_continuous
+#print axioms GaussianActivation.Oscillator.Quadrature.read_continuous
+#check GaussianActivation.Oscillator.Quadrature.moments_iff
+#print axioms GaussianActivation.Oscillator.Quadrature.moments_iff
+#check GaussianActivation.Oscillator.Quadrature.moments_unique
+#print axioms GaussianActivation.Oscillator.Quadrature.moments_unique
+#check GaussianActivation.Oscillator.Quadrature.gaussian_moments
+#print axioms GaussianActivation.Oscillator.Quadrature.gaussian_moments
+#check GaussianActivation.Oscillator.Quadrature.covariance_action
+#print axioms GaussianActivation.Oscillator.Quadrature.covariance_action
+
+-- GaussianActivationFull.StrongCCR
+#check GaussianActivation.Oscillator.Quadrature.Field.zero
+#print axioms GaussianActivation.Oscillator.Quadrature.Field.zero
+#check GaussianActivation.Oscillator.Quadrature.Field.plus
+#print axioms GaussianActivation.Oscillator.Quadrature.Field.plus
+#check GaussianActivation.Oscillator.Quadrature.Field.scale
+#print axioms GaussianActivation.Oscillator.Quadrature.Field.scale
+#check GaussianActivation.Oscillator.Quadrature.domain
+#print axioms GaussianActivation.Oscillator.Quadrature.domain
+#check GaussianActivation.Oscillator.Quadrature.action
+#print axioms GaussianActivation.Oscillator.Quadrature.action
+#check GaussianActivation.Oscillator.Quadrature.acts
+#print axioms GaussianActivation.Oscillator.Quadrature.acts
+#check GaussianActivation.Oscillator.Quadrature.dense_domain
+#print axioms GaussianActivation.Oscillator.Quadrature.dense_domain
+#check GaussianActivation.Oscillator.Quadrature.weak_bound
+#print axioms GaussianActivation.Oscillator.Quadrature.weak_bound
+#check GaussianActivation.Oscillator.Quadrature.bounded_steps
+#print axioms GaussianActivation.Oscillator.Quadrature.bounded_steps
+#check GaussianActivation.Oscillator.Quadrature.commutation
+#print axioms GaussianActivation.Oscillator.Quadrature.commutation
+#check GaussianActivation.Oscillator.Quadrature.linear_exp
+#print axioms GaussianActivation.Oscillator.Quadrature.linear_exp
+#check GaussianActivation.Oscillator.Quadrature.Field.displace
+#print axioms GaussianActivation.Oscillator.Quadrature.Field.displace
+#check GaussianActivation.Oscillator.Quadrature.strong_ccr
+#print axioms GaussianActivation.Oscillator.Quadrature.strong_ccr
+
+-- GaussianActivationFull.JointDomain
+#check GaussianActivation.Oscillator.Quadrature.Field.direction_zero
+#print axioms GaussianActivation.Oscillator.Quadrature.Field.direction_zero
+#check GaussianActivation.Oscillator.Quadrature.Field.scale_direction
+#print axioms GaussianActivation.Oscillator.Quadrature.Field.scale_direction
+#check GaussianActivation.Oscillator.Quadrature.varying
+#print axioms GaussianActivation.Oscillator.Quadrature.varying
+#check GaussianActivation.Oscillator.Quadrature.direction_group
+#print axioms GaussianActivation.Oscillator.Quadrature.direction_group
+#check GaussianActivation.Oscillator.Quadrature.Field.add_direction
+#print axioms GaussianActivation.Oscillator.Quadrature.Field.add_direction
+#check GaussianActivation.Oscillator.Quadrature.directions
+#print axioms GaussianActivation.Oscillator.Quadrature.directions
+#check GaussianActivation.Oscillator.Quadrature.directions_full
+#print axioms GaussianActivation.Oscillator.Quadrature.directions_full
+#check GaussianActivation.Oscillator.Quadrature.full_action
+#print axioms GaussianActivation.Oscillator.Quadrature.full_action
+#check GaussianActivation.Oscillator.Quadrature.joint_moments
+#print axioms GaussianActivation.Oscillator.Quadrature.joint_moments
+#check GaussianActivation.Oscillator.Quadrature.field_variance
+#print axioms GaussianActivation.Oscillator.Quadrature.field_variance
+#check GaussianActivation.Oscillator.Quadrature.variance_order
+#print axioms GaussianActivation.Oscillator.Quadrature.variance_order
+#check GaussianActivation.Oscillator.Quadrature.physical_uncertainty
+#print axioms GaussianActivation.Oscillator.Quadrature.physical_uncertainty
+
+-- GaussianActivationFull.PhysicalMoments
+#check GaussianActivation.Oscillator.Quadrature.step_square
+#print axioms GaussianActivation.Oscillator.Quadrature.step_square
+#check GaussianActivation.Oscillator.Quadrature.sum_square
+#print axioms GaussianActivation.Oscillator.Quadrature.sum_square
+#check GaussianActivation.Oscillator.Quadrature.directions_of_mean
+#print axioms GaussianActivation.Oscillator.Quadrature.directions_of_mean
+#check GaussianActivation.Oscillator.Quadrature.moments_of_mean
+#print axioms GaussianActivation.Oscillator.Quadrature.moments_of_mean
+#check GaussianActivation.Oscillator.Quadrature.mean_of_moments
+#print axioms GaussianActivation.Oscillator.Quadrature.mean_of_moments
+#check GaussianActivation.Oscillator.Quadrature.finite_energy_iff
+#print axioms GaussianActivation.Oscillator.Quadrature.finite_energy_iff
+#check GaussianActivation.Oscillator.Quadrature.finite_output
+#print axioms GaussianActivation.Oscillator.Quadrature.finite_output
+#check GaussianActivation.Oscillator.Quadrature.GaussianLaw
+#print axioms GaussianActivation.Oscillator.Quadrature.GaussianLaw
+#check GaussianActivation.Oscillator.Quadrature.physical_test
+#print axioms GaussianActivation.Oscillator.Quadrature.physical_test
+#check GaussianActivation.Oscillator.Quadrature.gaussian_iff
+#print axioms GaussianActivation.Oscillator.Quadrature.gaussian_iff
+#check GaussianActivation.Oscillator.Quadrature.realization
+#print axioms GaussianActivation.Oscillator.Quadrature.realization
+#check GaussianActivation.Oscillator.Quadrature.action_on_gaussians
+#print axioms GaussianActivation.Oscillator.Quadrature.action_on_gaussians
+
+-- GaussianActivationFull.GaussianAction
+#check GaussianActivation.Oscillator.Quadrature.attenuation
+#print axioms GaussianActivation.Oscillator.Quadrature.attenuation
+#check GaussianActivation.Oscillator.Quadrature.summable_attenuation
+#print axioms GaussianActivation.Oscillator.Quadrature.summable_attenuation
+#check GaussianActivation.Oscillator.Quadrature.damping
+#print axioms GaussianActivation.Oscillator.Quadrature.damping
+#check GaussianActivation.Oscillator.Quadrature.bounded_tomography
+#print axioms GaussianActivation.Oscillator.Quadrature.bounded_tomography
+#check GaussianActivation.Oscillator.Quadrature.coherentState
+#print axioms GaussianActivation.Oscillator.Quadrature.coherentState
+#check GaussianActivation.Oscillator.Quadrature.coherent_gaussian
+#print axioms GaussianActivation.Oscillator.Quadrature.coherent_gaussian
+#check GaussianActivation.Oscillator.Quadrature.GaussianAction
+#print axioms GaussianActivation.Oscillator.Quadrature.GaussianAction
+#check GaussianActivation.Oscillator.Quadrature.action_iff
+#print axioms GaussianActivation.Oscillator.Quadrature.action_iff
+#check GaussianActivation.Oscillator.Quadrature.Describes
+#print axioms GaussianActivation.Oscillator.Quadrature.Describes
+#check GaussianActivation.Oscillator.Quadrature.equivalent
+#print axioms GaussianActivation.Oscillator.Quadrature.equivalent
+#check GaussianActivation.Oscillator.Quadrature.physical_channel
+#print axioms GaussianActivation.Oscillator.Quadrature.physical_channel
+#check GaussianActivation.Oscillator.Quadrature.operator_criterion
+#print axioms GaussianActivation.Oscillator.Quadrature.operator_criterion
+
+-- GaussianActivationFull.ClassicalRegister
+#check GaussianActivation.Oscillator.RegisterOp.record
+#print axioms GaussianActivation.Oscillator.RegisterOp.record
+#check GaussianActivation.Oscillator.RegisterOp.diagonal
+#print axioms GaussianActivation.Oscillator.RegisterOp.diagonal
+#check GaussianActivation.Oscillator.RegisterOp.diagonal_apply
+#print axioms GaussianActivation.Oscillator.RegisterOp.diagonal_apply
+#check GaussianActivation.Oscillator.RegisterOp.diagonal_contractive
+#print axioms GaussianActivation.Oscillator.RegisterOp.diagonal_contractive
+#check GaussianActivation.Oscillator.RegisterOp.embed_adjoint
+#print axioms GaussianActivation.Oscillator.RegisterOp.embed_adjoint
+#check GaussianActivation.Oscillator.RegisterOp.embed_norm
+#print axioms GaussianActivation.Oscillator.RegisterOp.embed_norm
+#check GaussianActivation.Oscillator.RegisterOp.record_eval
+#print axioms GaussianActivation.Oscillator.RegisterOp.record_eval
+#check GaussianActivation.Oscillator.RegisterOp.record_diag
+#print axioms GaussianActivation.Oscillator.RegisterOp.record_diag
+#check GaussianActivation.Oscillator.RegisterOp.norm_attained
+#print axioms GaussianActivation.Oscillator.RegisterOp.norm_attained
+#check GaussianActivation.Oscillator.RegisterOp.record_norm
+#print axioms GaussianActivation.Oscillator.RegisterOp.record_norm
+#check GaussianActivation.Oscillator.RegisterOp.record_sub
+#print axioms GaussianActivation.Oscillator.RegisterOp.record_sub
+#check GaussianActivation.Oscillator.RegisterOp.tr_record
+#print axioms GaussianActivation.Oscillator.RegisterOp.tr_record
+#check GaussianActivation.Oscillator.RegisterOp.reduce_record
+#print axioms GaussianActivation.Oscillator.RegisterOp.reduce_record
+#check GaussianActivation.Oscillator.RegisterOp.record_pair
+#print axioms GaussianActivation.Oscillator.RegisterOp.record_pair
+#check GaussianActivation.Oscillator.RegisterOp.record_positive
+#print axioms GaussianActivation.Oscillator.RegisterOp.record_positive
+#check GaussianActivation.Oscillator.RegisterOp.send
+#print axioms GaussianActivation.Oscillator.RegisterOp.send
+#check GaussianActivation.Oscillator.RegisterOp.independent
+#print axioms GaussianActivation.Oscillator.RegisterOp.independent
+#check GaussianActivation.Oscillator.RegisterOp.normalized
+#print axioms GaussianActivation.Oscillator.RegisterOp.normalized
+#check GaussianActivation.Oscillator.RegisterOp.environment_marginal
+#print axioms GaussianActivation.Oscillator.RegisterOp.environment_marginal
+#check GaussianActivation.Oscillator.RegisterOp.operator_distance
+#print axioms GaussianActivation.Oscillator.RegisterOp.operator_distance
+
+-- GaussianActivationFull.PrivateMeasurement
+#check GaussianActivation.Oscillator.RegisterOp.message_marginal
+#print axioms GaussianActivation.Oscillator.RegisterOp.message_marginal
+#check GaussianActivation.Oscillator.RegisterOp.product_marginals
+#print axioms GaussianActivation.Oscillator.RegisterOp.product_marginals
+#check GaussianActivation.Oscillator.RegisterOp.secret_operator
+#print axioms GaussianActivation.Oscillator.RegisterOp.secret_operator
+#check GaussianActivation.Oscillator.RegisterOp.key_operator
+#print axioms GaussianActivation.Oscillator.RegisterOp.key_operator
+#check GaussianActivation.Oscillator.RegisterOp.integral_operator
+#print axioms GaussianActivation.Oscillator.RegisterOp.integral_operator
+#check GaussianActivation.Oscillator.RegisterOp.tests
+#print axioms GaussianActivation.Oscillator.RegisterOp.tests
+#check GaussianActivation.Oscillator.RegisterOp.readout_povm
+#print axioms GaussianActivation.Oscillator.RegisterOp.readout_povm
+#check GaussianActivation.Oscillator.RegisterOp.secure
+#print axioms GaussianActivation.Oscillator.RegisterOp.secure
+#check GaussianActivation.Oscillator.RegisterOp.private_secure
+#print axioms GaussianActivation.Oscillator.RegisterOp.private_secure
+
+-- GaussianActivationFull.BellOperator
+#check GaussianActivation.Oscillator.Bell.bell
+#print axioms GaussianActivation.Oscillator.Bell.bell
+#check GaussianActivation.Oscillator.Bell.extend
+#print axioms GaussianActivation.Oscillator.Bell.extend
+#check GaussianActivation.Oscillator.Bell.block_bell
+#print axioms GaussianActivation.Oscillator.Bell.block_bell
+#check GaussianActivation.Oscillator.Bell.extend_bell
+#print axioms GaussianActivation.Oscillator.Bell.extend_bell
+#check GaussianActivation.Oscillator.Bell.bell_trace
+#print axioms GaussianActivation.Oscillator.Bell.bell_trace
+#check GaussianActivation.Oscillator.Bell.overlap
+#print axioms GaussianActivation.Oscillator.Bell.overlap
+#check GaussianActivation.Oscillator.Bell.bell_positive
+#print axioms GaussianActivation.Oscillator.Bell.bell_positive
+#check GaussianActivation.Oscillator.Bell.marginal
+#print axioms GaussianActivation.Oscillator.Bell.marginal
+#check GaussianActivation.Oscillator.Bell.projector
+#print axioms GaussianActivation.Oscillator.Bell.projector
+#check GaussianActivation.Oscillator.Bell.through
+#print axioms GaussianActivation.Oscillator.Bell.through
+#check GaussianActivation.Oscillator.Bell.positive
+#print axioms GaussianActivation.Oscillator.Bell.positive
+#check GaussianActivation.Oscillator.Bell.trace
+#print axioms GaussianActivation.Oscillator.Bell.trace
+#check GaussianActivation.Oscillator.Bell.output_state
+#print axioms GaussianActivation.Oscillator.Bell.output_state
+#check GaussianActivation.Oscillator.Bell.transmission
+#print axioms GaussianActivation.Oscillator.Bell.transmission
+
+-- GaussianActivationFull.ZooObstruction
+#check GaussianActivation.GaussianInputs.Ordered.sign
+#print axioms GaussianActivation.GaussianInputs.Ordered.sign
+#check GaussianActivation.GaussianInputs.Ordered.physical
+#print axioms GaussianActivation.GaussianInputs.Ordered.physical
+#check GaussianActivation.GaussianInputs.operator_product
+#print axioms GaussianActivation.GaussianInputs.operator_product
+#check GaussianActivation.GaussianInputs.AllPowers
+#print axioms GaussianActivation.GaussianInputs.AllPowers
+#check GaussianActivation.GaussianInputs.alongside
+#print axioms GaussianActivation.GaussianInputs.alongside
+#check GaussianActivation.GaussianInputs.optical_acts
+#print axioms GaussianActivation.GaussianInputs.optical_acts
+#check GaussianActivation.GaussianInputs.helper_acts
+#print axioms GaussianActivation.GaussianInputs.helper_acts
+#check GaussianActivation.GaussianInputs.ssy_acts
+#print axioms GaussianActivation.GaussianInputs.ssy_acts
+#check GaussianActivation.GaussianInputs.phase_obstruction
+#print axioms GaussianActivation.GaussianInputs.phase_obstruction
+#check GaussianActivation.GaussianInputs.zoo
+#print axioms GaussianActivation.GaussianInputs.zoo
+
+-- GaussianActivationFull.BipartiteLaw
+#check GaussianActivation.Oscillator.bipartite_gaussian
+#print axioms GaussianActivation.Oscillator.bipartite_gaussian
+#check GaussianActivation.Oscillator.covariance_ppt
+#print axioms GaussianActivation.Oscillator.covariance_ppt
+#check GaussianActivation.Oscillator.KeyModel.instrument_bound
+#print axioms GaussianActivation.Oscillator.KeyModel.instrument_bound
+
+-- GaussianActivationFull.OutcomeUniqueness
+#check GaussianActivation.Oscillator.common_exception
+#print axioms GaussianActivation.Oscillator.common_exception
+#check GaussianActivation.Oscillator.Outcomes.common
+#print axioms GaussianActivation.Oscillator.Outcomes.common
+#check GaussianActivation.Oscillator.receiver_commutes
+#print axioms GaussianActivation.Oscillator.receiver_commutes
+#check GaussianActivation.Oscillator.receiver_effect
+#print axioms GaussianActivation.Oscillator.receiver_effect
+#check GaussianActivation.Oscillator.Outcomes.receiver_ae
+#print axioms GaussianActivation.Oscillator.Outcomes.receiver_ae
+#check GaussianActivation.Oscillator.Outcomes.eve_ae
+#print axioms GaussianActivation.Oscillator.Outcomes.eve_ae
+#check GaussianActivation.Oscillator.Outcomes.unique_statistics
+#print axioms GaussianActivation.Oscillator.Outcomes.unique_statistics
+
+-- GaussianActivationFull.EveryPurification
+#check GaussianActivation.Oscillator.KeyModel.marginal_id
+#print axioms GaussianActivation.Oscillator.KeyModel.marginal_id
+#check GaussianActivation.Oscillator.KeyModel.every_purification
+#print axioms GaussianActivation.Oscillator.KeyModel.every_purification
+
+-- GaussianActivationFull.LossExamples
+#check GaussianActivation.Loss.tensor_device
+#print axioms GaussianActivation.Loss.tensor_device
+#check GaussianActivation.Loss.HalfLoss
+#print axioms GaussianActivation.Loss.HalfLoss
+#check GaussianActivation.Loss.VerifiedExample.physical
+#print axioms GaussianActivation.Loss.VerifiedExample.physical
+#check GaussianActivation.Loss.half_loss_operators
+#print axioms GaussianActivation.Loss.half_loss_operators
+
+-- GaussianActivationFull.PPTBoundary
+#check GaussianActivation.Sensitivity.perturbGain
+#print axioms GaussianActivation.Sensitivity.perturbGain
+#check GaussianActivation.Sensitivity.nearby
+#print axioms GaussianActivation.Sensitivity.nearby
+#check GaussianActivation.Sensitivity.nearby_zero
+#print axioms GaussianActivation.Sensitivity.nearby_zero
+#check GaussianActivation.Sensitivity.nearby_skew
+#print axioms GaussianActivation.Sensitivity.nearby_skew
+#check GaussianActivation.Sensitivity.nearby_cp
+#print axioms GaussianActivation.Sensitivity.nearby_cp
+#check GaussianActivation.Sensitivity.firstTest
+#print axioms GaussianActivation.Sensitivity.firstTest
+#check GaussianActivation.Sensitivity.secondTest
+#print axioms GaussianActivation.Sensitivity.secondTest
+#check GaussianActivation.Sensitivity.skew_test_pair
+#print axioms GaussianActivation.Sensitivity.skew_test_pair
+#check GaussianActivation.Sensitivity.tight_ppt
+#print axioms GaussianActivation.Sensitivity.tight_ppt
+#check GaussianActivation.Sensitivity.nearby_not_ppt
+#print axioms GaussianActivation.Sensitivity.nearby_not_ppt
+#check GaussianActivation.Sensitivity.helper_ppt_boundary
+#print axioms GaussianActivation.Sensitivity.helper_ppt_boundary

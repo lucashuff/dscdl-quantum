@@ -1,0 +1,2819 @@
+GaussianActivation.Gaussian
+Source   GaussianActivation/Gaussian.lean, line 14
+/-- Gaussian parameters in vacuum-I units. A complex coordinate represents
+a pair of real test coordinates q + i p. M is the real transpose of the
+physical gain, and Y is the real symmetric added covariance. -/
+structure Gaussian (A B : Type) [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+    [NormedAddCommGroup B] [InnerProductSpace ℂ B] where
+  M : B →ₗ[ℝ] A
+  Y : Form B
+  realY : ∀ x y, (Y x y).im = 0
+  d : B →ₗ[ℝ] ℝ
+
+GaussianActivation.Gaussian.G
+Source   GaussianActivation/Gaussian.lean, line 28
+def G := N.C.minus N.V
+
+GaussianActivation.Gaussian.Gt
+Source   GaussianActivation/Gaussian.lean, line 29
+def Gt := N.C.flip.minus N.V
+
+GaussianActivation.Gaussian.CP
+Source   GaussianActivation/Gaussian.lean, line 30
+def CP : Prop := N.G.Positive
+
+GaussianActivation.Gaussian.PPT
+Source   GaussianActivation/Gaussian.lean, line 31
+def PPT : Prop := N.Gt.Positive
+
+GaussianActivation.Boson.process
+Source   GaussianActivation/PhysicalZero.lean, line 23
+abbrev process [FiniteDimensional ℂ A] [FiniteDimensional ℂ B] (N : Gaussian A B) :=
+  channel N (stdOrthonormalBasis ℂ A) (stdOrthonormalBasis ℂ B)
+
+GaussianActivation.Form.Positive
+Source   GaussianActivation/Forms.lean, line 112
+/-- Positivity on the complexification, in real and imaginary coordinates. -/
+def Positive : Prop := ∀ x y : V, 2*(H x y).im ≤ (H x x).re + (H y y).re
+
+GaussianActivation.Strength.H
+Source   GaussianActivation/Dilation.lean, line 34
+def H (κ : ℝ) : Gaussian Modes Modes where
+  M := gain κ
+  Y := ((Form.vacuum Modes).pull (reservoir κ κ)).evenPart
+  realY _ _ := Complex.ofReal_im _
+  d := 0
+
+GaussianActivation.Boson.Hκ
+Source   GaussianActivation/AllStrengths.lean, line 13
+/-- The helper is determined by κ alone, in canonical input and output axes. -/
+abbrev Hκ (κ : ℝ) := Strength.wire κ
+
+GaussianActivation.Fixed.kappa
+Source   GaussianActivation/Physical.lean, line 84
+def kappa : ℝ := 1/2
+
+GaussianActivation.Fixed.root
+Source   GaussianActivation/Physical.lean, line 85
+def root := Real.sqrt 2
+
+GaussianActivation.Fixed.H
+Source   GaussianActivation/Physical.lean, line 99
+def H : Gaussian Modes Modes where
+  M := gain
+  Y := ((Form.vacuum Modes).pull (reservoir kappa)).evenPart
+  realY _ _ := Complex.ofReal_im _
+  d := 0
+
+GaussianActivation.Boson.helper
+Source   GaussianActivation/PhysicalZero.lean, line 13
+/-- The same helper wire throughout, in its unsqueezed physical axes. -/
+def helper := channel Fixed.H axes axes
+
+GaussianActivation.Zoo.X
+Source   GaussianActivation/Zoo.lean, line 93
+def X : M₄ := !![root,0,0,0; 0,0,0,root; 0,0,root,0; 0,-root,0,0]
+
+GaussianActivation.Zoo.Y
+Source   GaussianActivation/Zoo.lean, line 94
+def Y : M₄ := (mass / kappa) • (1 : M₄)
+
+GaussianActivation.Boson.ZeroRates
+Source   GaussianActivation/PhysicalZero.lean, line 26
+def ZeroRates {X Y : System} (N : Wire X Y) : Prop :=
+  (Obstructed N (@QuantumCode) ∧ ∀ E, Q N E = 0) ∧
+  (Obstructed N (@PrivateCode) ∧ ∀ E, P N E = 0)
+
+GaussianActivation.Boson.Obstructed
+Source   GaussianActivation/Operational.lean, line 125
+def Obstructed (N : Wire X Y) (game : Task) := ∀ {r : ℝ}, 0 < r → ¬ FreeRate game N r
+
+GaussianActivation.Boson.UniformCode
+Source   GaussianActivation/Uniform.lean, line 37
+/-- The very same encoder and decoder have high entanglement fidelity,
+high overlap on every unit vector and the energy guarantee on every unit
+vector. The logical Heisenberg map is identified on all matrix units. -/
+def UniformCode (N : Wire X Y) (d : ℕ) (b : Option ℝ) (ε : ℝ) : Prop :=
+  ∃ (f : Family X (Fin d)) (R : Decoder Y (Fin d)) (Φ : Heis (Fin d) (Fin d)),
+    Normal X f ∧ (∀ i j, f i j 0 = (1 : Mat (Fin d)) i j) ∧
+    Budget X (fun i => f i i) b ∧ 1-ε ≤ fidelity (R.output (N.run f)) ∧
+    R.output (N.run f) = ofMap Φ ∧
+    ∀ v : Fin d → ℂ, star v ⬝ᵥ v = 1 →
+      1-ε ≤ (star v ⬝ᵥ (Φ (Converse.pure v) *ᵥ v)).re ∧
+      ∀ e, b = some e → ∃ z : ℂ, HasEnergy X (vectorInput f v) z ∧ z.re ≤ e
+
+GaussianActivation.SSY.X
+Source   GaussianActivation/SSYMatrix.lean, line 14
+/-- Eq. (1) of Smith, Smolin and Yard in the order q₁,p₁,q₂,p₂.
+This gain is symmetric. On tests we use its transpose. -/
+def X : Zoo.M₄ := !![-1,0,0,0; 0,0,0,1; 0,0,1,0; 0,1,0,0]
+
+GaussianActivation.SSY.Y
+Source   GaussianActivation/SSYMatrix.lean, line 15
+def Y : Zoo.M₄ := Real.sqrt 2 • (1 : Zoo.M₄)
+
+GaussianActivation.SSY.phaseMatrix
+Source   GaussianActivation/SSYMatrix.lean, line 16
+def phaseMatrix : Zoo.M₄ := !![-1,0,0,0; 0,-1,0,0; 0,0,1,0; 0,0,0,1]
+
+GaussianActivation.SSY.H1
+Source   GaussianActivation/SSYMatrix.lean, line 17
+def H1 : Zoo.M₄ := !![1,0,0,0; 0,0,0,1; 0,0,1,0; 0,-1,0,0]
+
+GaussianActivation.Lim.X
+Source   GaussianActivation/LimEquivalence.lean, line 63
+def X := interleave (xBlock a b 1) (xBlock a b (-1))
+
+GaussianActivation.Lim.Z
+Source   GaussianActivation/LimEquivalence.lean, line 64
+def Z := interleave (zBlock a b 1) (zBlock a b (-1))
+
+GaussianActivation.Lim.Y
+Source   GaussianActivation/LimEquivalence.lean, line 65
+def Y := Z * Zᵀ
+
+GaussianActivation.Lim.input
+Source   GaussianActivation/LimEquivalence.lean, line 66
+def input := interleave U Up
+
+GaussianActivation.Lim.output
+Source   GaussianActivation/LimEquivalence.lean, line 67
+def output := interleave G Gp
+
+GaussianActivation.Gaussian.EB
+Source   GaussianActivation/OneMode.lean, line 33
+/-- Gaussian entanglement-breaking criterion in the covariance convention
+of the paper (Holevo's noise splitting test, after scaling α to Y/2).
+The operational separability interpretation is given in the manuscript. -/
+def EB : Prop := ∃ R S : Cross B, N.Y.reLin = R + S ∧
+  Covers R N.C.imLin ∧ Covers S N.V.imLin
+
+GaussianActivation.phase
+Source   GaussianActivation/JointForm.lean, line 185
+/-- One-mode phase-insensitive channel in vacuum-I coordinates. -/
+def phase (τ y : ℝ) : Gaussian ℂ ℂ where
+  M := Real.sqrt τ • LinearMap.id
+  Y := noiseForm ℂ y
+  realY x z := by
+    change ((y : ℂ) * ((⟪x,z⟫_ℂ).re : ℂ)).im = 0
+    rw [← Complex.ofReal_mul,Complex.ofReal_im]
+  d := 0
+
+GaussianActivation.Boson.Superactivates
+Source   GaussianActivation/Examples.lean, line 11
+def Superactivates {X Y Z W : System} (N : Wire X Y) (H : Wire Z W) (E : ℝ) :=
+  ZeroRates N ∧ ZeroRates H ∧ 0 < Q (N.prod H) E ∧ 0 < P (N.prod H) E
+
+GaussianActivation.Boson.loss
+Source   GaussianActivation/Examples.lean, line 50
+def loss (η : ℝ) := phase η (1-η)
+
+GaussianActivation.additiveNoise
+Source   GaussianActivation/Zoo.lean, line 12
+/-- Standard deviation per quadrature in units with vacuum variance 1/2. -/
+def additiveNoise (σ : ℝ) := phase 1 (2*σ^2)
+
+GaussianActivation.Zoo.basis
+Source   GaussianActivation/Zoo.lean, line 97
+def basis : Fin 4 → Modes :=
+  ![join (1,0) 0,join 0 (1,0),join (0,1) 0,join 0 (0,1)]
+
+GaussianActivation.Zoo.gainAt
+Source   GaussianActivation/ZooConditions.lean, line 12
+def gainAt (κ : ℝ) : M₄ := Strength.gainScale κ • SSY.H1
+
+GaussianActivation.Zoo.noiseAt
+Source   GaussianActivation/ZooConditions.lean, line 13
+def noiseAt (κ : ℝ) : M₄ := (Strength.mass κ/κ) • (1 : M₄)
+
+GaussianActivation.Zoo.Conditions
+Source   GaussianActivation/ZooConditions.lean, line 17
+def Conditions (N : Gaussian Modes Modes) (A B : M₄) :=
+  (∀ i, N.M (basis i) = ∑ j, A i j • basis j) ∧
+  (∀ i j, N.Y (basis i) (basis j) = (B i j:ℂ)) ∧
+  Bᵀ = B ∧ (hermitianTest B (Ω-A*Ω*Aᵀ)).PosSemidef ∧
+  (hermitianTest B (Ω+A*Ω*Aᵀ)).PosSemidef
+
+GaussianActivation.Zoo.Partner
+Source   GaussianActivation/ZooOperational.lean, line 38
+def Partner (τ y : ℝ) := 1 ≤ τ ∧ |1-τ| ≤ y ∧ (1 < τ ∨ (τ = 1 ∧ 0 < y)) ∧ y < 1+τ ∧
+  (phase τ y).CP ∧ ¬(phase τ y).PPT
+
+GaussianActivation.Boson.Qsup
+Source   GaussianActivation/ZooOperational.lean, line 15
+/-- Suprema over strictly positive finite budgets. The separate
+unrestricted converse does not use a finiteness hypothesis. -/
+def Qsup := ⨆ E : {E : ℝ // 0 < E}, Q N E
+
+GaussianActivation.Boson.Psup
+Source   GaussianActivation/ZooOperational.lean, line 16
+def Psup := ⨆ E : {E : ℝ // 0 < E}, P N E
+
+GaussianActivation.Boson.FiniteBudgetResult
+Source   GaussianActivation/ZooOperational.lean, line 18
+def FiniteBudgetResult :=
+    Qsup N = 0 ∧ Qsup H = 0 ∧ 0 < Qsup (N.prod H) ∧
+    Psup N = 0 ∧ Psup H = 0 ∧ 0 < Psup (N.prod H)
+
+GaussianActivation.Boson.System
+Source   GaussianActivation/Kinematics.lean, line 20
+/-- Test space, Weyl multiplier and the physical orthogonal quadrature
+axes. Products only regroup axes. The opposite space reverses the CCR. -/
+structure System where
+  V : Type
+  [norm : NormedAddCommGroup V]
+  phase : V → V → ℂ
+  diag : ∀ x, phase x x = 1
+  unit_phase : ∀ x y, ‖phase x y‖ = 1
+  Axis : Type
+  [finite : Fintype Axis]
+  line : Axis → ℝ → V
+
+GaussianActivation.Boson.System.prod
+Source   GaussianActivation/Kinematics.lean, line 33
+def prod (X Y : System) : System where
+  V := X.V × Y.V
+  phase x y := X.phase x.1 y.1 * Y.phase x.2 y.2
+  diag _ := by simp only [X.diag,Y.diag,mul_one]
+  unit_phase x y := by rw [norm_mul,X.unit_phase,Y.unit_phase,one_mul]
+  Axis := X.Axis ⊕ Y.Axis
+  line := Sum.elim (fun i t => (X.line i t,0)) (fun j t => (0,Y.line j t))
+
+GaussianActivation.Boson.Family
+Source   GaussianActivation/Kinematics.lean, line 70
+abbrev Family (X : System) (L : Type) := L → L → X.V → ℂ
+
+GaussianActivation.Boson.Normal
+Source   GaussianActivation/Kinematics.lean, line 74
+/-- Matrix quantum Bochner positivity. Even a scalar input has infinitely
+many tests. A finite reference can be entangled with all physical modes. -/
+structure Normal (X : System) {L : Type} (f : Family X L) : Prop where
+  cont : ∀ i j, Continuous (f i j)
+  pos : ∀ {I : Type} [Fintype I] (a : I → L) (x : I → X.V),
+    (Matrix.of fun i j => X.phase (x i) (x j) * f (a i) (a j) (x j-x i)).PosSemidef
+
+GaussianActivation.Boson.Wire
+Source   GaussianActivation/Kinematics.lean, line 168
+/-- An action on characteristic functions. Validity, in particular complete
+positivity, is a separate theorem. -/
+structure Wire (X Y : System) where
+  gain : Y.V → X.V
+  amp : Y.V → ℂ
+
+GaussianActivation.Boson.Wire.act
+Source   GaussianActivation/Kinematics.lean, line 175
+def act (N : Wire X Y) (f : X.V → ℂ) : Y.V → ℂ := fun y => N.amp y * f (N.gain y)
+
+GaussianActivation.Boson.Wire.Valid
+Source   GaussianActivation/Kinematics.lean, line 191
+structure Valid (N : Wire X Y) : Prop where
+  diff : ∀ u v, N.gain (u-v) = N.gain u - N.gain v
+  gain_ct : Continuous N.gain
+  amp_ct : Continuous N.amp
+  tp : N.amp 0 = 1
+  factor : ∃ K, N.Factor K
+
+GaussianActivation.Boson.Regular
+Source   GaussianActivation/Regular.lean, line 14
+/-- A strongly continuous Weyl representation, with arbitrary multiplicity.
+The Weyl law itself supplies the inverse at -x. -/
+structure Regular (X : System) (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] where
+  W : X.V → H →ₗᵢ[ℂ] H
+  zero : ∀ v, W 0 v = v
+  mul : ∀ x y v, W x (W y v) = X.phase y x • W (x+y) v
+  cont : ∀ v, Continuous fun x => W x v
+
+GaussianActivation.Boson.Represented
+Source   GaussianActivation/Representation.lean, line 16
+/-- Finite matrix labels are sufficient for an encoder but unnecessary
+for this representation theorem. All families use a common representation. -/
+def Represented (X : System) (f : Family X L) : Prop :=
+  ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+    (U : Regular X H) (v : L → H), ∀ i j x, ⟪v i,U.W x (v j)⟫_ℂ = f i j x
+
+GaussianActivation.Boson.Dilates
+Source   GaussianActivation/Stinespring.lean, line 45
+/-- Stinespring representation of a full wire. The input indices run
+over the entire Hilbert space. -/
+def Dilates (N : Wire X Y) (U : Regular X A) (R : Regular Y H) (V : A →ₗᵢ[ℂ] H) : Prop :=
+  ∀ i j y, ⟪V i,R.W y (V j)⟫_ℂ = N.act (matrixInput U i j) y
+
+GaussianActivation.Boson.Minimal
+Source   GaussianActivation/Stinespring.lean, line 48
+def Minimal (R : Regular Y H) (V : A →ₗᵢ[ℂ] H) : Prop :=
+  ∀ p : H → Prop, IsClosed {x | p x} → p 0 →
+    (∀ x y, p x → p y → p (x+y)) → (∀ c : ℂ, ∀ x, p x → p (c • x)) →
+    (∀ x y, p (R.W y (V x))) → ∀ x, p x
+
+GaussianActivation.Boson.Block
+Source   GaussianActivation/Operational.lean, line 27
+/-- Reparenthesizations of parallel use only. A zero-fold product
+carries no modes. Unused slots can always be filled with vacuum. -/
+inductive Block (N : Wire X Y) : {U V : System} → Wire U V → ℕ → Prop where
+  | zero : Block N Wire.idle 0
+  | one : Block N N 1
+  | tensor {A B C D : System} {J : Wire A B} {K : Wire C D} {m n : ℕ} :
+      Block N J m → Block N K n → Block N (J.prod K) (m+n)
+
+GaussianActivation.Boson.Decoder
+Source   GaussianActivation/ReadChannels.lean, line 19
+/-- A local decoder, with complete positivity tested in the presence
+of an arbitrary retained bosonic system and a finite reference. -/
+structure Decoder (X : System) (B : Type) [Fintype B] where
+  read : (X.V → ℂ) →ₗ[ℂ] Mat B
+  tp : ∀ f, ∑ i, read f i i = f 0
+  cp : ∀ {Z : System} {L : Type} (f : Family (Z.prod X) L),
+    Normal (Z.prod X) f → Normal Z (liftRead Z X read f)
+
+GaussianActivation.Boson.QuantumCode
+Source   GaussianActivation/Operational.lean, line 61
+def QuantumCode (N : Wire X Y) (d : ℕ) (c : Option ℝ) (ε : ℝ) : Prop :=
+  ∃ (f : Family X (Fin d)) (R : Decoder Y (Fin d)),
+    Normal X f ∧ (∀ i j, f i j 0 = (1 : Mat (Fin d)) i j) ∧
+    Budget X (fun i => f i i) c ∧ 1-ε ≤ fidelity (R.output (N.run f))
+
+GaussianActivation.Boson.fidelity
+Source   GaussianActivation/FullTwin.lean, line 125
+def fidelity (M : Mat (D × D)) : ℝ :=
+  (∑ i, ∑ j, (M (j,j) (i,i)).re) / (Fintype.card D : ℝ)^2
+
+GaussianActivation.Boson.PrivateCode
+Source   GaussianActivation/Operational.lean, line 66
+def PrivateCode (N : Wire X Y) (d : ℕ) (c : Option ℝ) (ε : ℝ) : Prop :=
+  ∃ (f : Fin d → X.V → ℂ) (R : Decoder Y (Fin d)),
+    (∀ i, Normal X (fun _ _ : Unit => f i)) ∧ (∀ i, f i 0 = 1) ∧
+    Budget X f c ∧ Correct N f R ε ∧ Secret N f ε
+
+GaussianActivation.Boson.Correct
+Source   GaussianActivation/FullTwin.lean, line 93
+def Correct (N : Wire X Y) {d : ℕ} (f : Fin d → X.V → ℂ)
+    (R : Decoder Y (Fin d)) (ε : ℝ) : Prop :=
+  (d:ℝ) * (1-ε) ≤ ∑ i, (R.read (N.act (f i)) i i).re
+
+GaussianActivation.Boson.photon
+Source   GaussianActivation/Operational.lean, line 14
+/-- In vacuum-I units the photon observable is the sum of squared
+quadratures less the number of axes, divided by four. Use second symmetric
+differences of the characteristic so infinite means cannot be truncated. -/
+def photon (X : System) (f : X.V → ℂ) (t : ℝ) : ℂ :=
+  ∑ i, ((2 * f 0 - f (X.line i t) - f (X.line i (-t))) / (t:ℂ)^2 - f 0)/4
+
+GaussianActivation.Boson.HasEnergy
+Source   GaussianActivation/Operational.lean, line 17
+def HasEnergy (X : System) (f : X.V → ℂ) (z : ℂ) : Prop :=
+  Tendsto (photon X f) (𝓝[>] 0) (𝓝 z)
+
+GaussianActivation.Boson.Within
+Source   GaussianActivation/Operational.lean, line 20
+def Within (X : System) {d : ℕ} (f : Fin d → X.V → ℂ) (c : ℝ) : Prop :=
+  ∃ z : ℂ, HasEnergy X (fun x => ∑ i, f i x) z ∧ z.re ≤ d * c
+
+GaussianActivation.Boson.Budget
+Source   GaussianActivation/Operational.lean, line 57
+def Budget (X : System) {d : ℕ} (f : Fin d → X.V → ℂ) : Option ℝ → Prop
+  | none => True
+  | some c => Within X f c
+
+GaussianActivation.Boson.Rate
+Source   GaussianActivation/Operational.lean, line 73
+def Rate (game : Task) (N : Wire X Y) (E r : ℝ) :=
+  ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
+    ∃ (U V : System) (M : Wire U V) (b d : ℕ),
+      Block N M b ∧ b ≤ n ∧ 1 ≤ d ∧ r*n*Real.log 2 ≤ Real.log d ∧ game M d (some (n*E)) ε
+
+GaussianActivation.Boson.FreeRate
+Source   GaussianActivation/Operational.lean, line 78
+def FreeRate (game : Task) (N : Wire X Y) (r : ℝ) :=
+  ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
+    ∃ (U V : System) (M : Wire U V) (b d : ℕ),
+      Block N M b ∧ b ≤ n ∧ 1 ≤ d ∧ r*n*Real.log 2 ≤ Real.log d ∧ game M d none ε
+
+GaussianActivation.Boson.capacity
+Source   GaussianActivation/Operational.lean, line 83
+def capacity (game : Task) (N : Wire X Y) (E : ℝ) : ℝ≥0∞ :=
+  ⨆ r : {r : ℝ // 0 < r ∧ Rate game N E r}, ENNReal.ofReal (r : ℝ)
+
+GaussianActivation.Boson.Q
+Source   GaussianActivation/Operational.lean, line 86
+abbrev Q (N : Wire X Y) := capacity (@QuantumCode) N
+
+GaussianActivation.Boson.P
+Source   GaussianActivation/Operational.lean, line 87
+abbrev P (N : Wire X Y) := capacity (@PrivateCode) N
+
+GaussianActivation.Boson.Split
+Source   GaussianActivation/FullTwin.lean, line 14
+/-- An unnormalized binary subchannel of the physical process. The
+complementary outcome must also be completely positive. -/
+def Split (N : Wire X Y) (U : (X.V → ℂ) →ₗ[ℂ] (Y.V → ℂ)) : Prop :=
+  ∀ {L : Type} (f : Family X L), Normal X f →
+    Normal Y (fun i j => U (f i j)) ∧
+    Normal Y (fun i j => N.act (f i j) - U (f i j))
+
+GaussianActivation.Boson.Secret
+Source   GaussianActivation/FullTwin.lean, line 89
+/-- Variational trace-distance secrecy against all physical binary
+environment tests. Eve may choose a different test for every message. -/
+def Secret (N : Wire X Y) {d : ℕ} (f : Fin d → X.V → ℂ) (ε : ℝ) : Prop :=
+  ∀ U : Fin d → ((X.V → ℂ) →ₗ[ℂ] (Y.V → ℂ)), (∀ i, Split N (U i)) →
+    ∑ i, ∑ j, ((U i (f i) 0).re - (U i (f j) 0).re) ≤ (d:ℝ)^2 * ε
+
+GaussianActivation.Boson.Twin
+Source   GaussianActivation/Twin.lean, line 17
+/-- A second, commuting output in either the original or opposite CCR.
+Negation in the opposite system makes the induced finite marginal
+the transpose with respect to the same phase convention. -/
+def Twin (N : Wire X Y) (t : Bool) : Prop :=
+  ∃ J : Wire X (Y.prod (Y.twist t)), J.Valid ∧
+    (∀ y : Y.V, J.gain (y,0) = N.gain y ∧ J.amp (y,0) = N.amp y) ∧
+    (∀ y : Y.V, J.gain (0,y) = N.gain (orient Y t y) ∧ J.amp (0,y) = N.amp (orient Y t y))
+
+GaussianActivation.Boson.Simulator
+Source   GaussianActivation/Simulator.lean, line 18
+/-- A channel in the Heisenberg picture taking values in the commutant
+of the receiver. In a tensor realization it acts on the environment alone. -/
+structure Simulator (R : Regular Y H) (Z : System) where
+  obs : Z.V → H →L[ℂ] H
+  unital : ∀ v, obs 0 v = v
+  cp : ∀ {L : Type} (v : L → H), Normal Z (fun i j z => ⟪v i,obs z (v j)⟫_ℂ)
+  commutes : ∀ y z v, obs z (R.W y v) = R.W y (obs z v)
+
+Variance.Channel.Holds
+Source   Variance/Channel.lean, line 50
+def Holds (Φ : Heis A B) : Prop := ∀ T, (deficit Φ T).PosSemidef
+
+Variance.Converse.sends
+Source   Variance/Converse.lean, line 162
+/-- A block code of length n and rate at least r bits per physical use,
+with worst pure-state overlap at least 1 − ε. All ancillary dimensions are finite. -/
+def sends {A B J : Type*} [DecidableEq B] [Fintype A] [Fintype B] [Fintype J]
+    (K : J → Matrix B A ℂ) (n : ℕ) (r ε : ℝ) : Prop :=
+  ∃ D E F : ℕ, ∃ (U : Fin E → Matrix A (Fin D) ℂ) (V : Fin F → Matrix (Fin D) B ℂ),
+    (∑ i, (U i)ᴴ * U i = 1) ∧ (∑ i, (V i)ᴴ * V i = 1) ∧
+    1 ≤ D ∧ r*n*log 2 ≤ log D ∧
+    ∀ x : Fin D → ℂ, star x ⬝ᵥ x = 1 →
+      1-ε ≤ (star x ⬝ᵥ (pull U (pull K (pull V (pure x))) *ᵥ x)).re
+
+Variance.Operational.capacity
+Source   Variance/Operational.lean, line 102
+/-- Supremal unassisted rate in qubits per use, with the eventual
+minimum pure-state overlap convention of Converse.achievable. -/
+def capacity (K : I → Matrix B A ℂ) : ℝ :=
+  sSup {s : ℝ | s = 0 ∨ achievable (fun n => family (Fin n) K) s}
+
+GaussianActivation.Device
+Source   GaussianActivation/Finite.lean, line 79
+/-- A finite trace-preserving Kraus family. -/
+structure Device where
+  A : Type
+  B : Type
+  I : Type
+  [fa : Fintype A]
+  [fb : Fintype B]
+  [fi : Fintype I]
+  [da : DecidableEq A]
+  [db : DecidableEq B]
+  [di : DecidableEq I]
+  [na : Nonempty A]
+  K : I → Matrix B A ℂ
+  tp : ∑ i, (K i)ᴴ * K i = 1
+
+GaussianActivation.Device.Strict
+Source   GaussianActivation/Finite.lean, line 311
+/-- A two-vector test on the full joint space. Only w has to have unit
+    norm. In particular it need not be orthogonal to u. -/
+def Strict (D : Device) (u w : D.In) (T : D.Obs) : Prop :=
+  ‖w‖ = 1 ∧
+  ‖D.ev T u‖^2 + ‖D.ev Tᴴ u‖^2 < 2 * ‖⟪D.ev 1 w,D.ev T u⟫_ℂ‖^2
+
+GaussianActivation.Circuit
+Source   GaussianActivation/Finite.lean, line 698
+/-- An ordered finite circuit of parallel letters. A power groups disjoint
+    copies, with no intervention by the environment. -/
+inductive Circuit (S : Alphabet) : Device → ℕ → ℝ → Prop where
+  | one {D c} : S D c → Circuit S D 1 c
+  | tensor {D E b d c f} : Circuit S D b c → Circuit S E d f →
+      Circuit S (D.prod E) (b+d) (c+f)
+  | reps {D b c} (n : ℕ) : Circuit S D b c → Circuit S (D.power n) (n*b) (n*c)
+
+GaussianActivation.Uses
+Source   GaussianActivation/Finite.lean, line 705
+/-- A positive-length block of finite cost, without fixing an energy budget. -/
+def Uses (S : Alphabet) (D : Device) := ∃ b c, 0 < b ∧ Circuit S D b c
+
+GaussianActivation.Code
+Source   GaussianActivation/Finite.lean, line 727
+def Code (S : Alphabet) (E : ℝ) (n : ℕ) (r ε : ℝ) : Prop :=
+  ∃ D b c, Circuit S D b c ∧ b ≤ n ∧ c ≤ n*E ∧ Converse.sends D.K n r ε
+
+GaussianActivation.Positive
+Source   GaussianActivation/Finite.lean, line 733
+def Positive (S : Alphabet) (E : ℝ) : Prop := ∃ r, 0 < r ∧ Achieves S E r
+
+GaussianActivation.Gaussian.alphabet
+Source   GaussianActivation/Gaussian.lean, line 164
+/-- Single uses are actual finite coherent input spaces and local controlled
+Weyl readouts with the old receiver discarded. -/
+inductive alphabet : Alphabet where
+  | letter {L R : Type} [Fintype L] [Fintype R] [DecidableEq L] [DecidableEq R]
+      (a : L → A) (x : R → B) (c : R → ℂ) (hc : ∑ i, star (c i)*c i = 1)
+      (F : Frame (inputGram a)) [Nonempty F.Idx]
+      (W : Readout F (control N.M N.C a x c)) :
+      alphabet W.device (F.cost (inputEnergy a))
+
+GaussianActivation.Attains
+Source   GaussianActivation/Finite.lean, line 794
+def Attains (S : Alphabet) (r : ℝ) : Prop :=
+  ∃ (D : Device) (P : Transition D) (k : ℝ), Uses S D ∧ 0 < k ∧ P.Good (k*r) k
+
+GaussianActivation.Transition.Good
+Source   GaussianActivation/Finite.lean, line 395
+def Good (P : Transition D) (a k : ℝ) : Prop :=
+  ‖D.ev P.F P.u‖^2 ≤ Real.exp (-a) ∧ ‖D.ev P.Fᴴ P.u‖^2 ≤ Real.exp k
+
+GaussianActivation.Excitation.Ladder
+Source   GaussianActivation/Excitations.lean, line 77
+/-- The normalizations and inequalities that enter the packet argument.
+    Only a finite initial segment of Z is used. -/
+structure Ladder (E : Device) (J : ℕ) (a k : ℝ) where
+  Z : ℕ → E.In
+  T : E.Obs
+  unit : ∀ i ≤ J, ‖Z i‖ = 1
+  orth : ∀ i j, i ≠ j → ⟪Z i,Z j⟫_ℂ = 0
+  ground : ‖E.ev T (Z 0)‖^2 ≤ Real.exp (-a)
+  fwd : ∀ i ≤ J, ‖E.ev T (Z i) - lead E Z i‖^2 ≤ loss J * Real.exp (-a)
+  rev : ∀ i ≤ J, ‖E.ev Tᴴ (Z i)‖^2 ≤ loss J * Real.exp k
+
+GaussianActivation.Boson.Receiver.Chart.decoder
+Source   GaussianActivation/HalfStrength.lean, line 13
+/-- Orthogonal coherent projection with a separate discard outcome,
+a decoder on every joint bosonic input with arbitrary reference. -/
+def Receiver.Chart.decoder {Y : System} {J : Type} [Fintype J] {p : J → Point}
+    (T : Chart Y) (U : Frame (Fixed.probes p)) : Decoder Y (Option U.Idx) where
+  read := (readout U).comp T.pull
+  tp f := by
+    change (∑ i, readout U (T.pull f) i i) = _
+    rw [read_trace]
+    change f (T.put 0) = _
+    rw [T.zero]
+  cp {Z} {L} f hf := by
+    refine ⟨T.read_cont U hf (Z.prod Y).unit_phase,?_⟩
+    intro I _ a z
+    exact T.pos U hf a z
+
+GaussianActivation.Boson.Gate
+Source   GaussianActivation/Gate.lean, line 43
+/-- A physical implementation of an individual finite channel. It gives
+the entire finite encoder, all energy matrix elements and the entire
+local decoder. Equality is imposed only on the resulting Choi entries. -/
+def Gate (N : Wire X Y) (D : Device) (c : ℝ) : Prop :=
+  ∃ (f : Family X D.A) (M : Mat D.A) (R : Decoder Y D.B),
+    Normal X f ∧ (∀ i j, f i j 0 = (1 : Mat D.A) i j) ∧
+    (∀ i j, HasEnergy X (f i j) (M i j)) ∧ Ceiling M c ∧
+    R.output (N.run f) = choi D.K
+
+GaussianActivation.Boson.Ceiling
+Source   GaussianActivation/Budget.lean, line 13
+def Ceiling (M : Mat L) (c : ℝ) : Prop :=
+  ∀ v : L → ℂ, (star v ⬝ᵥ (M *ᵥ v)).re ≤ c * (star v ⬝ᵥ v).re
+
+GaussianActivation.Strength.alphabet
+Source   GaussianActivation/Collection.lean, line 14
+/-- All finite auxiliary experiments allowed here have an actual
+energy-bounded preparation and a physical referenced readout. -/
+def alphabet (κ : ℝ) : Alphabet := Boson.Gate (wire κ)
+
+GaussianActivation.Strength.Setup.observe
+Source   GaussianActivation/ExactShift.lean, line 33
+/-- Finite bounded dyads with common coherent labels. The shift identity
+uses equality of environment vectors, including their scalar phases. -/
+def observe (n K : ℕ) (Λ : ℝ) (g x Y : Point) (f : ℕ → L) (a b c : J)
+    (hf : ∀ i ≤ K, r (f i) = scale (z κ w) n • positionAt g i)
+    (ha : p a = scale (z κ w) n • x)
+    (hb : p b = scale (z κ w) n • Y)
+    (hc : p c = scale (z κ w) n • (x+g-(z κ w)⁻¹ • act (D κ w) g)) :
+    Dyad S.trial n K (S.series n Λ g f)
+      (raw Λ g ((z κ w)⁻¹ • act (D κ w) g) x Y) := by
+  let j := (z κ w)⁻¹ • act (D κ w) g
+  refine ⟨S.test n (sq Y) a b,S.test n (sq Y + (sq (x-j)-sq x) - Λ) c b,?_,?_⟩
+  · intro i hi
+    have he : S.image (f (i+1),c) = S.image (f i,a) := by
+      apply S.image_eq
+      dsimp only [envList]
+      rw [hf (i+1) hi,hc,hf i hi.le,ha,env_scale,env_scale,slide (z_range hk hw).1]
+    rw [series,series,Device.ev_vsmul,Device.ev_vsmul,test_star,test_star,
+      S.test_ev _ _ _ _ _ _ _ (hf _ hi) hc,S.test_ev _ _ _ _ _ _ _ (hf _ hi.le) ha,he,
+      smul_smul,smul_smul,smul_smul]
+    rw [mul_assoc,← Complex.ofReal_mul,← Complex.ofReal_mul,← Complex.ofReal_mul,weight_step]
+  · intro i hi t
+    cases t <;> rw [select]
+    · exact S.series_norm n Λ g f _ _ _ _ _ (hf i hi) hb
+    · exact S.series_norm n Λ g f _ _ _ _ _ (hf i hi) hb
+    · rw [test_star]
+      exact S.series_norm n Λ g f _ _ _ _ _ (hf i hi) ha
+    · rw [test_star]
+      exact S.series_norm n Λ g f _ _ _ _ _ (hf i hi) hc
+
+GaussianActivation.Strength.boost
+Source   GaussianActivation/Improvement.lean, line 12
+def boost (κ : ℝ) := 1 + 3/(4*κ^2)
+
+GaussianActivation.Boson.Implements
+Source   GaussianActivation/Placement.lean, line 128
+def Implements (N : Wire X Y) (S : Alphabet) := ∀ D c, S D c → Gate N D c
+
+GaussianActivation.OneWay.GaussianPPT
+Source   GaussianActivation/StateTests.lean, line 38
+/-- A Gaussian characteristic that passes both normalized matrix tests.
+The transpose is on the receiver only. -/
+def GaussianPPT (f : A × B → ℂ) : Prop :=
+  (∃ V d, f = characteristic V d) ∧
+  State ((modes e).prod (modes u)) f ∧
+  State ((modes e).prod (modes u).opp) (fun x => f (x.1,-x.2))
+
+GaussianActivation.OneWay.Extends
+Source   GaussianActivation/StateCharacteristics.lean, line 23
+/-- The sign on the last variable implements the transpose in the
+opposite Weyl convention. Both marginal identities keep the sender. -/
+structure Extends (X Y : System) (f : (X.prod Y).V → ℂ)
+    (g : ((X.prod Y).prod Y.opp).V → ℂ) : Prop where
+  state : State ((X.prod Y).prod Y.opp) g
+  left : ∀ x y, g ((x,y),0) = f (x,y)
+  right : ∀ x y, g ((x,0),y) = f (x,-y)
+
+GaussianActivation.OneWay.Attains
+Source   GaussianActivation/OneWayRate.lean, line 18
+/-- A one-way experiment on the whole block. The two tolerances
+are independent. The auxiliary and public spaces can vary with n. -/
+def Attains (X Y : System) (f : (X.prod Y).V → ℂ) (n d : ℕ) (ε δ : ℝ) : Prop :=
+  0 < d ∧ ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+    (R : Regular ((copies X n).prod (copies Y n)) H) (v : H) (T : Type) (_ : MeasurableSpace T)
+    (A : Register R.left v d T) (B : Receiver (copies Y n) (Fin d) T),
+      Purifies R v (iid X Y f n) ∧ A.error B ≤ ε ∧ A.distance ≤ δ
+
+GaussianActivation.OneWay.bitsPerCopy
+Source   GaussianActivation/OneWayRate.lean, line 24
+def bitsPerCopy (n d : ℕ) := Real.log d / ((n : ℝ)*Real.log 2)
+
+GaussianActivation.OneWay.Achieves
+Source   GaussianActivation/OneWayRate.lean, line 27
+/-- Arbitrary diverging block lengths are allowed. -/
+def Achieves (X Y : System) (f : (X.prod Y).V → ℂ) (r : ℝ) : Prop :=
+  ∃ (n d : ℕ → ℕ) (ε δ : ℕ → ℝ),
+    Tendsto n atTop atTop ∧ (∀ i, Attains X Y f (n i) (d i) (ε i) (δ i)) ∧
+    Tendsto ε atTop (𝓝 0) ∧ Tendsto δ atTop (𝓝 0) ∧
+    r ≤ liminf (fun i => bitsPerCopy (n i) (d i)) atTop
+
+GaussianActivation.OneWay.keyRate
+Source   GaussianActivation/OneWayRate.lean, line 33
+def keyRate (X Y : System) (f : (X.prod Y).V → ℂ) : ℝ≥0∞ :=
+  ⨆ r : ℝ, ⨆ _ : Achieves X Y f r, ENNReal.ofReal r
+
+GaussianActivation.OneWay.PositiveState
+Source   GaussianActivation/StateCharacteristics.lean, line 15
+/-- Scalar (possibly subnormalized) characteristic functions. -/
+def PositiveState (X : System) (f : X.V → ℂ) : Prop :=
+  Normal X (fun _ _ : Unit => f)
+
+GaussianActivation.OneWay.State
+Source   GaussianActivation/StateCharacteristics.lean, line 18
+def State (X : System) (f : X.V → ℂ) : Prop :=
+  PositiveState X f ∧ f 0 = 1
+
+GaussianActivation.OneWay.characteristic
+Source   GaussianActivation/StateCharacteristics.lean, line 67
+def characteristic (F : Form V) (d : V →ₗ[ℝ] ℝ) (x : V) :=
+  Complex.exp (-F x x / 2 + (d x : ℂ) * Complex.I)
+
+GaussianActivation.OneWay.PPTState
+Source   GaussianActivation/StateForms.lean, line 17
+/-- Physical and partially transposed uncertainty tests, with vacuum
+covariance I and the displacement kept separately. The real part of
+`H` is the whole covariance, including the cross block. -/
+structure PPTState (A B : Type) [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+    [NormedAddCommGroup B] [InnerProductSpace ℂ B] where
+  H : Form (A × B)
+  d : (A × B) →ₗ[ℝ] ℝ
+  canonical : ∀ a b c e, (H (a,b) (c,e)).im = (⟪a,c⟫_ℂ).im + (⟪b,e⟫_ℂ).im
+  physical : H.Positive
+  ppt : ∀ a b c e, 2 * ((⟪a,c⟫_ℂ).im - (⟪b,e⟫_ℂ).im) ≤
+    (H (a,b) (a,b)).re + (H (c,e) (c,e)).re
+
+GaussianActivation.OneWay.PPTState.pair
+Source   GaussianActivation/StateCharacteristics.lean, line 98
+def pair (x : A × B) := characteristic S.H S.d x
+
+GaussianActivation.OneWay.withCCR
+Source   GaussianActivation/StateTests.lean, line 20
+/-- Supply exactly the prescribed CCR to a real covariance. Its
+quadratic form, hence the entire displaced characteristic, is unchanged. -/
+def withCCR (V : Form (A × B)) (t : Bool) : Form (A × B) :=
+  V.evenPart.plus
+    (((Form.vacuum A).pull (LinearMap.fst ℝ A B)).oddPart.plus
+      (((if t then (Form.vacuum B).flip else Form.vacuum B).pull
+        (LinearMap.snd ℝ A B)).oddPart))
+
+GaussianActivation.OneWay.complexRange
+Source   GaussianActivation/StateForms.lean, line 55
+/-- Complex span of vectors obtained from the sender's real test space. -/
+def complexRange (U : A →ₗ[ℝ] E) : Submodule ℂ E where
+  carrier := {v | ∃ a c, v = U a + Complex.I • U c}
+  zero_mem' := ⟨0,0,by simp⟩
+  add_mem' := by
+    rintro _ _ ⟨a,c,rfl⟩ ⟨b,d,rfl⟩
+    exact ⟨a+b,c+d,by rw [map_add,map_add,smul_add]; abel⟩
+  smul_mem' := by
+    rintro z _ ⟨a,c,rfl⟩
+    refine ⟨z.re • a - z.im • c,z.im • a + z.re • c,?_⟩
+    have hI : z * Complex.I = -(z.im : ℂ) + z.re * Complex.I := by
+      apply Complex.ext <;> simp
+    rw [map_sub,map_add,map_smul,map_smul,map_smul,map_smul,
+      ← Complex.coe_smul,← Complex.coe_smul,← Complex.coe_smul,← Complex.coe_smul]
+    have e1 : z • U a = ((z.re : ℂ) + z.im * Complex.I) • U a :=
+      congrArg (fun w : ℂ => w • U a) (Complex.re_add_im z).symm
+    rw [smul_add,e1,smul_smul,hI]
+    module
+
+GaussianActivation.OneWay.PPTState.Shortens
+Source   GaussianActivation/StateShorting.lean, line 28
+/-- Decompose the joint form into a common Gram part and a residual
+on the receiver. The residual for the reversed CCR has the same Gram part. -/
+def Shortens (U : A →ₗ[ℝ] E) (M : B →ₗ[ℝ] E) : Prop :=
+  (∀ a x c y, S.H (a,x) (c,y) =
+    ⟪U a + M x,U c + M y⟫_ℂ + S.receiver x y - ⟪M x,M y⟫_ℂ) ∧
+  ∀ x y, ∃ a c, U a + M x + Complex.I • (U c + M y) = 0
+
+GaussianActivation.OneWay.PPTState.receiver
+Source   GaussianActivation/StateShorting.lean, line 21
+def receiver := S.H.pull (LinearMap.inr ℝ A B)
+
+GaussianActivation.OneWay.PPTState.auxiliary
+Source   GaussianActivation/StateShorting.lean, line 54
+/-- An auxiliary channel used solely for the joint uncertainty test. -/
+def auxiliary (M : B →ₗ[ℝ] E) : Gaussian E B where
+  M := M
+  Y := (S.receiver.minus ((Form.vacuum E).pull M)).evenPart
+  realY _ _ := Complex.ofReal_im _
+  d := 0
+
+GaussianActivation.OneWay.PPTState.fold
+Source   GaussianActivation/StateExtension.lean, line 21
+def fold : (A × B × B) →ₗ[ℝ] A × B :=
+  (LinearMap.fst ℝ A (B × B)).prod
+    (((LinearMap.id : B →ₗ[ℝ] B).coprod LinearMap.id).comp (LinearMap.snd ℝ A (B × B)))
+
+GaussianActivation.OneWay.PPTState.joint
+Source   GaussianActivation/StateExtension.lean, line 27
+/-- Keep the sender and replace the receiver principal block by a
+joint block with opposite CCR on the last factor. -/
+def joint (W : Cross B) : Form (A × B × B) :=
+  (S.H.pull fold).plus
+    (((S.receiver.block S.receiver.flip W).minus
+      (S.receiver.pull (LinearMap.id.coprod LinearMap.id))).pull (LinearMap.snd ℝ A (B × B)))
+
+GaussianActivation.OneWay.PPTState.triple
+Source   GaussianActivation/StateCharacteristics.lean, line 102
+def triple (W : Cross B) (x : (A × B) × B) :=
+  characteristic (S.joint W) (S.d.comp fold) (x.1.1,x.1.2,-x.2)
+
+GaussianActivation.OneWay.copies
+Source   GaussianActivation/StatePowers.lean, line 15
+def copies (X : System) (n : ℕ) : System where
+  V := Fin n → X.V
+  phase x y := ∏ i, X.phase (x i) (y i)
+  diag x := by simp [X.diag]
+  unit_phase x y := by rw [norm_prod]; simp [X.unit_phase]
+  Axis := Fin n × X.Axis
+  line j t := Pi.single j.1 (X.line j.2 t)
+
+GaussianActivation.OneWay.iid
+Source   GaussianActivation/StatePowers.lean, line 43
+def iid (X Y : System) (f : (X.prod Y).V → ℂ) (n : ℕ) :
+    ((copies X n).prod (copies Y n)).V → ℂ :=
+  fun p => ∏ i, f (p.1 i,p.2 i)
+
+GaussianActivation.OneWay.iidJoint
+Source   GaussianActivation/StatePowers.lean, line 47
+def iidJoint (X Y : System) (g : ((X.prod Y).prod Y.opp).V → ℂ) (n : ℕ) :
+    (((copies X n).prod (copies Y n)).prod (copies Y n).opp).V → ℂ :=
+  fun p => ∏ i, g ((p.1.1 i,p.1.2 i),p.2 i)
+
+GaussianActivation.OneWay.PPTState.swap
+Source   GaussianActivation/StateForms.lean, line 96
+/-- Reversal exchanges the parties. The new PPT test follows from
+the old one on exchanged real and imaginary arguments. -/
+def swap (S : PPTState A B) : PPTState B A where
+  H := S.H.pull (LinearEquiv.prodComm ℝ B A).toLinearMap
+  d := S.d.comp (LinearEquiv.prodComm ℝ B A).toLinearMap
+  canonical a b c e := (S.canonical b a e c).trans (add_comm ..)
+  physical := S.physical.pull _
+  ppt a b c e := by
+    change 2 * (_ - _) ≤ (S.H (b,a) (b,a)).re + (S.H (e,c) (e,c)).re
+    have h := S.ppt e c b a
+    rw [← inner_conj_symm (𝕜 := ℂ) e b,← inner_conj_symm (𝕜 := ℂ) c a,Complex.conj_im,Complex.conj_im] at h
+    linarith only [h]
+
+GaussianActivation.OneWay.Purifies
+Source   GaussianActivation/StatePurification.lean, line 21
+/-- A unit vector in a representation of the whole physical system.
+No minimality assumption is imposed on the multiplicity space. -/
+structure Purifies (R : Regular X H) (v : H) (f : X.V → ℂ) : Prop where
+  unit : ‖v‖ = 1
+  coeff : ∀ x, ⟪v,R.W x v⟫_ℂ = f x
+
+GaussianActivation.OneWay.gram
+Source   GaussianActivation/StatePurification.lean, line 44
+abbrev gram (X : System) (f : X.V → ℂ) :=
+  characteristicKernel X (fun _ _ : Unit => f)
+
+GaussianActivation.OneWay.outside
+Source   GaussianActivation/StatePurification.lean, line 73
+/-- Projection onto the unused part of a purification. -/
+def outside (T : H →ₗᵢ[ℂ] K) : K →L[ℂ] K :=
+  ContinuousLinearMap.id ℂ K - T.toContinuousLinearMap.comp (retract T)
+
+GaussianActivation.OneWay.inflate
+Source   GaussianActivation/StateSimulator.lean, line 23
+/-- Complete the compression on the orthogonal complement by preparing
+a fixed normalized state. In particular, the resulting map is unital. -/
+def inflate (T : H →ₗᵢ[ℂ] K) (hx : Law X)
+    (ht : ∀ x w, T (R.W x w) = S.W x (T w)) (M : Simulator R Z)
+    {c : Z.V → ℂ} (hc : State Z c) : Simulator S Z where
+  obs z := T.toContinuousLinearMap.comp ((M.obs z).comp (retract T)) + c z • outside T
+  unital w := by
+    change T (M.obs 0 (retract T w)) + c 0 • outside T w = _
+    rw [M.unital,hc.2,one_smul,outside_apply,add_sub_cancel]
+  cp {L} v := by
+    have h (i j : L) (z : Z.V) :
+        ⟪v i,T (M.obs z (retract T (v j))) + c z • outside T (v j)⟫_ℂ =
+        ⟪retract T (v i),M.obs z (retract T (v j))⟫_ℂ +
+          c z * ⟪outside T (v i),outside T (v j)⟫_ℂ := by
+      rw [inner_add_right,inner_smul_right,outside_inner,← inner_conj_symm,← inner_retract,
+        inner_conj_symm]
+    change Normal Z (fun i j z => ⟪v i,T (M.obs z (retract T (v j))) +
+      c z • outside T (v j)⟫_ℂ)
+    simp_rw [h]
+    have hm := M.cp (fun i => retract T (v i))
+    refine ⟨fun i j => (hm.cont i j).add ((hc.1.cont () ()).mul continuous_const),?_⟩
+    intro I _ a x
+    convert (hm.pos a x).add (psd_prod (hc.1.pos (fun _ => ()) x)
+      ((Form.vacuum_positive K).gram (fun i => outside T (v (a i))))) using 1
+    ext i j
+    simp only [Matrix.add_apply,Matrix.of_apply,mul_add,mul_assoc]
+    rfl
+  commutes x z w := by
+    change T (M.obs z (retract T (S.W x w))) + c z • outside T (S.W x w) =
+      S.W x (T (M.obs z (retract T w)) + c z • outside T w)
+    rw [outside_apply,outside_apply,adjoint_intertwine T hx ht,M.commutes,ht,ht,
+      map_add,map_smul,map_sub]
+
+GaussianActivation.OneWay.Commutes
+Source   GaussianActivation/LocalSupport.lean, line 17
+def Commutes (U : Regular X H) (Q : H →L[ℂ] H) : Prop :=
+  ∀ x a, Q (U.W x a) = U.W x (Q a)
+
+GaussianActivation.OneWay.Support
+Source   GaussianActivation/LocalSupport.lean, line 23
+/-- Projection onto the unused part of the sender's cyclic space.
+The last clause is uniqueness of all compressed matrix elements
+from the mixed Weyl coefficients. -/
+structure Support (U : Regular X H) (v : H) where
+  unused : H →L[ℂ] H
+  local_op : Commutes U unused
+  zero : unused v = 0
+  square : ∀ a, ⟪a,unused a⟫_ℂ = ⟪unused a,unused a⟫_ℂ
+  kept : ∀ w, unused (w - unused w) = 0
+  unique : ∀ (P Q : H →L[ℂ] H), Commutes U P → Commutes U Q →
+    (∀ x, ⟪v,U.W x (P v)⟫_ℂ = ⟪v,U.W x (Q v)⟫_ℂ) →
+    ∀ a b, unused a = 0 → unused b = 0 → ⟪a,P b⟫_ℂ = ⟪a,Q b⟫_ℂ
+
+GaussianActivation.OneWay.received
+Source   GaussianActivation/KeySimulation.lean, line 19
+def received (R : Regular (X.prod Y) H) (w : H) (y : Y.V) :=
+  ⟪w,R.right.W y w⟫_ℂ
+
+GaussianActivation.OneWay.reflected
+Source   GaussianActivation/KeySimulation.lean, line 41
+def reflected (M : Simulator R Y.opp) (w : H) (y : Y.V) :=
+  ⟪w,M.obs (-y) w⟫_ℂ
+
+GaussianActivation.OneWay.Effect
+Source   GaussianActivation/KeyEffects.lean, line 18
+/-- Any binary test in the commutant, with no Gaussian restriction. -/
+structure Effect (R : Regular X H) where
+  op : H →L[ℂ] H
+  local_op : Commutes R op
+  nonneg : ∀ w, 0 ≤ ⟪w,op w⟫_ℂ
+  bounded : ∀ w, ⟪w,op w⟫_ℂ ≤ ⟪w,w⟫_ℂ
+
+GaussianActivation.OneWay.POVM
+Source   GaussianActivation/KeyEffects.lean, line 40
+structure POVM (R : Regular X H) (D : Type) [Fintype D] where
+  test : D → Effect R
+  total : ∀ a b, ∑ j, ⟪a,(test j).op b⟫_ℂ = ⟪a,b⟫_ℂ
+
+GaussianActivation.OneWay.Instrument
+Source   GaussianActivation/KeyFinite.lean, line 24
+/-- A local finite instrument. The operators include the square roots
+of the effects of a sender POVM. Multiple branches with the same
+public value are collected by the joint key and transcript effect. -/
+structure Instrument (R : Regular (X.prod Y) H) (d : ℕ) (T : Type) [Fintype T] where
+  op : Fin d → T → H →L[ℂ] H
+  local_op : ∀ Q, Commutes R.left Q → ∀ i t w, op i t (Q w) = Q (op i t w)
+  total : ∀ a b, ∑ i, ∑ t, ⟪op i t a,op i t b⟫_ℂ = ⟪a,b⟫_ℂ
+
+GaussianActivation.OneWay.Branches
+Source   GaussianActivation/KeyFinite.lean, line 31
+/-- A subnormalized vector per outcome. The only constraint on the
+ensemble is no signalling to the receiver and purifier jointly. -/
+structure Branches (R : Regular (X.prod Y) H) (v : H) (d : ℕ) (T : Type) [Fintype T] where
+  w : Fin d → T → H
+  unchanged : ∀ Q, Commutes R.left Q →
+    ∑ i, ∑ t, ⟪w i t,Q (w i t)⟫_ℂ = ⟪v,Q v⟫_ℂ
+
+GaussianActivation.OneWay.Instrument.branches
+Source   GaussianActivation/KeyFinite.lean, line 36
+def Instrument.branches (A : Instrument R d T) (v : H) : Branches R v d T where
+  w i t := A.op i t v
+  unchanged Q hq := by
+    simpa only [A.local_op Q hq] using A.total v (Q v)
+
+GaussianActivation.OneWay.Branches.ideal
+Source   GaussianActivation/KeyFinite.lean, line 62
+/-- Real transcript and purifier marginal, with only the key replaced. -/
+def ideal (P : Fin d → T → Effect R) : ℝ :=
+  (∑ i, ∑ t, ∑ j, (P j t).eval (A.w i t)) / (d : ℝ)
+
+GaussianActivation.OneWay.Branches.secret
+Source   GaussianActivation/KeyFinite.lean, line 65
+def secret (δ : ℝ) : Prop :=
+  ∀ P : Fin d → T → Effect R, ∑ i, ∑ t, (P i t).eval (A.w i t) ≤ A.ideal P + δ
+
+GaussianActivation.OneWay.Branches.success
+Source   GaussianActivation/KeyFinite.lean, line 68
+def success (B : T → Decoder Y (Fin d)) := ∑ i, ∑ t, prob R (B t) i (A.w i t)
+
+GaussianActivation.OneWay.Receiver
+Source   GaussianActivation/TranscriptMeasurability.lean, line 66
+/-- A measurable family of collective receiver POVMs. Only dependence
+on the public value is allowed. -/
+structure Receiver (Y : System) (D T : Type) [Fintype D] [MeasurableSpace T] where
+  read : T → Decoder Y D
+  weak : ∀ f, PositiveState Y f → ∀ j, Measurable (fun t => ((read t).read f j j).re)
+
+GaussianActivation.OneWay.Test
+Source   GaussianActivation/TranscriptMeasurability.lean, line 72
+/-- Independent binary tests, with both the key and the transcript
+available to the distinguisher. No normalization across key values. -/
+structure Test (R : Regular X H) (d : ℕ) (T : Type) [MeasurableSpace T] where
+  ask : Fin d → T → Effect R
+  weak : ∀ i a, Measurable (fun t => (ask i t).eval a)
+
+GaussianActivation.OneWay.Guess
+Source   GaussianActivation/KeyGuessing.lean, line 27
+/-- A genuine POVM for every transcript, measurable in the weak
+operator sense. Key values are labels of this POVM, not inputs. -/
+structure Guess (R : Regular (X.prod Y) H) (d : ℕ) (T : Type) [MeasurableSpace T] where
+  povm : T → POVM R (Fin d)
+  weak : ∀ i a, Measurable (fun t => ((povm t).test i).eval a)
+
+GaussianActivation.OneWay.Guess.event
+Source   GaussianActivation/KeyGuessing.lean, line 31
+def Guess.event (P : Guess R d T) : Test R d T :=
+  ⟨fun i t => (P.povm t).test i,P.weak⟩
+
+GaussianActivation.OneWay.Field
+Source   GaussianActivation/KeyObservables.lean, line 21
+/-- A field of real quadratic forms indexed by classical outcomes.
+Using just its diagonal makes the order on observables pointwise. -/
+abbrev Field (d : ℕ) (T H : Type) := Fin d → T → H → ℝ
+
+GaussianActivation.OneWay.fixed
+Source   GaussianActivation/KeyObservables.lean, line 23
+def fixed (d : ℕ) (T : Type) (Q : H →L[ℂ] H) : Field d T H :=
+  fun _ _ w => (⟪w,Q w⟫_ℂ).re
+
+GaussianActivation.OneWay.Observable
+Source   GaussianActivation/KeyObservables.lean, line 28
+/-- Bounded weakly measurable observables on the classical registers
+and the commutant of the sender. For a general Q take its Hermitian part. -/
+structure Observable (U : Regular X H) (F : Field d T H) : Prop where
+  form : ∀ i t, ∃ Q : H →L[ℂ] H, Commutes U Q ∧ ∀ w, F i t w = (⟪w,Q w⟫_ℂ).re
+  weak : ∀ i a, Measurable (fun t => F i t a)
+  bound : ∃ c : ℝ, 0 ≤ c ∧ ∀ i t w, |F i t w| ≤ c * ‖w‖ ^ 2
+
+GaussianActivation.OneWay.Register
+Source   GaussianActivation/KeyObservables.lean, line 82
+/-- The expectation after the sender's operation. Only its values on
+observables are constrained or used. Positivity and linearity hold on
+that space. No signalling fixes the full receiver–purifier marginal.
+This formulation needs no disintegration or choice of outcome vectors. -/
+structure Register (U : Regular X H) (v : H) (d : ℕ) (T : Type) [MeasurableSpace T] where
+  expect : Field d T H → ℝ
+  positive : ∀ {F}, Observable U F → (∀ i t w, 0 ≤ F i t w) → 0 ≤ expect F
+  sub : ∀ {F G}, Observable U F → Observable U G → expect (F-G) = expect F - expect G
+  scale : ∀ {F}, Observable U F → ∀ c : ℝ, expect (c • F) = c * expect F
+  unchanged : ∀ Q, Commutes U Q → expect (fixed d T Q) = (⟪v,Q v⟫_ℂ).re
+
+GaussianActivation.OneWay.Test.actual
+Source   GaussianActivation/KeyRegister.lean, line 23
+def Test.actual (P : Test R d T) : Field d T H := fun i t w => (P.ask i t).eval w
+
+GaussianActivation.OneWay.Test.marginal
+Source   GaussianActivation/KeyRegister.lean, line 24
+def Test.marginal (P : Test R d T) : Field d T H := fun _ t w => ∑ j, (P.ask j t).eval w
+
+GaussianActivation.OneWay.Register.advantage
+Source   GaussianActivation/KeyRegister.lean, line 77
+/-- The ideal law evaluates the same expectation with the test summed
+over a fresh uniform key. In particular the transcript is not averaged
+independently of the purifying system. -/
+def advantage (P : Test R d T) :=
+  A.expect P.actual - (A.expect P.marginal) / (d : ℝ)
+
+GaussianActivation.OneWay.Register.distance
+Source   GaussianActivation/KeyRegister.lean, line 80
+def distance := sSup (Set.range A.advantage)
+
+GaussianActivation.OneWay.Receiver.correct
+Source   GaussianActivation/KeyRegister.lean, line 54
+def Receiver.correct (R : Regular (X.prod Y) H) (B : Receiver Y (Fin d) T) :
+    Field d T H := fun i t => prob R (B.read t) i
+
+GaussianActivation.OneWay.Register.success
+Source   GaussianActivation/KeyRegister.lean, line 71
+def success (B : Receiver Y (Fin d) T) := A.expect (B.correct R)
+
+GaussianActivation.OneWay.Register.error
+Source   GaussianActivation/KeyRegister.lean, line 72
+def error (B : Receiver Y (Fin d) T) := 1 - A.success B
+
+GaussianActivation.OneWay.selectEvent
+Source   GaussianActivation/RegisterBound.lean, line 25
+/-- Restrict the label j of a response field to the classical event
+"key i, transcript in s". -/
+def selectEvent (F : Field d T H) (i : Fin d) (s : Set T) (j : Fin d) : Field d T H :=
+  fun k t w => if k = i then s.indicator (fun z => F j z w) t else 0
+
+GaussianActivation.OneWay.Source
+Source   GaussianActivation/KeySource.lean, line 29
+/-- An ensemble description of the sender's action. A hidden refinement
+ω may include any local outcomes or a pure-state decomposition. Only
+`publicValue` reaches the receiver. The average on the joint commutant
+of the sender is unchanged when all outcomes are retained. -/
+structure Source (R : Regular (X.prod Y) H) (v : H) (d : ℕ)
+    {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) (T : Type) [MeasurableSpace T] where
+  w : Ω → H
+  regular : StronglyMeasurable w
+  normalized : ∀ᵐ ω ∂μ, ‖w ω‖ = 1
+  unchanged : ∀ Q, Commutes R.left Q →
+    ∫ ω, (⟪w ω,Q (w ω)⟫_ℂ).re ∂μ = (⟪v,Q v⟫_ℂ).re
+  key : Ω → Fin d
+  key_event : ∀ i, MeasurableSet {ω | key ω = i}
+  publicValue : Ω → T
+  public_measurable : Measurable publicValue
+
+GaussianActivation.OneWay.Source.distance
+Source   GaussianActivation/KeySource.lean, line 124
+/-- Variational trace distance against all measurable binary tests. -/
+def distance := sSup (Set.range A.advantage)
+
+GaussianActivation.OneWay.Source.register
+Source   GaussianActivation/RegisterModels.lean, line 45
+/-- Integration of any no-signalling ensemble is a register in the
+observable formulation, preserving the full variational distance. -/
+def register : Register R.left v d T where
+  expect F := ∫ ω, F (A.key ω) (A.publicValue ω) (A.w ω) ∂μ
+  positive _ h := integral_nonneg fun _ => h _ _ _
+  sub hf hg := integral_sub (A.integrable_observable hf) (A.integrable_observable hg)
+  scale {F} _ c := integral_const_mul c (fun ω => F (A.key ω) (A.publicValue ω) (A.w ω))
+  unchanged := A.unchanged
+
+GaussianActivation.OneWay.Branches.register
+Source   GaussianActivation/RegisterModels.lean, line 61
+/-- Finite subnormalized outcome vectors require no reference measure. -/
+def register : Register R.left v d T where
+  expect F := ∑ i, ∑ t, F i t (A.w i t)
+  positive _ h := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => h _ _ _
+  sub _ _ := by simp only [Pi.sub_apply,Finset.sum_sub_distrib]
+  scale _ c := by simp only [Pi.smul_apply,smul_eq_mul,Finset.mul_sum]
+  unchanged Q hq := by
+    simpa only [Complex.re_sum,fixed] using congrArg Complex.re (A.unchanged Q hq)
+
+GaussianActivation.OneWay.PPTState.thermalProduct
+Source   GaussianActivation/StateExamples.lean, line 20
+/-- Vacuum plus arbitrary nonnegative isotropic noise on each side.
+Setting either noise to zero includes a singular vacuum Gram factor.
+The two mode spaces can independently have dimension zero. -/
+def thermalProduct (A B : Type) [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+    [NormedAddCommGroup B] [InnerProductSpace ℂ B] (p q : ℝ) (hp : 0 ≤ p) (hq : 0 ≤ q)
+    (d : (A × B) →ₗ[ℝ] ℝ) : PPTState A B where
+  H := (((Form.vacuum A).plus (noiseForm A p)).pull (LinearMap.fst ℝ A B)).plus
+    (((Form.vacuum B).plus (noiseForm B q)).pull (LinearMap.snd ℝ A B))
+  d := d
+  canonical a b c e := by
+    simp [Form.plus_apply,Form.pull_apply,noiseForm,Form.even_apply]
+    rfl
+  physical := by
+    rintro ⟨a,b⟩ ⟨c,e⟩
+    simp only [Form.plus_apply,Form.pull_apply,LinearMap.fst_apply,LinearMap.snd_apply,
+      noiseForm,Form.even_apply,Complex.add_im,Complex.add_re,Complex.re_ofReal_mul,
+      Complex.im_ofReal_mul,Complex.ofReal_re,Complex.ofReal_im]
+    have hA := Form.vacuum_positive A
+    have hB := Form.vacuum_positive B
+    linarith only [hA a c,hB b e,mul_nonneg hp (hA.diag a),mul_nonneg hp (hA.diag c),
+      mul_nonneg hq (hB.diag b),mul_nonneg hq (hB.diag e)]
+  ppt a b c e := by
+    simp only [Form.plus_apply,Form.pull_apply,LinearMap.fst_apply,LinearMap.snd_apply,
+      noiseForm,Form.even_apply,Complex.add_re,Complex.re_ofReal_mul,Complex.ofReal_re]
+    have hA := Form.vacuum_positive A
+    have hB := Form.vacuum_positive B
+    change 2 * (((Form.vacuum A) a c).im - ((Form.vacuum B) b e).im) ≤ _
+    linarith only [hA a c,hB e b,(Form.vacuum B).im_swap b e,
+      mul_nonneg hp (hA.diag a),mul_nonneg hp (hA.diag c),
+      mul_nonneg hq (hB.diag b),mul_nonneg hq (hB.diag e)]
+
+GaussianActivation.OneWay.deterministic
+Source   GaussianActivation/KeyExamples.lean, line 64
+/-- The sender does nothing to the state and always reports the same
+symbol. Distinguishability is nonzero as soon as the alphabet is nontrivial. -/
+def deterministic (U : Regular X H) (v : H) (i : Fin d) : Register U v d Unit where
+  expect F := F i () v
+  positive _ h := h _ _ _
+  sub _ _ := rfl
+  scale _ _ := rfl
+  unchanged _ _ := rfl
+
+GaussianActivation.OneWay.announced
+Source   GaussianActivation/KeyDisclosure.lean, line 18
+/-- Uniform local randomization with the whole result made public.
+Its unconditional state is exactly the same on all constant tests. -/
+def announced (U : Regular X H) (v : H) (hd : 0 < d) : Register U v d (Fin d) where
+  expect F := (∑ i, F i i v) / (d : ℝ)
+  positive _ h := div_nonneg (Finset.sum_nonneg fun i _ => h i i v) (by positivity)
+  sub _ _ := by simp only [Pi.sub_apply,Finset.sum_sub_distrib,sub_div]
+  scale _ c := by simp only [Pi.smul_apply,smul_eq_mul,← Finset.mul_sum,mul_div_assoc]
+  unchanged Q _ := by
+    simp only [fixed,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+    have hh : (d : ℝ) ≠ 0 := by positivity
+    field_simp
+
+GaussianActivation.Oscillator.Chart
+Source   GaussianActivationFull/CCR.lean, line 173
+/-- Additive symplectic coordinates. The energy axes are accounted for separately. -/
+structure Chart (X : System) (A : Type) [NormedAddCommGroup A] [InnerProductSpace ℂ A] where
+  test : A ≃+ X.V
+  cont : Continuous test
+  inv : Continuous test.symm
+  law : Law X
+  ccr : ∀ x y, X.phase (test x) (test y) = phase x y
+
+GaussianActivation.Oscillator.standard
+Source   GaussianActivationFull/CCR.lean, line 183
+def standard {I : Type} [Fintype I] (e : I → A) : Chart (modes e) A :=
+  ⟨AddEquiv.refl A,continuous_id,continuous_id,modes_law e,phase_std e⟩
+
+GaussianActivation.Oscillator.Chart.Space
+Source   GaussianActivationFull/CCR.lean, line 391
+/-- Irreducible oscillator constructed as the completed coherent span. -/
+abbrev Space := Hilbert C.gram
+
+GaussianActivation.Oscillator.Chart.ket
+Source   GaussianActivationFull/CCR.lean, line 393
+def ket (x : X.V) : C.Space := ray C.gram ((),x)
+
+GaussianActivation.Oscillator.Chart.weyl
+Source   GaussianActivationFull/CCR.lean, line 407
+def weyl : Regular X C.Space :=
+  (C.vacuum_normal.translation C.law).choose
+
+GaussianActivation.Oscillator.Chart.project
+Source   GaussianActivationFull/CCR.lean, line 190
+def project (v : H) : H :=
+  (mass A)⁻¹ • ∫ x, gaussian x • U.W (C.test x) v
+
+GaussianActivation.Oscillator.Tensor
+Source   GaussianActivationFull/CCR.lean, line 540
+abbrev Tensor (I F : Type) [NormedAddCommGroup F] := lp (fun _ : I => F) 2
+
+GaussianActivation.Oscillator.Tensor.amplify
+Source   GaussianActivationFull/CCR.lean, line 667
+def amplify (I : Type) (T : F →L[ℂ] G) : Tensor I F →L[ℂ] Tensor I G :=
+  LinearMap.mkContinuous
+    { toFun := fun v => ⟨_,mapped T v⟩
+      map_add' := fun x y => ext (fun i => map_add T (x i) (y i))
+      map_smul' := fun c x => ext (fun i => map_smul T c (x i)) } ‖T‖ (fun v => by
+    rw [← Real.norm_of_nonneg (norm_nonneg T),← norm_smul]
+    apply lp.norm_mono (by norm_num : (2 : ENNReal) ≠ 0)
+    intro i
+    change ‖T (v i)‖ ≤ ‖‖T‖ • v i‖
+    rw [norm_smul,Real.norm_of_nonneg (norm_nonneg _)]
+    exact T.le_opNorm _)
+
+GaussianActivation.Oscillator.Trace
+Source   GaussianActivationFull/Trace.lean, line 50
+/-- Normal linear functionals. This is the square-summable dyad description
+of the predual; we use the ordering tr(B |v⟩⟨u|) = ⟪u,Bv⟫. -/
+def Trace (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] :
+    Submodule ℂ (Op H →ₗ[ℂ] ℂ) where
+  carrier := {f | ∃ (I : Type) (u v : Tensor I H), f = pair u v}
+  zero_mem' := by
+    refine ⟨Unit,0,0,?_⟩
+    ext B
+    simp [pair_eval]
+  add_mem' := by
+    rintro _ _ ⟨I,u,v,rfl⟩ ⟨J,a,b,rfl⟩
+    exact ⟨I ⊕ J,cat u a,cat v b,(pair_cat _ _ _ _).symm⟩
+  smul_mem' := by
+    rintro c _ ⟨I,u,v,rfl⟩
+    exact ⟨I,u,c • v,(pair_scale _ _ _).symm⟩
+
+GaussianActivation.Oscillator.dyad
+Source   GaussianActivationFull/Trace.lean, line 64
+def dyad (u v : Tensor I H) : Trace H := ⟨pair u v,I,u,v,rfl⟩
+
+GaussianActivation.Oscillator.tr
+Source   GaussianActivationFull/Trace.lean, line 70
+def tr (ρ : Trace H) := ρ.val 1
+
+GaussianActivation.Oscillator.operator
+Source   GaussianActivationFull/Trace.lean, line 170
+def operator : Trace H →ₗ[ℂ] Op H where
+  toFun ρ := (realization ρ).choose
+  map_add' ρ σ := by
+    apply ContinuousLinearMap.ext
+    intro y
+    apply ext_inner_left ℂ
+    intro x
+    rw [_root_.add_apply,inner_add_right]
+    simp only [(realization _).choose_spec]
+    rfl
+  map_smul' c ρ := by
+    apply ContinuousLinearMap.ext
+    intro y
+    apply ext_inner_left ℂ
+    intro x
+    change ⟪x,_⟫_ℂ = ⟪x,c • (realization ρ).choose y⟫_ℂ
+    rw [inner_smul_right]
+    simp only [(realization _).choose_spec]
+    rfl
+
+GaussianActivation.Oscillator.FiniteTrace
+Source   GaussianActivationFull/Trace.lean, line 373
+/-- The usual finite diagonal trace condition, with respect to some
+orthonormal basis. Basis independence is a conclusion. -/
+def FiniteTrace (D : Op H) : Prop :=
+  ∃ (J : Type) (b : HilbertBasis J ℂ H), Summable fun j => ⟪b j,D (b j)⟫_ℂ
+
+GaussianActivation.Oscillator.PositiveBlock
+Source   GaussianActivationFull/Trace.lean, line 74
+def PositiveBlock {L : Type} (ρ : L → L → Trace H) : Prop :=
+  ∃ (I : Type) (v : L → Tensor I H), ∀ i j, ρ i j = dyad (v i) (v j)
+
+GaussianActivation.Oscillator.Chart.symbol
+Source   GaussianActivationFull/Trace.lean, line 86
+def Chart.symbol : Trace C.Space →ₗ[ℂ] (X.V → ℂ) where
+  toFun ρ x := ρ.val (C.weyl.W x).toContinuousLinearMap
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+GaussianActivation.Oscillator.Chart.symbols
+Source   GaussianActivationFull/Trace.lean, line 106
+def Chart.symbols (ρ : L → L → Trace C.Space) : Family X L :=
+  fun i j => C.symbol (ρ i j)
+
+GaussianActivation.Oscillator.Blocks
+Source   GaussianActivationFull/Trace.lean, line 481
+def Blocks (D : Op (Tensor L H)) (ρ : L → L → Trace H) : Prop :=
+  ∀ i j x y, ⟪incl j x,D (incl i y)⟫_ℂ = ⟪x,operator (ρ i j) y⟫_ℂ
+
+GaussianActivation.Oscillator.Positive
+Source   GaussianActivationFull/Distance.lean, line 14
+def Positive (ρ : Trace H) : Prop := ∃ (I : Type) (u : Tensor I H), ρ = dyad u u
+
+GaussianActivation.Oscillator.State
+Source   GaussianActivationFull/Distance.lean, line 16
+def State (ρ : Trace H) : Prop := Positive ρ ∧ tr ρ = 1
+
+GaussianActivation.Oscillator.traceNorm
+Source   GaussianActivationFull/Distance.lean, line 23
+/-- Predual or trace norm, written in dual form. -/
+def traceNorm (ρ : Trace H) : ℝ := sSup (normTests ρ)
+
+GaussianActivation.Oscillator.modulus
+Source   GaussianActivationFull/Modulus.lean, line 55
+def modulus (A : Op H) : Op H := CFC.sqrt (star A * A)
+
+GaussianActivation.Oscillator.CP
+Source   GaussianActivationFull/Channels.lean, line 417
+def CP (T : Trace H →ₗ[ℂ] Trace K) : Prop :=
+  ∀ {L : Type} [Fintype L] (ρ : L → L → Trace H), PositiveBlock ρ →
+    PositiveBlock (fun i j => T (ρ i j))
+
+GaussianActivation.Oscillator.Channel
+Source   GaussianActivationFull/Channels.lean, line 421
+structure Channel (H K : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] where
+  T : Trace H →ₗ[ℂ] Trace K
+  tp : ∀ ρ, tr (T ρ) = tr ρ
+  cp : CP T
+
+GaussianActivation.Oscillator.Operation
+Source   GaussianActivationFull/Instruments.lean, line 15
+structure Operation (H K : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] where
+  T : Trace H →ₗ[ℂ] Trace K
+  cp : CP T
+  bound : ∀ ρ, Positive ρ → (tr (T ρ)).re ≤ (tr ρ).re
+
+GaussianActivation.Oscillator.Operation.adj
+Source   GaussianActivationFull/OperationKernel.lean, line 73
+def adj : Op K →ₗ[ℂ] Op H where
+  toFun B := (S.adjoint_exists B).choose
+  map_add' A B := by
+    apply Eq.symm
+    apply (S.adjoint_exists _).unique _ (S.adjoint_exists _).choose_spec.1
+    intro ρ
+    rw [map_add,map_add,(S.adjoint_exists A).choose_spec.1 ρ,(S.adjoint_exists B).choose_spec.1 ρ]
+  map_smul' c A := by
+    apply Eq.symm
+    apply (S.adjoint_exists _).unique _ (S.adjoint_exists _).choose_spec.1
+    intro ρ
+    rw [map_smul,map_smul,(S.adjoint_exists A).choose_spec.1 ρ]
+    rfl
+
+GaussianActivation.Oscillator.Observables.PositiveMatrix
+Source   GaussianActivationFull/Heisenberg.lean, line 18
+def PositiveMatrix (F : I → I → Op H) : Prop :=
+  PositiveKernel (fun a b : I × H => ⟪a.2,F a.1 b.1 b.2⟫_ℂ)
+
+GaussianActivation.Oscillator.Observables.NormalBranch
+Source   GaussianActivationFull/Heisenberg.lean, line 85
+/-- Complete positivity, subunitality, and normality in the ultraweak
+topology, the dual pairing being with trace-class operators. -/
+structure NormalBranch (Φ : Op K →ₗ[ℂ] Op H) : Prop where
+  cp : ∀ {L : Type} [Fintype L] (F : L → L → Op K), PositiveMatrix F →
+    PositiveMatrix (fun i j => Φ (F i j))
+  sub : ∀ x : H, (⟪x,Φ 1 x⟫_ℂ).re ≤ ‖x‖^2
+  normal : ∀ ρ : Trace H, ∃ σ : Trace K, ∀ B, σ.val B = ρ.val (Φ B)
+
+GaussianActivation.Oscillator.Observables.UltraContinuous
+Source   GaussianActivationFull/Ultraweak.lean, line 21
+/-- Preservation of the limits of arbitrary ultraweakly convergent nets. -/
+def UltraContinuous (Φ : Op K →ₗ[ℂ] Op H) : Prop :=
+  ∀ {I : Type} {l : Filter I} (B : I → Op K) (A : Op K),
+    (∀ σ : Trace K, Tendsto (fun i => σ.val (B i)) l (𝓝 (σ.val A))) →
+      ∀ ρ : Trace H, Tendsto (fun i => ρ.val (Φ (B i))) l (𝓝 (ρ.val (Φ A)))
+
+GaussianActivation.Oscillator.Tensor.rotate
+Source   GaussianActivationFull/Dilation.lean, line 203
+def rotate (I : Type) : Tensor I H ≃ₗᵢ[ℂ] Tensor J (Tensor I ℂ) := by
+  let R := b.repr.toLinearIsometry.toContinuousLinearMap
+  let S := b.repr.symm.toLinearIsometry.toContinuousLinearMap
+  let F : Tensor I H →ₗ[ℂ] Tensor J (Tensor I ℂ) := {
+    toFun := fun v => swap (amplify I R v)
+    map_add' := by
+      intro u v
+      apply ext
+      intro j
+      apply ext
+      intro i
+      exact congrArg (fun w : Tensor J ℂ => w j) (map_add R (u i) (v i))
+    map_smul' := by
+      intro c v
+      apply ext
+      intro j
+      apply ext
+      intro i
+      exact congrArg (fun w : Tensor J ℂ => w j) (map_smul R c (v i)) }
+  have he (u v : Tensor I H) : ⟪F u,F v⟫_ℂ = ⟪u,v⟫_ℂ := by
+    change ⟪swap (amplify I R u),swap (amplify I R v)⟫_ℂ = _
+    rw [swap_inner,lp.inner_eq_tsum,lp.inner_eq_tsum]
+    exact tsum_congr fun i => b.repr.inner_map_map (u i) (v i)
+  refine LinearIsometryEquiv.ofSurjective (F.isometryOfInner he) ?_
+  intro v
+  refine ⟨amplify I S (swap v),ext fun j => ext fun i => ?_⟩
+  exact congrArg (fun w : Tensor J ℂ => w j) (b.repr.apply_symm_apply (swap v i))
+
+GaussianActivation.Oscillator.Tensor.act
+Source   GaussianActivationFull/Dilation.lean, line 234
+def act (S : Op (Tensor I ℂ)) : Op (Tensor I H) :=
+  (rotate b I).symm.toLinearIsometry.toContinuousLinearMap.comp
+    ((amplify J S).comp (rotate b I).toLinearIsometry.toContinuousLinearMap)
+
+GaussianActivation.Oscillator.partialTrace
+Source   GaussianActivationFull/Dilation.lean, line 125
+def partialTrace (I H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] :
+    Channel (Tensor I H) H where
+  T := reduce
+  tp ρ := by rw [tr,reduce_eval,Tensor.one]; rfl
+  cp := by
+    rintro _ _ _ ⟨J,v,hv⟩
+    exact ⟨J × I,fun i => flat (v i),fun i j => by dsimp only; rw [hv,reduce_dyad]⟩
+
+GaussianActivation.Oscillator.push
+Source   GaussianActivationFull/Dilation.lean, line 147
+def push (T : H →L[ℂ] K) : Trace H →ₗ[ℂ] Trace K where
+  toFun ρ := (push_exists T ρ).choose
+  map_add' ρ σ := by
+    apply Subtype.ext
+    apply LinearMap.ext
+    intro B
+    change _ = (push_exists T ρ).choose.val B + (push_exists T σ).choose.val B
+    simp only [(push_exists T _).choose_spec]
+    rfl
+  map_smul' c ρ := by
+    apply Subtype.ext
+    apply LinearMap.ext
+    intro B
+    change _ = c • (push_exists T ρ).choose.val B
+    simp only [(push_exists T _).choose_spec]
+    rfl
+
+GaussianActivation.Oscillator.marginal
+Source   GaussianActivationFull/Dilation.lean, line 410
+def marginal (V : H →ₗᵢ[ℂ] Tensor I K) : Channel H K :=
+  serial (isometric V) (partialTrace I K)
+
+GaussianActivation.Oscillator.complement
+Source   GaussianActivationFull/Dilation.lean, line 413
+def complement (b : HilbertBasis J ℂ K) (V : H →ₗᵢ[ℂ] Tensor I K) :
+    Channel H (Tensor I ℂ) :=
+  marginal ((rotate b I).toLinearIsometry.comp V)
+
+GaussianActivation.Oscillator.slice
+Source   GaussianActivationFull/ReferenceOperation.lean, line 25
+def slice (ρ : Trace (Tensor I H)) (i j : I) := (matrix_slices ρ i j).choose
+
+GaussianActivation.Oscillator.Operation.Lifts
+Source   GaussianActivationFull/ReferenceOperation.lean, line 96
+def Lifts (R : Operation (Tensor I H) (Tensor I K)) :=
+  ∀ ρ i j, slice (R.T ρ) i j = S.T (slice ρ i j)
+
+GaussianActivation.Oscillator.Operation.extension
+Source   GaussianActivationFull/ReferenceOperation.lean, line 122
+def extension (I : Type) := (S.amplification I).choose
+
+GaussianActivation.Oscillator.Encoder
+Source   GaussianActivationFull/Channels.lean, line 311
+structure Encoder (H L : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Fintype L] where
+  E : Mat L →ₗ[ℂ] Trace H
+  tp : ∀ M, tr (E M) = ∑ i, M i i
+  cp : ∀ {J : Type} [Fintype J] (M : Mat (J × L)), M.PosSemidef →
+    PositiveBlock (fun i j => E (M.submatrix (Prod.mk j) (Prod.mk i)))
+
+GaussianActivation.Oscillator.units
+Source   GaussianActivationFull/Channels.lean, line 319
+def units (E : Mat L →ₗ[ℂ] Trace H) (i j : L) := E (single j i 1)
+
+GaussianActivation.Oscillator.from_units
+Source   GaussianActivationFull/Channels.lean, line 336
+def from_units (ρ : L → L → Trace H) : Mat L →ₗ[ℂ] Trace H where
+  toFun M := ∑ i, ∑ j, M j i • ρ i j
+  map_add' M N := by simp only [Matrix.add_apply,add_smul,Finset.sum_add_distrib]
+  map_smul' c M := by
+    simp only [Matrix.smul_apply,smul_eq_mul,RingHom.id_apply,Finset.smul_sum,smul_smul]
+
+GaussianActivation.Oscillator.Readout
+Source   GaussianActivationFull/Channels.lean, line 29
+/-- Conventional Schrödinger readout. The output matrix is in ordinary
+row-column order. Only positivity on finite matrix extensions is required. -/
+structure Readout (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (B : Type) [Fintype B] where
+  D : Trace H →ₗ[ℂ] Mat B
+  tp : ∀ ρ, ∑ i, D ρ i i = tr ρ
+  cp : ∀ {L : Type} [Fintype L] (ρ : L → L → Trace H), PositiveBlock ρ →
+    (Matrix.of fun i j : L × B => D (ρ j.1 i.1) i.2 j.2).PosSemidef
+
+GaussianActivation.Oscillator.Agrees
+Source   GaussianActivationFull/Channels.lean, line 180
+def Agrees (R : Readout C.Space B) (S : (X.V → ℂ) →ₗ[ℂ] Mat B) : Prop :=
+  ∀ ρ b c, S (C.symbol ρ) b c = R.D ρ c b
+
+GaussianActivation.Oscillator.IsAction
+Source   GaussianActivationFull/Channels.lean, line 447
+def IsAction (N : Wire X Y) (T : Trace C.Space →ₗ[ℂ] Trace D.Space) : Prop :=
+  ∀ ρ, D.symbol (T ρ) = N.act (C.symbol ρ)
+
+GaussianActivation.Oscillator.residual
+Source   GaussianActivationFull/Channels.lean, line 512
+def residual (N : Wire X Y) : System where
+  V := Y.V
+  phase x y := Y.phase x y * X.phase (N.gain y) (N.gain x)
+  diag x := by rw [Y.diag,X.diag,one_mul]
+  unit_phase x y := by rw [norm_mul,X.unit_phase,Y.unit_phase,one_mul]
+  Axis := Y.Axis
+  line := Y.line
+
+GaussianActivation.Oscillator.trans
+Source   GaussianActivationFull/Channels.lean, line 732
+def trans : Trace H →ₗ[ℂ] Trace H where
+  toFun ρ := (transpose_exists b ρ).choose
+  map_add' ρ σ := by
+    apply Subtype.ext
+    apply LinearMap.ext
+    intro B
+    change _ = (transpose_exists b ρ).choose.val B + (transpose_exists b σ).choose.val B
+    simp only [(transpose_exists b _).choose_spec]
+    rfl
+  map_smul' c ρ := by
+    apply Subtype.ext
+    apply LinearMap.ext
+    intro B
+    change _ = c • (transpose_exists b ρ).choose.val B
+    simp only [(transpose_exists b _).choose_spec]
+    rfl
+
+GaussianActivation.Oscillator.oppositeWeyl
+Source   GaussianActivationFull/Channels.lean, line 818
+def oppositeWeyl (y : Y.V) : Op D.Space := flip b (D.weyl.W (-y)).toContinuousLinearMap
+
+GaussianActivation.Oscillator.Effect
+Source   GaussianActivationFull/Dilation.lean, line 299
+abbrev Effect (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] :=
+  {B : Op H // B.IsPositive ∧ (1-B).IsPositive}
+
+GaussianActivation.Oscillator.Represents
+Source   GaussianActivationFull/Dilation.lean, line 971
+def Represents (U : (X.V → ℂ) →ₗ[ℂ] (Y.V → ℂ))
+    (M : Trace C.Space →ₗ[ℂ] Trace D.Space) : Prop :=
+  ∀ ρ, D.symbol (M ρ) = U (C.symbol ρ)
+
+GaussianActivation.Oscillator.Hermitian
+Source   GaussianActivationFull/Distance.lean, line 86
+def Hermitian (ρ : Trace H) : Prop := ∀ B, ρ.val B.adjoint = conj (ρ.val B)
+
+GaussianActivation.Oscillator.average
+Source   GaussianActivationFull/Distance.lean, line 240
+def average : Trace H := (↑d : ℂ)⁻¹ • ∑ i, σ i
+
+GaussianActivation.Oscillator.secrecyError
+Source   GaussianActivationFull/Distance.lean, line 242
+def secrecyError : ℝ := (∑ i, traceNorm (σ i - average σ)/2) / d
+
+GaussianActivation.Oscillator.RegisterOp.record
+Source   GaussianActivationFull/ClassicalRegister.lean, line 21
+/-- Classical and quantum registers as a single trace-class operator.
+The blocks can have arbitrary trace, including zero. -/
+def record (ρ : I → Trace H) : Trace (Tensor I H) :=
+  ∑ i, push (incl i) (ρ i)
+
+GaussianActivation.Oscillator.RegisterOp.send
+Source   GaussianActivationFull/ClassicalRegister.lean, line 172
+def send (ρ : Fin d → Trace H) : Trace (Tensor (Fin d) H) :=
+  (d:ℂ)⁻¹ • record ρ
+
+GaussianActivation.Oscillator.RegisterOp.independent
+Source   GaussianActivationFull/ClassicalRegister.lean, line 175
+def independent (ρ : Fin d → Trace H) := send (fun _ : Fin d => average ρ)
+
+GaussianActivation.Oscillator.RegisterOp.secure
+Source   GaussianActivationFull/PrivateMeasurement.lean, line 115
+/-- Arbitrary mixed signal states, a finite POVM on the receiver, and
+trace distance of the whole joint state from the product of its marginals. -/
+def secure (b : HilbertBasis J ℂ K) (V : H →ₗᵢ[ℂ] Tensor I K)
+    (d : ℕ) (A : (Fin d → Trace H) → Prop) (ε : ℝ) : Prop :=
+  ∃ (ρ : Fin d → Trace H) (P : POVM K d Unit),
+    (∀ i, State (ρ i)) ∧ A ρ ∧
+      (d:ℝ) * (1-ε) ≤ ∑ i, (((marginal V).T (ρ i)).val (P.ask () i).val).re ∧
+      let σ := fun i => (complement b V).T (ρ i)
+      traceNorm (send σ - independent σ) / 2 ≤ ε
+
+GaussianActivation.Oscillator.entanglementFidelity
+Source   GaussianActivationFull/Channels.lean, line 878
+def entanglementFidelity (M : Mat L →ₗ[ℂ] Mat L) : ℝ :=
+  (star (maximallyEntangled L) ⬝ᵥ
+    ((choiMatrix M) *ᵥ maximallyEntangled L)).re / (Fintype.card L : ℝ)^2
+
+GaussianActivation.Oscillator.Quantum
+Source   GaussianActivationFull/Distance.lean, line 329
+def Quantum (T : Channel H K) (d : ℕ) (A : (Fin d → Trace H) → Prop) (ε : ℝ) : Prop :=
+  ∃ (E : Encoder H (Fin d)) (R : Readout K (Fin d)),
+    A (fun i => units E.E i i) ∧
+      1-ε ≤ entanglementFidelity (R.D.comp (T.T.comp E.E))
+
+GaussianActivation.Oscillator.Private
+Source   GaussianActivationFull/Distance.lean, line 334
+def Private (b : HilbertBasis J ℂ K) (V : H →ₗᵢ[ℂ] Tensor I K)
+    (d : ℕ) (A : (Fin d → Trace H) → Prop) (ε : ℝ) : Prop :=
+  ∃ (ρ : Fin d → Trace H) (R : Readout K (Fin d)),
+    (∀ i, State (ρ i)) ∧ A ρ ∧
+    (d:ℝ) * (1-ε) ≤ ∑ i, (R.D ((marginal V).T (ρ i)) i i).re ∧
+    secrecyError (fun i => (complement b V).T (ρ i)) ≤ ε
+
+GaussianActivation.Oscillator.Bell.bell
+Source   GaussianActivationFull/BellOperator.lean, line 20
+/-- Normalized maximally entangled projector. -/
+def bell (d : ℕ) : Mat (Fin d × Fin d) :=
+  (d:ℂ)⁻¹ • vecMulVec (maximallyEntangled (Fin d)) (star (maximallyEntangled (Fin d)))
+
+GaussianActivation.Oscillator.Quadrature.Field
+Source   GaussianActivationFull/Field.lean, line 37
+/-- The graph of the self-adjoint quadrature R(x) for W(t x) = exp(i t R(x)). -/
+def Field (v w : H) : Prop := HasDerivAt (orbit C U x v) (Complex.I • w) 0
+
+GaussianActivation.Oscillator.Quadrature.domain
+Source   GaussianActivationFull/StrongCCR.lean, line 33
+def domain (C : Chart X A) (U : Regular X H) (x : A) : Submodule ℂ H where
+  carrier := {v | ∃ w, Field C U x v w}
+  zero_mem' := ⟨0,Field.zero C U x⟩
+  add_mem' := by
+    rintro v a ⟨w,h⟩ ⟨b,k⟩
+    exact ⟨_,h.plus k⟩
+  smul_mem' := by
+    rintro c v ⟨w,h⟩
+    exact ⟨_,h.scale c⟩
+
+GaussianActivation.Oscillator.Quadrature.covDiff
+Source   GaussianActivationFull/Differential.lean, line 112
+def covDiff (p : ℝ × ℝ) := (atPair f x y p - apart f x y p) / ((p.1:ℂ)*p.2)
+
+GaussianActivation.Oscillator.Quadrature.Differential
+Source   GaussianActivationFull/Differential.lean, line 114
+structure Differential (W : Cross A) (d : A →ₗ[ℝ] ℝ) : Prop where
+  zero : f 0 = 1
+  first : ∀ x, HasDerivAt (along f x) ((d x:ℂ)*Complex.I) 0
+  mixed : ∀ x y, Tendsto (covDiff f x y) grid (𝓝 (W x y:ℂ))
+
+GaussianActivation.Oscillator.Quadrature.VectorMoments
+Source   GaussianActivationFull/Moments.lean, line 20
+/-- Means and symmetrized, centered second moments. Only the first-order
+operator domains are needed for this quadratic form convention. -/
+def VectorMoments (v : H) (W : Cross A) (d : A →ₗ[ℝ] ℝ) : Prop :=
+  ⟪v,v⟫_ℂ = 1 ∧ ∃ r : A → H, (∀ x, Field C U x v (r x)) ∧
+    (∀ x, ⟪v,r x⟫_ℂ = (d x:ℂ)) ∧
+    ∀ x y, (⟪r x,r y⟫_ℂ).re - d x * d y = W x y
+
+GaussianActivation.Oscillator.Quadrature.Moments
+Source   GaussianActivationFull/Moments.lean, line 84
+def Moments (ρ : Trace C.Space) (W : Cross A) (d : A →ₗ[ℝ] ℝ) : Prop :=
+  State ρ ∧ ∀ {J : Type} (v : Tensor J C.Space), dyad v v = ρ →
+    VectorMoments C (lifts J C.weyl) v W d
+
+GaussianActivation.Oscillator.Fock.Sector
+Source   GaussianActivationFull/Fock.lean, line 26
+abbrev Sector (A : Type) [NormedAddCommGroup A] [InnerProductSpace ℂ A] (n : ℕ) :=
+  Hilbert (kernel (A := A) n)
+
+GaussianActivation.Oscillator.Fock.SumSpace
+Source   GaussianActivationFull/Fock.lean, line 29
+abbrev SumSpace (A : Type) [NormedAddCommGroup A] [InnerProductSpace ℂ A] :=
+  lp (Sector A) 2
+
+GaussianActivation.Oscillator.Occupations.expVec
+Source   GaussianActivationFull/ExponentialVectors.lean, line 22
+def expVec (x : A) := C.fock.symm (coherent x)
+
+GaussianActivation.Oscillator.Fock.Applies
+Source   GaussianActivationFull/Fock.lean, line 207
+/-- Graph of the possibly unbounded spectral multiplier. -/
+def Applies (a : ℕ → ℝ) (v w : SumSpace A) : Prop := ∀ n, w n = (a n : ℂ) • v n
+
+GaussianActivation.Oscillator.Fock.numberGraph
+Source   GaussianActivationFull/Fock.lean, line 264
+def numberGraph (u v : SumSpace A) : Prop := Applies (fun n => n) u v
+
+GaussianActivation.Oscillator.Occupations.reflectMomentum
+Source   GaussianActivationFull/PositionBasis.lean, line 73
+def reflectMomentum (x : A) : A := e.repr.symm (WithLp.toLp 2 fun i => conj (e.repr x i))
+
+GaussianActivation.Oscillator.Axes
+Source   GaussianActivationFull/Fock.lean, line 396
+/-- Physical quadrature axes, up to reordering, in the same CCR chart. -/
+structure Axes (C : Chart X A) where
+  modes : Type
+  [fin : Fintype modes]
+  basis : OrthonormalBasis modes ℂ A
+  labels : X.Axis ≃ (modes ⊕ modes)
+  coord : ∀ i t, X.line i t = C.test (t • axesOf basis (labels i))
+
+GaussianActivation.Oscillator.Chart.level
+Source   GaussianActivationFull/Photons.lean, line 451
+/-- Spectral projection of total photon number for occupation n. -/
+def level (n : ℕ) : Op C.Space :=
+  C.fock.symm.toLinearIsometry.toContinuousLinearMap.comp
+   ((spectral (fun k => if k = n then 1 else 0) (by intro k; split <;> simp)).comp
+    C.fock.toLinearIsometry.toContinuousLinearMap)
+
+GaussianActivation.Oscillator.Chart.Mean
+Source   GaussianActivationFull/Photons.lean, line 475
+def Mean (ρ : Trace C.Space) (z : ℝ) : Prop :=
+  HasSum (fun n : ℕ => (n:ℝ) * C.weightAt ρ n) z
+
+GaussianActivation.Oscillator.numberBudget
+Source   GaussianActivationFull/Photons.lean, line 694
+def numberBudget (d : ℕ) (c : Option ℝ) (ρ : Fin d → Trace C.Space) : Prop :=
+  match c with
+  | none => True
+  | some b => ∃ z : ℝ, C.Mean (∑ i, ρ i) z ∧ z ≤ d*b
+
+GaussianActivation.Oscillator.Quadrature.GaussianLaw
+Source   GaussianActivationFull/PhysicalMoments.lean, line 138
+/-- A Gaussian characteristic, without specifying its parameters. -/
+def GaussianLaw (ρ : Trace C.Space) : Prop :=
+  ∃ W d, Short.Symmetric W ∧ HasGaussian C W d ρ
+
+GaussianActivation.Oscillator.Quadrature.GaussianAction
+Source   GaussianActivationFull/GaussianAction.lean, line 146
+def GaussianAction (N : Gaussian A B) (L : Channel C.Space D.Space) : Prop :=
+  ∀ (ρ : Trace C.Space) (W : Cross A) (d : A →ₗ[ℝ] ℝ),
+    GaussianLaw C ρ → Moments C ρ W d →
+    GaussianLaw D (L.T ρ) ∧ Moments D (L.T ρ)
+      (W.compl₁₂ N.M N.M + N.Y.reLin) (d.comp N.M + N.d)
+
+GaussianActivation.Oscillator.Quadrature.Describes
+Source   GaussianActivationFull/GaussianAction.lean, line 201
+def Describes (S : Process (finiteModes A) (finiteModes B)) :=
+  GaussianAction (finiteModes A).chart (finiteModes B).chart N S
+
+GaussianActivation.Oscillator.Modes
+Source   GaussianActivationFull/Capacity.lean, line 82
+/-- A finite number of oscillator modes, retaining the actual input
+coordinate system and quadrature axes. -/
+structure Modes (X : System) where
+  A : Type
+  [norm : NormedAddCommGroup A]
+  [ip : InnerProductSpace ℂ A]
+  [finite : FiniteDimensional ℝ A]
+  chart : Chart X A
+  axes : Axes chart
+
+GaussianActivation.Oscillator.Chart.product
+Source   GaussianActivationFull/Capacity.lean, line 288
+def product (ρ : Trace C.Space) (σ : Trace D.Space) : Trace (C.prod D).Space :=
+  (trace_retraction (C.prod D)).choose (fun p => C.symbol ρ p.1 * D.symbol σ p.2)
+
+GaussianActivation.Oscillator.Parallel.Process
+Source   GaussianActivationFull/OperatorCapacity.lean, line 18
+abbrev Process (C : Modes X) (D : Modes Y) := Channel C.chart.Space D.chart.Space
+
+GaussianActivation.Oscillator.Parallel.Product
+Source   GaussianActivationFull/OperatorCapacity.lean, line 24
+/-- A product channel on trace class. Its action is prescribed on
+simple tensors, with no restriction on its other arguments. -/
+def Product (S : Process C D) (T : Process E F)
+    (R : Process (C.prod E) (D.prod F)) : Prop :=
+  ∀ ρ σ, R.T (C.chart.product E.chart ρ σ) = D.chart.product F.chart (S.T ρ) (T.T σ)
+
+GaussianActivation.Oscillator.Parallel.Power
+Source   GaussianActivationFull/OperatorCapacity.lean, line 88
+/-- Fixed order. Zero slots have the trivial Hilbert space of zero
+modes and each successor appends one physical channel. -/
+def Power (T : Process C D) : (n : ℕ) → Process (modes C n) (modes D n) → Prop
+  | 0, R => R = emptyChannel
+  | n+1, R => ∃ S, Power T n S ∧ Product (modes C n) (modes D n) C D S T R
+
+GaussianActivation.Oscillator.Layout
+Source   GaussianActivationFull/Layout.lean, line 18
+/-- A mere change of coordinates including the labels of the
+quadratures. Neither gain nor noise is absorbed in this map. -/
+structure Layout (X Y : System) where
+  point : X.V → Y.V
+  cont : Continuous point
+  sub : ∀ x y, point (x-y) = point x - point y
+  phase : ∀ x y, Y.phase (point x) (point y) = X.phase x y
+  axes : X.Axis ≃ Y.Axis
+  line : ∀ i t, point (X.line i t) = Y.line (axes i) t
+
+GaussianActivation.Oscillator.Transfer
+Source   GaussianActivationFull/Regrouping.lean, line 18
+/-- One direction of code transfer. The points are pulled back
+on the input and pushed forward on the receiver. -/
+def Transfer (N : Wire X Y) (M : Wire Z W) : Prop :=
+  ∃ (A : Layout Z X) (B : Layout Y W), ∀ y,
+    A.point (M.gain (B.point y)) = N.gain y ∧ M.amp (B.point y) = N.amp y
+
+GaussianActivation.Oscillator.Purpose
+Source   GaussianActivationFull/Capacity.lean, line 457
+inductive Purpose
+  | quantum | confidential
+
+GaussianActivation.Oscillator.Purpose.cost
+Source   GaussianActivationFull/Capacity.lean, line 557
+def cost (E : Option ℝ) (n : ℕ) := E.map ((n:ℝ) * ·)
+
+GaussianActivation.Oscillator.Purpose.legacy
+Source   GaussianActivationFull/Capacity.lean, line 559
+def legacy (N : Wire X Y) (E : Option ℝ) (r : ℝ) :=
+  ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
+    ∃ (U V : System) (M : Wire U V) (b d : ℕ),
+      Block N M b ∧ b ≤ n ∧ 1 ≤ d ∧ r*n*Real.log 2 ≤ Real.log d ∧
+        p.task M d (cost E n) ε
+
+GaussianActivation.Oscillator.Purpose.achievable
+Source   GaussianActivationFull/Capacity.lean, line 567
+/-- The usual asymptotic convention. One sequence at all sufficiently
+large exact blocklengths, vanishing error, liminf of the bit rate at least r. -/
+def achievable (N : Wire X Y) (E : Option ℝ) (r : ℝ) :=
+  ∃ (d : ℕ → ℕ) (ε : ℕ → ℝ), Tendsto ε atTop (𝓝 0) ∧
+    (∀ᶠ n in atTop, 0 ≤ ε n ∧ 0 < d n ∧
+      ∃ (U V : System) (M : Wire U V), Block N M n ∧ p.realizes M (d n) (cost E n) (ε n)) ∧
+    ∀ a : ℝ, a < r → ∀ᶠ n in atTop, a*n*Real.log 2 ≤ Real.log (d n)
+
+GaussianActivation.Oscillator.Purpose.supremum
+Source   GaussianActivationFull/Capacity.lean, line 617
+def supremum (N : Wire X Y) (E : Option ℝ) : ℝ≥0∞ :=
+  ⨆ r : {r : ℝ // 0 < r ∧ p.achievable N E r}, ENNReal.ofReal (r : ℝ)
+
+GaussianActivation.Oscillator.Parallel.experiment
+Source   GaussianActivationFull/OperatorCapacity.lean, line 141
+/-- One block experiment. The private test refers to the actual
+complementary output of a dilation of the channel. -/
+def experiment (T : Process C D) (d : ℕ) (c : Option ℝ) (ε : ℝ) : Prop :=
+  match p with
+  | .quantum => Quantum T d (numberBudget C.chart d c) ε
+  | .confidential => ∃ (I J : Type) (V : C.chart.Space →ₗᵢ[ℂ] Tensor I D.chart.Space)
+      (b : HilbertBasis J ℂ D.chart.Space),
+      marginal V = T ∧ Private b V d (numberBudget C.chart d c) ε
+
+GaussianActivation.Oscillator.Parallel.code
+Source   GaussianActivationFull/OperatorCapacity.lean, line 148
+def code (T : Process C D) (n d : ℕ) (c : Option ℝ) (ε : ℝ) : Prop :=
+  ∃ R, Power C D T n R ∧ experiment p (modes C n) (modes D n) R d c ε
+
+GaussianActivation.Oscillator.Parallel.transmits
+Source   GaussianActivationFull/OperatorCapacity.lean, line 154
+/-- Every sufficiently large integer length. All slots use the same
+trace-class channel. The constraint uses the spectral number expectation
+and the rate is measured in bits per joint use. -/
+def transmits (T : Process C D) (E : Option ℝ) (r : ℝ) : Prop :=
+  ∃ (d : ℕ → ℕ) (ε : ℕ → ℝ), Tendsto ε atTop (𝓝 0) ∧
+    (∀ᶠ n in atTop, 0 ≤ ε n ∧ 0 < d n ∧ code p C D T n (d n) (Purpose.cost E n) (ε n)) ∧
+    ∀ a : ℝ, a < r → ∀ᶠ n in atTop, a*n*Real.log 2 ≤ Real.log (d n)
+
+GaussianActivation.Oscillator.Parallel.capacity
+Source   GaussianActivationFull/OperatorCapacity.lean, line 159
+def capacity (T : Process C D) (E : Option ℝ) : ℝ≥0∞ :=
+  ⨆ r : {r : ℝ // 0 < r ∧ transmits p C D T E r}, ENNReal.ofReal (r : ℝ)
+
+GaussianActivation.Oscillator.Parallel.finite
+Source   GaussianActivationFull/OperatorCapacity.lean, line 162
+def finite (T : Process C D) : ℝ≥0∞ :=
+  ⨆ E : {E : ℝ // 0 < E}, capacity p C D T (some E.val)
+
+GaussianActivation.Oscillator.Parallel.jointCapacity
+Source   GaussianActivationFull/UniversalCapacity.lean, line 112
+def jointCapacity (p : Purpose) (C : Modes X) (D : Modes Y) (F : Modes Z) (G : Modes W)
+    (S : Process C D) (T : Process F G) (b : Option ℝ) :=
+  capacity p (C.prod F) (D.prod G) (tensor C D F G S T) b
+
+GaussianActivation.Oscillator.Parallel.optical
+Source   GaussianActivationFull/UniversalCapacity.lean, line 63
+def optical (h : G.CP) : Process (finiteModes A) (finiteModes B) :=
+  realize _ _ (process G) (process_valid h)
+
+GaussianActivation.Oscillator.Parallel.helper
+Source   GaussianActivationFull/UniversalCapacity.lean, line 70
+def helper (κ : ℝ) (hk : 0 < κ) : Process pairModes pairModes :=
+  realize _ _ (Hκ κ) (Strength.wire_valid hk)
+
+GaussianActivation.Oscillator.Parallel.ssy
+Source   GaussianActivationFull/UniversalCapacity.lean, line 77
+def ssy : Process pairModes pairModes :=
+  realize _ _ smithSmolinYard smithSmolinYard_valid
+
+GaussianActivation.Oscillator.Parallel.Zero
+Source   GaussianActivationFull/UniversalCapacity.lean, line 39
+def Zero (T : Process C D) := ∀ p b, capacity p C D T b = 0
+
+GaussianActivation.Oscillator.Strong.experiment
+Source   GaussianActivationFull/VectorFidelity.lean, line 77
+def experiment (T : Parallel.Process C D) (d : ℕ) (c : Option ℝ) (ε : ℝ) : Prop :=
+  ∃ (E : Encoder C.chart.Space (Fin d)) (R : Readout D.chart.Space (Fin d)),
+    numberBudget C.chart d c (fun i => units E.E i i) ∧
+    1-ε ≤ entanglementFidelity (R.D.comp (T.T.comp E.E)) ∧
+    ∀ v : Fin d → ℂ, star v ⬝ᵥ v = 1 →
+      1-ε ≤ (star v ⬝ᵥ R.D (T.T (E.E (Converse.pure v))) *ᵥ v).re ∧
+      ∀ e, c = some e → ∃ z : ℝ, C.chart.Mean (E.E (Converse.pure v)) z ∧ z ≤ e
+
+GaussianActivation.Oscillator.Strong.Sends
+Source   GaussianActivationFull/StrongCapacity.lean, line 76
+def Sends (T : Parallel.Process C D) (E r : ℝ) : Prop :=
+  ∃ (d : ℕ → ℕ) (ε : ℕ → ℝ), Tendsto ε atTop (𝓝 0) ∧ ∀ᶠ n in atTop,
+    0 ≤ ε n ∧ 0 < d n ∧ r*n*Real.log 2 ≤ Real.log (d n) ∧
+    ∃ J, Parallel.Power C D T n J ∧ experiment (Parallel.modes C n) (Parallel.modes D n)
+      J (d n) (some (n*E)) (ε n)
+
+GaussianActivation.Oscillator.Parallel.Activates
+Source   GaussianActivationFull/UniversalCapacity.lean, line 169
+def Activates (C : Modes X) (D : Modes Y) (F : Modes Z) (G : Modes W)
+    (S : Process C D) (T : Process F G) (E : ℝ) : Prop :=
+  Zero C D S ∧ Zero F G T ∧ ∀ p, 0 < jointCapacity p C D F G S T (some E)
+
+GaussianActivation.Oscillator.Separable
+Source   GaussianActivationFull/Separable.lean, line 50
+/-- The trace-norm closed convex hull of unnormalized pure product operators.
+Reference space is the Hilbert sum of scalar lines over any basis. -/
+def Separable (ρ : Trace (Tensor I H)) : Prop :=
+  ρ ∈ closure (convexHull ℝ {τ | ∃ (a : Tensor I ℂ) (x : H),
+    τ = pure (place I x a) (place I x a)})
+
+GaussianActivation.Oscillator.BlockPositive
+Source   GaussianActivationFull/Separable.lean, line 54
+def BlockPositive (B : Op (Tensor I H)) : Prop :=
+  ∀ a x, 0 ≤ (⟪place I x a,B (place I x a)⟫_ℂ).re
+
+GaussianActivation.Oscillator.Linked
+Source   GaussianActivationFull/Separable.lean, line 111
+def Linked (T : Channel H K) (x : Tensor J (Tensor I H)) (y : Tensor L (Tensor I K)) : Prop :=
+  ∀ i j, T.T (dyad (cut x i) (cut x j)) = dyad (cut y i) (cut y j)
+
+GaussianActivation.Oscillator.EntanglementBreaking
+Source   GaussianActivationFull/Separable.lean, line 116
+/-- Arbitrary reference, arbitrary input density (with any purification).
+The output is fixed by its trace-class blocks. -/
+def EntanglementBreaking (T : Channel H K) : Prop :=
+  ∀ {I J L : Type} (x : Tensor J (Tensor I H)) (y : Tensor L (Tensor I K)),
+    Linked T x y → Separable (dyad y y)
+
+GaussianActivation.Oscillator.BreaksFinite
+Source   GaussianActivationFull/Separable.lean, line 191
+def BreaksFinite (T : Channel H K) : Prop :=
+  ∀ {L : Type} [Fintype L] (ρ : L → L → Trace H), PositiveBlock ρ →
+    ∀ (B : L → L → Op K), ProductTest B → 0 ≤ (∑ i, ∑ j, (T.T (ρ i j)).val (B i j)).re
+
+GaussianActivation.Oscillator.Cut
+Source   GaussianActivationFull/SeparableWitness.lean, line 18
+/-- Two matrix conditions on a noise Gram matrix and the imaginary
+part of the unsimplified receiver Gram matrix. -/
+def Cut (M G : Mat L) : Prop :=
+  ∃ P : Mat L, P.PosSemidef ∧ (M-P).PosSemidef ∧ ∀ i j, (P i j).im = (G i j).im
+
+GaussianActivation.Oscillator.sineOp
+Source   GaussianActivationFull/WeylProbes.lean, line 166
+def sineOp (x : B) := centered N u x - centered N u (-x)
+
+GaussianActivation.Oscillator.Chart.joint
+Source   GaussianActivationFull/PartialTranspose.lean, line 139
+def joint (P : Op C.Space) (Q : Op D.Space) : Op (C.prod D).Space :=
+  (C.factorA D a b P).comp (C.factorB D a Q)
+
+GaussianActivation.Oscillator.switched
+Source   GaussianActivationFull/PartialTranspose.lean, line 273
+def switched (Q : Op D.Space) : Op D.op.Space :=
+  compress (reflectWeyl D b).toLinearIsometry (flip b Q)
+
+GaussianActivation.Oscillator.HasPPT
+Source   GaussianActivationFull/PartialTranspose.lean, line 289
+/-- A positive partial transpose, tested on all bounded products. The
+second Hilbert space of the witness is identified with the original
+one by the explicit unitary reflectWeyl. -/
+def HasPPT (ρ : Trace (C.prod D).Space) : Prop :=
+  ∃ σ : Trace (C.prod D.op).Space, State σ ∧ ∀ P Q,
+    σ.val (C.joint D.op a c P (switched D b Q)) = ρ.val (C.joint D a b P Q)
+
+GaussianActivation.Oscillator.GaussianState
+Source   GaussianActivationFull/PhysicalOneWay.lean, line 84
+def GaussianState : Prop :=
+  State ρ ∧ ∃ (V : Form (A × B)) (d : A × B →ₗ[ℝ] ℝ),
+    ((standard e).prod (standard u)).symbol ρ = OneWay.characteristic V d
+
+GaussianActivation.Oscillator.TransposedExtension
+Source   GaussianActivationFull/PhysicalOneWay.lean, line 30
+def TransposedExtension (ρ : Trace (C.prod D).Space)
+    (σ : Trace ((C.prod D).prod D.op).Space) : Prop :=
+  State σ ∧
+    (∀ P, σ.val ((C.prod D).factorA D.op m c P) = ρ.val P) ∧
+    (∀ P Q, σ.val ((C.prod D).joint D.op m c (C.factorA D a b P) (switched D b Q)) =
+      ρ.val (C.joint D a b P Q))
+
+GaussianActivation.Oscillator.Extensible
+Source   GaussianActivationFull/PhysicalOneWay.lean, line 108
+def Extensible (f : (X.prod Y).V → ℂ) : Prop :=
+  ∃ ρ, State ρ ∧ (C.prod D).symbol ρ = f ∧
+    ∀ {I J L M : Type} (a : HilbertBasis I ℂ C.Space) (b : HilbertBasis J ℂ D.Space)
+      (c : HilbertBasis L ℂ D.op.Space) (m : HilbertBasis M ℂ (C.prod D).Space),
+      ∃ σ, TransposedExtension C D a b c m ρ σ
+
+GaussianActivation.Oscillator.Instrument
+Source   GaussianActivationFull/Instruments.lean, line 67
+/-- A normal instrument in the trace predual. The retained local output
+is unrestricted. For each fixed key, public events are countably additive
+in every bounded pairing. -/
+structure Instrument (H K : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] (d : ℕ) (T : Type) [MeasurableSpace T] where
+  branch : Fin d → Set T → Operation H K
+  additive : ∀ i ρ B, Series (fun S => ((branch i S).T ρ).val B)
+  tp : ∀ ρ, ∑ i, tr ((branch i Set.univ).T ρ) = tr ρ
+
+GaussianActivation.Oscillator.Instrument.extension
+Source   GaussianActivationFull/NormalInstrument.lean, line 136
+def extension (I : Type) : Instrument (Tensor I H) (Tensor I K) d T where
+  branch i s := (M.branch i s).extension I
+  additive i ρ B := by
+    constructor
+    · have hz : ((M.branch i ∅).extension I).T ρ = 0 := by
+        apply slice_unique
+        intro j k
+        apply Subtype.ext
+        apply LinearMap.ext
+        intro A
+        rw [Operation.extension_lifts,slice_eval]
+        exact (M.additive i (slice ρ j k) A).1
+      simp only [hz]; rfl
+    intro f hf hd
+    exact (M.extension_sum i ρ hf hd).mapL (atOp B)
+  tp ρ := by
+    simp only [Operation.extension_trace]
+    exact (M.tp (reduce ρ)).trans ((partialTrace I H).tp ρ)
+
+GaussianActivation.Oscillator.Observables.IsInstrument
+Source   GaussianActivationFull/NormalInstrument.lean, line 172
+structure IsInstrument (F : Fin d → Set T → Op K →ₗ[ℂ] Op H) : Prop where
+  branch : ∀ i s, NormalBranch (F i s)
+  additive : ∀ i ρ B, Series (fun s => (ρ : Trace H).val (F i s B))
+  total : ∑ i, F i Set.univ 1 = 1
+
+GaussianActivation.Oscillator.Series
+Source   GaussianActivationFull/TraceDensity.lean, line 17
+def Series (F : Set T → ℂ) : Prop :=
+    F ∅ = 0 ∧ (∀ ⦃f : ℕ → Set T⦄, (∀ n, MeasurableSet (f n)) →
+       Pairwise (Function.onFun Disjoint f) → HasSum (fun n => F (f n)) (F (⋃ n, f n)))
+
+GaussianActivation.Oscillator.RN
+Source   GaussianActivationFull/TraceDensity.lean, line 12
+structure RN (μ : Measure T) (F : Set T → ℂ) (g : T → ℂ) : Prop where
+  measurable : Measurable g
+  integrable : Integrable g μ
+  integral : ∀ S, MeasurableSet S → ∫ t in S, g t ∂μ = F S
+
+GaussianActivation.Oscillator.Supported
+Source   GaussianActivationFull/TraceDensity.lean, line 203
+def Supported (ρ : Trace H) : Prop := ∀ j, j ∉ U → operator ρ (b j) = 0
+
+GaussianActivation.Oscillator.TraceMeasure
+Source   GaussianActivationFull/TraceDensity.lean, line 393
+structure TraceMeasure (μ : Measure T) (ρ : Set T → Trace H) : Prop where
+  pos : ∀ S, MeasurableSet S → Positive (ρ S)
+  bounded : ∀ S, MeasurableSet S → (tr (ρ S)).re ≤ μ.real S
+  additive : ∀ B, Series (fun S => (ρ S).val B)
+
+GaussianActivation.Oscillator.Distributed
+Source   GaussianActivationFull/Register.lean, line 46
+structure Distributed (σ : T → Trace H) : Prop where
+  pos : ∀ t, Positive (σ t)
+  bound : ∀ t, (tr (σ t)).re ≤ 1
+  fixed : ∀ B, Measurable fun t => (σ t).val B
+  support : ∃ (I : Type) (b : HilbertBasis I ℂ H) (U : Set I), U.Countable ∧
+    ∀ t, Supported b U (σ t)
+
+GaussianActivation.Oscillator.Outcomes
+Source   GaussianActivationFull/Instruments.lean, line 409
+/-- The Born law of each key and transcript event, with an arbitrary bounded
+observable on all other systems. The trace-class representatives need only
+agree on the commutant of the sender. -/
+structure Outcomes (μ : Measure T) (σ : Fin d → T → Trace H) : Prop where
+  distributed : ∀ i, Distributed (σ i)
+  born : ∀ i Q, OneWay.Commutes U Q →
+    RN μ (fun s => tr ((M.branch i s).T (dyad (V (Q.adjoint v)) (V v))))
+      (fun t => (σ i t).val Q)
+
+GaussianActivation.Oscillator.Outcomes.toEnsemble
+Source   GaussianActivationFull/Instruments.lean, line 447
+def toEnsemble (h : Outcomes C U V M v μ σ) : Ensemble U v d μ where
+  state := σ
+  law := h.distributed
+  unchanged Q hQ := by
+    rw [← Q.adjoint_inner_left,← V.inner_map_map,← tr_dyad,← M.tp,Complex.re_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    have he := h.born i Q hQ
+    have hl := he.integral _ MeasurableSet.univ
+    rw [MeasureTheory.setIntegral_univ] at hl
+    exact (Complex.reCLM.integral_comp_comm he.integrable).trans (congrArg Complex.re hl)
+
+GaussianActivation.Oscillator.Ensemble
+Source   GaussianActivationFull/Register.lean, line 156
+structure Ensemble (U : Regular X H) (v : H) (d : ℕ) (μ : Measure T) where
+  state : Fin d → T → Trace H
+  law : ∀ i, Distributed (state i)
+  unchanged : ∀ Q, Commutes U Q →
+    ∑ i, ∫ t, ((state i t).val Q).re ∂μ = (⟪v,Q v⟫_ℂ).re
+
+GaussianActivation.Oscillator.Ensemble.register
+Source   GaussianActivationFull/Register.lean, line 165
+def register : Register U v d T where
+  expect F := ∑ i, ∫ t, expect (A.state i t) (F i t) ∂μ
+  positive hf hp := Finset.sum_nonneg fun i _ => integral_nonneg fun t =>
+    expect_nonneg ((A.law i).pos t) (quadratic hf i t) (hp i t)
+  sub hf hg := by
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    simp_rw [Pi.sub_apply,fun t => expect_sub ((A.law i).pos t)
+      (quadratic hf i t) (quadratic hg i t)]
+    exact integral_sub ((A.law i).observable hf i) ((A.law i).observable hg i)
+  scale hf c := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    simp_rw [Pi.smul_apply,fun t => expect_scale ((A.law i).pos t) (quadratic hf i t) c]
+    exact integral_const_mul _ _
+  unchanged Q hq := by
+    rw [← A.unchanged Q hq]
+    apply Finset.sum_congr rfl
+    intro i _
+    exact integral_congr_ae (ae_of_all _ fun t =>
+      expect_eval ((A.law i).pos t) (B := Q) fun _ => rfl)
+
+GaussianActivation.Oscillator.Operation.test
+Source   GaussianActivationFull/Instruments.lean, line 58
+def test : Effect H := S.represented.choose
+
+GaussianActivation.Oscillator.POVM
+Source   GaussianActivationFull/Instruments.lean, line 261
+structure POVM (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (d : ℕ) (T : Type) [MeasurableSpace T] where
+  ask : T → Fin d → Effect H
+  total : ∀ t (ρ : Trace H), ∑ j, ρ.val (ask t j).val = tr ρ
+  weak : ∀ x j, Measurable fun t => (⟪x,(ask t j).val x⟫_ℂ).re
+
+GaussianActivation.Oscillator.ofOperations
+Source   GaussianActivationFull/Instruments.lean, line 267
+def ofOperations [CompleteSpace H] (S : T → Fin d → Operation H K)
+    (ht : ∀ t ρ, ∑ j, tr ((S t j).T ρ) = tr ρ)
+    (hm : ∀ ρ j, Measurable fun t => (tr ((S t j).T ρ)).re) : POVM H d T where
+  ask t j := (S t j).test
+  total t ρ := by simp_rw [← Operation.test_eval]; exact ht t ρ
+  weak x j := measure_eq (hm (pure x x) j) fun t => by rw [Operation.test_eval,pure_eval]
+
+GaussianActivation.Oscillator.POVM.readout
+Source   GaussianActivationFull/Instruments.lean, line 307
+def readout (t : T) : Readout H (Fin d) where
+  D := P.diagonal t
+  tp ρ := by simp_rw [diag]; exact P.total t ρ
+  cp ρ h := P.diagonal_cp ρ h t
+
+GaussianActivation.Oscillator.success
+Source   GaussianActivationFull/Instruments.lean, line 370
+def success (μ : Measure T) :=
+  ∑ i, ∫ t, (((marginal V.toLinearIsometry).T (σ i t)).val (P.ask t i).val).re ∂μ
+
+GaussianActivation.Oscillator.Multiplicity
+Source   GaussianActivationFull/Transcript.lean, line 446
+def Multiplicity (C : Chart X A) (U : Regular X H) (V : H ≃ₗᵢ[ℂ] Tensor I C.Space) : Prop :=
+  ∀ x v, V (U.W x v) = (lifts I C.weyl).W x (V v)
+
+GaussianActivation.Oscillator.Accessible
+Source   GaussianActivationFull/Transcript.lean, line 272
+def Accessible (R : Regular (X.prod Y) H) (E : Channel H K) : Prop :=
+  (∀ P : OneWay.Effect R, ∃ Q : Effect K, ∀ ρ : Trace H, ρ.val P.op = (E.T ρ).val Q.val) ∧
+  (∀ Q : Effect K, ∃ P : OneWay.Effect R, ∀ ρ : Trace H, ρ.val P.op = (E.T ρ).val Q.val)
+
+GaussianActivation.Oscillator.keyDistance
+Source   GaussianActivationFull/Transcript.lean, line 18
+def keyDistance (σ : Fin d → Trace H) : ℝ :=
+  (∑ i, traceNorm (σ i - average σ)) / 2
+
+GaussianActivation.Oscillator.integratedError
+Source   GaussianActivationFull/KeyRate.lean, line 71
+def integratedError {H K T : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [MeasurableSpace T]
+    {d : ℕ} (E : Channel H K) (σ : Fin d → T → Trace H) (μ : Measure T) :=
+  ∫ t, keyDistance (fun i => E.T (σ i t)) ∂μ
+
+GaussianActivation.Oscillator.OperatorProtocol
+Source   GaussianActivationFull/KeyRate.lean, line 80
+/-- A physical block experiment. The three unitary identifications give
+the complete purification, the sender and the receiver in any coordinates.
+The input is specified by the characteristic function of its ordinary
+partial trace. All other operations are on trace-class operators. -/
+def OperatorProtocol (f : (X.prod Y).V → ℂ) (d : ℕ) (ε δ : ℝ) : Prop :=
+  0 < d ∧ ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+    (R : Regular (X.prod Y) H) (v : H) (I J L F : Type)
+    (V : H ≃ₗᵢ[ℂ] Tensor I C.Space) (W : H ≃ₗᵢ[ℂ] Tensor J D.Space)
+    (Z : H ≃ₗᵢ[ℂ] Tensor L (C.prod D).Space) (b : HilbertBasis F ℂ (C.prod D).Space)
+    (K : Type) (_ : NormedAddCommGroup K) (_ : InnerProductSpace ℂ K) (_ : CompleteSpace K)
+    (T : Type) (_ : MeasurableSpace T) (M : Instrument C.Space K d T) (P : POVM D.Space d T)
+    (μ : Measure T) (σ : Fin d → T → Trace H),
+      Multiplicity C R.left V ∧ Multiplicity D R.right W ∧ Multiplicity (C.prod D) R Z ∧
+      ‖v‖ = 1 ∧ (C.prod D).symbol ((marginal Z.toLinearIsometry).T (pure v v)) = f ∧
+      IsProbabilityMeasure μ ∧ Outcomes C R.left V M v μ σ ∧
+      1 - success D W P σ μ ≤ ε ∧
+      integratedError (complement b Z.toLinearIsometry) σ μ ≤ δ
+
+GaussianActivation.Oscillator.Block
+Source   GaussianActivationFull/KeyRate.lean, line 94
+def Block (f : (X.prod Y).V → ℂ) (n d : ℕ) (ε δ : ℝ) : Prop :=
+  OperatorProtocol (C.copies n) (D.copies n) (OneWay.iid X Y f n) d ε δ
+
+GaussianActivation.Oscillator.KeyAchievable
+Source   GaussianActivationFull/KeyRate.lean, line 121
+def KeyAchievable (r : ℝ) : Prop :=
+  ∃ (n d : ℕ → ℕ) (ε δ : ℕ → ℝ),
+    Tendsto n atTop atTop ∧ (∀ i, Block C D f (n i) (d i) (ε i) (δ i)) ∧
+    Tendsto ε atTop (𝓝 0) ∧ Tendsto δ atTop (𝓝 0) ∧
+    r ≤ liminf (fun i => OneWay.bitsPerCopy (n i) (d i)) atTop
+
+GaussianActivation.Oscillator.keyCapacity
+Source   GaussianActivationFull/KeyRate.lean, line 127
+def keyCapacity : ℝ≥0∞ := ⨆ r : ℝ, ⨆ _ : KeyAchievable C D f r, ENNReal.ofReal r
+
+GaussianActivation.Oscillator.KeyModel.randomKey
+Source   GaussianActivationFull/UniformKeys.lean, line 63
+def randomKey (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (hd : 0 < d) : Instrument H H d T where
+  branch _ s := coinBranch μ H hd s
+  additive := by
+    intro i ρ P
+    simp only [coin_eval]
+    refine ⟨by simp,?_⟩
+    intro f hf hd'
+    have hh : HasSum (fun n => μ.real (f n)) (μ.real (⋃ n, f n)) :=
+      by
+        simp only [Measure.real, measure_iUnion hd' hf]
+        rw [ENNReal.tsum_toReal_eq (fun _ => measure_ne_top _ _)]
+        exact ENNReal.hasSum_toReal ((measure_iUnion hd' hf) ▸ measure_ne_top μ _)
+    exact ((hh.div_const (d:ℝ)).mapL Complex.ofRealCLM).mul_right _
+  tp := by
+    intro ρ
+    change (∑ _ : Fin d, ((μ.real Set.univ / d : ℝ) : ℂ) * tr ρ) = _
+    simp only [probReal_univ,one_div,Complex.ofReal_inv,Complex.ofReal_natCast,
+      Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+    exact mul_inv_cancel_left₀ (Nat.cast_ne_zero.mpr hd.ne' : (d:ℂ) ≠ 0) _
+
+GaussianActivation.Sensitivity.nearby
+Source   GaussianActivationFull/PPTBoundary.lean, line 18
+def nearby (κ t : ℝ) : Gaussian Modes Modes :=
+  { Strength.H κ with M := (Strength.H κ).M + t • perturbGain κ }
+
+GaussianActivation.Sensitivity.Noise
+Source   GaussianActivationFull/Sensitivity.lean, line 238
+/-- Any real positive semidefinite displacement covariance, including
+degenerate choices. A parameter below zero is clipped for a total path. -/
+structure Noise (B : Type) [NormedAddCommGroup B] [InnerProductSpace ℂ B] where
+  Q : Form B
+  real : ∀ x y, (Q x y).im = 0
+  psd : ∀ x, 0 ≤ (Q x x).re
+
+GaussianActivation.Sensitivity.Noise.add
+Source   GaussianActivationFull/Sensitivity.lean, line 260
+def add (N : Gaussian A B) (t : ℝ) : Gaussian A B where
+  M := N.M
+  Y := N.Y.plus (D.scale t)
+  realY x y := by
+    change (N.Y x y + (max t 0 : ℝ) * D.Q x y).im = 0
+    rw [Complex.add_im,N.realY,Complex.im_ofReal_mul,D.real,mul_zero,add_zero]
+  d := N.d
+
+GaussianActivation.Sensitivity.Path
+Source   GaussianActivationFull/Sensitivity.lean, line 17
+/-- A path of channels, with fixed gain and pointwise convergence at zero.
+The parameter may describe singular noise. -/
+structure Path (N : Wire X Y) (J : ℝ → Wire X Y) : Prop where
+  zero : J 0 = N
+  valid : ∀ t, (J t).Valid
+  gain : ∀ t, (J t).gain = N.gain
+  amp : ∀ x, Tendsto (fun t => (J t).amp x) (𝓝[>] 0) (𝓝 (N.amp x))
+
+GaussianActivation.Sensitivity.Experiment
+Source   GaussianActivationFull/Sensitivity.lean, line 175
+/-- Fixed input and fixed trace-preserving local readout. The environment
+does not include the laboratory that implements the decoder. -/
+structure Experiment (X Y : System) (D : Device) (c : ℝ) where
+  f : Family X D.A
+  M : Mat D.A
+  read : Decoder Y D.B
+  normal : Normal X f
+  tp : ∀ i j, f i j 0 = (1 : Mat D.A) i j
+  energy : ∀ i j, HasEnergy X (f i j) (M i j)
+  bound : Ceiling M c
+
+GaussianActivation.Sensitivity.Experiment.matrix
+Source   GaussianActivationFull/Sensitivity.lean, line 186
+def Experiment.matrix (N : Wire X Y) : Mat (D.A × D.B) := F.read.output (N.run F.f)
+
+GaussianActivation.Sensitivity.margin
+Source   GaussianActivationFull/Sensitivity.lean, line 131
+def margin (J : Mat (A × B)) (u w : Ket A) (T : Mat B) : ℝ :=
+  2*‖form J w u T‖^2 - ((form J u u (Tᴴ*T)).re + (form J u u (Tᴴᴴ*Tᴴ)).re)
+
+GaussianActivation.Oscillator.Parallel.perturbed
+Source   GaussianActivationFull/UniversalCapacity.lean, line 210
+def perturbed (D : Sensitivity.Noise Fixed.Modes) (κ : ℝ) (hk : 0 < κ) (t : ℝ) :=
+  realize pairModes pairModes (Sensitivity.helper D κ t) (Sensitivity.helper_valid D hk t)
+
+GaussianActivation.Sensitivity.Small
+Source   GaussianActivationFull/NoiseNeighborhood.lean, line 17
+def Small (D : Noise Fixed.Modes) (r : ℝ) := ∀ x, (D.Q x x).re ≤ r * ‖x‖^2
+
+GaussianActivation.Oscillator.Diagonal
+Source   GaussianActivationFull/Occupation.lean, line 217
+def Diagonal (ρ : Trace H) (b : HilbertBasis I ℂ H) (p : I → ℝ) :=
+  ∀ i, operator ρ (b i) = (p i : ℂ) • b i
+
+GaussianActivation.Oscillator.HasEntropy
+Source   GaussianActivationFull/Entropy.lean, line 116
+/-- A finite value of the von Neumann entropy, in nats. An explicit
+spectral resolution must exist, and the entropy sum must converge. -/
+def HasEntropy (ρ : Trace H) (s : ℝ) : Prop :=
+  State ρ ∧ ∃ (I : Type) (b : HilbertBasis I ℂ H) (p : I → ℝ),
+    Diagonal ρ b p ∧ HasSum (fun i => Real.negMulLog (p i)) s
+
+GaussianActivation.Oscillator.Thermal.numbers
+Source   GaussianActivationFull/Occupation.lean, line 170
+def numbers := HilbertBasis.mkOfOrthogonalEqBot (orthogonal C) (spans C)
+
+GaussianActivation.Oscillator.Thermal.ratio
+Source   GaussianActivationFull/Entropy.lean, line 14
+def ratio (ν : ℝ) := 1 - (scale ν)⁻¹
+
+GaussianActivation.Oscillator.Thermal.entropy
+Source   GaussianActivationFull/Entropy.lean, line 63
+def entropy (ν : ℝ) :=
+  scale ν * Real.log (scale ν) - (scale ν-1) * Real.log (scale ν-1)
+
+GaussianActivation.Oscillator.Chart.Relabel
+Source   GaussianActivationFull/Implementation.lean, line 20
+/-- A continuous change of tests, with an arbitrary real linear phase.
+Surjectivity is used only to prove irreducibility. -/
+structure Relabel (X Y : System) where
+  gain : X.V →+ Y.V
+  cont : Continuous gain
+  onto : Function.Surjective gain
+  phase : ∀ x y, Y.phase (gain x) (gain y) = X.phase x y
+  shift : X.V →+ ℝ
+  smooth : Continuous shift
+
+GaussianActivation.Oscillator.Chart.Implements
+Source   GaussianActivationFull/Implementation.lean, line 160
+def Implements (U : C.Space ≃ₗᵢ[ℂ] D.Space) :=
+  ∀ x v, U (C.weyl.W x v) = R.offset x • D.weyl.W (R.gain x) (U v)
+
+GaussianActivation.Oscillator.Information
+Source   GaussianActivationFull/Information.lean, line 118
+/-- The two actual output states of one Stinespring isometry have finite
+von Neumann entropy. The value is measured in nats. -/
+def Information (T : Channel H K) (ρ : Trace H) (s : ℝ) : Prop :=
+  State ρ ∧ ∃ (I J : Type) (b : HilbertBasis J ℂ K) (V : H →ₗᵢ[ℂ] Tensor I K)
+    (r t : ℝ), (marginal V).T = T.T ∧ HasEntropy (T.T ρ) r ∧
+    HasEntropy ((complement b V).T ρ) t ∧ s = r-t
+
+GaussianActivation.Oscillator.Channel.withReference
+Source   GaussianActivationFull/PurifiedInformation.lean, line 73
+def Channel.withReference (T : Channel H K) (I : Type) : Channel (Tensor I H) (Tensor I K) where
+  T := (T.toOperation.extension I).T
+  cp := (T.toOperation.extension I).cp
+  tp ρ := (T.toOperation.extension_trace ρ).trans ((T.tp _).trans ((partialTrace I H).tp ρ))
+
+GaussianActivation.Williamson.Canonical
+Source   GaussianActivationFull/Area.lean, line 23
+/-- Real phase space, including the trivial phase space. -/
+structure Canonical (J : Cross V) : Prop where
+  alt : Alternating J
+  sep : ∀ x, (∀ y, J x y = 0) → x = 0
+
+GaussianActivation.Williamson.Definite
+Source   GaussianActivationFull/Area.lean, line 27
+structure Definite (W : Cross V) : Prop where
+  sym : Short.Symmetric W
+  pos : ∀ x, x ≠ 0 → 0 < W x x
+
+GaussianActivation.Williamson.Pair.splitOff
+Source   GaussianActivationFull/Plane.lean, line 73
+def Pair.splitOff (p : Pair W J ν x y) (h : Canonical J) :=
+  split (axes J x y) (place x y) (p.coordinates h)
+
+GaussianActivation.Williamson.Reduction
+Source   GaussianActivationFull/Reduction.lean, line 16
+structure Reduction (W J : Cross V) (n : ℕ) where
+  coord : V ≃ₗ[ℝ] (Fin n → ℂ)
+  ν : Fin n → ℝ
+  pos : ∀ i, 0 < ν i
+  skew : ∀ z w, J z w = ∑ i, (⟪coord z i,coord w i⟫_ℂ).im
+  real : ∀ z w, W z w = ∑ i, ν i * (⟪coord z i,coord w i⟫_ℂ).re
+
+GaussianActivation.Williamson.omega
+Source   GaussianActivationFull/Symplectic.lean, line 23
+def omega (A : Type) [NormedAddCommGroup A] [InnerProductSpace ℂ A] :=
+  (Form.vacuum A).imLin
+
+GaussianActivation.Williamson.HasGaussian
+Source   GaussianActivationFull/GaussianState.lean, line 93
+def HasGaussian (W : Cross A) (d : A →ₗ[ℝ] ℝ) (ρ : Trace C.Space) :=
+  State ρ ∧ ∀ x, C.symbol ρ (C.test x) = characteristic W d x
+
+GaussianActivation.Williamson.energy
+Source   GaussianActivationFull/GaussianEnergy.lean, line 72
+def energy (a : Axes C) (W : Cross A) (d : A →ₗ[ℝ] ℝ) :=
+  ∑ i, (W (a.axis i) (a.axis i) + d (a.axis i)^2 - 1) / 4
+
+GaussianActivation.Williamson.Dilation
+Source   GaussianActivationFull/GaussianDilation.lean, line 97
+/-- The environment precedes the receiver at the output. -/
+structure Dilation (N : Gaussian A B) (E F : Type)
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] where
+  R : PairSpace F B ≃ₗ[ℝ] PairSpace A E
+  Z : B →ₗ[ℝ] E
+  symp : ∀ x y, omega _ (R x) (R y) = omega _ x y
+  gain : ∀ x, R (pair 0 x) = pair (N.M x) (Z x)
+  real : ∀ x y, metric E (Z x) (Z y) = N.Y.reLin x y
+
+GaussianActivation.Williamson.Acts
+Source   GaussianActivationFull/GaussianIsometry.lean, line 113
+def Acts (N : Gaussian A B) (L : Channel C.Space D.Space) :=
+  ∀ ρ x, D.symbol (L.T ρ) (D.test x) =
+    Complex.exp (-N.Y x x / 2 + (N.d x:ℂ) * Complex.I) * C.symbol ρ (C.test (N.M x))
+
+GaussianActivation.Williamson.Dilation.receiver
+Source   GaussianActivationFull/GaussianDilation.lean, line 204
+def Dilation.receiver := output N.M P.Z
+
+GaussianActivation.Williamson.Dilation.environment
+Source   GaussianActivationFull/GaussianDilation.lean, line 205
+def Dilation.environment := output P.input P.extra
+
+GaussianActivation.Williamson.Dilation.info
+Source   GaussianActivationFull/GaussianInformation.lean, line 78
+def Dilation.info (hw : Covers W (omega A)) :=
+  spectralEntropy (P.rc hw) - spectralEntropy (P.ec hw)
+
+GaussianActivation.Williamson.pencil
+Source   GaussianActivationFull/Pencil.lean, line 23
+def pencil (W J : Cross V) (t : ℝ) (f : ι → V) := combine W J 1 (↑t * Complex.I) f
+
+GaussianActivation.Williamson.poly
+Source   GaussianActivationFull/ThermalIntegral.lean, line 63
+def poly (ν : Fin n → ℝ) (t : ℝ) := ∏ i, ((ν i)^2 - t^2)
+
+GaussianActivation.Williamson.discriminant
+Source   GaussianActivationFull/GaussianInformation.lean, line 35
+def discriminant (h : Covers W (omega A)) := poly (spec h).ν
+
+GaussianActivation.GaussianInputs.cost
+Source   GaussianActivationFull/Skew.lean, line 57
+def cost (Y J : Cross B) (t : ℝ) (x y : B) := Y x x + Y y y - 2*t*J x y
+
+GaussianActivation.GaussianInputs.pull
+Source   GaussianActivationFull/Skew.lean, line 59
+def pull (N : Gaussian A B) := (omega A).compl₁₂ N.M N.M
+
+GaussianActivation.GaussianInputs.defect
+Source   GaussianActivationFull/Skew.lean, line 60
+def defect (N : Gaussian A B) := omega B - pull N
+
+GaussianActivation.GaussianInputs.SkewTest
+Source   GaussianActivationFull/Skew.lean, line 96
+/-- The real quadratic form of the two simultaneous Schur tests. -/
+def SkewTest (N : Gaussian A B) :=
+  ∀ t ∈ interval, ∀ a : ℝ, 0 ≤ a → a^2 = 1 - t^2 → ∀ x y z w,
+    2*a*pull N z x ≤ cost N.Y.reLin (omega B) t x y +
+      cost N.Y.reLin (defect N) (-t) z w
+
+GaussianActivation.GaussianInputs.Good
+Source   GaussianActivationFull/Skew.lean, line 101
+structure Good (N : Gaussian A B) : Prop where
+  cp : N.CP
+  definite : Definite N.Y.reLin
+  skew : SkewTest N
+
+GaussianActivation.GaussianInputs.box
+Source   GaussianActivationFull/Products.lean, line 109
+def box (N : Gaussian A B) (M : Gaussian E F) :
+    Gaussian (PairSpace A E) (PairSpace B F) where
+  M := pairMap (N.M.comp (left B F)) (M.M.comp (right B F))
+  Y := (N.Y.pull (left B F)).plus (M.Y.pull (right B F))
+  realY x y := by
+    rw [Form.plus_apply,Form.pull_apply,Form.pull_apply,Complex.add_im,N.realY,M.realY,add_zero]
+  d := N.d.comp (left B F) + M.d.comp (right B F)
+
+GaussianActivation.GaussianInputs.Factors
+Source   GaussianActivationFull/Products.lean, line 173
+/-- Any finite binary product, with arbitrary association, heterogeneity and repeated factors.
+The trivial factor is covered by the PPT constructor. -/
+inductive Factors : {A B : Type} → [NormedAddCommGroup A] → [InnerProductSpace ℂ A] →
+    [NormedAddCommGroup B] → [InnerProductSpace ℂ B] → Gaussian A B → Prop where
+  | ppt {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+      [NormedAddCommGroup K] [InnerProductSpace ℂ K] {N : Gaussian H K} (h : N.CP) (p : N.PPT) : Factors N
+  | phaseFactor {τ y : ℝ} (h : 1 ≤ τ) (hy : τ ≤ y) : Factors (phase τ y)
+  | parallel {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+      [NormedAddCommGroup K] [InnerProductSpace ℂ K] 
+      {G R : Type} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+      [NormedAddCommGroup R] [InnerProductSpace ℂ R] {N : Gaussian H K} {M : Gaussian G R} (h : Factors N) (g : Factors M) :
+      Factors (box N M)
+
+GaussianActivation.Williamson.Solve
+Source   GaussianActivationFull/Response.lean, line 17
+structure Solve (W J : Cross V) (t : ℝ) (r : V →ₗ[ℝ] ℝ) (x y : V) : Prop where
+  re : ∀ z, W z x - t * J z y = r z
+  im : ∀ z, W z y + t * J z x = 0
+
+GaussianActivation.Williamson.addDirection
+Source   GaussianActivationFull/Response.lean, line 82
+def addDirection (W : Cross V) (r : V →ₗ[ℝ] ℝ) : Cross V :=
+  W + r.smulRight r
+
+GaussianActivation.GaussianInputs.Ordered
+Source   GaussianActivationFull/ManyUses.lean, line 85
+def Ordered (L : Process C D) : Prop :=
+  (∀ (W : Cross C.A), Covers W (omega C.A) → ∀ d : C.A →ₗ[ℝ] ℝ,
+    ∃! ρ : Trace C.chart.Space, HasGaussian C.chart W d ρ ∧
+      C.chart.Mean ρ (energy C.chart C.axes W d) ∧ ∃! s, Information L ρ s ∧ s ≤ 0) ∧
+  ∀ (W W' : Cross C.A), Short.Symmetric W → Short.Symmetric W' →
+    ∀ (d d' : C.A →ₗ[ℝ] ℝ) (ρ σ : Trace C.chart.Space) (s t : ℝ),
+      HasGaussian C.chart W d ρ → HasGaussian C.chart W' d' σ →
+      (∀ x, W x x ≤ W' x x) → Information L ρ s → Information L σ t → t ≤ s
+
+GaussianActivation.GaussianInputs.AllPowers
+Source   GaussianActivationFull/ZooObstruction.lean, line 47
+def AllPowers (L : Process C D) : Prop :=
+  Ordered C D L ∧ ∀ n, ∃! J, Power C D L n J ∧
+    Ordered (Parallel.modes C n) (Parallel.modes D n) J
+
+GaussianActivation.Loss.Ports
+Source   GaussianActivationFull/LossPorts.lean, line 24
+/-- Two output ports of a vacuum dilation. All gains act on tests. -/
+structure Ports (M : Gaussian A A) (Z U V : A →ₗ[ℝ] A) : Prop where
+  noise : ∀ x y, metric A (Z x) (Z y) = M.Y.reLin x y
+  receiver : ∀ x y, omega A (M.M x) (M.M y) + omega A (Z x) (Z y) = omega A x y
+  env : ∀ x y, omega A (U x) (U y) + omega A (V x) (V y) = omega A x y
+  cross : ∀ x y, omega A (M.M x) (U y) + omega A (Z x) (V y) = 0
+
+GaussianActivation.Loss.Three
+Source   GaussianActivationFull/LossPorts.lean, line 172
+abbrev Three := PairSpace Fixed.Modes ℂ
+
+GaussianActivation.Loss.device
+Source   GaussianActivationFull/LossPorts.lean, line 174
+def device (κ η : ℝ) := box (Strength.H κ) (loss η)
+
+GaussianActivation.Loss.wire
+Source   GaussianActivationFull/ThreeModes.lean, line 107
+def wire (κ η : ℝ) := (channel (Strength.H κ) Boson.axes Boson.axes).prod
+    (channel (loss η) one one)
+
+GaussianActivation.Loss.Triad
+Source   GaussianActivationFull/Triad.lean, line 76
+structure Triad where
+  u : Vec
+  v : Vec
+  w : Vec
+  uu : dot u u = 1
+  vv : dot v v = 1
+  ww : dot w w = 1
+  uv : dot u v = 0
+  uw : dot u w = 0
+  vw : dot v w = 0
+
+GaussianActivation.Loss.triad
+Source   GaussianActivationFull/Triad.lean, line 88
+/-- The two passive columns and their cross product. -/
+def triad (hs : s^2 = 1-l^2) (hh : h^2 = l) (hd : d^2*(1+l) = 1) : Triad where
+  u := vec (d*l) (-(d*s)) (d*h)
+  v := vec (-d) 0 (d*h)
+  w := vec (-(d^2*s*h)) (-(d^2*(1+l)*h)) (-(d^2*s))
+  uu := by
+    simp only [dot,dotR,vec]
+    linear_combination d^2*hs + d^2*hh + hd
+  vv := by
+    simp only [dot,dotR,vec]
+    linear_combination d^2*hh + hd
+  ww := by
+    simp only [dot,dotR,vec]
+    linear_combination d^4*(1+h^2)*hs + d^4*((1-l^2)+(1+l)^2)*hh +
+      (d^2*(1+l)+1)*hd
+  uv := by
+    simp only [dot,dotR,vec]
+    linear_combination d^2*hh
+  uw := by
+    simp only [dot,dotR,vec]
+    ring
+  vw := by
+    simp only [dot,dotR,vec]
+    ring
+
+GaussianActivation.Loss.basisAt
+Source   GaussianActivationFull/Triad.lean, line 112
+def basisAt (hl : 0 < l) (hu : l < 1) :=
+  triad (s := Real.sqrt (1-l^2)) (h := Real.sqrt l) (d := (Real.sqrt (1+l))⁻¹)
+    (Real.sq_sqrt (by nlinarith)) (Real.sq_sqrt hl.le) (by
+      rw [inv_pow,Real.sq_sqrt (by linarith),inv_mul_cancel₀ (by linarith)])
+
+GaussianActivation.Loss.input
+Source   GaussianActivationFull/ThreeModes.lean, line 38
+def input (T : Triad) (r δ : ℝ) : Cross Three :=
+  single T.u r⁻¹ r + single T.v r r⁻¹ + single T.w (r⁻¹+δ) r
+
+GaussianActivation.Loss.exampleInput
+Source   GaussianActivationFull/ThreeModes.lean, line 216
+def exampleInput (T : Triad) (r : ℝ) := input T r (r - r⁻¹)
+
+GaussianActivation.Loss.Data
+Source   GaussianActivationFull/UnitGain.lean, line 28
+structure Data where
+  m : ℝ
+  f : ℝ
+  a : ℝ
+  b : ℝ
+  k : ℝ
+
+GaussianActivation.Loss.Bob
+Source   GaussianActivationFull/UnitGain.lean, line 46
+def Bob (κ η : ℝ) : Data := ⟨Strength.mass κ,odds η,0,κ,1+odds η⟩
+
+GaussianActivation.Loss.Other
+Source   GaussianActivationFull/UnitGain.lean, line 48
+def Other (κ η : ℝ) : Data :=
+  ⟨(Strength.mass κ)⁻¹,(odds η)⁻¹,κ^2/(Strength.mass κ)^2,-κ/(Strength.mass κ)^2,1+(odds η)⁻¹⟩
+
+GaussianActivation.Loss.UnitGain
+Source   GaussianActivationFull/UnitGain.lean, line 184
+structure UnitGain (D : Data) (M Z : Three →ₗ[ℝ] Three) : Prop where
+  symmetric : ∀ x y, D.skew (M x) (M y) = omega Three x y
+  covariance : ∀ x y, D.noise (M x) (M y) = metric Three (Z x) (Z y)
+
+GaussianActivation.Loss.sextic
+Source   GaussianActivationFull/RealPencil.lean, line 144
+def sextic (Q P L : Matrix ι ι ℝ) (t : ℝ) :=
+  det (fromBlocks Q (t • L) (t • Lᵀ) P)
+
+GaussianActivation.Loss.reflection
+Source   GaussianActivationFull/ReflectedDeterminant.lean, line 79
+def reflection (l s : ℝ) : M3 := !![-l,s,0;s,l,0;0,0,1]
+
+GaussianActivation.Loss.side
+Source   GaussianActivationFull/ReflectedDeterminant.lean, line 247
+def side (D : Data) (l s r t : ℝ) :=
+  minor D l s ((r⁻¹-r)/(1+l)) (r+D.m) (r+D.f) t
+
+GaussianActivation.Loss.even
+Source   GaussianActivationFull/ReflectedDeterminant.lean, line 250
+def even (D : Data) (l s r t : ℝ) := side D l s r t * side D l s r (-t)
+
+GaussianActivation.Loss.Isolated
+Source   GaussianActivationFull/RootBrackets.lean, line 65
+def Isolated (hw : Covers W (omega Three)) (a : Fin 3 → ℝ) :=
+  ∃ f : Fin 3 ≃ Fin (count hw), ∀ i,
+    (spec hw).ν (f i) ∈ Set.Ioo (a i) (a i + step)
+
+GaussianActivation.Loss.Example.factor
+Source   GaussianActivationFull/QuadraticSigns.lean, line 58
+def Example.factor (e : Example) (f : Bool) (t : ℚ) : ℚ × ℚ :=
+  let z := e.r+1+2*t
+  let v := z+e.c*e.l
+  ((e.r^2+e.scale f^2*e.q-t^2*(e.α f^2+e.β f^2))*v +
+     e.c*z*(e.r+t*(e.α f*e.l+e.β f*e.s)),
+   2*e.r*e.scale f*v + e.c*z*e.scale f)
+
+GaussianActivation.Loss.Checked
+Source   GaussianActivationFull/IsolatingIntervals.lean, line 35
+structure Checked (e : Example) (f : Bool) (a : Row) : Prop where
+  start : 1 ≤ a.low
+  sep₁ : a.low + tick ≤ a.mid
+  sep₂ : a.mid + tick ≤ a.high
+  s₁ : signFlip e f true a.low
+  s₂ : signFlip e f false a.mid
+  s₃ : signFlip e f true a.high
+
+GaussianActivation.Loss.partialLog
+Source   GaussianActivationFull/LogBounds.lean, line 28
+def partialLog (x : ℚ) : ℕ → ℚ
+  | 0 => 0
+  | n+1 => partialLog x n + x^(2*n+1) / (2*n+1)
+
+GaussianActivation.Loss.remLog
+Source   GaussianActivationFull/LogBounds.lean, line 32
+def remLog (x : ℚ) (n : ℕ) := x^(2*n+1)/(1-x^2)
+
+GaussianActivation.Loss.approx
+Source   GaussianActivationFull/LogBounds.lean, line 44
+def approx (x : ℚ) := 2 * partialLog x 12
+
+GaussianActivation.Loss.WithinBits
+Source   GaussianActivationFull/BitIntervals.lean, line 49
+structure WithinBits (a b : Row) (u v : ℚ) : Prop where
+  first : a.ready
+  second : b.ready
+  lowPos : 0 < u
+  highPos : 0 < v
+  lo : u * high2 < a.lower - b.upper
+  hi : a.upper - b.lower < v * low2
+
+GaussianActivation.Loss.VerifiedExample
+Source   GaussianActivationFull/HalfLoss.lean, line 109
+def VerifiedExample (κ l r photons lo hi : ℝ) :=
+  ∃ (hl : 0 < l) (hu : l < 1) (L : Channel chart.Space chart.Space)
+      (ρ : Trace chart.Space) (s : ℝ),
+    Acts chart chart (device κ (1/2)) L ∧ HasGaussian chart (exampleInput (basisAt hl hu) r) 0 ρ ∧
+    chart.Mean ρ photons ∧ Information L ρ s ∧ lo < s / Real.log 2 ∧ s / Real.log 2 < hi
+
+GaussianActivation.Loss.ex1
+Source   GaussianActivationFull/QuadraticSigns.lean, line 160
+def ex1 : Example := ⟨1/2,3/5,4/5,4⟩
+
+GaussianActivation.Loss.ex2
+Source   GaussianActivationFull/QuadraticSigns.lean, line 161
+def ex2 : Example := ⟨1/2,20/29,21/29,8⟩
+
+GaussianActivation.Loss.ex3
+Source   GaussianActivationFull/QuadraticSigns.lean, line 162
+def ex3 : Example := ⟨1,7/25,24/25,8⟩
+
+GaussianActivation.Loss.HalfLoss
+Source   GaussianActivationFull/LossExamples.lean, line 25
+def HalfLoss (κ l r p a b : ℝ) (hk : 0 < κ) : Prop :=
+  ∃ (hl : 0 < l) (hu : l < 1),
+    ∃! ρ : Trace chart.Space, GaussianLaw chart ρ ∧
+      Moments chart ρ (exampleInput (basisAt hl hu) r) 0 ∧ chart.Mean ρ p ∧
+      ∃! s, Information (tensor pairModes pairModes Parallel.single Parallel.single (helper κ hk)
+        (attenuator (1/2) (by norm_num) (by norm_num))) ρ s ∧
+        a < s / Real.log 2 ∧ s / Real.log 2 < b
+
+GaussianActivation.Loss.regularized
+Source   GaussianActivationFull/DeterminantLimit.lean, line 170
+def regularized (δ t q : ℝ) : Matrix Six Six ℝ :=
+  diagonal (weight q) * turned T D t +
+    diagonal (Sum.elim (fun i => q + small δ i) (fun _ => 1))
+
+GaussianActivation.Loss.determinantLimit
+Source   GaussianActivationFull/Compression.lean, line 161
+def determinantLimit (D : Data) (l s δ t : ℝ) :=
+  ((transverse D l * D.m * corner D l)*(1-t^2) +
+      δ*(corner D l ^ 2 - t^2 * mixedPair D l s ^ 2))/(gainDet D)^2
+
+GaussianActivation.Loss.chosen
+Source   GaussianActivationFull/Compression.lean, line 190
+def chosen (κ : ℝ) := (Strength.mass κ)⁻¹
+
+GaussianActivation.Loss.divided
+Source   GaussianActivationFull/Compression.lean, line 255
+def divided (r δ t : ℝ) := (r⁻¹)^3 * det (pencil6 T D r δ t) / (gainDet D)^2
+
+GaussianActivation.Loss.ratioA
+Source   GaussianActivationFull/ScaledLimits.lean, line 26
+def ratioA (κ η : ℝ) := (1+η*κ^2)/(1+κ^2)
+
+GaussianActivation.Loss.ratioB
+Source   GaussianActivationFull/ScaledLimits.lean, line 27
+def ratioB (κ η : ℝ) := (1-η*κ^2)/(1+κ^2)
+
+GaussianActivation.Loss.limitB
+Source   GaussianActivationFull/ScaledLimits.lean, line 152
+def limitB (κ η δ t : ℝ) :=
+  gauge κ ^ 2 * (ratioA κ η * (1-t^2) + δ*(ratioA κ η ^2-t^2*ratioB κ η ^2))
+
+GaussianActivation.Loss.limitC
+Source   GaussianActivationFull/ScaledLimits.lean, line 155
+def limitC (κ η δ t : ℝ) :=
+  gauge κ ^ 2 * ((ratioA κ η + δ)*(1-t^2))
+
+GaussianActivation.Loss.difference
+Source   GaussianActivationFull/HalfLoss.lean, line 38
+def difference (g : OutputPair κ η W) := spectralEntropy g.recov - spectralEntropy g.encov
+
+GaussianActivation.Loss.modulation
+Source   GaussianActivationFull/Modulation.lean, line 103
+def modulation (a b z : ℝ) := a*weightZ z/((a^2-b^2)-a^2*weightZ z)
+
+GaussianActivation.Loss.Eligible
+Source   GaussianActivationFull/Modulation.lean, line 105
+structure Eligible (a b z : ℝ) : Prop where
+  first : 0 < a
+  upper : a ≤ 1
+  zp : 0 < z
+  zu : z < 1/2
+  lt : a^2*weightZ z < a^2-b^2
+
+GaussianActivation.Loss.exponent
+Source   GaussianActivationFull/FiniteParameters.lean, line 86
+def exponent (κ η : ℝ) := 1+1/η+κ^2*(1-η^2)/(2*η)
+
+GaussianActivation.Loss.target
+Source   GaussianActivationFull/FiniteParameters.lean, line 87
+def target (κ η : ℝ) := exp (-(exponent κ η))
+
+GaussianActivation.Truncation.scan
+Source   GaussianActivationFull/SpectralReadout.lean, line 63
+def scan : Oscillator.Readout K (Option s) where
+  D := {
+    toFun ρ := Matrix.of fun i j => ρ.val (test b s j i)
+    map_add' := fun _ _ => rfl
+    map_smul' := fun _ _ => rfl }
+  tp ρ := by
+    change ∑ i, ρ.val (test b s i i) = _
+    rw [← map_sum,test_tp]
+    rfl
+  cp ρ h := (test_cp b s ρ h).transpose
+
+GaussianActivation.Truncation.Records
+Source   GaussianActivationFull/SpectralGate.lean, line 84
+def Records (L : Oscillator.Channel H K) (a : HilbertBasis I ℂ H) (b : HilbertBasis J ℂ K)
+    (P : E → Matrix (Option s) u ℂ) :=
+  ∀ i j : u, ∀ y w, choi P (i,y) (j,w) =
+    (scan b s).D (L.T (Oscillator.pure (a i) (a j))) w y
+
+GaussianActivation.Truncation.accepted
+Source   GaussianActivationFull/FiniteCompression.lean, line 79
+def accepted (K : D → Matrix (Option B) A ℂ) (p : A → ℝ) : Matrix D (A × B) ℂ :=
+  of fun i x => (√(p x.1) : ℂ) * K i (some x.2) x.1
+
+GaussianActivation.Truncation.erased
+Source   GaussianActivationFull/FiniteCompression.lean, line 82
+def erased (K : D → Matrix (Option B) A ℂ) (p : A → ℝ) : Matrix D A ℂ :=
+  of fun i x => (√(p x) : ℂ) * K i none x
+
+GaussianActivation.Oscillator.Parallel.attenuator
+Source   GaussianActivationFull/UniversalCapacity.lean, line 231
+def attenuator (η : ℝ) (h : 0 < η) (hu : η < 1) :=
+  realize single single (channel (Loss.loss η) Loss.one Loss.one)
+    (valid _ _ _ (Loss.loss_valid h hu))

@@ -101,6 +101,17 @@ Corollary~\ref{cor:zoo} gives counterexamples in both classes
 and answers the finite-energy question in the Quantum Information
 and Quantum Computation Open Problem Zoo \cite{zoo}.
 
+In units where the vacuum covariance is the identity, take an
+additive-noise channel with $(\tau,y)=(1,1)$ or an amplifier with
+$(\tau,y)=(2,2)$. Pair either with the original Smith--Smolin--Yard
+channel. Each channel alone has zero quantum capacity, yet either pair
+transmits quantum information at every positive mean photon budget.
+Corollary~\ref{cor:zoo} gives the full parameter ranges proved here.
+The accompanying Lean~4 proofs cover the universal criterion, these
+superactivation results and the Gaussian-input obstruction of
+Theorem~\ref{thm:no}, including the passage to trace-class oscillator
+channels. Appendix~\ref{app:lean} describes the formalization.
+
 For the additive-noise
 and amplifier examples here, the coherent
 information of every Gaussian input is nonpositive, even for
@@ -1425,22 +1436,48 @@ Corollary~\ref{cor:zoo}.
 
 \paragraph{Sensitivity to added noise.}
 Smith, Smolin and Yard noted that $\mathcal S$ lies on the PPT
-boundary \cite[p.~3]{ssy}. The singular PPT test in
-Section~\ref{sec:zero} gives the same conclusion for each $\HH_\kappa$.
-For a fixed non-PPT partner and fixed $\kappa$, joint transmission
-survives sufficiently small additional Gaussian displacement noise
-on the helper output. Indeed, fix the finite block, input space
-and receiver compression giving the strict violation in
-Lemma~\ref{lem:cut}. Displacements converge strongly to the identity
-as their amplitudes vanish. Conjugation therefore converges in trace
-norm on the image of each input matrix unit, first for finite-rank operators
-and then by trace-norm approximation. Averaging the displacements
-against a fixed Gaussian law scaled by $\sqrt{\epsilon}$ preserves
-this convergence by dominated convergence. After compression all
-entries of the finite channel thus converge as $\epsilon\downarrow0$.
-The strict violation of \eqref{eq:variance} persists by continuity,
-with the input energy bound unchanged. The helper remains PPT under
-this added noise. This argument gives no tolerance uniform in the
+boundary \cite[p.~3]{ssy}. The same is true of each $\HH_\kappa$, even
+among physical channels of fixed noise. To see it, write
+$g=\kappa^{-1/2}$. In $X_H$ replace the momentum block $gR$
+by $gR+(t/g)I_2$. Then $F$ in \eqref{eq:cp} becomes $F+tJ$.
+The new CP matrix is $(1-t/2)G+(t/2)G'$, positive for $0\le t\le2$.
+On $x+\ii y$ with $x=(m,0,0,0)\T$, $y=(0,0,-\kappa,1)\T$
+the quadratic form of $G'$ vanishes, while that of $G'-\ii tJ$
+is $-2tm\kappa$. Thus arbitrarily small physical changes of gain
+can destroy PPT.
+
+Fix a non-PPT Gaussian partner, $\kappa>0$, and a real positive
+semidefinite covariance $Z$. Replace $Y$ on the helper output by
+$Y+\epsilon Z$. For some $\epsilon_0>0$ the joint quantum and
+private capacities are positive for all $0\le\epsilon<\epsilon_0$
+and every positive mean photon budget. The helper alone still has
+both capacities zero, since the addition preserves the two positive
+semidefinite tests in \eqref{eq:cp}.
+
+Indeed, choose the finite block and strict test of
+Lemma~\ref{lem:cut} before varying $\epsilon$. Keep the input
+matrix units and trace-preserving local readout fixed. The multiplier
+on each perturbed output characteristic is
+$\exp(-\epsilon x\T Zx/2)$. To see the displacement interpretation,
+factor $Z$ as a real Gram form
+$\ip{Lx}{Ly}=x\T Zy$ in a complex Euclidean space of dimension $s$.
+Give $z$ density $\pi^{-s}\ee^{-\norm z^2}$ there. The real linear
+map $L^\sharp$ determined by $[L^\sharp z,x]=[z,Lx]$ exists by
+nondegeneracy. Displacement by $\sqrt{\epsilon/2}\,L^\sharp z$
+multiplies a Weyl coefficient by $\exp(\ii\sqrt{2\epsilon}[z,Lx])$,
+whose integral is the stated multiplier. This includes singular $Z$.
+
+On the whole block the output characteristics therefore converge
+pointwise. By the continuity argument in Appendix~\ref{app:dictionary},
+all entries of the decoded Choi matrix converge. By
+\eqref{eq:variance} and Lemma~\ref{lem:cut} the strict test uses
+only matrix elements of the adjoint on the fixed observables
+$O$, $O^\dagger O$ and $OO^\dagger$. These depend linearly on
+the Choi matrix. Thus the strict inequality persists for some
+interval, independently of the choice of Kraus operators. The
+finite input energy bound has not changed. Repetition and vacuum
+padding as in the proof of Theorem~\ref{thm:fixed} give positive
+rates at each positive budget. The interval may depend on the
 partner.
 
 \appendix
@@ -1473,16 +1510,172 @@ closed linear span. On generators set
 The Gram identity makes this rule isometric and $U(-y)$ inverts it.
 It gives $U(y)U(z)=\ee^{-\ii[y,z]}U(y+z)$. Continuity of the
 coefficients gives strong continuity on the generators and then
-on the whole span. The finite-mode Stone--von Neumann theorem with
-multiplicity \cite[Thm.~4]{derez} gives $U=\W\otimes I$ up to unitary
-equivalence. The commutator form in that theorem is scaled to our Weyl
-law. Take $\xi_i=v_i(0)$ and trace the multiplicity space out of
-$\dyad{\xi_i}{\xi_j}$ to obtain $\rho_{ij}$. The reverse implication
-follows by purifying the positive block matrix. The trace is read at
-zero. Uniqueness follows since the Weyl operators in the irreducible
-representation span an ultraweakly dense algebra. This includes zero
-modes, with scalar Weyl algebra. Tests with an arbitrary label set
-mean the same tests on every finite subfamily.
+on the whole span.
+
+The following construction gives the multiplicity statement in the
+normalization used here \cite[Thm.~4]{derez}. Identify the test space
+with $\C^m$, with $[x,y]=\operatorname{Im}\ip{x}{y}$, and put
+$g(x)=\exp(-\norm{x}^2/2)$. Define a bounded operator by the
+vector integral
+\[
+ P v=\pi^{-m}\int g(x)U(x)v\,\ud x .
+\]
+It is self-adjoint by reflection. In a matrix element of $PU(t)P$
+write $z=t+y-x$, with $x$ the variable of the left integral
+after taking the adjoint. The factor multiplying the matrix element
+of $U(z)$ is
+$g(x)g(y)\exp(\ii[y,t]+\ii[x,t+y])$. Put $x=l+(t-z)/2$.
+The integral in $l$ is
+\[
+ \ee^{-\norm{t-z}^2/4}
+ \int \ee^{-\norm l^2+\ii[l,t+z]}\ud l
+   =\pi^m g(t)g(z).
+\]
+The product of the two original Gaussians dominates the scalar
+integrand up to a constant. Thus $PU(t)P=g(t)P$, and $P$ is a
+projection. If $v$ is orthogonal to every translate of its range,
+$\ip{v}{U(-y)P U(y)v}=0$ for every $y$. These are the Fourier
+coefficients of the continuous integrable function
+$g(x)\ip{v}{U(x)v}$, up to the constant and the invertible frequency
+change coming from $2[x,y]$. Fourier inversion at zero gives $v=0$.
+
+Consequently, the translates of a basis of $P\mathcal H$ give
+orthogonal copies of the completed span of vectors $\ket{x}$ with
+\[
+ \ip{x}{y}=\ee^{\ii[x,y]} g(y-x),\qquad
+ \W(y)\ket{x}=\ee^{-\ii[y,x]}\ket{x+y}.
+\]
+Here the inner product on the left is between the indicated coherent
+vectors. In this representation $P=\dyad{0}{0}$ by the same Gaussian
+integral and the compression identity. A bounded operator commuting
+with the Weyls commutes with $P$, hence is scalar on the vacuum
+and all its translates. Taking entries in a basis of the multiplicity
+space shows that every intertwiner of two amplifications is the
+identity on the oscillator tensored with an operator between the
+multiplicity spaces. This proof includes $m=0$ and arbitrary
+multiplicity. In particular $U$ is unitarily equivalent to
+$\W\otimes I$.
+
+If $S$ is a real symplectic isomorphism and $l$ is real linear,
+$x\mapsto\ee^{\ii l(x)}\W(Sx)$ is again regular with the same
+multiplier. Its commutant is scalar by surjectivity of $S$.
+The multiplicity space is therefore one dimensional, proving
+unitary implementation of the change and phase.
+
+Take $\xi_i=v_i(0)$ and trace the multiplicity space out of
+$\dyad{\xi_i}{\xi_j}$ to obtain $\rho_{ij}$. Conversely, for a positive
+trace-class block, the columns of its positive square root give
+such a purification by collecting the components with the same
+label. More explicitly the trace pairing has the form
+\[
+ A\longmapsto\sum_s\ip{u_s}{A v_s},\qquad
+ \sum_s\norm{u_s}^2,\ \sum_s\norm{v_s}^2<\infty .
+\]
+It pairs $A$ with $\sum_s\dyad{v_s}{u_s}$, an absolutely convergent
+nuclear sum by Cauchy--Schwarz. The sum of diagonal entries in any
+orthonormal basis gives the same pairing by Parseval. A positive
+operator has such a representation with $u_s=v_s$ exactly when
+its diagonal sum is finite, by applying the square root to that
+basis. The trace is read at zero.
+
+For a general bounded operator $T$ the criterion is finite diagonal
+sum of $|T|=(T^*T)^{1/2}$. Indeed the isometry
+$|T|u\mapsto Tu$ on the range extends to a partial isometry $V$
+by completion and zero on the orthogonal complement.
+If $|T|$ has finite trace, its square root and $V|T|^{1/2}$
+give the two square-summable families for $T$. Conversely
+$V^*T=|T|$ has such a representation whenever $T$ does.
+In this convention
+\[
+ \norm T_1=\tr|T|=\sup_{\norm A\le1}\operatorname{Re}\tr(AT).
+\]
+The same two families give the upper bound by Cauchy--Schwarz,
+and $A=V^*$ attains it. Concatenating these families for an
+absolutely summable series in trace norm proves completeness.
+For self-adjoint traceless $T$, taking the self-adjoint part
+of $A$ and writing it as $2M-I$ shows that
+$\sup_{0\le M\le I}\tr(MT)=\norm T_1/2$.
+
+For uniqueness, suppose the pairing vanishes on every Weyl
+operator. Then $u=(u_s)$ is orthogonal to the closed span of the
+orbit of $v=(v_s)$ under $\W\otimes I$. Its orthogonal projection
+commutes with every $\W(x)\otimes I$ and therefore with $A\otimes I$
+for every $A$, by the intertwiner statement. Hence the pairing
+vanishes everywhere. An arbitrary label set requires only the matrix
+tests on all finite subfamilies. The common Gram construction still
+gives one multiplicity space. For a sum of mode spaces the coherent
+inner products multiply, so the map $\ket{x,y}\mapsto\ket{x}\otimes
+\ket{y}$ is unitary by totality and intertwines the Weyls.
+
+\paragraph{Quadratures and covariance.}
+Here is a domain argument for the passage between the Weyls and
+the usual moments. It works also in a purification. Write
+$U_x(t)=U(tx)$, and define $R(x)v=w$ when $U_x(t)v$ has norm
+derivative $\ii w$ at zero. This graph is symmetric by
+$U_x(t)^*=U_x(-t)$. For any $a$ put
+$F_a(s)=\int_0^s U_x(t)a\,\ud t$. Translation of the interval gives
+\[
+ R(x)F_a(s)=-\ii(U_x(s)a-a).
+\]
+These vectors have dense span since $F_a(s)/s\to a$.
+If $\ip{u}{w}=\ip{R(x)u}{v}$ on the domain, use $u=F_a(-s)$
+and move the Weyls to the right to obtain
+$U_x(s)v=v+\ii F_w(s)$. Differentiation gives $R(x)v=w$.
+This proves self-adjointness, with $U_x$ the unitary group of
+the generator. The Weyl product gives
+\[
+ R(x)U(y)v=U(y)R(x)v-2[x,y]U(y)v
+\]
+on the domain of $R(x)$. Pair this identity at $ty$ with any
+$u$ in that domain, moving the left generator onto $u$.
+If $v$ and $R(x)v$ are in the domain of $R(y)$, differentiation
+and self-adjointness give $R(x)R(y)v=R(y)R(x)v+2\ii[x,y]v$.
+
+For a unit vector $v$ in the common first-order domain write
+$f(x)=\ip{v}{U(x)v}$ and $r_x=R(x)v$. The map $x\mapsto r_x$
+is real linear. Indeed the derivative of the Weyl phase for
+$tx,ty$ vanishes at zero, and $U_x(t)$ applied to a converging
+difference quotient preserves its limit. Define
+\[
+ d(x)=\ip{v}{r_x},\qquad
+ V(x,y)=\operatorname{Re}\ip{r_x}{r_y}-d(x)d(y).
+\]
+The first expression is real by symmetry. Then
+\begin{align*}
+ \left.\frac{\ud}{\ud t} f(tx)\right|_{t=0}&=\ii d(x),\\
+ \lim_{s,t\to0}\frac{f(ty-sx)-f(-sx)f(ty)}{st}&=V(x,y).
+\end{align*}
+Here $s,t$ tend independently through nonzero real values.
+To check the second identity, put $a_s(x)=(U_x(s)v-v)/s$.
+The inner product of $a_s(x),a_t(y)$ equals the displayed
+quotient plus
+\[
+ \frac{\ee^{\ii st[x,y]}-1}{st}f(ty-sx)
+ +\frac{f(-sx)-1}{s}\frac{f(ty)-1}{t}.
+\]
+The quotient is unchanged by $(x,y,s,t)\mapsto(y,x,-t,-s)$.
+Subtracting the two formulas and taking limits gives
+$\ip{r_x}{r_y}-\ip{r_y}{r_x}=2\ii[x,y]$ on the first-order
+domain. This proves the asserted limit and the uncertainty
+inequality, since the centered Gram matrix is $V+\ii J$.
+
+Conversely, the two scalar limits imply the operator statements.
+For $y=x$ the inner products of the two quotients tend to a
+common real limit, also along $s=t$. Expanding the squared norm
+of their difference proves the Cauchy criterion and gives the
+norm derivative. Substitution recovers the stated moments.
+All these tests use only $f$ and so apply to every purification
+of the same trace-class state.
+
+For $f(x)=\exp(-V(x,x)/2+\ii d(x))$ with symmetric $V$,
+the first limit follows by differentiation. In the second,
+$f(ty-sx)=f(-sx)f(ty)\exp(st V(x,y))$. Products of normalized
+characteristics add both moments in the displayed tests, as is
+seen by subtracting the two products in the numerator one factor
+at a time. The same calculation applies to the scalar noise
+factor alone. Substitution in \eqref{eq:weyl} therefore gives
+the stated affine mean and covariance maps for every input with
+finite second moments.
 
 For an encoder from dimension $D$, impose $f_{ij}(0)=\delta_{ij}$.
 The preceding vectors are then orthonormal. They define the Stinespring
@@ -1495,6 +1688,79 @@ matrix test on the entire block allows correlations between all slots.
 The channel acts entrywise by \eqref{eq:weyl}, with the factor
 $\exp(\ii d\T x)$ restored. Complete positivity in this picture also
 follows directly by Schur multiplication by the noise Gram matrix.
+
+Conversely, test complete positivity at output points $y_a$ on
+input vectors $\W(-X\T y_a)\vac$. They cancel the input translations
+and leave the phase of the residual commutator
+$J_{\rm out}-XJ_{\rm in}X\T$ multiplying the noise characteristic.
+Remove the displacement by diagonal phases. At $0,sx,sy$ test the
+resulting Gram matrix on $(-1-\ii,1,\ii)$ and divide by $s^2$.
+The limit at zero is the uncertainty inequality for $x+\ii y$,
+which is the complete positivity condition. For transposition,
+the output commutator changes sign and the same calculation gives
+the PPT criterion. The two calculations require no invertibility
+of the gain or noise.
+
+\paragraph{Local operations and arbitrary references.}
+Write $T$ for a linear operation on trace class, completely positive
+on all finite blocks and trace nonincreasing on positive inputs.
+For $u,w$ square-summable families, apply the two-label test to
+their block. The new columns have norms at most $\norm u,\norm w$,
+respectively. Thus the trace norm of the new off-diagonal block is
+at most $\norm u\,\norm w$. Polar decomposition factors any trace-class
+operator in this way with both squared norms at most its trace norm,
+by using the square root of the modulus and its polar translate.
+Consequently $T$ is contractive. Its dual on bounded operators is
+normal, since every trace-class pairing after the dual map is again
+a trace-class pairing.
+
+To see the equivalence with ultraweak continuity, let $l$ be a
+trace-class pairing composed with the map. If $l$ vanishes on
+the intersection of the kernels of finitely many trace-class
+pairings, it factors through their finite vector of values.
+Extending the resulting functional on the range to the coordinate
+space writes $l$ as a linear combination of those pairings. In
+the other case, for every finite set of pairings one can choose an
+operator annihilated by that set with $l$-value one. Ordered by
+inclusion, these operators tend ultraweakly to zero, contradicting
+continuity. The converse follows by testing each pairing.
+
+To construct a dilation directly, proceed as follows.
+On pairs of input and output vectors use the kernel
+\[
+ ((u,e),(v,f))\longmapsto
+       \tr\big(T(\dyad{v}{u})\dyad{e}{f}\big).
+\]
+It is positive by the finite-block test. In a purification of the
+output block, its Gram vectors are the columns contracted with
+the respective output vectors. Write the abstract Gram vectors as
+$q_e(u)$ in their completed span. Testing against every Gram vector
+shows linearity in $u$. For an orthonormal output basis $(e_i)$,
+\[
+ \sum_i\norm{q_{e_i}(u)}^2=\tr T(\dyad{u}{u})\le\norm u^2.
+\]
+Hence $Vu=\sum_i e_i\otimes q_{e_i}(u)$ is a contraction. The
+matrix elements show $T(\rho)=\tr_{\rm env}(V\rho V^*)$ on vector
+dyads and therefore everywhere. Trace preservation makes $V$ an
+isometry. The dual $B\mapsto V^*(B\otimes I)V$ is completely positive
+and subunital. Conversely, a normal completely positive subunital
+map has a trace-class predual by normality. For any positive input
+block the kernel of its proposed output block on pairs $(i,e)$ is
+positive by applying the dual map to the positive matrix
+$(\dyad{e_a}{e_b})_{ab}$ and pairing with the purifying columns.
+The same basis sum reconstructs positive trace-class blocks. Testing
+the identity gives the trace bound.
+
+Tensoring $V$ with any identity defines the unique extension acting
+entrywise on all reference blocks. Its dual acts on product observables
+by the identity on the reference and the dual map on the output.
+For an instrument, countable additivity in bounded pairings passes
+to these blocks and hence to the extended operation in trace norm.
+Indeed the trace norm of each off-diagonal image is bounded by
+the sum of the two diagonal traces, which sum over disjoint events
+to at most the sum of the two input traces. The norm-convergent
+series is determined by its reference blocks. These arguments
+apply also to nonseparable ancillary spaces.
 
 \paragraph{Readouts.}
 The entry $b,c$ of the linear readout applied to the characteristic of
@@ -1509,6 +1775,18 @@ system trivial, this already gives ordinary complete positivity on
 trace class after undoing the entry convention. Positivity and trace
 preservation imply boundedness there by decomposing a trace-class
 operator into positive and negative real and imaginary parts.
+
+More explicitly, set $\Omega=\sum_i\ket{i,i}$. The input projector
+is $\dyad{\Omega}{\Omega}/D$ and its reduced input is $I/D$.
+If $\Psi$ is the effective channel, its output with the reference is
+$D^{-1}\sum_{i,j}\dyad{i}{j}\otimes\Psi(\dyad{i}{j})$.
+The overlap with the original projector gives the two factors of
+$1/D$. For classical decoding, the diagonal entries of a readout
+are positive functionals on trace class summing to the trace.
+They therefore come from effects summing to the identity. Conversely,
+return the probabilities of an arbitrary finite POVM as a diagonal
+matrix. It is completely positive, since each effect gives a positive
+matrix on every positive block input.
 
 For clarity, the stronger-looking retained-system test in the code
 admits every physical decoder. Let $h$ pass the joint test with a retained
@@ -1536,6 +1814,138 @@ giving trace-norm continuity and hence continuity after decoding.
 The linear formulas in the formal definitions extend over all functions.
 Only the characteristic span is tested. On a vector-space complement
 one may return the value at zero times any fixed trace-one state.
+
+\paragraph{Continuity at a normalized limit.}
+We record the pointwise convergence argument used for added noise.
+Suppose positive trace-class operators $\rho_t$ of fixed trace
+have characteristics converging pointwise to that of $\rho_0$
+of the same trace. Then
+$\tr(\rho_t A)\to\tr(\rho_0 A)$ for every bounded $A$.
+First take $A=\dyad{x}{y}=\W(x)P\W(-y)$ for coherent vectors.
+By the formula for $P$, the trace is an integral of translates of
+the characteristic with phases, dominated by the fixed trace times
+$\pi^{-m}g$. This integral identity follows also on an amplification,
+by taking coordinates of the vector integral, so dominated convergence
+applies. Uniform boundedness by the trace and totality give the
+claim for arbitrary rank-one operators. Now let $R$ be a finite-rank
+projection. The terms with $RA$ converge, and
+\[
+ |\tr(\rho_t(I-R)A)|\le
+    \norm{A}\sqrt{\tr\rho_t}\sqrt{\tr(\rho_t(I-R))}
+\]
+by Cauchy--Schwarz on a purification. Choose $R$ with small omitted
+trace at zero. The omitted trace at $t$ tends to that at zero since
+the full traces agree. This proves the claim. Any trace-class input
+is a linear combination of four positive ones by polarization of
+the summable vector representation. Applying the claim to each
+output and pairing with the adjoint images of the finite matrix
+units gives continuity of any fixed finite readout.
+
+
+\paragraph{Separable outputs from a noise split.}
+We give a direct justification of the implication used in the one-mode
+criterion. It also explains why the reference may be infinite dimensional.
+For a finite list of input blocks as in \eqref{eq:normal}, write
+\[
+ F_{ij}(y)=\ee^{-S(y,y)/2} f_{ij}(X\T y),\qquad
+ G(y)=\ee^{-D(y,y)/2+\ii d\T y}.
+\]
+Here $Y=D+S$, $D$ covers $J_B$, and $S$ covers $F=XJ_AX\T$.
+The first kernel satisfies \eqref{eq:normal} with the trivial multiplier.
+Indeed the positive Gram factor from $S-\ii F$ cancels the input
+phase. The second function is the characteristic function of a state
+$\sigma$. Their entrywise product gives the output.
+
+Write $F_{ij}(y)=\ip{v_i}{U(y)v_j}$ using the Gram construction
+with commuting translations. In real output dimension $m$ let
+$g(x)=\pi^{-m/4}\ee^{-\|x\|^2/2}$.
+For $s>0$ take the Hilbert-valued Fourier transforms $h_i$ of
+$x\mapsto g(x)U(x/s)v_i$, with Fourier kernel
+$\ee^{-2\pi\ii z\cdot x}$. The translation formula and Plancherel give
+\[
+ \int \ee^{2\pi\ii s z\cdot y}\ip{h_i(z)}{h_j(z)}\,dz
+       =\ee^{-s^2\|y\|^2/4}F_{ij}(y).
+\]
+The exponential on the left is the phase of a displacement.
+Let $\sigma_z$ denote $\sigma$ displaced by that amount.
+The integrable trace-class blocks
+$\ip{h_i(z)}{h_j(z)}\sigma_z$ give a separable operator after
+integration. Indeed the Gram matrix, transposed for the reversed
+indices, and $\sigma_z$ are positive. The first factor has integrable
+trace by Plancherel and the second varies continuously in trace norm,
+as is seen first on vector dyads and then by trace-norm approximation.
+This produces the exact output with the extra Gaussian multiplier
+$\ee^{-s^2\|y\|^2/4}$.
+
+As $s$ decreases to zero the blocks converge against all bounded
+observables by the finite-section argument above. The closed convex
+cone generated by pure product operators is weakly closed. In fact
+every continuous real functional on the trace class has the form
+$\rho\mapsto\operatorname{Re}\tr(B\rho)$ for bounded $B$, by Riesz
+representation on vector dyads and density. Thus the unsmoothed output
+is separable. For an arbitrary reference, compress to finite subsets
+of an orthonormal basis and take the limit. These compressions converge
+in trace norm, first on rank-one operators and hence on the trace class.
+Conversely every separable output stays positive on transposing any
+finite reference section, by continuity on that section and the
+product-state test. This gives PPT. Together with the covariance split
+when one side has at most one mode, this proves precisely the
+entanglement-breaking equivalence needed here.
+
+\paragraph{Necessity of the split.}
+Here is a bounded-observable proof of the converse for any numbers
+of modes. Let $T$ be entanglement breaking. Fix skew-adjoint bounded
+operators $D_i$ on the output, $1\le i\le m$, and use an
+$(m+1)$-dimensional reference, with coordinate maps $\pi_0,\dots,\pi_m$
+to the output space. Put
+\[
+ H_i=D_i\pi_0,\quad A_i=\pi_i+H_i,\qquad
+ G_{ij}=\tr(\sigma H_i^*H_j),\quad M_{ij}=\tr(\sigma A_i^*A_j).
+\]
+For every unnormalized separable $\sigma$ there is a matrix $P$ with
+\[
+  0\le P\le M,\qquad \operatorname{Im}P=\operatorname{Im}G.
+\]
+In fact, on a product vector $z\otimes x$, project $A_i(z\otimes x)$
+orthogonally off $\C x$ and take the Gram matrix of the remainders.
+They are also the remainders for $H_i$. For $x\ne0$ the removed
+components of $H_i$ are multiples of $x$ with coefficients
+$z_0\ip{x}{D_i x}/\norm{x}^2$, so their Gram matrix is real.
+The zero case is immediate. Add the certificates for finite mixtures.
+Both moments are continuous in trace norm. Since $\tr P\le\tr M$,
+a convergent sequence of moments has certificates bounded in finite
+dimension, and any cluster point works.
+
+Take the input vacuum $v$ and set $w_i=T^*(D_i)v$. Apply the channel
+to the unnormalized vector with reference components
+$v,-w_1,\dots,-w_m$, leaving the reference alone. For its output
+$\sigma$, the trace pairing gives
+\[
+ G_{ij}=\ip{v}{T^*(D_i^*D_j)v},\qquad M_{ij}=G_{ij}-\ip{w_i}{w_j}.
+\]
+Indeed the $\pi_i^*\pi_j$ term is $\ip{w_i}{w_j}$, and each cross term
+equals its negative.
+
+Use a real basis $y_1,\ldots,y_m$ of the output test space and
+write $V_{ij}=\ip{X\T y_i}{X\T y_j}$ in the input one-particle
+space. Put $C=Y+\operatorname{Re}V+\ii J_B$ in this basis.
+Remove the displacement by $R(y)=\ee^{-\ii d\T y}\W(y)$ and take
+$D_i=R(\sqrt t\,y_i)-R(-\sqrt t\,y_i)$ for $t>0$. The Weyl product
+and vacuum formula give the entries of $G$ and of the Gram matrix
+of $w_i$, respectively, as
+\[
+  2\ee^{-t(C_{ii}+C_{jj})/2}
+  \big(\ee^{t Z_{ij}}-\ee^{-t Z_{ij}}\big),
+  \qquad Z=C,\ V,\ \text{respectively}.
+\]
+For example, $T^*(R(y))v=\ee^{-Y(y,y)/2}\ket{X\T y}$.
+Dividing the moments by $4t$ and letting $t\downarrow0$ gives
+$G/(4t)\to C$ and $M/(4t)\to C-V$. Closedness gives
+$0\le P\le C-V$ with imaginary part $J_B$.
+The real parts of $P$ and $C-V-P$ add to $Y$ and cover $J_B$
+and $XJ_AX\T$, since the imaginary part of the second matrix
+is $-\operatorname{Im}V$. This proves the converse without
+assuming finite second moments of any product decomposition.
 
 \paragraph{A simulator in the commutant.}
 Use $\W_{\rm op}(y)=\W(-y)\T$ for the opposite commutation law.
@@ -1574,16 +1984,29 @@ matrix test, as must $\N-\mathcal U$. These are exactly completely
 positive subchannels below $\N$ in completely positive order. Their
 restrictions are bounded by positivity and trace nonincrease, and a
 linear extension off the characteristic span has no effect.
-The finite-mode oscillator spaces are separable, as are the finite
-ancillas and the minimal dilation space. The latter is generated by
+The finite-mode oscillator spaces and the minimal dilation space
+are separable. The latter is generated by
 applying matrix units on the output to the images of a countable
 input basis and taking closed linear span. The Heisenberg maps are
 normal because they are adjoints of maps on trace class.
-By the Radon--Nikodym theorem for completely positive maps
-\cite[Cor.~3.2]{rag}, these branches correspond to effects $0\le M\le I$
-on a minimal complement, with
-$\mathcal U^*(A)=V^\dagger(A\otimes M)V$. Allowing any pure dilation
-gives the same probabilities by compression to its minimal subspace.
+Here is the order argument for the correspondence with effects
+\cite[Cor.~3.2]{rag}. In a minimal dilation consider vectors
+$\sum_i R(y_i)Va_i$. Replace the channel by the first branch in
+the Gram form of these sums. The resulting form lies between zero
+and the original form, since the other branch also passes the test.
+Cauchy--Schwarz makes it well defined on the span, and continuity
+and Riesz representation give a positive contraction $F$. Simultaneous
+Weyl translation leaves the form invariant, so $F$ commutes with
+$R(y)$ and has the form $I\otimes M$. On Weyl observables, and
+then on all bounded observables by uniqueness, the branch has
+$\mathcal U^*(A)=V^\dagger(A\otimes M)V$. Conversely the two
+effects $M,I-M$ give positive block outputs by using their square
+roots on the environment. In a larger pure dilation the closed
+cyclic subspace is a copy of the minimal one. Compression to it
+and extension by zero preserve the branch probabilities.
+This also treats infinite-dimensional ancillas.
+
+
 For message $i$ write $\sigma_i$ for Eve's state and
 $\bar\sigma=D^{-1}\sum_i\sigma_i$. Maximizing independently over $M_i$
 gives
@@ -1591,8 +2014,13 @@ gives
  \sup_{(M_i)}D^{-2}\sum_{i,j}\tr M_i(\sigma_i-\sigma_j)
  =\frac1{2D}\sum_i\norm{\sigma_i-\bar\sigma}_1 .
 \]
-This is exactly trace distance from the product of the message and
-environment marginals. In particular the physical split is taken
+Indeed the joint state has diagonal blocks $\sigma_i/D$, with
+marginals $I/D$ and $\bar\sigma$. A finite block diagonal trace-class
+operator has trace norm the sum of the norms of its blocks. To see
+this by duality, compress a testing contraction to each block for
+one inequality, and take the direct sum of the polar contractions
+for the other. Subtracting the product of the marginals gives the
+displayed expression. In particular the physical split is taken
 \emph{before} any local receiver compression. For achievability each
 such split restricts to a binary decomposition of the finite channel
 after the local operations, since both branches remain completely
@@ -1606,34 +2034,69 @@ gives the data in \texttt{OneWay.Register}. Write $A,B$ for the whole
 blocks and $v$ for the purifying vector on $ABE$. The commutants
 of the $A$ and $AB$ Weyl systems are the bounded operators on $BE$
 and on $E$, respectively, with identities understood. In particular,
-a simulator in the latter commutant acts on Eve alone. The opposite
-Weyl convention above reads the $AB'$ marginal at $(x,z)$ as the
-original characteristic at $(x,-z)$. The sign already accounts for
-the transpose.
+a simulator in the latter commutant acts on Eve alone. The opposite Weyl convention reads the $AB'$ marginal at $(x,z)$ as the
+original characteristic at $(x,-z)$.
 
-After deferring Bob's operations, let $\Lambda_k(S)$ be the positive
-trace-class operator on $BE$ obtained for key $k$ and public event
-$S$, discarding Alice's output. Pairing with a bounded $Q$ gives
-$\ip{v}{(F_k(S)\otimes Q)v}$. The measures are countably additive in
-trace norm by positivity and countable additivity of their traces.
-They sum over all outcomes to the original $BE$ marginal. Thus they
-are supported on its separable support, even for a nonminimal
-purification. In particular one may restrict Eve to the separable
-support of $\rho_E$.
+The last assertion can be checked directly on all bounded product
+observables. In a fixed orthonormal basis let $J$ denote conjugation.
+The map from the opposite oscillator sending its coherent vector
+at $z$ to $J\ket{z}$ is a linear unitary. Indeed, the scalar products
+on both sides are the original scalar products in reverse order and
+the two spans are dense. It identifies the opposite Weyl at $z$ with
+$J\W(z)J=\W(-z)^{\mathsf T}$. In particular the positive state
+in the opposite convention with characteristic $f(x,-z)$ represents
+the ordinary partial transpose. To pass from Weyls to all bounded
+products, hold one operator fixed. The other slice is normal since
+it is a partial trace after multiplication by a bounded operator.
+The same applies after transposition by the basis formula for the
+trace pairing. Uniqueness from Weyl coefficients in each variable
+therefore proves the assertion, including both marginal identities
+of the extension. The same argument works with the parties exchanged.
+
+After deferring Bob's operations, let $\mathcal I_k(S)$ be the
+sender's normal operation for key $k$ and transcript in $S$, including
+any retained local systems in its output. Put
+$F_k(S)=\mathcal I_k(S)^*(I)$. These are effects. Indeed, on a dyad
+of purifying columns $u,w$, complete positivity on the two-column
+array and the trace bound give
+\[
+ \big|\tr\mathcal I_k(S)(\tr_{\rm aux}\dyad{w}{u})\big|
+       \le\norm{u}\,\norm{w}.
+\]
+Riesz representation on single columns, followed by approximation
+by finite columns, gives the dual effect. This also shows why the
+choice of the retained space plays no role. The outcome measure
+$\Lambda_k(S)$ on $BE$ pairs with a bounded $Q$ as
+$\ip{v}{(F_k(S)\otimes Q)v}$. One may realize it by applying
+$F_k(S)^{1/2}$ to Alice and tracing her out. Equivalently, this is
+the trace of the operation on
+$\tr_{BE}[\dyad{v}{v}(I\otimes Q)]$. For a representative on the
+original space insert a vacuum on $A$ after that trace. This leaves
+all $BE$ pairings unchanged and preserves additivity against every
+bounded operator. The measures are countably additive in trace norm
+by positivity and countable additivity of their traces. They sum
+over all outcomes to the original $BE$ marginal, so they are
+supported on its separable support even for a nonminimal purification.
 
 Let $\mu(S)=\sum_k\tr\Lambda_k(S)$ be the transcript law. Write
-$\Lambda_k(S)=\int_S L_k(t)\ud\mu(t)$. To obtain these densities
-on an arbitrary measurable space, take scalar Radon--Nikodym
-derivatives in a countable orthonormal basis of the support.
-Positivity on finite vectors with rational real and imaginary parts
-holds simultaneously almost everywhere. The sum of all diagonal
-entries over $k$ is one there, by monotone convergence. Thus every
-finite section is positive with norm at most one. The forms extend
-to positive operators of finite trace. Their finite sections converge
-in trace norm, proving measurability and the integral identity by
-matrix entries. This argument also applies to the simulated states.
-Equality of the measures in the proof, extended linearly from effects
-to matrix units, gives the asserted common exceptional set.
+$\Lambda_k(S)=\int_S L_k(t)\ud\mu(t)$. To construct these densities,
+fix a basis. Only countably many diagonal entries of the total measure
+are nonzero. The other basis vectors are killed by all the positive
+operators $\Lambda_k(S)$. Take scalar Radon--Nikodym derivatives
+of the remaining entries, using real and imaginary parts. On a common
+conull set all finite sections are positive by testing rational complex
+vectors and using continuity. All finite diagonal sums are bounded by
+one. Their limit, summed over $k$, equals one almost everywhere by
+monotone convergence. The positive kernels give Gram vectors with
+summable squared norms. Expanding them in an orthonormal basis and
+taking the adjoint gives square-summable columns, hence positive
+trace-class operators $L_k(t)$. On the exceptional set put zero.
+Finite sections converge in trace norm by the column construction.
+This proves measurability, and bounded convergence first in one
+index and then the other gives the integral identity against every
+bounded operator. The argument also applies to the simulated states.
+Equality of the measures, tested on matrix units in the joint
+separable support, gives a common exceptional set.
 
 For any uniformly bounded weakly measurable field $Q_k(t)$ of
 self-adjoint operators on $BE$, set
@@ -1660,13 +2123,32 @@ distance is
           \sum_k\int\tr[P_k(t)\Delta_k(t)]\ud\mu(t).
 \]
 The tests are independent weakly measurable binary effects on $E$.
-Indeed $\sum_k\Delta_k(t)=0$. The positive parts give the pointwise
-supremum, whose trace sum is half the sum of the trace norms. On the
-separable support a countable family of effects suffices, by compressing
-to finite sections and taking norm-dense subsets there, extended by
-zero. For each $k$ the first effect within any fixed positive tolerance
-of the supremum is a measurable choice. Letting the tolerance decrease
-proves the equality, including for diffuse transcripts.
+Indeed for a self-adjoint $D$ the supremum of $\tr(PD)$ over effects
+is $(\norm D_1+\tr D)/2$. The contraction $2P-I$ gives one inequality.
+For the other, take $P=I/2+(B+B^\dagger)/4$ for any contraction $B$.
+The trace terms cancel since $\sum_k\Delta_k(t)=0$.
+A countable family of tuples of effects suffices simultaneously
+for all these optimizations. Restrict their matrix entries to the
+countable supports of the densities and take a dense sequence in
+the resulting subspace of a countable product of complex planes.
+Entrywise approximation of effects there implies convergence against
+the corresponding densities by finite sections and the uniform norm
+bound. Successive finite maxima are attained by measurable choices,
+breaking ties by index. Their values are uniformly bounded since the
+densities have trace at most one. Dominated convergence proves the
+formula, including for diffuse transcripts.
+
+The same countability argument compares any two families of
+densities for a fixed instrument and transcript law. Use a common
+dense sequence of effects on the untouched systems, recording
+their matrix entries on both supports. For each fixed test the
+integrals over all events agree. By scalar uniqueness, off a single
+null set the expectations agree on this countable family, hence
+on every effect by approximation. The receiver effects belong to
+the sender's commutant, since the two Weyl systems commute and
+the amplified receiver Weyls have the same commutant as the full
+receiver algebra. Hence this uniqueness applies in particular to
+the transcript-dependent measurements and the secrecy error.
 
 \paragraph{Number form and rates.}
 For the quadrature axes $e_j$ in an orthonormal mode basis the formal
@@ -1675,15 +2157,147 @@ number test on a characteristic $f$ takes the right limit at zero of
  \frac14\sum_j\left(
    \frac{2f(0)-f(te_j)-f(-te_j)}{t^2}-f(0)\right).
 \]
-For a positive trace-class operator the quotient integrates
-$2(1-\cos(tu))/t^2$ against the quadrature spectral measure.
-Fatou's lemma forces finite total second moment if the limit is
-finite. Conversely the integrand is dominated by $u^2$ and converges
-to it. This proves the photon formula, including its domain, without
-requiring a product of unbounded operators. The sum over the $D$
-diagonal inputs is compared to $DnE$. This is the average cost of
+We give a proof of the domain assertion using bounded differences.
+The oscillator above is symmetric Fock space. Indeed,
+\[
+ \ket{x}\longmapsto g(x)\bigoplus_{j\ge0}
+                 x^{\otimes j}/\sqrt{j!}
+\]
+preserves the inner products. Each sector is the completed span
+of the pure powers, equivalently the space of their Gram kernel
+$\ip{x}{y}^j/j!$. The exponential vectors are total by uniqueness
+of the power series on each line $z x$, $z\in\C$. The same
+argument works after multiplying the $j$th component by a fixed
+power of $1+j$, since the factorial still gives absolute convergence
+on bounded discs. Let $N$ act by $j$ on the $j$th sector.
+This is self-adjoint on $\sum_j j^2\norm{v_j}^2<\infty$,
+as is seen by testing the adjoint on each sector. The spectral
+projections retain precisely the sectors with indices in the
+specified set. Thus its mean on a vector uses one power of $j$.
+
+In a mode basis the occupation vectors $\ket{k}$, $k\in\mathbb N^m$,
+satisfy
+\[
+ \ip{k}{x}=g(x)\prod_{i=1}^m x_i^{k_i}/\sqrt{k_i!}.
+\]
+Here $\ket{x}$ denotes a coherent vector. For a single mode the
+$j$th sector is spanned by the unit power at $1$ multiplied by
+$\sqrt{j!}$ in the Gram normalization above. Taking tensor products
+of the resulting orthonormal bases proves the formula and
+completeness, including the empty product. A unitary change of
+one-particle coordinates takes coherent vectors to coherent vectors
+by equality of their Gram matrices. In the expansion of the
+unnormalized exponential vector at $zx$, the coefficient against
+$\ket{k}$ is homogeneous of degree $\sum_i k_i$ in $z$.
+Uniqueness of coefficients and totality of pure powers thus put
+$\ket{k}$ in precisely that sector. In particular the spectral
+mean is the diagonal average of $\sum_i k_i$, also for correlated
+mixed inputs, by summation of nonnegative terms.
+
+For the usual position and momentum convention choose the phases
+$\ket{k}'=(-\ii)^{|k|}\ket{k}$ with $|k|=\sum_i k_i$.
+The coherent coefficients
+in this basis replace $x_i$ by $\ii x_i$. Consequently conjugation
+$K$ in this basis sends $\ket{x}$ to $\ket{-\bar x}$. Applying
+$K\W(-x)K$ to coherent vectors gives
+$\W(x)^{\mathrm T}=\W(\bar x)$, which fixes the position axes
+and negates the momentum axes.
+
+The occupation basis also proves a converse to the channel formula.
+First, coherent diagonal entries determine a trace-class operator
+$T$. By translating the integral for $P$, these entries are a
+constant times the Fourier transform of $g(x)\tr(T\W(x))$
+at an invertible linear change of frequency. For a bounded $B$,
+put $D_0=2^{-N}$. This is injective and trace class, since the
+sum of the occupation weights factors into $m$ geometric series.
+It takes each $\ket{x}$ to a nonzero multiple of $\ket{x/2}$.
+Thus the coherent diagonal of $B$ determines that of $D_0BD_0$,
+and hence $B$ by density of the range. If a channel sends Gaussian
+states to Gaussian states with the prescribed mean and covariance
+maps, apply this argument to its adjoint on each $\W(t)$.
+The formula holds on coherent diagonal entries by the Gaussian
+moments just computed and therefore holds on all inputs.
+
+Write $q=2m$ for the number of axes and set
+\[
+ D=(1+q)I+4N,\qquad
+ A_t=I+\sum_a\frac{2I-\W(te_a)-\W(-te_a)}{t^2}.
+\]
+The form of $A_t$ is the squared norm plus the sum of squared
+first differences divided by $t^2$. On coherent pairs, substitution
+of the Weyl law gives the matrix element of $D$ in the limit.
+Indeed, for $x,y\in\C^m$ the characteristic between $\ket{x}$ and
+$\ket{y}$ at $z$ is their overlap times
+$\exp(\ip{x}{z}-\ip{z}{y}-\norm z^2/2)$. Adding the two differences
+on each complex coordinate gives the constant $q$ and the term
+$4\ip{x}{y}$ times the overlap.
+
+For a coherent unit vector $w$, write
+$a=\ip{w}{\W(te_j)w}$. The coefficient at $2t$ is $a^2|a|^2$.
+Thus
+\[
+ \norm{(2I-\W(te_j)-\W(-te_j))w}^2
+ =6-8\operatorname{Re}a+2\operatorname{Re}(a^2|a|^2)
+ \le 3(2-2\operatorname{Re}a)^2 .
+\]
+For $a=u+\ii v$, the difference of right and left sides is
+$2(1-|a|^2-2(1-u))^2+4(1-|a|^2)(1-u)^2$.
+The first differences have bounded squared quotients at zero,
+so $A_t w$ is bounded there. By density the weak limit is $Dw$,
+also for every finite linear combination $w$ of coherent vectors.
+
+Telescoping into $k$ equal translations gives $A_t\preceq A_{t/k}$
+as forms. On the coherent span this bounds $A_t$ by $D$.
+The image of this span under $D^{1/2}$ is dense by the power series
+argument. Applying the bound to $D^{-1/2}A_tD^{-1/2}$ extends
+it to the entire form domain. Conversely, for any $v$, positivity
+on $v-w$ gives
+\[
+ \liminf_{t\downarrow0}\ip{v}{A_t v}\ge
+    2\operatorname{Re}\ip{v}{z}-\ip{z}{D^{-1}z},
+    \qquad z=Dw.
+\]
+The right side extends by density to all $z$. Taking $z$ to be
+$D$ applied to successive finite sector truncations of $v$ gives
+the full spectral sum, possibly infinite. The same conclusion
+for a positive trace-class input follows by summing its positive
+vector terms, using finite subsums for the lower bound and the
+form bound for the upper one. Subtracting $(1+q)f(0)$ and dividing
+by four proves the asserted photon test, including divergence
+when the mean is infinite.
+
+This also identifies the form domain with finite second moments.
+Use a purification $v$ of a state and the amplified Weyls. The
+expectation of $A_t$ is $1+\sum_j\norm{a_t(e_j)}^2$. Finiteness
+of the number mean bounds each quotient near zero. For
+$u\in\operatorname{dom}R(e_j)$, moving the Weyls across the
+pairing and differentiating on $u$ therefore bounds
+$|\ip{v}{R(e_j)u}|$ by a constant times $\norm u$.
+Self-adjointness gives $v\in\operatorname{dom}R(e_j)$. By the
+directional addition and scaling rules this holds in all directions.
+Conversely the existence of these derivatives gives the finite limit
+and the number mean
+$\tfrac14\sum_j(V(e_j,e_j)+d(e_j)^2-1)$.
+
+For logical dimension $D$, the sum of the diagonal photon costs
+is compared to $DnE$. This is the average cost of
 the uniform message or maximally mixed logical input. A missing budget
 imposes no moment condition.
+
+In these definitions the tensor product channel is characterized
+on simple trace-class tensors by $(T\otimes S)(\rho\otimes\sigma)
+=T(\rho)\otimes S(\sigma)$, with $T\otimes S$ acting on the
+whole trace class. Existence follows by extending each map by the
+identity and composing. Uniqueness follows by testing the adjoint
+on pairs of product coherent vectors, which are total. The product
+Weyl formula gives exactly this map. We can fix a single ordering
+and association of the tensor factors at each length. Inserting or
+deleting a zero-mode factor and reassociating give inverse changes
+of Weyl variables that preserve the multiplier and permute the axes.
+Pull the encoder characteristics back by the input change and pull
+observables back by the output change. The two positive parts of
+each binary split transform by the same substitutions, and the
+energy sum is unchanged.
 
 A block may parenthesize $b\le n$ uses arbitrarily. Filling the remaining
 slots with vacuum and tracing out their outputs preserves the errors
@@ -1865,6 +2479,7 @@ ceiling. Applying the finite coding theorem and padding as before
 gives a positive rate at every $E>0$.
 Section~\ref{sec:zero} already rules out arbitrary codes in the zero-capacity cases.
 
+\clearpage
 \section{Why Gaussian inputs miss the effect}\label{app:obstruction}
 
 For the additive-noise and amplifier examples the input restriction
@@ -1879,112 +2494,163 @@ in positive semidefinite order. In particular it is at most zero,
 even for inputs correlated across all factors.
 \end{theorem}
 \begin{proof}
-Write $X,Y$ for the product channel and $J,J_B$ for the input and
-output commutator forms. Here $Y>0$ by Section~\ref{sec:zero}.
-Define the real skew matrices
-\[
- A=Y^{-1/2}J_B Y^{-1/2},\qquad
- F_0=Y^{-1/2}XJX\T Y^{-1/2},\qquad D_0=A-F_0 .
-\]
-We first verify, for $0\le t<1$,
-\begin{equation}\label{eq:skew}
- I+t^2 A^2>0,\qquad
- (1-t^2)F_0\T(I+t^2 A^2)^{-1} F_0
-       \preceq I+t^2 D_0^2 .
-\end{equation}
-It suffices to check each summand. In the PPT case both $A\pm F_0$
-are contractions by \eqref{eq:cp}, whence
-$AA\T+F_0F_0\T\preceq I$. Thus $I+t^2 A^2\succeq F_0F_0\T$
-and $I+t^2 A^2,I+t^2D_0^2\succeq(1-t^2)I$. In particular
-$\norm{(I+t^2A^2)^{-1/2}F_0}\le1$, proving \eqref{eq:skew}.
-For $\GG_{\tau,y}$ the second test reads
-\[
- (1-t^2)\tau^2/y^2\le(1-t^2/y^2)(1-t^2(\tau-1)^2/y^2).
-\]
-It is tightest at $y=\tau$. There the difference is
-$2t^2(\tau-1)/\tau^2+t^4(\tau-1)^2/\tau^4\ge0$.
+We work on real test spaces, with commutator form $J(x,y)=
+\operatorname{Im}\langle x,y\rangle$. For a covariance $W$
+the uncertainty test is $2J(x,y)\le W(x,x)+W(y,y)$.
+In particular $W$ is positive definite. Indeed a null vector $x$
+would give $J(x,y)=0$ for every $y$ by scaling $x$.
 
-Take a Gaussian dilation with finitely many vacuum modes. For
-rectangular gains one can construct it directly. Factor
-$G=(U_0+\ii V_0)(U_0+\ii V_0)^\dagger$ with real $U_0,V_0$ and put
-$Z=(U_0,-V_0)$. With one vacuum mode per complex column, the rows of
-$(X,Z)$ have the receiver commutators and extend to a symplectic
-basis by adjoining a basis of their symplectic orthogonal. This gives
-the required pure dilation by \eqref{eq:weyl}. Write $C$ for the full
-complementary output. For $S=B,C$ put
-\[
- V_S=X_S V X_S\T+Y_S,\qquad
- R_S=\operatorname{Re}\big[X_S\T(V_S+\ii tJ_S)^{-1}X_S\big],
- \qquad X_B=X,\quad Y_B=Y .
-\]
-We show $R_B\preceq R_C$. Each inverse exists for $0\le t<1$
-because $V_S+\ii tJ_S\succeq(1-t)V_S>0$. With $J_0$ the vacuum commutator form,
-the real and imaginary parts of the factorization give $ZZ\T=Y$ and
-$ZJ_0Z\T=J_B-XJX\T$. Set $M=Y-\ii t(J_B-XJX\T)$. Then
-\begin{equation}\label{eq:envinv}
- X_C\T(V_C+\ii tJ_C)^{-1}X_C
- =\left[V+\ii tJ+(1-t^2)J\T X\T M^{-1}XJ\right]^{-1}.
-\end{equation}
-Indeed the complementary rows span the symplectic orthogonal of the
-receiver rows. Thus a covector pair $(q,p)$ comes from that output
-exactly when $XJq+ZJ_0p=0$. Every complex $q$ is allowed since $Z$
-has full row rank. For fixed $q$ minimize $p^\dagger(I+\ii tJ_0)p$
-under this constraint. The constraint Gram matrix is
-$ZJ_0(I+\ii tJ_0)^{-1}J_0\T Z\T=M/(1-t^2)$.
-Adding $q^\dagger(V+\ii tJ)q$ gives the form in brackets.
-Equivalently one minimizes $w^\dagger(V_C+\ii tJ_C)w$ under
-$X_C\T w=q$. The formula for the minimum of $v^\dagger H v$
-under $Lv=q$ is $q^\dagger(LH^{-1}L^\dagger)^{-1}q$
-for $H>0$ and $L$ onto, by orthogonal projection.
-This proves \eqref{eq:envinv}.
+We recall why the symplectic entropy formula holds in this model.
+For a nonzero phase space maximize $2J(x,y)$ on the compact ellipsoid
+$W(x,x)+W(y,y)=1$. The maximum is positive and is at most one.
+Write it as $1/\nu$. The nonnegative quadratic form
+$W(x,x)+W(y,y)-2\nu J(x,y)$ vanishes at a maximizing pair, hence so
+does its polarization against every pair. Thus
+$W(z,x)=\nu J(z,y)$ and $W(z,y)=\nu J(x,z)$.
+Rescale both vectors to obtain $J(x,y)=1$. They span a canonical plane
+on which $W=\nu I_2$. Its symplectic orthogonal is also
+$W$-orthogonal to that plane and has nondegenerate commutator.
+Iteration gives Williamson coordinates, with every $\nu_j\ge1$.
+The same argument without the uncertainty bound, using any positive
+definite metric, supplies canonical coordinates for a nondegenerate
+alternating form.
 
-For real symmetric $H$ and skew $K$ with $H+\ii K>0$, the real block
-Schur complement gives
-$\operatorname{Re}[(H+\ii K)^{-1}]=(H+KH^{-1}K)^{-1}\succeq H^{-1}$.
-Consequently $R_C\succeq(V+P)^{-1}$ for
-$P=(1-t^2)J\T X\T\operatorname{Re}(M^{-1})XJ$.
-At the receiver $V_B^{-1}\preceq Y^{-1}$ and skew symmetry give
-\begin{align*}
- R_B&\preceq X\T [Y+t^2J_BY^{-1}J_B+XVX\T]^{-1}X\\
- &=L^{1/2}(I+L^{1/2}VL^{1/2})^{-1}L^{1/2},\\
- L&=X\T Y^{-1/2}(I+t^2 A^2)^{-1}Y^{-1/2}X .
-\end{align*}
-The equality follows by moving the outer factors through the inverse
-using $(I+AB)^{-1}A=A(I+BA)^{-1}$. With $U=Y^{-1/2}X$,
-$\operatorname{Re}(M^{-1})=Y^{-1/2}(I+t^2 D_0^2)^{-1}Y^{-1/2}$.
-Thus \eqref{eq:skew} says precisely that
-\[
- \sqrt{1-t^2}\,(I+t^2 A^2)^{-1/2}UJU\T(I+t^2D_0^2)^{-1/2}
-\]
-has operator norm at most one. To see the consequence, write the
-displayed matrix as $C_1 C_2\T$, where
-$C_1=(I+t^2 A^2)^{-1/2}U$ and
-$C_2=\sqrt{1-t^2}(I+t^2D_0^2)^{-1/2}UJ\T$.
-Since $C_1\T C_1=L$ and $C_2\T C_2=P$, we have
-$C_2 LC_2\T\preceq I$, or $L^{1/2} P L^{1/2}\preceq I$. Hence
-$L^{1/2}(V+P)L^{1/2}\preceq I+L^{1/2}VL^{1/2}$.
-Conjugating by the inverse square root of the right side and reversing
-the order of the factors in the contraction gives
-$R_B\preceq(V+P)^{-1}$. No inverse of $L$ is needed.
+By Appendix~\ref{app:dictionary}, the changes of test coordinates
+and linear phases are implemented by unitaries. The centered diagonal
+characteristic factors into one-mode thermal states. To see the
+single-mode spectrum, in the occupation basis take weights
+$(1-p)p^j$ for $p=(\nu-1)/(\nu+1)$, $j\ge0$. The expectation of this
+operator in the coherent unit vector at $z$ is
+$(1-p)\exp(-(1-p)|z|^2)$ by the exponential series.
+This is also the coherent expectation for characteristic
+$\exp(-\nu|x|^2/2)$, by the Fourier integral for the vacuum
+projector applied after displacement. These expectations determine
+the state, since their Fourier transforms give the characteristic
+times a nowhere zero Gaussian. Summing the geometric entropy gives
+$g((\nu-1)/2)$ in nats, with $g(n)=(n+1)\ln(n+1)-n\ln n$.
+This includes $p=0$ by $0\ln0=0$.
 
-Finally, for a Gaussian covariance $W$ on $r$ modes,
+For $r$ modes Williamson reduction now gives
 \begin{equation}\label{eq:entropy}
- S(W)=r(1-\ln2)+\tfrac12\int_0^1\ln\det(W+\ii tJ)\,\ud t .
+ S(W)=r(1-\ln2)+\tfrac12\int_0^1 \ln\det(W+\ii tJ)\,\ud t
 \end{equation}
-Williamson diagonalization reduces this to integrating
-$\ln(\nu^2-t^2)$ for each symplectic eigenvalue $\nu\ge1$. The
-integral is $(\nu+1)\ln(\nu+1)-(\nu-1)\ln(\nu-1)-2$ with
-$0\ln0=0$, giving the thermal entropy formula \cite{weed}.
-At fixed $t<1$ the derivative
-of the log determinant difference along $V+sH$, $H\succeq0$, is
-$\tr[H(R_B-R_C)]\le0$. Compare at fixed $t$ and then integrate.
-The endpoint logarithms are integrable even at $\nu=1$.
-Every physical covariance dominates a pure one by Williamson
-diagonalization. On a pure input the two entropies agree.
+in canonical coordinates. Indeed each plane contributes
+$\nu^2-t^2$ to the determinant, and integrating the two logarithms
+gives $(\nu+1)\ln(\nu+1)-(\nu-1)\ln(\nu-1)-2$, including at
+$\nu=1$. In general coordinates divide the determinant by
+$\det J$, since both acquire the same squared change-of-basis
+factor. This also proves integrability at the upper endpoint.
+The reduction gives a pure covariance below $W$ by replacing every
+$\nu$ by one.
+
+Write $M=X\T$ for the test gain, $Y$ for the noise,
+$J_B$ for the output commutator and $F=M\T JM$, $D=J_B-F$.
+A finite vacuum dilation exists for every rectangular Gaussian
+channel here. Factor the positive matrix $Y+\ii D$ as a Gram
+matrix of complex vectors. The real-linear column map $Z$ has
+$Z\T Z=Y$ and $Z\T J_0 Z=D$, where $J_0$ is the vacuum commutator.
+Thus $x\mapsto(Mx,Zx)$ is symplectic. Complete it with canonical
+coordinates on the symplectic orthogonal, obtaining complementary
+rows $(M_C,Z_C)$. The corresponding unitary, with the original
+displacement on the receiver, acts on all inputs. This follows
+by evaluating the joint Weyl characteristic with the other input
+in vacuum. In particular, for a Gaussian input of covariance $V$ the
+two marginals have covariances
+\[
+ W_S=M_S\T V M_S+Z_S\T Z_S,\qquad S=B,C,\qquad (M_B,Z_B)=(M,Z).
+\]
+Their entropy difference in that order is the coherent information.
+
+For clarity, this entropy difference is independent of the dilation
+and also equals $S(B)-S(BR)$ for any reference purification $R$.
+Trace-class states are compact by approximation with finite sums
+of dyads, so their positive eigenvalues, counted with multiplicity,
+give the entropy. For a pure vector the nonzero spectra of the two
+marginals agree. In an eigenbasis of one marginal the columns on
+the other side are mutually orthogonal with squared norms the
+respective eigenvalues. Their normalized nonzero columns give an
+eigenbasis on the support. This applies to $BR$ and $C$.
+Changing a dilation leaves $BR$ fixed since the action on a reference
+is unique. Changing the purification leaves $C$ fixed for a fixed
+dilation. Thus finiteness for the Gaussian dilation suffices for
+all these comparisons.
+
+Fix $0<t<1$ and set $a=\sqrt{1-t^2}$. For any real symmetric $H$
+and alternating $K$ put
+\[
+ c_t(H,K;x,y)=H(x,x)+H(y,y)-2tK(x,y).
+\]
+This is the quadratic form of $H+\ii tK$ on $x+\ii y$.
+We need $Y>0$ and the following inequality, additive over factors,
+\begin{equation}\label{eq:skew}
+  2aF(z,x)\le c_t(Y,J_B;x,y)+c_{-t}(Y,D;z,w).
+\end{equation}
+For a PPT factor, $Y$ obeys the uncertainty tests for $J_B\pm F$,
+hence for $J_B$, giving $Y>0$. Average the tests for $J_B-F$ on
+$(x,ty+az)$ and $J_B+F$ on $(x,ty-az)$. This bounds
+$2tJ_B(x,y)+2aF(z,x)$ by
+$Y(x,x)+t^2Y(y,y)+a^2Y(z,z)$. Apply the $D$ test to $(w,tz)$
+and use $Y(y,y)\ge0$ to obtain \eqref{eq:skew}.
+
+For $\GG_{\tau,y}$ we have $F=\tau J_B$ and $Y=yI\succeq\tau I$.
+It suffices to use $\tau I$. Write $X_1,Y_1,Z_1,W_1$ for the
+norms of the four test vectors. Bound the alternating products by
+the products of norms and multiply through by $\tau$. After completing
+squares in $Y_1,W_1$ the required inequality is
+\[
+ 2a\tau^2 X_1Z_1\le(\tau^2-t^2)X_1^2+
+         (\tau^2-t^2(\tau-1)^2)Z_1^2 .
+\]
+The first coefficient is positive. The product of the coefficients
+minus $a^2\tau^4$ is
+$2t^2\tau^2(\tau-1)+t^4(\tau-1)^2\ge0$.
+
+We compare determinants under a rank-one increment $V\mapsto V+rr\T$.
+For a physical pair $(W,J_S)$ the form $c_t(W,J_S)$ is positive
+definite, since it dominates $(1-t)(W\oplus W)$. The determinant
+lemma makes the multiplier at output $S$ equal to one plus
+\[
+ \max_{x,y}\{2r\T M_S x-c_t(W_S,J_S;x,y)\}.
+\]
+Indeed, for $H=W_S+\ii tJ_S$ and $b=M_S\T r$, write
+$H^{-1}b=x+\ii y$. Completing the square gives the maximum
+$b\T x=b^\dagger H^{-1}b$, and
+$\det(H+bb\T)=\det H(1+b^\dagger H^{-1}b)$.
+
+For any receiver trial $(x,y)$ solve
+\[
+ (Y-\ii tD)(z+\ii w)=Fx.
+\]
+The inverse exists since $Y>0$ and $Y+\ii D\succeq0$.
+In the vacuum test space let $I_0$ mean multiplication by $\ii$,
+and put
+\[
+ p=-I_0Zz-tZw,\qquad q=-I_0Zw+tZz .
+\]
+The two real equations give $J_0(Zu,p)=-F(u,x)$ and
+$J_0(Zu,q)=0$ for all $u$. Hence $(Mx,p)$ and $(0,q)$
+belong to the symplectic orthogonal and give real and imaginary
+parts of a complementary trial. Expanding the vacuum cost gives
+\[
+ c_t(I,J_0;p,q)=a^2c_{-t}(Y,D;z,w)=a^2F(z,x).
+\]
+Applying \eqref{eq:skew} with $(az,aw)$ bounds this by
+$c_t(Y,J_B;x,y)$. The linear reward is unchanged, while the
+input contribution on the complementary side is just $V(Mx,Mx)$.
+The receiver pays the additional nonnegative term $V(My,My)$.
+Thus the complementary multiplier is at least the receiver multiplier.
+
+Taking logarithms and integrating in \eqref{eq:entropy} proves
+monotonicity for this increment. Every positive semidefinite
+increment is a finite sum of such terms, and each intervening
+covariance is physical. Displacements do not affect the entropies.
+At a smaller pure input the two entropies agree by purity of the
+joint output, proving the last assertion.
 \end{proof}
 
-The restriction $\tau\ge1$ matters. Pure loss has $y=1-\tau<1$,
-so the first inequality of \eqref{eq:skew} fails near $t=1$.
+The restriction $\tau\ge1$ in the second class matters. For pure
+loss of transmissivity $0<\tau\le1$ one has $Y=(1-\tau)I$. The receiver
+noise cost $c_t(Y,J_B)$ is negative in some directions near $t=1$.
 The next appendix gives positive Gaussian examples in that regime.
 
 \section{What can be transmitted through pure loss?}\label{app:loss}
@@ -2048,6 +2714,27 @@ the covariance plus $\ii t$ times the commutator form. The change back
 to canonical coordinates contributes a positive constant. The claim
 then follows by Williamson diagonalization.
 
+There is also a convenient factorization for the three examples.
+Write $aI+bR$ for the first block of $L'$, $k$ for its last entry,
+$y,y,F$ for the diagonal entries of $Y$, and put
+\[
+ S=\begin{pmatrix}-\ell&s&0\\s&\ell&0\\0&0&1\end{pmatrix},\qquad
+ c_1=(r^{-1}-r)/(1+\ell),\quad X=r+y,\quad Z=r+F .
+\]
+Then $S^2=I$, $Su=v$, $S(P+Y)S=Q+Y$ and $SL'S=(L')\T$.
+On the two subspaces of vectors $(x,\pm Sx)$ the real matrix in $p$
+acts by $Q+Y\pm tL'S$, respectively. Expanding either three by three
+determinant gives $p(t)=j(t)j(-t)$ with
+\[
+\begin{split}
+ j(t)={}&[X^2-t^2(a^2+b^2)](Z+tk+c_1\ell)\\
+       &+c_1(Z+tk)[X+t(a\ell+bs)] .
+\end{split}
+\]
+For each table row $s$ is rational. At each endpoint $p(t)$ reduces
+to $A+Bm$ with $A,B$ rational by $m^2=1+\kappa^2$. For opposite
+signs of $A$ and $B$ compare $A^2$ with $B^2(1+\kappa^2)$.
+
 For $f=1$ the rows below give the left endpoints of root intervals
 of width $10^{-6}$, in the order of the three examples.
 \begin{center}\small
@@ -2081,6 +2768,10 @@ of $\det(Q'P'-t^2I)$, bisects each interval and encloses logarithms
 using 64 successive square roots and $(u-1)/u\le\ln u\le u-1$.
 Its outward rounding uses integer square roots. Both calculations
 give the intervals displayed above.
+The formal proof uses the reflection
+factorization and twelve terms of the same odd-power series. Its
+remainder bound $2z^{25}/(1-z^2)$ suffices after the same reduction
+by powers of two.
 
 \subsection{A rate for every positive transmissivity}
 For $1/2\le\kappa\le1$ we have
@@ -2097,104 +2788,221 @@ $-1-9/(8\eta)+\eta/8$.
 \begin{proof}
 Take $\ell=1/m$ and replace only the position variance on $w$ by
 $r^{-1}+\Lambda$, with $\Lambda>0$ fixed. At $\Lambda=0$ the input
-is pure. For each canonical output use the determinant in
-\eqref{eq:entropy} divided by $r^3$. As $r\to\infty$, scaling rows
-and columns of the three large directions by $r^{-1/2}$ leaves the
-compression of the remaining form onto $u,w$ in position and $v$
-in momentum. In the unit-gain coordinates above one must also
-multiply each determinant by the squared determinant of its physical
-gain. The ratio of these two factors is $1/(f^2m^4)$, from
-$L_B,L_E$ in Section~\ref{sec:dilation} and the two beam-splitter arms.
-
-At $\Lambda=0$ the two canonical determinants agree for each $r$
-because the joint output is pure with three modes on each side.
-Their limits are affine in $t^2$ since only one momentum direction
-remains. Adding $\Lambda$ adds $\Lambda$ times the principal minor
-on the $u,v$ directions to each limit. Before the gain factors the
-two minors are
+is pure. Increasing only that variance is a positive covariance
+increment, so the modulated input remains physical. For each canonical output use the determinant in
+\eqref{eq:entropy} divided by $r^3$. Order the test
+vectors as $u_q,w_q,v_p,v_q,u_p,w_p$. Divide the last three rows
+by $r$. The lower left block tends to zero and the lower right block
+to the identity. The limiting determinant is therefore that of the
+upper left block
 \[
- \frac{A^2-t^2 B^2}{(1+\ell)^2},\qquad
- \frac{C^2-t^2 D^2}{m^4(1+\ell)^2},
+ \begin{pmatrix}
+ Y_{uu}&Y_{uw}&tL'_{uv}\\
+ Y_{wu}&Y_{ww}+\Lambda&tL'_{wv}\\
+ tL'_{uv}&tL'_{wv}&Y_{vv}
+ \end{pmatrix},
 \]
-where direct compression gives
+with subscripts denoting pairings. Divide by $\det(L')^2$ for
+canonical coordinates. This follows directly from the commutator
+determinant in \eqref{eq:entropy}.
+
+Use the same $y,F,a,b,k$ as above, now at general $\eta$.
+At $\ell=1/m$ both outputs obey
+\[
+ a=1-y\ell,\qquad b^2=y^2(1-\ell^2),\qquad k=1+F .
+\]
+Set $d=1/\sqrt{1+\ell}$, $A=(y+F\ell)d^2$ and
+$G=(y\ell+F)d^2$. For the unmodulated determinant rotate $u,w$
+in their plane to $(\sqrt\ell,0,1)\T d$ and $(0,1,0)\T$.
+The position block becomes $\operatorname{diag}(G,y)$, the momentum
+entry is $A$, and the mixed column is $t(\sqrt\ell G,bd)\T$.
+The determinant is $yGA(1-t^2)$, since
+$y\ell G+b^2d^2=yA$. The coefficient of $\Lambda$ is the minor
+$A^2-t^2[(k-a)\ell-bs]^2d^4$, using the original $u,v$.
+
+Put
+\[
+ C_*=\frac{m^4}{(m+1)^2\kappa^4},\qquad
+ A_0=\frac{1+\eta\kappa^2}{1+\kappa^2},\quad
+ B_0=\frac{1-\eta\kappa^2}{1+\kappa^2},\quad
+ \zeta=A_0^2-B_0^2=\frac{4\eta\kappa^2}{(1+\kappa^2)^2}.
+\]
+Substituting $f=(1-\eta)/\eta$ and $s=\kappa/m$, and dividing by
+$[(a^2+b^2)k]^2$, gives the two limits
 \begin{align*}
- A&=m+f\ell,&B&=(1+f)\ell-\kappa s,\\
- C&=m+m^2\ell/f,&D&=\ell+\kappa s+m^2\ell/f .
+ B:\quad &C_*[A_0(1-t^2)+\Lambda(A_0^2-t^2B_0^2)],\\
+ C:\quad &C_*[A_0(1-t^2)+\Lambda(1-t^2)] .
 \end{align*}
-Since $C=D$ at $\ell=1/m$, the complementary minor vanishes at
-$t=1$. The compressed form is positive semidefinite there, so the
-whole complementary determinant vanishes as well. Both unmodulated
-limits therefore equal $c(1-t^2)$ with $c>0$ by positive noise at zero.
-Including its gain factor, the complementary minor is $c'(1-t^2)$
-with $c'>0$.
-
-Put $w_0=\kappa^2/(1+\kappa^2)$, $A_0=1-(1-\eta)w_0$,
-$\zeta=4\eta w_0(1-w_0)$ and $x=\Lambda c'/(c+\Lambda c')$.
-The ratio of the two minors with their gain factors is
-$(A^2-t^2B^2)/(f^2(C^2-t^2 D^2))$. At $\ell=1/m$ we have
-\[
- \frac{A}{fC}=\frac{1+\eta\kappa^2}{1+\kappa^2}=A_0,\qquad
- \frac{B}{fC}=\frac{1-\eta\kappa^2}{1+\kappa^2},\qquad
- \frac{A^2-B^2}{f^2 C^2}=\zeta .
-\]
-Adding the common unmodulated term gives the limiting ratio of
-the full determinants
+With $x=\Lambda/(A_0+\Lambda)$ the limiting ratio is
 \[
  1-x+x\left(A_0^2+\frac{\zeta t^2}{1-t^2}\right),\qquad 0<x<1 .
 \]
-Each divided determinant is bounded above uniformly in $r$ by the
-row and column scaling. It is bounded below by a positive constant
-times $(1-t)^6$ since $W+\ii tJ\succeq(1-t)W$ and its divided value
-at zero is positive with positive limit. Thus dominated convergence
-applies to the logarithms.
-
-Let $\delta=1-A_0^2$ and choose $z$ with
-$4z(1-z)=\zeta x/(1-\delta x)$, $0<z<1/2$.
-By \eqref{eq:entropy} the limiting coherent information in nats is
+For $0\le t<1$, each divided determinant $D_r$ satisfies
 \[
- -\tfrac12\ln(1+4\delta z(1-z)/\zeta)
+ (1-t)^3D_r(0)\le D_r(t)\le D_r(0).
+\]
+Indeed, $D_r(t)/D_r(0)$ is a product of three factors
+$1-t^2/\nu_j^2$, with $\nu_j\ge1$. Both values at zero tend to
+strictly positive finite limits. A constant plus $3|\ln(1-t)|$
+therefore dominates the absolute logarithms for all sufficiently
+large $r$, including when an output has a pure mode. The equal
+powers of $r$ cancel and dominated convergence applies to the
+entropy difference.
+
+Let $\delta=1-A_0^2$ and set
+\[
+ 4z(1-z)=\frac{\zeta x}{1-\delta x},\qquad 0<z<1/2 .
+\]
+As $x$ increases from zero to one, $z$ increases from zero to
+$\eta\kappa^2/(1+\eta\kappa^2)$, since $\eta\kappa^2\le1/2$.
+Conversely, putting $h=4z(1-z)$, one may take
+$\Lambda=A_0 h/(\zeta-A_0^2 h)$ throughout this open range.
+The ratio above is
+\[
+ \frac{1-(1-2z)^2t^2}{(1-t^2)(1+\delta h/\zeta)} .
+\]
+By \eqref{eq:entropy} the limit of the coherent information in nats is
+\[
+ -\tfrac12\ln(1+\delta h/\zeta)
  +\frac{(1-z)\ln(1-z)-z\ln z}{1-2z}.
 \]
-Indeed the fraction is the integral of
-$\tfrac12\ln[(1-(1-2z)^2t^2)/(1-t^2)]$ from zero to one,
-by integration of the two linear factors. As $x$ runs from zero to
-one the attainable range is $0<z<\eta\kappa^2/(1+\eta\kappa^2)$,
-since $\eta\kappa^2\le1/2$. Choose $z=\exp(-2-2\delta/\zeta)$.
-This lies in the range because
+For the second term integrate the logarithms of
+$1\pm(1-2z)t$ and $1\pm t$ separately using the primitive
+$u\ln u-u$, extended continuously to zero.
+
+Choose $z=\exp(-2-2\delta/\zeta)$. This lies in the required range.
+Indeed,
 \[
  2+2\delta/\zeta=1+1/\eta+\kappa^2(1-\eta^2)/(2\eta)
  >\ln(1+4/\eta)\ge\ln(1+1/(\eta\kappa^2)).
 \]
-The strict inequality follows by setting $u=1/\eta\ge2$ and
-differentiating $1+u-\ln(1+4u)$. Now $(1-z)\ln(1-z)>-z$,
-$z<1/\ee$ and $\ln(1+y)\le y$ give a limiting value strictly above
-$z(-1-\ln z-2\delta/\zeta)=z$.
+For the strict inequality put $u=1/\eta\ge2$. Then
+$1+4u\le(3/2)^2(1+u/2)^2<\exp(1+u)$ by
+$(u-2)(9u-10)\ge0$ and $\exp(v)>1+v$ for $v>0$.
+Now $(1-z)\ln(1-z)>-z$, by applying $\ln v<v-1$ to
+$v=1/(1-z)$. The numerator of the fraction in the limit is thus
+greater than $z(1+2\delta/\zeta)>0$. Dividing by $1-2z$ only
+increases it. Since $\ln(1+\delta h/\zeta)\le 4z\delta/\zeta$,
+the limit is strictly greater than $z$.
 
-Choose a finite $r$ retaining strictness. To apply the finite coding
-theorem \cite{devetak}, purify the input with finitely many oscillator
-modes of finite energy. Project the input onto increasing total number
-sections and normalize the joint vector. The vectors converge in norm.
-The input and reference energies stay bounded, since the input
-projections commute with both number operators and their success
-probabilities tend to one. The receiver energy also stays bounded by
-the affine transformation of second moments. Project the receiver
-onto a finite number section, replacing failure by vacuum. This
-trace-preserving map converges on the receiver and reference state
-in trace norm and cannot increase the receiver energy.
-Energy-constrained entropy continuity \cite{winter} gives convergence
-of both $S(B)$ and $S(RB)$, with $R$ the reference. Their difference
-is the coherent information, so some finite channel still exceeds
-the bound. Every code on its finite input alphabet has a finite
-photon ceiling per use. The coding theorem therefore gives
-\eqref{eq:rate} after conversion to bits.
+Choose a finite $r>1$ retaining strictness. The input has
+$(3r+3/r+\Lambda-6)/4$ photons on average, and the three entropies
+of input, receiver and environment are finite by the Gaussian
+entropy formula. Fix a rate $R$ in bits with
+\[
+ z<R\ln 2<S(B)-S(C).
+\]
+We show that finite input and receiver spaces suffice at this rate.
+One approach uses energy-constrained entropy continuity \cite{winter}
+for photon-number cutoffs. Here we choose spectral projections of
+the states themselves. We only need a lower bound on the receiver
+entropy and an upper bound on the complementary entropy.
+
+\paragraph{Two entropy estimates.}
+Write $H(x)=-x\ln x$, $H(0)=0$, and use
+$S(M)=\tr H(M)$ also for subnormalized positive matrices.
+In finite dimension, $0\le A\le M$ gives
+\[
+ S(A)\ge -\tr A\ln M
+\]
+on the support of $M$. One proof integrates the inverse order
+$(M+tI)^{-1}\preceq(A+tI)^{-1}$ for $t>0$ in the logarithm
+formula and passes to the limit on the support of $A$.
+Equivalently, in the two eigenbases use
+$\ln(x/y)\le x/y-1$ for positive eigenvalues of $A,M$.
+It gives $\tr A(\ln A-\ln M)\le\tr AM^+A-\tr A\le0$,
+where $M^+$ is the inverse on the support. The last inequality
+uses $(M^+)^{1/2} A(M^+)^{1/2}\preceq I$.
+Thus $S(A+D)\le S(A)+S(D)$ for positive $A,D$.
+More generally, if $M=\sum_k x_k x_k^*$ is finite dimensional
+and the sum converges entrywise, then
+\[
+ S(M)\le\sum_k H(\norm{x_k}^2).
+\]
+Apply the trace bound to each summand and sum against the fixed
+matrix $\ln M$ on its support. Applying this to the columns of
+$\sqrt M$ gives $S(M)\le\sum_j H(M_{jj})$. In particular, on a
+fixed finite space the entropy of a positive error of vanishing
+trace tends to zero. We will also use
+$H(a)+a\le H(b)+b$ for $0\le a\le b\le1$, by differentiation.
+
+\paragraph{Finite input and output.}
+Let $p_i,q_j,e_k$ be the eigenvalues of the input, $B$ and $C$,
+with eigenvectors $a_i,b_j,c_k$. Use the same dilation $V$ as
+above. On the receiver keep a finite set $J$ of the $b_j$,
+discard the cross terms and replace the orthogonal complement by
+a single orthogonal erasure flag. On input restrict to a finite
+set $I$ of the $a_i$ with $p_i>0$. For now use the unnormalized
+weights $p_i$, $i\in I$, of total mass $\mu$.
+The resulting receiver matrix $B_{IJ}$ is bounded above by
+the compressed full output
+\[
+ D_J=\operatorname{diag}\big((q_j)_{j\in J},1-\textstyle\sum_{j\in J}q_j\big)
+\]
+because the compression is positive. Thus
+\[
+ S(B_{IJ})\ge\sum_{j\in J} H(q_j)-S(D_J-B_{IJ}).
+\]
+For fixed $J$ the error has trace $1-\mu$.
+
+Let $P_J$ project onto the retained output span and put
+$f_i=p_i\norm{[(\mathbf{1}-P_J)\otimes \mathbf{1}]V a_i}^2$, writing the receiver
+factor first. For the finite channel's complementary matrix
+$C_{IJ}$ we claim
+\[
+ S(C_{IJ})\le S(C)+(1-\mu)+\sum_{i\in I}\big[H(f_i)+f_i\big].
+\]
+Indeed take any finite Kraus realization of the compressed channel,
+obtained by factoring its finite Choi matrix. Multiply the
+columns for $a_i$ by $\sqrt{p_i}$. The complementary matrix is the
+sum of two positive matrices from the retained rows and the
+erasure row. The erasure contribution is a sum of rank-one
+matrices with traces $f_i$. The retained contribution has the
+same nonzero spectrum as the Gram matrix of
+\[
+ v_{ij}=\sqrt{p_i}\,(\bra{b_j}\otimes \mathbf{1})V a_i,\qquad
+ i\in I,\ j\in J ,
+\]
+since its column Gram entries are precisely the weighted Choi
+entries. Expand that Gram matrix in the $c_k$ basis. Its rank-one
+summands have traces
+$d_k=\sum_{i\in I,j\in J}|\langle c_k,v_{ij}\rangle|^2\le e_k$,
+by summing over all $i,j$ for the original environment state.
+Their sum is $\mu-\sum_{i\in I}f_i$. The claimed bound follows from
+subadditivity and $H(d_k)\le H(e_k)+e_k-d_k$.
+
+For each $i$, $f_i\to0$ as $J$ increases and
+$H(f_i)+f_i\le H(p_i)+p_i$. The latter series converges. Thus the
+last sum is small uniformly in $I$ once $J$ is large. First choose
+$J$ large enough to control this sum and the missing receiver
+entropy. Then take $\mu$ sufficiently close to one. The bounds
+give $S(B_{IJ})-S(C_{IJ})>R\ln2$. Dividing the input by $\mu$
+divides the entropy difference by $\mu$, since the terms in
+$\ln\mu$ cancel. Hence the normalized finite input still suffices.
+
+Every chosen $a_i$ has finite mean photon number, since the total
+mean is finite and $p_i>0$. Their finite span lies in the form
+domain of the number operator, with all cross terms defined by
+polarization. The form restricted to that span has a finite upper
+bound $E>0$ on unit vectors. Apply the finite-channel coding theorem
+\cite{devetak} at $R$. For block length $n$, embed the $n$ input
+letters in the same span and apply the receiver compression to
+each of the $n$ output letters before decoding. The resulting
+energy ceiling is $nE$ and the finite channel is realized exactly.
+The finite codes can have maximum error on pure states tending to zero,
+so their entanglement error also tends to zero by Section~\ref{sec:finite}.
+This proves
+$Q_{\rm fin}\ge R>z/\ln2$ as required.
 \end{proof}
 
 \section{Scope of the formal proofs}\label{app:lean}
 
 \paragraph{Availability.}
-The \href{https://github.com/lucashuff/dscdl-quantum/releases/tag/GaussianActivation-v1.0.0}{GaussianActivation v1.0.0 supplement}
+The GaussianActivation v1.1.0 supplement to this revision
 contains the Lean sources, a theorem correspondence table, the
-verification report and the arithmetic scripts. The proofs were
+verification report and the arithmetic scripts. It extends the
+\href{https://github.com/lucashuff/dscdl-quantum/releases/tag/GaussianActivation-v1.0.0}{original v1.0.0 certificate}.
+The proofs were
 checked with Lean~4.35.0 and Mathlib revision
 \href{https://github.com/leanprover-community/mathlib4/commit/56a005855ea17e0b0958f73ec801ae140b0a1679}{\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}}.
 Across the audited declarations the only axioms reported were
@@ -2240,7 +3048,6 @@ criterion \cite{goel}. Positive capacity is equivalent to failure of
 one copy of the constructed finite channel. The checked coding
 argument then uses arbitrarily many copies of this block.
 
-\newpage
 \paragraph{One-way secret key.}
 In \texttt{GaussianActivation.OneWay}, \texttt{gaussianPPT\_iff}
 identifies the two Gaussian state tests with the covariance conditions.
@@ -2281,27 +3088,59 @@ In the \texttt{GaussianPPT} namespace, \texttt{extension},
 \texttt{one\_way\_zero} give the block extensions, error inequality,
 eventual singleton alphabet and zero rates in both directions.
 
-\paragraph{Interpretation and supporting results.}
-The physical interpretation uses the Gaussian channel criteria,
-Stone--von Neumann with multiplicity, spectral calculus for the
-number form and the correspondence between branches and environment
-effects. The trace-class interpretation and rate conventions in
-Appendix~\ref{app:dictionary} and the entanglement-breaking criterion
-\cite{holevo} are external to Lean.
+\paragraph{Oscillator interpretation.}
+The library \texttt{GaussianActivationFull} adds proofs of the
+operator identifications of Appendix~\ref{app:dictionary}.
+Within \texttt{GaussianActivation.Oscillator}, the declarations
+\texttt{stone\_von\_neumann} and \texttt{operator\_bochner} treat
+multiplicity and the matrix test. The quadrature proofs identify
+the self-adjoint generators and second moments, and the number
+operator has the occupation spectrum. The characteristic test
+for finite mean energy is equivalent to the spectral test.
+The channel and instrument proofs treat normal operations, arbitrary
+references, complementary outputs, effects and trace distance.
+The entanglement-breaking test \cite{holevo} is proved in both
+directions.
 
-For Proposition~\ref{prop:key}, the reduction of normal local operations
-to measurements and the trace-class and measure identifications in
-Appendix~\ref{app:dictionary} are also external. The formal bound holds
-for every positive linear register expectation with the stated marginal,
-which includes the physical protocols. The secrecy test uses the full
-variational distance. There is no finiteness assumption on the transcript.
+The namespace \texttt{Parallel} uses trace-class channels on fixed
+tensor powers. Its \texttt{capacity\_eq} gives equality with the
+characteristic capacities. The theorem
+\texttt{Quadrature.operator\_criterion} uses the prescribed action
+on Gaussian states and tests complete positivity after ordinary
+output transposition. The state results
+\texttt{physical\_finite\_block} and \texttt{physical\_one\_way\_zero}
+include the reduction of local instruments with a measurable
+public transcript and the identification of the full variational
+secrecy test with the integrated trace distance. The proof of
+\texttt{Outcomes.unique\_statistics} shows that the choice of
+conditional densities does not change either error.
 
-The added-noise argument in
-Section~\ref{sec:last} and Appendices~\ref{app:obstruction}
-and~\ref{app:loss} are paper proofs. Two exact arithmetic checks
-support the three half-loss examples. A separate script checks the
-phase and block transformations, shift, exponents and strict margin.
-No numerical output enters the Lean proofs.
+\paragraph{Noise and Gaussian inputs.}
+The declaration \texttt{Parallel.added\_noise} gives the
+fixed-partner sensitivity statement of Section~\ref{sec:last}.
+In \texttt{GaussianActivation.GaussianInputs}, \texttt{finite\_product}
+proves Theorem~\ref{thm:no}, including every finite block length.
+The proof compares the two determinant multipliers for each
+rank-one increment. Both entropy terms are spectral entropies of
+the physical outputs. The result \texttt{GaussianInputs.zoo}
+gives this obstruction together with the two positive capacities
+for the additive-noise and amplifier products, for both choices
+of the helper.
+
+\paragraph{Pure loss.}
+In \texttt{GaussianActivation.Loss}, the declarations
+\texttt{half\_loss\_first}, \texttt{half\_loss\_second} and
+\texttt{half\_loss\_original} check the three rows, including
+the photon costs and the open information intervals. The theorem
+\texttt{half\_loss\_operators} gives the same rows on the tensor
+channel with the input moments specified by quadratures.
+The theorem \texttt{Parallel.quantitative\_loss} proves
+\eqref{eq:rate}. The finite spectral compression uses the
+entropy estimates in Appendix~\ref{app:loss} and the direct
+coding theorem at a specified rate. The two scripts for the
+examples and the separate script for the phase, block transformations,
+shift, exponents and strict margin are independent checks.
+Their output is not an input to the Lean proofs.
 
 \subsection*{Author contributions and AI use}
 Lucas Huff directed the research. OpenAI models, including GPT-6.3 Astra,

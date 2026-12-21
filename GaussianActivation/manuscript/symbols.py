@@ -45,6 +45,11 @@ EXTENSION = {
     52:"⎣", 53:"⎦", 64:"⎝", 65:"⎠", 66:"⎜", 67:"⎟", 78:"⊗", 79:"⊗",
     80:"∑", 81:"∏", 88:"∑", 89:"∏", 104:"[", 105:"]", 112:"√", 113:"√",
 }
+# Additional slots used by the oscillator proof in v1.1.0.
+# The zero-width slash and mapsto stem precede their base symbols.
+# Use a prefix negation and a vertical stroke in linearized text.
+SYMBOL.update({54:"¬", 55:"|", 73:"ℐ"})
+EXTENSION.update({77:"⊕", 82:"∫", 90:"∫", 114:"√"})
 MAPS = {"CMSY10":SYMBOL, "CMR10":ROMAN, "CMR9":ROMAN, "CMEX10":EXTENSION}
 
 
@@ -77,6 +82,11 @@ def convert(path, result):
             if f["/Subtype"] != "/Type1" or "/Encoding" in f:
                 raise ValueError("Unexpected Computer Modern encoding")
             slots = [i+f["/FirstChar"] for i,w in enumerate(f["/Widths"]) if w]
+            if font_name == "CMSY10":
+                charset = f["/FontDescriptor"].get("/CharSet", "").split("/")
+                extras = [j for j, name in ((54, "negationslash"), (55, "mapsto"))
+                          if name in charset]
+                slots = sorted(set(slots).union(extras))
             if not set(slots).issubset(MAPS[font_name]):
                 raise ValueError("Review the mapping for new symbols")
             stream = DecodedStreamObject()

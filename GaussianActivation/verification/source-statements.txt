@@ -1,0 +1,385 @@
+Source statements for the type displays containing ⋯
+
+These excerpts show the original proposition, with the proof arguments written at
+their points of use. Section variables and type classes are given in the corresponding
+entry of types.txt. The index gives source locations relative to the lean directory.
+
+Variance.Basis.square_factor
+Source   Variance/Basis.lean, line 83
+lemma square_factor [DecidableEq A] (h : ρ.PosSemidef) :
+    ∃ F : Op A, F * Fᴴ = ρ ∧ Fᴴ * F = Entropy.diag h.1.eigenvalues
+
+Variance.Basis.unit_sum
+Source   Variance/Basis.lean, line 94
+lemma unit_sum [DecidableEq A] (h : ρ.PosSemidef) (hρ : tr ρ = 1) :
+    ∑ i, h.1.eigenvalues i = 1
+
+Variance.Bridge.from_margin
+Source   Variance/Bridge.lean, line 19
+theorem from_margin (hK : ∑ i, (K i)ᴴ * K i = 1) (hu : star u ⬝ᵥ u = 1)
+    (hc : star u ⬝ᵥ (pull K T *ᵥ u) = 0) (hn : ‖T‖ ≤ 1)
+    (hp : 0 < h) (hh : h ≤ 1) (ht : (star u ⬝ᵥ (deficit (pull K) T *ᵥ u)).re ≤ -h) :
+    ∃ (w : A → ℂ) (a : ℝ), star w ⬝ᵥ w = 1 ∧ star u ⬝ᵥ w = 0 ∧
+      let M := scale h
+      let m := copies M
+      let X := word m (Plane.flip_star u w) u (Words.plus M a)
+      let Y := word m (Plane.flip_star u w) u (Words.minus M a)
+      let V := output (family (Fin m) K)
+      star X ⬝ᵥ Y = 0 ∧
+      ∃ hw : 0 < Entropy.weight (V X) (V Y), 1/size M < Entropy.coherent (V X) (V Y) hw
+
+Variance.Entropy.support
+Source   Variance/Entropy.lean, line 178
+lemma support (hK : K.IsHermitian) (hA : A.PosSemidef) (hle : (K-A).PosSemidef)
+    (i j : n) (hi : hK.eigenvalues i = 0) :
+    hA.1.eigenvalues j * ‖((U hK)ᴴ * U hA.1) i j‖^2 = 0
+
+Variance.Entropy.trace_log_order
+Source   Variance/Entropy.lean, line 289
+theorem trace_log_order (hK : K.PosSemidef) (hA : A.PosSemidef)
+    (hle : (K-A).PosSemidef) : -entropy hA.1 ≤ tr (A * spectral hK.1 Real.log)
+
+Variance.Entropy.klein
+Source   Variance/Entropy.lean, line 301
+theorem klein (hK : K.PosSemidef) (hA : A.PosSemidef)
+    (hs : ∀ i j, hK.1.eigenvalues i = 0 →
+      hA.1.eigenvalues j * ‖((U hK.1)ᴴ * U hA.1) i j‖^2 = 0) :
+    tr A - tr K ≤ -entropy hA.1 - tr (A * spectral hK.1 Real.log)
+
+Variance.Entropy.transpose_entropy
+Source   Variance/Entropy.lean, line 424
+theorem transpose_entropy (hA : A.IsHermitian) : entropy hA.transpose = entropy hA
+
+Variance.Entropy.pure_compat
+Source   Variance/Entropy.lean, line 427
+theorem pure_compat (X : Matrix n m ℂ) :
+    entropy (posSemidef_self_mul_conjTranspose X).1 =
+    entropy (posSemidef_conjTranspose_mul_self X).transpose.1
+
+Variance.Entropy.entropy_scale
+Source   Variance/Entropy.lean, line 445
+lemma entropy_scale (hA : A.PosSemidef) {c : ℝ} (hc : 0 < c) :
+    entropy (hA.smul hc.le).1 = c * entropy hA.1 - c * tr A * Real.log c
+
+Variance.Entropy.cancellation
+Source   Variance/Entropy.lean, line 489
+theorem cancellation (X Y : Matrix n m ℂ) (h : 0 < weight X Y) :
+    weight X Y * coherent X Y h =
+    uncertainty (discarded_psd X) (discarded_psd Y) -
+    uncertainty (retained_psd X) (retained_psd Y)
+
+Variance.Bridge.finite_state
+Source   Variance/Finite.lean, line 19
+theorem finite_state (hK : ∑ i, (K i)ᴴ * K i = 1) (hu : star u ⬝ᵥ u = 1)
+    (hc : star u ⬝ᵥ (pull K T *ᵥ u) = 0) (hn : ‖T‖ ≤ 1)
+    (hp : 0 < h) (hh : h ≤ 1) (ht : (star u ⬝ᵥ (deficit (pull K) T *ᵥ u)).re ≤ -h) :
+    ∃ (w : A → ℂ) (a c : ℝ), star w ⬝ᵥ w = 1 ∧ star u ⬝ᵥ w = 0 ∧ 0 < c ∧
+      let M := scale h
+      let m := copies M
+      let X := (c:ℂ) • word m (Plane.flip_star u w) u (Words.plus M a)
+      let Y := (c:ℂ) • word m (Plane.flip_star u w) u (Words.minus M a)
+      star X ⬝ᵥ X = 1 ∧ star Y ⬝ᵥ Y = 1 ∧ star X ⬝ᵥ Y = 0 ∧
+      (mixture X Y).trace = 1 ∧
+      1/size M < information (family (Fin m) K) (mixture X Y) (mixture_positive X Y)
+
+Variance.Measurement.source_deriv
+Source   Variance/Measurement.lean, line 157
+lemma source_deriv (hC : C.PosSemidef) (hA : A.PosSemidef) (hle : (C-A).PosSemidef)
+    (ht : t ∈ Icc (0:ℝ) 1) :
+    HasDerivAt (source hC.1 hA.1) (sourceRate hC.1 hA.1 t) t
+
+Variance.Measurement.major
+Source   Variance/Measurement.lean, line 194
+theorem major (hC : C.PosSemidef) (hA : A.PosSemidef) (T : Op n)
+    (ht : t ∈ Ioo (0:ℝ) 1) : t * sourceRate hC.1 hA.1 t ≤ objective A C T t
+
+Variance.Measurement.measurement_one
+Source   Variance/Measurement.lean, line 237
+theorem measurement_one (hC : C.PosSemidef) (hA : A.PosSemidef) (hle : (C-A).PosSemidef)
+    (p : n → ℝ) (hp : ∀ i, 0 < p i) :
+    tr (A * spectral hC.1 Real.log) + entropy hA.1 ≤
+      ∑ i, (-(A i i).re * Real.log (p i) + (C i i).re * p i - (A i i).re)
+
+Variance.Processing.attainment
+Source   Variance/Processing.lean, line 33
+theorem attainment (hC : C.PosSemidef) (hA : A.PosSemidef) (ht : t ∈ Ioo (0:ℝ) 1) :
+    ∃ T : Op n, t * sourceRate hC.1 hA.1 t = objective A C T t
+
+Variance.Processing.comparison
+Source   Variance/Processing.lean, line 47
+theorem comparison (hC : C.PosSemidef) (hA : A.PosSemidef) (hac : (C-A).PosSemidef)
+    (hZ : Z.PosSemidef) (hY : Y.PosSemidef) (hyz : (Z-Y).PosSemidef)
+    (lift : Op m → Op n)
+    (hobj : ∀ t ∈ Ioo (0:ℝ) 1, ∀ T, objective A C (lift T) t ≤ objective Y Z T t) :
+    tr (A*spectral hC.1 Real.log) + entropy hA.1 ≤
+      tr (Y*spectral hZ.1 Real.log) + entropy hY.1
+
+Variance.Regroup.info_change
+Source   Variance/Regroup.lean, line 47
+lemma info_change [DecidableEq B] [DecidableEq B'] [DecidableEq I] [DecidableEq I']
+    (ea : A' ≃ A) (eb : B' ≃ B) (ei : I' ≃ I)
+    (h : ∀ i y x, H i y x = K (ei i) (eb y) (ea x)) {ρ : Op A} (hp : ρ.PosSemidef) :
+    information H (ρ.submatrix ea ea) (hp.submatrix ea) = information K ρ hp
+
+Variance.States.alphabet
+Source   Variance/States.lean, line 115
+theorem alphabet (hK : ∑ i, (K i)ᴴ*K i = 1) (h : star x ⬝ᵥ x = star y ⬝ᵥ y)
+    (ho : star x ⬝ᵥ y = 0) (hw : 0 < Entropy.weight (output K x) (output K y)) :
+    ∃ c : ℝ, 0 < c ∧
+      let X := (c:ℂ) • x
+      let Y := (c:ℂ) • y
+      star X ⬝ᵥ X = 1 ∧ star Y ⬝ᵥ Y = 1 ∧ star X ⬝ᵥ Y = 0 ∧
+      information K (mixture X Y) (mixture_positive X Y) =
+        Entropy.coherent (output K x) (output K y) hw
+
+Variance.Symmetry.word_expansion
+Source   Variance/Symmetry.lean, line 113
+theorem word_expansion (hu : star u ⬝ᵥ u = 1) (hw : star w ⬝ᵥ w = 1)
+    (huw : star u ⬝ᵥ w = 0) (m : ℕ) (H : ℝ → ℝ) :
+    word m (flip_star u w) u H =
+      ∑ s : Fin m → Bool, (H (level (step m) s):ℂ) • mode u w s
+
+Variance.Symmetry.word_inner
+Source   Variance/Symmetry.lean, line 123
+theorem word_inner (hu : star u ⬝ᵥ u = 1) (hw : star w ⬝ᵥ w = 1)
+    (huw : star u ⬝ᵥ w = 0) (m : ℕ) (H G : ℝ → ℝ) :
+    star (word m (flip_star u w) u H) ⬝ᵥ word m (flip_star u w) u G =
+      ∑ s : Fin m → Bool, (H (level (step m) s):ℂ) * G (level (step m) s) * (2:ℂ)⁻¹ ^ m
+
+Variance.Symmetry.equal_weight
+Source   Variance/Symmetry.lean, line 147
+theorem equal_weight (hu : star u ⬝ᵥ u = 1) (hw : star w ⬝ᵥ w = 1)
+    (huw : star u ⬝ᵥ w = 0) (m : ℕ) (H G : ℝ → ℝ)
+    (h : ∀ t, G t = H (-t)) :
+    let X := word m (flip_star u w) u H
+    let Y := word m (flip_star u w) u G
+    star X ⬝ᵥ X = star Y ⬝ᵥ Y
+
+Variance.Symmetry.invariant
+Source   Variance/Symmetry.lean, line 159
+theorem invariant (hu : star u ⬝ᵥ u = 1) (hw : star w ⬝ᵥ w = 1)
+    (huw : star u ⬝ᵥ w = 0) (m : ℕ) (H : ℝ → ℝ)
+    (σ : Equiv.Perm (Fin m)) (x : Fin m → A) :
+    word m (flip_star u w) u H (x ∘ σ) = word m (flip_star u w) u H x
+
+Variance.Symmetry.in_plane
+Source   Variance/Symmetry.lean, line 177
+theorem in_plane (hu : star u ⬝ᵥ u = 1) (hw : star w ⬝ᵥ w = 1)
+    (huw : star u ⬝ᵥ w = 0) (m : ℕ) (H : ℝ → ℝ) :
+    word m (flip_star u w) u H ∈ Submodule.span ℂ
+      {x : (Fin m → A) → ℂ | ∃ f : Fin m → A → ℂ, x = Tensor.vec f ∧
+        ∀ i, f i ∈ Submodule.span ℂ ({u,w} : Set (A → ℂ))}
+
+GaussianActivation.Oscillator.withReal_positive
+Source   GaussianActivationFull/BreakingTests.lean, line 141
+lemma withReal_positive {R : Cross V} {F : Form V} (h : Covers R F.imLin) :
+    (withReal h.1 F).Positive
+
+GaussianActivation.GaussianInputs.ratio_step
+Source   GaussianActivationFull/ResponseOrder.lean, line 157
+lemma ratio_step (h : Good N) (ht : t ∈ interval) (hw : Covers W (omega A))
+    (r : A →ₗ[ℝ] ℝ) :
+    let h' := addDirection_cover hw r
+    discriminant (P.rc h') t * discriminant (P.ec hw) t ≤
+      discriminant (P.rc hw) t * discriminant (P.ec h') t
+
+GaussianActivation.GaussianInputs.information_step
+Source   GaussianActivationFull/GaussianInputs.lean, line 29
+lemma information_step (h : Good N) (hw : Covers W (omega A)) (r : A →ₗ[ℝ] ℝ) :
+    P.info (addDirection_cover hw r) ≤ P.info hw
+
+GaussianActivation.Loss.computed
+Source   GaussianActivationFull/HalfLoss.lean, line 45
+theorem computed (hk : 0 < κ) (h : 0 < η) (h' : η < 1) (hw : Covers W (omega Three))
+    {ρ : Trace chart.Space} (hρ : HasGaussian chart W 0 ρ)
+    {L : Channel chart.Space chart.Space} (hl : Acts chart chart (device κ η) L) :
+    Information L ρ (difference (pair_cov hk h h' hw))
+
+GaussianActivation.Loss.locate
+Source   GaussianActivationFull/HalfLoss.lean, line 87
+lemma locate {D : Data} {M Z : Three →ₗ[ℝ] Three} {e : Example} {f : Bool} {b : Row}
+    (g : UnitGain D M Z) (h : D = e.data f) (p : Parameters e) (c : Checked e f b)
+    (hw : Covers (output M Z (exampleInput (basisAt p.lp p.lu) e.r)) (omega Three)) :
+    Isolated hw b.left
+
+GaussianActivation.Loss.rate_eq
+Source   GaussianActivationFull/RateLimit.lean, line 50
+lemma rate_eq (T : Triad) (hk : 0 < κ) (h : 0 < η) (h' : η < 1)
+    (hr : 0 < r) (hd : 0 ≤ δ) :
+    rate κ η T δ r = difference (pair_cov hk h h' (input_physical T hr hd))
+
+GaussianActivation.Truncation.subadditive
+Source   GaussianActivationFull/EnsembleBound.lean, line 27
+theorem subadditive (hM : M.PosSemidef) (hN : N.PosSemidef) :
+    entropy (hM.add hN).1 ≤ entropy hM.1 + entropy hN.1
+
+GaussianActivation.Truncation.entropy_outer
+Source   GaussianActivationFull/EnsembleBound.lean, line 51
+lemma entropy_outer (v : A → ℂ) :
+    entropy (outer_psd v).1 = negMulLog (tr (outer v))
+
+GaussianActivation.Truncation.ensemble_budget
+Source   GaussianActivationFull/EnsembleBound.lean, line 119
+theorem ensemble_budget (hM : M.PosSemidef) {v : I → A → ℂ}
+    (h : ∀ i j, HasSum (fun k => outer (v k) i j) (M i j)) {p : I → ℝ}
+    (ht : ∀ k, tr (outer (v k)) ≤ p k) (hp : ∀ k, p k ≤ 1)
+    {s r : ℝ} (hs : HasSum (fun k => negMulLog (p k)) s) (hr : HasSum p r) :
+    entropy hM.1 + tr M ≤ s + r
+
+GaussianActivation.Truncation.diagonal_upper
+Source   GaussianActivationFull/EnsembleBound.lean, line 135
+lemma diagonal_upper (hM : M.PosSemidef) (hm : tr M ≤ 1) :
+    entropy hM.1 ≤ ∑ i, negMulLog (M i i).re
+
+GaussianActivation.Truncation.environment_upper
+Source   GaussianActivationFull/FiniteCompression.lean, line 125
+theorem environment_upper (hK : ∑ i, (K i)ᴴ * K i = 1)
+    (hp : ∀ i, 0 ≤ p i) (hd : (Entropy.diag p).PosSemidef) (hm : ∑ i, p i ≤ 1)
+    {f : A → ℝ} (hf : ∀ a, (p a : ℂ) * choi K (a,none) (a,none) = (f a : ℂ))
+    {e : I → ℝ} {t : ℝ} (he : ∀ k, e k ≤ 1) (hs : HasSum (fun k => negMulLog (e k)) t)
+    (ht : HasSum e 1) {v : I → A × B → ℂ}
+    (hv : ∀ i j, HasSum (fun k => outer (v k) i j)
+      (((accepted K p)ᴴ * accepted K p) i j)) (hw : ∀ k, tr (outer (v k)) ≤ e k) :
+    entropy (push_psd (environment K) hd).1 ≤
+      t + (1 - ∑ i, p i) + ∑ a, (negMulLog (f a) + f a)
+
+GaussianActivation.Truncation.small_entropy
+Source   GaussianActivationFull/EntropyTails.lean, line 16
+theorem small_entropy (A : Type) [Fintype A] [DecidableEq A] {ε : ℝ} (h : 0 < ε) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ {M : Mat A} (hM : M.PosSemidef), tr M < δ → entropy hM.1 < ε
+
+GaussianActivation.Truncation.receiver_lower
+Source   GaussianActivationFull/EntropyTails.lean, line 37
+theorem receiver_lower {ε δ : ℝ} (hs : ∀ {L : Mat A} (hL : L.PosSemidef),
+    tr L < δ → entropy hL.1 < ε) (hM : M.PosSemidef) {q : A → ℝ}
+    (h : (Variance.Entropy.diag q - M).PosSemidef) (hq : ∑ a, q a = 1) (hm : 1 - tr M < δ) :
+    (∑ i, negMulLog (q i)) - ε < entropy hM.1
+
+GaussianActivation.Truncation.columns
+Source   GaussianActivationFull/SpectralEnergy.lean, line 41
+lemma columns (hρ : State ρ) (h : Diagonal ρ a p) :
+    let v := Oscillator.column a p (h.nonneg hρ.1) (h.probability hρ).summable
+    ρ = Oscillator.dyad v v
+
+GaussianActivation.Truncation.receiver_estimate
+Source   GaussianActivationFull/SpectralGate.lean, line 100
+theorem receiver_estimate [DecidableEq I] [DecidableEq J] (h : Records L a b P)
+    (ht : ∑ i, (P i)ᴴ * P i = 1)
+    (hρ : State ρ) (ha : Diagonal ρ a p) (hb : Diagonal (L.T ρ) b q)
+    (hd : (Variance.Entropy.diag (fun i : u => p i)).PosSemidef)
+    {δ ε : ℝ} (hs : ∀ {M : Mat (Option s)} (hM : M.PosSemidef),
+      Variance.Entropy.tr M < δ → Variance.Entropy.entropy hM.1 < ε)
+    (hm : 1 - ∑ i ∈ u, p i < δ) :
+    (∑ j ∈ s, negMulLog (q j)) - ε < Variance.Entropy.entropy (Variance.States.push_psd P hd).1
+
+GaussianActivation.Truncation.weighted_gram
+Source   GaussianActivationFull/ExchangeBound.lean, line 25
+lemma weighted_gram (h : Records L a b P) (hl : (marginal V).T = L.T)
+    (hρ : State ρ) (ha : Diagonal ρ a p) (i j : u × s) :
+    let U := Oscillator.column a p (ha.nonneg hρ.1) (ha.probability hρ).summable
+    let W := exchangeColumns b V U
+    let X := accepted P (fun i : u => p i)
+    (Xᴴ * X) i j = ⟪W (i.1,i.2),W (j.1,j.2)⟫_ℂ
+
+GaussianActivation.Truncation.exchange_estimate
+Source   GaussianActivationFull/ExchangeBound.lean, line 115
+theorem exchange_estimate [DecidableEq I] [DecidableEq J]
+    (h : Records L a b P) (ht : ∑ i, (P i)ᴴ * P i = 1)
+    (hρ : State ρ) (ha : Diagonal ρ a p) (hl : (marginal V).T = L.T)
+    (hd : (Variance.Entropy.diag (fun i : u => p i)).PosSemidef)
+    (he : State ((complement b V).T ρ))
+    (hc : Diagonal ((complement b V).T ρ) c e)
+    {t : ℝ} (hs : HasSum (fun k => negMulLog (e k)) t)
+    (hm : ∑ i ∈ u, p i ≤ 1) :
+    Variance.Entropy.entropy (Variance.States.push_psd (Variance.States.environment P) hd).1 ≤
+      t + (1 - ∑ i ∈ u, p i) + ∑ i ∈ u, (negMulLog (fail L a b p s i) + fail L a b p s i)
+
+GaussianActivation.Oscillator.Operation.over_lifts
+Source   GaussianActivationFull/ReferenceOperation.lean, line 103
+lemma over_lifts (I : Type) (U : H →L[ℂ] Tensor J K) (h : ∀ x, ‖U x‖ ≤ ‖x‖) :
+    (branch U h).Lifts (branch (over I U) (over_norm I U h))
+
+GaussianActivation.Oscillator.Parallel.same_budget
+Source   GaussianActivationFull/UniversalCapacity.lean, line 140
+theorem same_budget (h : G.CP) (p : Purpose) (E : ℝ) :
+    jointCapacity p (finiteModes A) (finiteModes B) pairModes pairModes
+      (optical G h) ssy (some E) = jointCapacity p (finiteModes A) (finiteModes B)
+      pairModes pairModes (optical G h) (helper 1 one_pos) (some E)
+
+GaussianActivation.Oscillator.Parallel.zoo
+Source   GaussianActivationFull/UniversalCapacity.lean, line 182
+theorem zoo (hk : 0 < κ) (ht : 1 ≤ τ) (hy : τ ≤ y) (hu : y < 1+τ) (he : 0 < E) :
+    let T := optical (GaussianActivation.phase τ y) (Phase.valid ht hy)
+    Activates (finiteModes ℂ) (finiteModes ℂ) pairModes pairModes T (helper κ hk) E ∧
+    Activates (finiteModes ℂ) (finiteModes ℂ) pairModes pairModes T ssy E
+
+GaussianActivation.Oscillator.Parallel.quantitative_loss
+Source   GaussianActivationFull/UniversalCapacity.lean, line 236
+theorem quantitative_loss {η : ℝ} (hk : 1/2 ≤ κ) (hk' : κ ≤ 1) (h : 0 < η) (hu : η ≤ 1/2) :
+    ENNReal.ofReal (exp (-1 - 1/η - κ^2*(1-η^2)/(2*η)) / log 2) <
+      finite .quantum (pairModes.prod single) (pairModes.prod single)
+        (tensor pairModes pairModes single single (helper κ (by linarith))
+          (attenuator η h (by linarith)))
+
+GaussianActivation.Oscillator.Parallel.loss_ssy_equal
+Source   GaussianActivationFull/ExchangeFactors.lean, line 83
+theorem loss_ssy_equal (p : Purpose) (h : 0 < η) (hu : η < 1) :
+    finite p (single.prod pairModes) (single.prod pairModes)
+      (tensor single single pairModes pairModes (attenuator η h hu) ssy) =
+    finite p (pairModes.prod single) (pairModes.prod single)
+      (tensor pairModes pairModes single single (helper 1 one_pos) (attenuator η h hu))
+
+GaussianActivation.Oscillator.Parallel.quantitative_ssy
+Source   GaussianActivationFull/ExchangeFactors.lean, line 99
+theorem quantitative_ssy (h : 0 < η) (hu : η ≤ 1/2) :
+    ENNReal.ofReal (exp (-1 - 3/(2*η) + η/2) / log 2) <
+      finite .quantum (single.prod pairModes) (single.prod pairModes)
+        (tensor single single pairModes pairModes (attenuator η h (by linarith)) ssy)
+
+GaussianActivation.Oscillator.Parallel.strip
+Source   GaussianActivationFull/Strip.lean, line 22
+theorem strip (hk : 0 < κ) (ht : 0 < τ) (hy : max τ (1-τ) ≤ y) (hu : y < 1+τ) (he : 0 < E) :
+    let T := optical (GaussianActivation.phase τ y) (Phase.physical ht.le hy)
+    Activates (finiteModes ℂ) (finiteModes ℂ) pairModes pairModes T (helper κ hk) E ∧
+    Activates (finiteModes ℂ) (finiteModes ℂ) pairModes pairModes T ssy E
+
+GaussianActivation.Oscillator.Parallel.upper
+Source   GaussianActivationFull/Strip.lean, line 35
+theorem upper (hk : 0 < κ) (ht : 0 ≤ τ) (hu : 1+τ ≤ y) :
+    let T := optical (GaussianActivation.phase τ y)
+      (Phase.physical ht (max_le (by linarith) (by linarith)))
+    let A := (finiteModes ℂ).prod pairModes
+    Zero A A (tensor (finiteModes ℂ) (finiteModes ℂ) pairModes pairModes T (helper κ hk)) ∧
+    Zero A A (tensor (finiteModes ℂ) (finiteModes ℂ) pairModes pairModes T ssy)
+
+GaussianActivation.Oscillator.Parallel.least_modes
+Source   GaussianActivationFull/Strip.lean, line 86
+theorem least_modes (h : G.CP) (ht : G.PPT) (p : Purpose)
+    (hp : 0 < jointCapacity p (finiteModes ℂ) (finiteModes ℂ) (finiteModes A) (finiteModes B)
+      (optical (GaussianActivation.phase 1 1) (Phase.valid le_rfl le_rfl))
+      (optical G h) (some E)) :
+    2 ≤ finrank ℂ A ∧ 2 ≤ finrank ℂ B
+
+GaussianActivation.GaussianInputs.phase_obstruction
+Source   GaussianActivationFull/ZooObstruction.lean, line 83
+theorem phase_obstruction (hk : 0 < κ) (ht : 1 ≤ τ) (hy : τ ≤ y) :
+    let U := finiteModes ℂ
+    let L := optical (GaussianActivation.phase τ y) (Phase.valid ht hy)
+    AllPowers (U.prod pairModes) (U.prod pairModes) (tensor U U pairModes pairModes L (helper κ hk)) ∧
+    AllPowers (U.prod pairModes) (U.prod pairModes) (tensor U U pairModes pairModes L ssy)
+
+GaussianActivation.GaussianInputs.zoo
+Source   GaussianActivationFull/ZooObstruction.lean, line 97
+theorem zoo (hk : 0 < κ) (ht : 1 ≤ τ) (hy : τ ≤ y) (hu : y < 1+τ) (he : 0 < E) :
+    let U := finiteModes ℂ
+    let L := optical (GaussianActivation.phase τ y) (Phase.valid ht hy)
+    ∀ S : Process pairModes pairModes, S = helper κ hk ∨ S = ssy →
+      Activates U U pairModes pairModes L S E ∧
+      AllPowers (U.prod pairModes) (U.prod pairModes) (tensor U U pairModes pairModes L S)
+
+GaussianActivation.Loss.half_loss_operators
+Source   GaussianActivationFull/LossExamples.lean, line 45
+theorem half_loss_operators :
+    HalfLoss (1/2) (3/5) 4 2.625 0.05154 0.05156 (by norm_num) ∧
+    HalfLoss (1/2) (20/29) 8 6.5625 0.09068 0.09069 (by norm_num) ∧
+    HalfLoss 1 (7/25) 8 6.5625 0.02231 0.02233 one_pos

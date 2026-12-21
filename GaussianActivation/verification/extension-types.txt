@@ -1,0 +1,1123 @@
+GaussianActivation.Oscillator.stone_von_neumann {A H : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {X : GaussianActivation.Boson.System}
+  [FiniteDimensional ℝ A] (C : GaussianActivation.Oscillator.Chart X A) (U : GaussianActivation.Boson.Regular X H) :
+  ∃ I T, ∀ (x : X.V) (v : H) (i : I), ↑(T ((U.W x) v)) i = (C.weyl.W x) (↑(T v) i)
+Source   GaussianActivationFull/CCR.lean, line 560
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.commutant {A : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  {X : GaussianActivation.Boson.System} {I J : Type} [FiniteDimensional ℝ A]
+  (C : GaussianActivation.Oscillator.Chart X A)
+  (D : ↥(GaussianActivation.Oscillator.Tensor I C.Space) →L[ℂ] ↥(GaussianActivation.Oscillator.Tensor J C.Space))
+  (h :
+    ∀ (x : X.V) (v : ↥(GaussianActivation.Oscillator.Tensor I C.Space)),
+      D (((GaussianActivation.Oscillator.Tensor.lifts I C.weyl).W x) v) =
+        ((GaussianActivation.Oscillator.Tensor.lifts J C.weyl).W x) (D v))
+  (B : GaussianActivation.Oscillator.Op C.Space) (v : ↥(GaussianActivation.Oscillator.Tensor I C.Space)) :
+  D ((GaussianActivation.Oscillator.Tensor.amplify I B) v) = (GaussianActivation.Oscillator.Tensor.amplify J B) (D v)
+Source   GaussianActivationFull/CCR.lean, line 782
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.operator_bochner {L : Type} [Fintype L] [DecidableEq L]
+  {X : GaussianActivation.Boson.System} {A : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℝ A] (C : GaussianActivation.Oscillator.Chart X A) (f : GaussianActivation.Boson.Family X L) :
+  GaussianActivation.Boson.Normal X f ↔
+    ∃! D,
+      ContinuousLinearMap.IsPositive D ∧
+        GaussianActivation.Oscillator.FiniteTrace D ∧ ∃ ρ, GaussianActivation.Oscillator.Blocks D ρ ∧ C.symbols ρ = f
+Source   GaussianActivationFull/Trace.lean, line 537
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.traceNorm_spectral {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] {I : Type} (b : HilbertBasis I ℂ H) (ρ : ↥(GaussianActivation.Oscillator.Trace H)) :
+  HasSum
+    (fun i =>
+      (inner ℂ (b i) ((GaussianActivation.Oscillator.modulus (GaussianActivation.Oscillator.operator ρ)) (b i))).re)
+    (GaussianActivation.Oscillator.traceNorm ρ)
+Source   GaussianActivationFull/Modulus.lean, line 124
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.trace_class_iff {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (D : GaussianActivation.Oscillator.Op H) :
+  GaussianActivation.Oscillator.FiniteTrace (GaussianActivation.Oscillator.modulus D) ↔
+    ∃! ρ, GaussianActivation.Oscillator.operator ρ = D
+Source   GaussianActivationFull/OperationKernel.lean, line 16
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Operation.stinespring {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+  (S : GaussianActivation.Oscillator.Operation H K) :
+  ∃ J U, ∃ (h : ∀ (x : H), ‖U x‖ ≤ ‖x‖), S = GaussianActivation.Oscillator.Operation.branch U h
+Source   GaussianActivationFull/Stinespring.lean, line 141
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Channel.stinespring {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+  (T : GaussianActivation.Oscillator.Channel H K) : ∃ J V, T = GaussianActivation.Oscillator.marginal V
+Source   GaussianActivationFull/Stinespring.lean, line 161
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Observables.ultraweak_duality {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace H] [CompleteSpace K]
+  (Φ : GaussianActivation.Oscillator.Op K →ₗ[ℂ] GaussianActivation.Oscillator.Op H) :
+  (∀ {L : Type} [Fintype L] (F : L → L → GaussianActivation.Oscillator.Op K),
+        GaussianActivation.Oscillator.Observables.PositiveMatrix F →
+          GaussianActivation.Oscillator.Observables.PositiveMatrix fun i j => Φ (F i j)) ∧
+      (∀ (x : H), (inner ℂ x ((Φ 1) x)).re ≤ ‖x‖ ^ 2) ∧ GaussianActivation.Oscillator.Observables.UltraContinuous Φ ↔
+    ∃! S, S.adj = Φ
+Source   GaussianActivationFull/Ultraweak.lean, line 84
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Operation.amplification {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+  (S : GaussianActivation.Oscillator.Operation H K) (I : Type) : ∃! R, S.Lifts R
+Source   GaussianActivationFull/ReferenceOperation.lean, line 114
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.encoder_equivalence {X : GaussianActivation.Boson.System} {A L : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] (C : GaussianActivation.Oscillator.Chart X A) [FiniteDimensional ℝ A]
+  [Fintype L] [DecidableEq L] (f : GaussianActivation.Boson.Family X L) :
+  (GaussianActivation.Boson.Normal X f ∧ ∀ (i j : L), f i j 0 = 1 i j) ↔
+    ∃ E, C.symbols (GaussianActivation.Oscillator.units E.E) = f
+Source   GaussianActivationFull/Channels.lean, line 392
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.decoder_of_readout {X : GaussianActivation.Boson.System} {A B : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] (C : GaussianActivation.Oscillator.Chart X A) [Fintype B]
+  [FiniteDimensional ℝ A] (R : GaussianActivation.Oscillator.Readout C.Space B) :
+  ∃ S, GaussianActivation.Oscillator.Agrees C R S.read
+Source   GaussianActivationFull/Channels.lean, line 277
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.channel_exists {X Y : GaussianActivation.Boson.System} {A B : Type} [NormedAddCommGroup A]
+  [InnerProductSpace ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B]
+  (C : GaussianActivation.Oscillator.Chart X A) (D : GaussianActivation.Oscillator.Chart Y B)
+  {N : GaussianActivation.Boson.Wire X Y} (h : N.Valid) : ∃! T, GaussianActivation.Oscillator.IsAction C D N T.T
+Source   GaussianActivationFull/Channels.lean, line 462
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.cp_iff_physical {A B I J : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℝ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B] [Fintype I] [Fintype J]
+  (N : GaussianActivation.Gaussian A B) (e : I → A) (u : J → B) :
+  N.CP ↔
+    ∃ T,
+      GaussianActivation.Oscillator.IsAction (GaussianActivation.Oscillator.standard e)
+        (GaussianActivation.Oscillator.standard u) (GaussianActivation.Boson.channel N e u) T.T
+Source   GaussianActivationFull/Channels.lean, line 636
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.ppt_iff_physical {A B I J K : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℝ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B] [Fintype I] [Fintype J]
+  (N : GaussianActivation.Gaussian A B) (e : I → A) (u : J → B)
+  (b : HilbertBasis K ℂ (GaussianActivation.Oscillator.standard u).Space)
+  {T :
+    GaussianActivation.Oscillator.Channel (GaussianActivation.Oscillator.standard e).Space
+      (GaussianActivation.Oscillator.standard u).Space}
+  (h :
+    GaussianActivation.Oscillator.IsAction (GaussianActivation.Oscillator.standard e)
+      (GaussianActivation.Oscillator.standard u) (GaussianActivation.Boson.channel N e u) T.T) :
+  N.PPT ↔ GaussianActivation.Oscillator.CP (GaussianActivation.Oscillator.trans b ∘ₗ T.T)
+Source   GaussianActivationFull/Channels.lean, line 854
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.environment_split {X Y : GaussianActivation.Boson.System} {I A B : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] [FiniteDimensional ℝ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B]
+  (C : GaussianActivation.Oscillator.Chart X A) (D : GaussianActivation.Oscillator.Chart Y B)
+  {N : GaussianActivation.Boson.Wire X Y} {V : C.Space →ₗᵢ[ℂ] ↥(GaussianActivation.Oscillator.Tensor I D.Space)}
+  {J : Type} (b : HilbertBasis J ℂ D.Space)
+  (h : GaussianActivation.Oscillator.IsAction C D N (GaussianActivation.Oscillator.marginal V).T)
+  (S : GaussianActivation.Oscillator.Effect ↥(GaussianActivation.Oscillator.Tensor I ℂ)) :
+  ∃ U,
+    GaussianActivation.Boson.Split N U ∧
+      ∀ (ρ : ↥(GaussianActivation.Oscillator.Trace C.Space)),
+        U (C.symbol ρ) 0 = ↑((GaussianActivation.Oscillator.complement b V).T ρ) ↑S
+Source   GaussianActivationFull/Dilation.lean, line 567
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.split_environment {X Y : GaussianActivation.Boson.System} {A B : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B]
+  (C : GaussianActivation.Oscillator.Chart X A) (D : GaussianActivation.Oscillator.Chart Y B)
+  {N : GaussianActivation.Boson.Wire X Y} {U : (X.V → ℂ) →ₗ[ℂ] Y.V → ℂ} [FiniteDimensional ℝ A] {I J : Type}
+  {V : C.Space →ₗᵢ[ℂ] ↥(GaussianActivation.Oscillator.Tensor I D.Space)} (b : HilbertBasis J ℂ D.Space) (hv : N.Valid)
+  (hV : GaussianActivation.Oscillator.IsAction C D N (GaussianActivation.Oscillator.marginal V).T)
+  (h : GaussianActivation.Boson.Split N U) :
+  ∃ S,
+    (∀ (ρ : ↥(GaussianActivation.Oscillator.Trace C.Space)),
+        U (C.symbol ρ) =
+          (GaussianActivation.Oscillator.testBranch (GaussianActivation.Oscillator.Tensor.lifts I D.weyl) V
+              (GaussianActivation.Oscillator.Tensor.act b ↑S))
+            ρ) ∧
+      ∀ (ρ : ↥(GaussianActivation.Oscillator.Trace C.Space)),
+        U (C.symbol ρ) 0 = ↑((GaussianActivation.Oscillator.complement b V).T ρ) ↑S
+Source   GaussianActivationFull/Dilation.lean, line 934
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.dominated_iff {X Y : GaussianActivation.Boson.System} {A B : Type} [NormedAddCommGroup A]
+  [InnerProductSpace ℂ A] [FiniteDimensional ℝ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B]
+  (C : GaussianActivation.Oscillator.Chart X A) (D : GaussianActivation.Oscillator.Chart Y B)
+  {N : GaussianActivation.Boson.Wire X Y} {T : GaussianActivation.Oscillator.Channel C.Space D.Space}
+  (ht : GaussianActivation.Oscillator.IsAction C D N T.T) (U : (X.V → ℂ) →ₗ[ℂ] Y.V → ℂ) :
+  GaussianActivation.Boson.Split N U ↔
+    ∃! M,
+      GaussianActivation.Oscillator.Represents C D U M ∧
+        GaussianActivation.Oscillator.CP M ∧ GaussianActivation.Oscillator.CP (T.T - M)
+Source   GaussianActivationFull/Dilation.lean, line 1000
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.secrecy_iff {X Y : GaussianActivation.Boson.System} {A B I J : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] [FiniteDimensional ℝ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B]
+  [FiniteDimensional ℝ B] (C : GaussianActivation.Oscillator.Chart X A) (D : GaussianActivation.Oscillator.Chart Y B)
+  {N : GaussianActivation.Boson.Wire X Y} {V : C.Space →ₗᵢ[ℂ] ↥(GaussianActivation.Oscillator.Tensor I D.Space)}
+  (b : HilbertBasis J ℂ D.Space) (hv : N.Valid)
+  (hV : GaussianActivation.Oscillator.IsAction C D N (GaussianActivation.Oscillator.marginal V).T) {d : ℕ} (hd : 0 < d)
+  (ρ : Fin d → ↥(GaussianActivation.Oscillator.Trace C.Space))
+  (hρ : ∀ (i : Fin d), GaussianActivation.Oscillator.State (ρ i)) (ε : ℝ) :
+  GaussianActivation.Boson.Secret N (fun i => C.symbol (ρ i)) ε ↔
+    (GaussianActivation.Oscillator.secrecyError fun i => (GaussianActivation.Oscillator.complement b V).T (ρ i)) ≤ ε
+Source   GaussianActivationFull/Distance.lean, line 294
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.RegisterOp.private_secure {H K I J : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] {d : ℕ} (b : HilbertBasis J ℂ K)
+  (V : H →ₗᵢ[ℂ] ↥(GaussianActivation.Oscillator.Tensor I K))
+  (A : (Fin d → ↥(GaussianActivation.Oscillator.Trace H)) → Prop) (ε : ℝ) :
+  GaussianActivation.Oscillator.Private b V d A ε ↔ GaussianActivation.Oscillator.RegisterOp.secure b V d A ε
+Source   GaussianActivationFull/PrivateMeasurement.lean, line 123
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Bell.transmission {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [NormedAddCommGroup K] [InnerProductSpace ℂ K] {d : ℕ} (T : GaussianActivation.Oscillator.Channel H K)
+  (A : (Fin d → ↥(GaussianActivation.Oscillator.Trace H)) → Prop) (ε : ℝ) :
+  GaussianActivation.Oscillator.Quantum T d A ε ↔
+    ∃ U D,
+      (A fun i => GaussianActivation.Oscillator.units U.E i i) ∧
+        1 - ε ≤
+          (GaussianActivation.Oscillator.Bell.bell d *
+                GaussianActivation.Oscillator.Bell.extend (GaussianActivation.Oscillator.Bell.through T U D)
+                  (GaussianActivation.Oscillator.Bell.bell d)).trace.re
+Source   GaussianActivationFull/BellOperator.lean, line 106
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Quadrature.selfadjoint {X : GaussianActivation.Boson.System} {A H : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (C : GaussianActivation.Oscillator.Chart X A) (U : GaussianActivation.Boson.Regular X H) (x : A) (v w : H) :
+  GaussianActivation.Oscillator.Quadrature.Field C U x v w ↔
+    ∀ (a b : H), GaussianActivation.Oscillator.Quadrature.Field C U x a b → inner ℂ a w = inner ℂ b v
+Source   GaussianActivationFull/Field.lean, line 134
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Quadrature.moments_iff {X : GaussianActivation.Boson.System} {A : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] (C : GaussianActivation.Oscillator.Chart X A)
+  (ρ : ↥(GaussianActivation.Oscillator.Trace C.Space)) (W : GaussianActivation.Cross A) (d : A →ₗ[ℝ] ℝ) :
+  GaussianActivation.Oscillator.Quadrature.Moments C ρ W d ↔
+    GaussianActivation.Oscillator.State ρ ∧
+      GaussianActivation.Oscillator.Quadrature.Differential (GaussianActivation.Oscillator.Quadrature.read C ρ) W d
+Source   GaussianActivationFull/Moments.lean, line 94
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Occupations.photon_number {X : GaussianActivation.Boson.System} {A : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] (C : GaussianActivation.Oscillator.Chart X A)
+  (a : GaussianActivation.Oscillator.Axes C) :
+  let n := Fintype.card a.modes;
+  have e := a.basis.reindex (Fintype.equivFin a.modes);
+  ∃ b,
+    (∀ (k : Fin n → ℕ) (x : A),
+        inner ℂ (b k) (C.ket (C.test x)) =
+          GaussianActivation.Oscillator.gaussian x *
+            ∏ i, GaussianActivation.Oscillator.Occupations.mono ((e.repr x).ofLp i) (k i)) ∧
+      (∀ (v w : C.Space),
+          GaussianActivation.Oscillator.Fock.numberGraph (C.fock v) (C.fock w) ↔
+            ∀ (k : Fin n → ℕ), inner ℂ (b k) w = ↑(∑ i, k i) * inner ℂ (b k) v) ∧
+        ∀ (ρ : ↥(GaussianActivation.Oscillator.Trace C.Space)),
+          GaussianActivation.Oscillator.Positive ρ →
+            ∀ (z : ℂ),
+              GaussianActivation.Boson.HasEnergy X (C.symbol ρ) z ↔
+                HasSum (fun k => ↑(∑ i, k i) * (inner ℂ (b k) ((GaussianActivation.Oscillator.operator ρ) (b k))).re)
+                    z.re ∧
+                  z.im = 0
+Source   GaussianActivationFull/NumberGraph.lean, line 138
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Occupations.transpose_characteristic {X : GaussianActivation.Boson.System} {n : ℕ}
+  {A : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] (C : GaussianActivation.Oscillator.Chart X A)
+  (e : OrthonormalBasis (Fin n) ℂ A) :
+  ∃ b,
+    (∀ (k : Fin n → ℕ) (j : ℕ), (C.level j) (b k) = if ∑ i, k i = j then b k else 0) ∧
+      ∀ (ρ : ↥(GaussianActivation.Oscillator.Trace C.Space)) (x : A),
+        C.symbol ((GaussianActivation.Oscillator.trans b) ρ) (C.test x) =
+          C.symbol ρ (C.test (GaussianActivation.Oscillator.Occupations.reflectMomentum e x))
+Source   GaussianActivationFull/MomentumReflection.lean, line 91
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Chart.photon_criterion {A : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  {X : GaussianActivation.Boson.System} (C : GaussianActivation.Oscillator.Chart X A)
+  (a : GaussianActivation.Oscillator.Axes C) {ρ : ↥(GaussianActivation.Oscillator.Trace C.Space)}
+  (hρ : GaussianActivation.Oscillator.Positive ρ) (z : ℂ) :
+  GaussianActivation.Boson.HasEnergy X (C.symbol ρ) z ↔ C.Mean ρ z.re ∧ z.im = 0
+Source   GaussianActivationFull/Photons.lean, line 634
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Chart.infinite_photons {X : GaussianActivation.Boson.System} {A : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] (C : GaussianActivation.Oscillator.Chart X A)
+  (a : GaussianActivation.Oscillator.Axes C) {ρ : ↥(GaussianActivation.Oscillator.Trace C.Space)}
+  (hρ : GaussianActivation.Oscillator.Positive ρ) (h : ¬∃ z, C.Mean ρ z) :
+  Filter.Tendsto (fun t => (GaussianActivation.Boson.photon X (C.symbol ρ) t).re) (nhdsWithin 0 (Set.Ioi 0))
+    Filter.atTop
+Source   GaussianActivationFull/Divergence.lean, line 44
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Quadrature.finite_energy_iff {X : GaussianActivation.Boson.System} {A : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] (C : GaussianActivation.Oscillator.Chart X A)
+  (e : GaussianActivation.Oscillator.Axes C) {ρ : ↥(GaussianActivation.Oscillator.Trace C.Space)}
+  (hρ : GaussianActivation.Oscillator.State ρ) :
+  (∃ z, C.Mean ρ z) ↔ ∃ W d, GaussianActivation.Oscillator.Quadrature.Moments C ρ W d
+Source   GaussianActivationFull/PhysicalMoments.lean, line 113
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Quadrature.realization {X : GaussianActivation.Boson.System} {A : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] (C : GaussianActivation.Oscillator.Chart X A) [FiniteDimensional ℝ A]
+  (W : GaussianActivation.Cross A) (d : A →ₗ[ℝ] ℝ) :
+  GaussianActivation.Short.Covers W (GaussianActivation.Williamson.omega A) ↔
+    ∃! ρ,
+      GaussianActivation.Oscillator.Quadrature.GaussianLaw C ρ ∧
+        GaussianActivation.Oscillator.Quadrature.Moments C ρ W d
+Source   GaussianActivationFull/PhysicalMoments.lean, line 156
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Quadrature.action_iff {X Y : GaussianActivation.Boson.System} {A B : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B]
+  (C : GaussianActivation.Oscillator.Chart X A) (D : GaussianActivation.Oscillator.Chart Y B) [FiniteDimensional ℂ A]
+  [FiniteDimensional ℝ B] (N : GaussianActivation.Gaussian A B)
+  (L : GaussianActivation.Oscillator.Channel C.Space D.Space) :
+  GaussianActivation.Williamson.Acts C D N L ↔ GaussianActivation.Oscillator.Quadrature.GaussianAction C D N L
+Source   GaussianActivationFull/GaussianAction.lean, line 156
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Quadrature.physical_channel {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) : N.CP ↔ ∃! S, GaussianActivation.Oscillator.Quadrature.Describes N S
+Source   GaussianActivationFull/GaussianAction.lean, line 209
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.tensor_exists {X Y Z W : GaussianActivation.Boson.System}
+  (C : GaussianActivation.Oscillator.Modes X) (D : GaussianActivation.Oscillator.Modes Y)
+  (E : GaussianActivation.Oscillator.Modes Z) (F : GaussianActivation.Oscillator.Modes W)
+  (S : GaussianActivation.Oscillator.Parallel.Process C D) (T : GaussianActivation.Oscillator.Parallel.Process E F) :
+  ∃! R, GaussianActivation.Oscillator.Parallel.Product C D E F S T R
+Source   GaussianActivationFull/TensorChannels.lean, line 171
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.capacity_eq {X Y : GaussianActivation.Boson.System}
+  {N : GaussianActivation.Boson.Wire X Y} (p : GaussianActivation.Oscillator.Purpose)
+  (C : GaussianActivation.Oscillator.Modes X) (D : GaussianActivation.Oscillator.Modes Y)
+  {T : GaussianActivation.Oscillator.Parallel.Process C D} (hv : N.Valid)
+  (hT : GaussianActivation.Oscillator.IsAction C.chart D.chart N T.T) (E : Option ℝ) :
+  GaussianActivation.Oscillator.Parallel.capacity p C D T E = p.supremum N E
+Source   GaussianActivationFull/OperatorCapacity.lean, line 223
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.universal {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ B] {E κ : ℝ}
+  (G : GaussianActivation.Gaussian A B) (h : G.CP) (hk : 0 < κ) (he : 0 < E)
+  (p : GaussianActivation.Oscillator.Purpose) :
+  0 <
+      GaussianActivation.Oscillator.Parallel.jointCapacity p (GaussianActivation.Oscillator.finiteModes A)
+        (GaussianActivation.Oscillator.finiteModes B) GaussianActivation.Oscillator.pairModes
+        GaussianActivation.Oscillator.pairModes (GaussianActivation.Oscillator.Parallel.optical G h)
+        (GaussianActivation.Oscillator.Parallel.helper κ hk) (some E) ↔
+    ¬G.PPT
+Source   GaussianActivationFull/UniversalCapacity.lean, line 118
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.universal_physical {J A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ B] {E κ : ℝ}
+  (G : GaussianActivation.Gaussian A B) (h : G.CP) (hk : 0 < κ) (he : 0 < E) (p : GaussianActivation.Oscillator.Purpose)
+  (b : HilbertBasis J ℂ (GaussianActivation.Oscillator.finiteModes B).chart.Space) :
+  0 <
+      GaussianActivation.Oscillator.Parallel.jointCapacity p (GaussianActivation.Oscillator.finiteModes A)
+        (GaussianActivation.Oscillator.finiteModes B) GaussianActivation.Oscillator.pairModes
+        GaussianActivation.Oscillator.pairModes (GaussianActivation.Oscillator.Parallel.optical G h)
+        (GaussianActivation.Oscillator.Parallel.helper κ hk) (some E) ↔
+    ¬GaussianActivation.Oscillator.CP
+        (GaussianActivation.Oscillator.trans b ∘ₗ (GaussianActivation.Oscillator.Parallel.optical G h).T)
+Source   GaussianActivationFull/UniversalCapacity.lean, line 125
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.universal_ssy {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ B] {E : ℝ}
+  (G : GaussianActivation.Gaussian A B) (h : G.CP) (he : 0 < E) (p : GaussianActivation.Oscillator.Purpose) :
+  0 <
+      GaussianActivation.Oscillator.Parallel.jointCapacity p (GaussianActivation.Oscillator.finiteModes A)
+        (GaussianActivation.Oscillator.finiteModes B) GaussianActivation.Oscillator.pairModes
+        GaussianActivation.Oscillator.pairModes (GaussianActivation.Oscillator.Parallel.optical G h)
+        GaussianActivation.Oscillator.Parallel.ssy (some E) ↔
+    ¬G.PPT
+Source   GaussianActivationFull/UniversalCapacity.lean, line 133
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Quadrature.operator_criterion {A B I : Type} [NormedAddCommGroup A]
+  [InnerProductSpace ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+  (N : GaussianActivation.Gaussian A B) {E κ : ℝ}
+  {S :
+    GaussianActivation.Oscillator.Parallel.Process (GaussianActivation.Oscillator.finiteModes A)
+      (GaussianActivation.Oscillator.finiteModes B)}
+  (h : GaussianActivation.Oscillator.Quadrature.Describes N S) (hk : 0 < κ) (he : 0 < E)
+  (p : GaussianActivation.Oscillator.Purpose)
+  (b : HilbertBasis I ℂ (GaussianActivation.Oscillator.finiteModes B).chart.Space) :
+  (0 <
+        GaussianActivation.Oscillator.Parallel.jointCapacity p (GaussianActivation.Oscillator.finiteModes A)
+          (GaussianActivation.Oscillator.finiteModes B) GaussianActivation.Oscillator.pairModes
+          GaussianActivation.Oscillator.pairModes S (GaussianActivation.Oscillator.Parallel.helper κ hk) (some E) ↔
+      ¬GaussianActivation.Oscillator.CP (GaussianActivation.Oscillator.trans b ∘ₗ S.T)) ∧
+    (0 <
+        GaussianActivation.Oscillator.Parallel.jointCapacity p (GaussianActivation.Oscillator.finiteModes A)
+          (GaussianActivation.Oscillator.finiteModes B) GaussianActivation.Oscillator.pairModes
+          GaussianActivation.Oscillator.pairModes S GaussianActivation.Oscillator.Parallel.ssy (some E) ↔
+      ¬GaussianActivation.Oscillator.CP (GaussianActivation.Oscillator.trans b ∘ₗ S.T))
+Source   GaussianActivationFull/GaussianAction.lean, line 219
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.zero_ppt {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ B]
+  (G : GaussianActivation.Gaussian A B) (h : G.CP) (ht : G.PPT) :
+  GaussianActivation.Oscillator.Parallel.Zero (GaussianActivation.Oscillator.finiteModes A)
+    (GaussianActivation.Oscillator.finiteModes B) (GaussianActivation.Oscillator.Parallel.optical G h)
+Source   GaussianActivationFull/UniversalCapacity.lean, line 90
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.same_budget {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ B]
+  (G : GaussianActivation.Gaussian A B) (h : G.CP) (p : GaussianActivation.Oscillator.Purpose) (E : ℝ) :
+  GaussianActivation.Oscillator.Parallel.jointCapacity p (GaussianActivation.Oscillator.finiteModes A)
+      (GaussianActivation.Oscillator.finiteModes B) GaussianActivation.Oscillator.pairModes
+      GaussianActivation.Oscillator.pairModes (GaussianActivation.Oscillator.Parallel.optical G h)
+      GaussianActivation.Oscillator.Parallel.ssy (some E) =
+    GaussianActivation.Oscillator.Parallel.jointCapacity p (GaussianActivation.Oscillator.finiteModes A)
+      (GaussianActivation.Oscillator.finiteModes B) GaussianActivation.Oscillator.pairModes
+      GaussianActivation.Oscillator.pairModes (GaussianActivation.Oscillator.Parallel.optical G h)
+      (GaussianActivation.Oscillator.Parallel.helper 1 ⋯) (some E)
+Source   GaussianActivationFull/UniversalCapacity.lean, line 140
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.universal_strong {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ B] {E κ : ℝ}
+  (G : GaussianActivation.Gaussian A B) (h : G.CP) (hk : 0 < κ) (he : 0 < E) :
+  (∃ r,
+      0 < r ∧
+        GaussianActivation.Oscillator.Strong.Sends
+          ((GaussianActivation.Oscillator.finiteModes A).prod GaussianActivation.Oscillator.pairModes)
+          ((GaussianActivation.Oscillator.finiteModes B).prod GaussianActivation.Oscillator.pairModes)
+          (GaussianActivation.Oscillator.Parallel.tensor (GaussianActivation.Oscillator.finiteModes A)
+            (GaussianActivation.Oscillator.finiteModes B) GaussianActivation.Oscillator.pairModes
+            GaussianActivation.Oscillator.pairModes (GaussianActivation.Oscillator.Parallel.optical G h)
+            (GaussianActivation.Oscillator.Parallel.helper κ hk))
+          E r) ↔
+    ¬G.PPT
+Source   GaussianActivationFull/StrongCapacity.lean, line 143
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.strip {E κ τ y : ℝ} (hk : 0 < κ) (ht : 0 < τ) (hy : max τ (1 - τ) ≤ y)
+  (hu : y < 1 + τ) (he : 0 < E) :
+  have T := GaussianActivation.Oscillator.Parallel.optical (GaussianActivation.phase τ y) ⋯;
+  GaussianActivation.Oscillator.Parallel.Activates (GaussianActivation.Oscillator.finiteModes ℂ)
+      (GaussianActivation.Oscillator.finiteModes ℂ) GaussianActivation.Oscillator.pairModes
+      GaussianActivation.Oscillator.pairModes T (GaussianActivation.Oscillator.Parallel.helper κ hk) E ∧
+    GaussianActivation.Oscillator.Parallel.Activates (GaussianActivation.Oscillator.finiteModes ℂ)
+      (GaussianActivation.Oscillator.finiteModes ℂ) GaussianActivation.Oscillator.pairModes
+      GaussianActivation.Oscillator.pairModes T GaussianActivation.Oscillator.Parallel.ssy E
+Source   GaussianActivationFull/Strip.lean, line 22
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.zoo {E κ τ y : ℝ} (hk : 0 < κ) (ht : 1 ≤ τ) (hy : τ ≤ y) (hu : y < 1 + τ)
+  (he : 0 < E) :
+  have T := GaussianActivation.Oscillator.Parallel.optical (GaussianActivation.phase τ y) ⋯;
+  GaussianActivation.Oscillator.Parallel.Activates (GaussianActivation.Oscillator.finiteModes ℂ)
+      (GaussianActivation.Oscillator.finiteModes ℂ) GaussianActivation.Oscillator.pairModes
+      GaussianActivation.Oscillator.pairModes T (GaussianActivation.Oscillator.Parallel.helper κ hk) E ∧
+    GaussianActivation.Oscillator.Parallel.Activates (GaussianActivation.Oscillator.finiteModes ℂ)
+      (GaussianActivation.Oscillator.finiteModes ℂ) GaussianActivation.Oscillator.pairModes
+      GaussianActivation.Oscillator.pairModes T GaussianActivation.Oscillator.Parallel.ssy E
+Source   GaussianActivationFull/UniversalCapacity.lean, line 182
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.split_breaking {A B I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup A]
+  [InnerProductSpace ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B]
+  (N : GaussianActivation.Gaussian A B) (e : I → A) (u : J → B)
+  {T :
+    GaussianActivation.Oscillator.Channel (GaussianActivation.Oscillator.standard e).Space
+      (GaussianActivation.Oscillator.standard u).Space}
+  (h :
+    GaussianActivation.Oscillator.IsAction (GaussianActivation.Oscillator.standard e)
+      (GaussianActivation.Oscillator.standard u) (GaussianActivation.Boson.channel N e u) T.T)
+  (hc : N.CP) (hb : N.EB) : GaussianActivation.Oscillator.EntanglementBreaking T
+Source   GaussianActivationFull/EntanglementBreaking.lean, line 333
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.entanglement_breaking_iff {A B I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup A]
+  [InnerProductSpace ℂ A] [FiniteDimensional ℝ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B]
+  (N : GaussianActivation.Gaussian A B) (e : I → A) (u : J → B)
+  {T :
+    GaussianActivation.Oscillator.Channel (GaussianActivation.Oscillator.standard e).Space
+      (GaussianActivation.Oscillator.standard u).Space}
+  (h :
+    GaussianActivation.Oscillator.IsAction (GaussianActivation.Oscillator.standard e)
+      (GaussianActivation.Oscillator.standard u) (GaussianActivation.Boson.channel N e u) T.T) :
+  GaussianActivation.Oscillator.EntanglementBreaking T ↔ N.EB
+Source   GaussianActivationFull/NoiseSplitting.lean, line 124
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.breaking {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ B] {E κ : ℝ}
+  (G : GaussianActivation.Gaussian A B) (h : G.CP) (hm : Module.finrank ℂ A ≤ 1 ∨ Module.finrank ℂ B ≤ 1) (hk : 0 < κ)
+  (he : 0 < E) (p : GaussianActivation.Oscillator.Purpose) :
+  (0 <
+        GaussianActivation.Oscillator.Parallel.jointCapacity p (GaussianActivation.Oscillator.finiteModes A)
+          (GaussianActivation.Oscillator.finiteModes B) GaussianActivation.Oscillator.pairModes
+          GaussianActivation.Oscillator.pairModes (GaussianActivation.Oscillator.Parallel.optical G h)
+          (GaussianActivation.Oscillator.Parallel.helper κ hk) (some E) ↔
+      ¬GaussianActivation.Oscillator.EntanglementBreaking (GaussianActivation.Oscillator.Parallel.optical G h)) ∧
+    (0 <
+        GaussianActivation.Oscillator.Parallel.jointCapacity p (GaussianActivation.Oscillator.finiteModes A)
+          (GaussianActivation.Oscillator.finiteModes B) GaussianActivation.Oscillator.pairModes
+          GaussianActivation.Oscillator.pairModes (GaussianActivation.Oscillator.Parallel.optical G h)
+          GaussianActivation.Oscillator.Parallel.ssy (some E) ↔
+      ¬GaussianActivation.Oscillator.EntanglementBreaking (GaussianActivation.Oscillator.Parallel.optical G h))
+Source   GaussianActivationFull/Strip.lean, line 73
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.state_ppt_iff {X Y : GaussianActivation.Boson.System} {A B I J L : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] [FiniteDimensional ℝ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B]
+  [FiniteDimensional ℝ B] (C : GaussianActivation.Oscillator.Chart X A) (D : GaussianActivation.Oscillator.Chart Y B)
+  (a : HilbertBasis I ℂ C.Space) (b : HilbertBasis J ℂ D.Space) (c : HilbertBasis L ℂ D.op.Space)
+  (ρ : ↥(GaussianActivation.Oscillator.Trace (C.prod D).Space)) :
+  GaussianActivation.Oscillator.HasPPT C D a b c ρ ↔
+    GaussianActivation.OneWay.State (X.prod Y.opp) fun z => (C.prod D).symbol ρ (z.1, -z.2)
+Source   GaussianActivationFull/PartialTranspose.lean, line 294
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.covariance_ppt {I J A B L M N : Type} [Fintype I] [Fintype J] [NormedAddCommGroup A]
+  [InnerProductSpace ℂ A] [FiniteDimensional ℝ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B]
+  (e : I → A) (u : J → B) (a : HilbertBasis L ℂ (GaussianActivation.Oscillator.standard e).Space)
+  (b : HilbertBasis M ℂ (GaussianActivation.Oscillator.standard u).Space)
+  (c : HilbertBasis N ℂ (GaussianActivation.Oscillator.standard u).op.Space)
+  (ρ :
+    ↥(GaussianActivation.Oscillator.Trace
+        ((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).Space)) :
+  GaussianActivation.Oscillator.Quadrature.GaussianLaw
+        ((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)) ρ ∧
+      GaussianActivation.Oscillator.HasPPT (GaussianActivation.Oscillator.standard e)
+        (GaussianActivation.Oscillator.standard u) a b c ρ ↔
+    ∃ S, S.pair = ((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).symbol ρ
+Source   GaussianActivationFull/BipartiteLaw.lean, line 44
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.both_extensions {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℝ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B] {I J L M N : Type}
+  [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  {a : HilbertBasis L ℂ (GaussianActivation.Oscillator.standard e).Space}
+  {b : HilbertBasis M ℂ (GaussianActivation.Oscillator.standard u).Space}
+  {c : HilbertBasis N ℂ (GaussianActivation.Oscillator.standard u).op.Space}
+  {ρ :
+    ↥(GaussianActivation.Oscillator.Trace
+        ((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).Space)}
+  (hs : GaussianActivation.Oscillator.GaussianState e u ρ)
+  (hp :
+    GaussianActivation.Oscillator.HasPPT (GaussianActivation.Oscillator.standard e)
+      (GaussianActivation.Oscillator.standard u) a b c ρ)
+  (n : ℕ) :
+  GaussianActivation.Oscillator.Extensible ((GaussianActivation.Oscillator.standard e).copies n)
+      ((GaussianActivation.Oscillator.standard u).copies n)
+      (GaussianActivation.OneWay.iid (GaussianActivation.Boson.modes e) (GaussianActivation.Boson.modes u)
+        (((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).symbol ρ) n) ∧
+    GaussianActivation.Oscillator.Extensible ((GaussianActivation.Oscillator.standard u).copies n)
+      ((GaussianActivation.Oscillator.standard e).copies n)
+      (GaussianActivation.OneWay.iid (GaussianActivation.Boson.modes u) (GaussianActivation.Boson.modes e)
+        (fun p =>
+          ((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).symbol ρ
+            (p.2, p.1))
+        n)
+Source   GaussianActivationFull/PhysicalOneWay.lean, line 127
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Observables.instrument_iff {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] {T : Type} [MeasurableSpace T]
+  {d : ℕ} (F : Fin d → Set T → GaussianActivation.Oscillator.Op K →ₗ[ℂ] GaussianActivation.Oscillator.Op H) :
+  GaussianActivation.Oscillator.Observables.IsInstrument F ↔ ∃ M, ∀ (i : Fin d) (s : Set T), (M.branch i s).adj = F i s
+Source   GaussianActivationFull/NormalInstrument.lean, line 177
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.TraceMeasure.radon_nikodym {H T : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] [MeasurableSpace T] {μ : MeasureTheory.Measure T} [MeasureTheory.IsFiniteMeasure μ]
+  {ρ : Set T → ↥(GaussianActivation.Oscillator.Trace H)} (h : GaussianActivation.Oscillator.TraceMeasure μ ρ) :
+  ∃ σ,
+    (∀ (t : T), GaussianActivation.Oscillator.Positive (σ t)) ∧
+      (∀ (t : T), (GaussianActivation.Oscillator.tr (σ t)).re ≤ 1) ∧
+        (∀ (B : GaussianActivation.Oscillator.Op H),
+            GaussianActivation.Oscillator.RN μ (fun S => ↑(ρ S) B) fun t => ↑(σ t) B) ∧
+          ∃ I b U, U.Countable ∧ ∀ (t : T), GaussianActivation.Oscillator.Supported b U (σ t)
+Source   GaussianActivationFull/TraceDensity.lean, line 515
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.outcomes {I H K T : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  [NormedAddCommGroup K] [InnerProductSpace ℂ K] {d : ℕ} [MeasurableSpace T] {X : GaussianActivation.Boson.System}
+  {A : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [FiniteDimensional ℝ A]
+  (C : GaussianActivation.Oscillator.Chart X A) (U : GaussianActivation.Boson.Regular X H)
+  (V : H ≃ₗᵢ[ℂ] ↥(GaussianActivation.Oscillator.Tensor I C.Space))
+  (M : GaussianActivation.Oscillator.Instrument C.Space K d T) (v : H)
+  (hv : GaussianActivation.Oscillator.Multiplicity C U V) (h : ‖v‖ = 1) :
+  ∃ μ σ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      GaussianActivation.Oscillator.Outcomes C U V M v μ σ ∧
+        ∀ (s : Set T),
+          MeasurableSet s →
+            μ.real s =
+              ∑ i,
+                (GaussianActivation.Oscillator.tr
+                    ((M.branch i s).T (GaussianActivation.Oscillator.dyad (V v) (V v)))).re
+Source   GaussianActivationFull/Instruments.lean, line 415
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.transcript_distance {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] {I J : Type} {X Y : GaussianActivation.Boson.System} {A : Type} [NormedAddCommGroup A]
+  [InnerProductSpace ℂ A] [FiniteDimensional ℝ A] (C : GaussianActivation.Oscillator.Chart (X.prod Y) A)
+  (R : GaussianActivation.Boson.Regular (X.prod Y) H) (V : H ≃ₗᵢ[ℂ] ↥(GaussianActivation.Oscillator.Tensor I C.Space))
+  {T : Type} [MeasurableSpace T] {μ : MeasureTheory.Measure T} [MeasureTheory.IsFiniteMeasure μ] {d : ℕ} {v : H}
+  (hv : GaussianActivation.Oscillator.Multiplicity C R V) (b : HilbertBasis J ℂ C.Space)
+  (P : GaussianActivation.Oscillator.Ensemble R.left v d μ) (h : ‖v‖ = 1) (hd : 0 < d) :
+  P.register.distance =
+    ∫ (t : T),
+      GaussianActivation.Oscillator.keyDistance
+        (P.eve (GaussianActivation.Oscillator.complement b V.toLinearIsometry) t) ∂μ
+Source   GaussianActivationFull/Transcript.lean, line 507
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Outcomes.unique_statistics {H K I J : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] {d : ℕ} {X Y : GaussianActivation.Boson.System}
+  {A B L F T : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B]
+  {C : GaussianActivation.Oscillator.Chart X A} {D : GaussianActivation.Oscillator.Chart Y B} [MeasurableSpace T]
+  {R : GaussianActivation.Boson.Regular (X.prod Y) H} {v : H}
+  {V : H ≃ₗᵢ[ℂ] ↥(GaussianActivation.Oscillator.Tensor I C.Space)}
+  {W : H ≃ₗᵢ[ℂ] ↥(GaussianActivation.Oscillator.Tensor J D.Space)}
+  {Z : H ≃ₗᵢ[ℂ] ↥(GaussianActivation.Oscillator.Tensor L (C.prod D).Space)} (b : HilbertBasis F ℂ (C.prod D).Space)
+  {M : GaussianActivation.Oscillator.Instrument C.Space K d T} {μ : MeasureTheory.Measure T}
+  [MeasureTheory.IsFiniteMeasure μ] {σ τ : Fin d → T → ↥(GaussianActivation.Oscillator.Trace H)} [FiniteDimensional ℝ B]
+  [FiniteDimensional ℝ A] (hd : 0 < d) (hw : GaussianActivation.Oscillator.Multiplicity D R.right W)
+  (hz : GaussianActivation.Oscillator.Multiplicity (C.prod D) R Z)
+  (hs : GaussianActivation.Oscillator.Outcomes C R.left V M v μ σ)
+  (ht : GaussianActivation.Oscillator.Outcomes C R.left V M v μ τ)
+  (P : GaussianActivation.Oscillator.POVM D.Space d T) :
+  GaussianActivation.Oscillator.success D W P σ μ = GaussianActivation.Oscillator.success D W P τ μ ∧
+    GaussianActivation.Oscillator.integratedError (GaussianActivation.Oscillator.complement b Z.toLinearIsometry) σ μ =
+      GaussianActivation.Oscillator.integratedError (GaussianActivation.Oscillator.complement b Z.toLinearIsometry) τ μ
+Source   GaussianActivationFull/OutcomeUniqueness.lean, line 137
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.KeyModel.every_purification {K : Type} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+  {d : ℕ} {X Y : GaussianActivation.Boson.System} {A B L F T : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℝ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B]
+  (C : GaussianActivation.Oscillator.Chart X A) (D : GaussianActivation.Oscillator.Chart Y B) [MeasurableSpace T]
+  (b : HilbertBasis F ℂ (C.prod D).Space) (M : GaussianActivation.Oscillator.Instrument C.Space K d T)
+  (P : GaussianActivation.Oscillator.POVM D.Space d T) (ξ : ↥(GaussianActivation.Oscillator.Tensor L (C.prod D).Space))
+  (hd : 0 < d) (hv : ‖ξ‖ = 1) {g : ((X.prod Y).prod Y.opp).V → ℂ}
+  (he :
+    GaussianActivation.OneWay.Extends X Y
+      ((C.prod D).symbol (GaussianActivation.Oscillator.reduce (GaussianActivation.Oscillator.pure ξ ξ))) g) :
+  have U := GaussianActivation.Oscillator.Tensor.lifts L (C.prod D).weyl;
+  have Z := LinearIsometryEquiv.refl ℂ ↥(GaussianActivation.Oscillator.Tensor L (C.prod D).Space);
+  ∃ I J V W,
+    GaussianActivation.Oscillator.Multiplicity C U.left V ∧
+      GaussianActivation.Oscillator.Multiplicity D U.right W ∧
+        (∃ μ σ,
+            MeasureTheory.IsProbabilityMeasure μ ∧
+              GaussianActivation.Oscillator.Outcomes C U.left V M ξ μ σ ∧
+                ∀ (s : Set T),
+                  MeasurableSet s →
+                    μ.real s =
+                      ∑ i,
+                        (GaussianActivation.Oscillator.tr
+                            ((M.branch i s).T (GaussianActivation.Oscillator.dyad (V ξ) (V ξ)))).re) ∧
+          ∀ (μ : MeasureTheory.Measure T) [MeasureTheory.IsProbabilityMeasure μ]
+            (σ :
+              Fin d →
+                T → ↥(GaussianActivation.Oscillator.Trace ↥(GaussianActivation.Oscillator.Tensor L (C.prod D).Space))),
+            GaussianActivation.Oscillator.Outcomes C U.left V M ξ μ σ →
+              GaussianActivation.Oscillator.success D W P σ μ ≤
+                1 / ↑d +
+                  GaussianActivation.Oscillator.integratedError
+                    (GaussianActivation.Oscillator.complement b Z.toLinearIsometry) σ μ
+Source   GaussianActivationFull/EveryPurification.lean, line 43
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.physical_finite_block {A B I J L M N : Type} [NormedAddCommGroup A]
+  [InnerProductSpace ℂ A] [FiniteDimensional ℝ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B]
+  [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  {a : HilbertBasis L ℂ (GaussianActivation.Oscillator.standard e).Space}
+  {b : HilbertBasis M ℂ (GaussianActivation.Oscillator.standard u).Space}
+  {c : HilbertBasis N ℂ (GaussianActivation.Oscillator.standard u).op.Space}
+  {ρ :
+    ↥(GaussianActivation.Oscillator.Trace
+        ((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).Space)}
+  (hs : GaussianActivation.Oscillator.GaussianState e u ρ)
+  (hp :
+    GaussianActivation.Oscillator.HasPPT (GaussianActivation.Oscillator.standard e)
+      (GaussianActivation.Oscillator.standard u) a b c ρ)
+  (n d : ℕ) (ε δ : ℝ) :
+  (GaussianActivation.Oscillator.Block (GaussianActivation.Oscillator.standard e)
+        (GaussianActivation.Oscillator.standard u)
+        (((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).symbol ρ) n d ε
+        δ →
+      1 - ε ≤ 1 / ↑d + δ) ∧
+    (GaussianActivation.Oscillator.Block (GaussianActivation.Oscillator.standard u)
+        (GaussianActivation.Oscillator.standard e)
+        (fun p =>
+          ((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).symbol ρ
+            (p.2, p.1))
+        n d ε δ →
+      1 - ε ≤ 1 / ↑d + δ)
+Source   GaussianActivationFull/PhysicalOneWay.lean, line 155
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.physical_eventually_one {A B I J L M N : Type} [NormedAddCommGroup A]
+  [InnerProductSpace ℂ A] [FiniteDimensional ℝ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B]
+  [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  {a : HilbertBasis L ℂ (GaussianActivation.Oscillator.standard e).Space}
+  {b : HilbertBasis M ℂ (GaussianActivation.Oscillator.standard u).Space}
+  {c : HilbertBasis N ℂ (GaussianActivation.Oscillator.standard u).op.Space}
+  {ρ :
+    ↥(GaussianActivation.Oscillator.Trace
+        ((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).Space)}
+  (hs : GaussianActivation.Oscillator.GaussianState e u ρ)
+  (hp :
+    GaussianActivation.Oscillator.HasPPT (GaussianActivation.Oscillator.standard e)
+      (GaussianActivation.Oscillator.standard u) a b c ρ)
+  (n d : ℕ → ℕ) (ε δ : ℕ → ℝ)
+  (ha :
+    ∀ (i : ℕ),
+      GaussianActivation.Oscillator.Block (GaussianActivation.Oscillator.standard e)
+          (GaussianActivation.Oscillator.standard u)
+          (((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).symbol ρ) (n i)
+          (d i) (ε i) (δ i) ∨
+        GaussianActivation.Oscillator.Block (GaussianActivation.Oscillator.standard u)
+          (GaussianActivation.Oscillator.standard e)
+          (fun p =>
+            ((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).symbol ρ
+              (p.2, p.1))
+          (n i) (d i) (ε i) (δ i))
+  (he : Filter.Tendsto ε Filter.atTop (nhds 0)) (ht : Filter.Tendsto δ Filter.atTop (nhds 0)) :
+  ∀ᶠ (i : ℕ) in Filter.atTop, d i = 1
+Source   GaussianActivationFull/PhysicalOneWay.lean, line 164
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.physical_one_way_zero {A B I J L M N : Type} [NormedAddCommGroup A]
+  [InnerProductSpace ℂ A] [FiniteDimensional ℝ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B]
+  [Fintype I] [Fintype J] (e : I → A) (u : J → B)
+  {a : HilbertBasis L ℂ (GaussianActivation.Oscillator.standard e).Space}
+  {b : HilbertBasis M ℂ (GaussianActivation.Oscillator.standard u).Space}
+  {c : HilbertBasis N ℂ (GaussianActivation.Oscillator.standard u).op.Space}
+  {ρ :
+    ↥(GaussianActivation.Oscillator.Trace
+        ((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).Space)}
+  (hs : GaussianActivation.Oscillator.GaussianState e u ρ)
+  (hp :
+    GaussianActivation.Oscillator.HasPPT (GaussianActivation.Oscillator.standard e)
+      (GaussianActivation.Oscillator.standard u) a b c ρ) :
+  GaussianActivation.Oscillator.keyCapacity (GaussianActivation.Oscillator.standard e)
+        (GaussianActivation.Oscillator.standard u)
+        (((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).symbol ρ) =
+      0 ∧
+    (GaussianActivation.Oscillator.keyCapacity (GaussianActivation.Oscillator.standard u)
+        (GaussianActivation.Oscillator.standard e) fun p =>
+        ((GaussianActivation.Oscillator.standard e).prod (GaussianActivation.Oscillator.standard u)).symbol ρ
+          (p.2, p.1)) =
+      0
+Source   GaussianActivationFull/PhysicalOneWay.lean, line 176
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Sensitivity.helper_ppt_boundary {κ : ℝ} (hk : 0 < κ) :
+  (GaussianActivation.Strength.H κ).CP ∧
+    (GaussianActivation.Strength.H κ).PPT ∧
+      LinearMap.toContinuousLinearMap (GaussianActivation.Strength.H κ).M ∈
+        closure
+          {B |
+            ∃ N,
+              LinearMap.toContinuousLinearMap N.M = B ∧
+                N.Y = (GaussianActivation.Strength.H κ).Y ∧ N.d = (GaussianActivation.Strength.H κ).d ∧ N.CP ∧ ¬N.PPT}
+Source   GaussianActivationFull/PPTBoundary.lean, line 76
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Sensitivity.Noise.bochner_channel {A B I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup A]
+  [InnerProductSpace ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ B]
+  (D : GaussianActivation.Sensitivity.Noise B) (N : GaussianActivation.Gaussian A B) (e : I → A) (u : J → B) {t : ℝ}
+  (ht : 0 ≤ t)
+  {S T :
+    GaussianActivation.Oscillator.Channel (GaussianActivation.Oscillator.standard e).Space
+      (GaussianActivation.Oscillator.standard u).Space}
+  (hS :
+    GaussianActivation.Oscillator.IsAction (GaussianActivation.Oscillator.standard e)
+      (GaussianActivation.Oscillator.standard u) (GaussianActivation.Boson.channel N e u) S.T)
+  (hT :
+    GaussianActivation.Oscillator.IsAction (GaussianActivation.Oscillator.standard e)
+      (GaussianActivation.Oscillator.standard u) (GaussianActivation.Boson.channel (D.add N t) e u) T.T)
+  (ρ : ↥(GaussianActivation.Oscillator.Trace (GaussianActivation.Oscillator.standard e).Space)) :
+  T.T ρ = ∫ (z : GaussianActivation.Sensitivity.Noise.ClassicalSpace B), D.sample u (S.T ρ) t z
+Source   GaussianActivationFull/DisplacementIntegral.lean, line 38
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Sensitivity.stability {X Y : GaussianActivation.Boson.System} {N : GaussianActivation.Boson.Wire X Y}
+  {J : ℝ → GaussianActivation.Boson.Wire X Y} {D : GaussianActivation.Device} {c : ℝ}
+  (h : GaussianActivation.Sensitivity.Path N J) (C : GaussianActivation.Oscillator.Modes X)
+  (B : GaussianActivation.Oscillator.Modes Y) {b : ℕ} (hb : 0 < b) (hg : GaussianActivation.Boson.Placed N D b c)
+  {u w : D.In} {T : D.Obs} (hs : D.Strict u w T) :
+  ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∀ (E : ℝ), 0 < E → 0 < GaussianActivation.Boson.Q (J t) E ∧ 0 < GaussianActivation.Boson.P (J t) E
+Source   GaussianActivationFull/Sensitivity.lean, line 212
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.added_noise {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℂ B] {κ : ℝ}
+  (G : GaussianActivation.Gaussian A B) (D : GaussianActivation.Sensitivity.Noise GaussianActivation.Fixed.Modes)
+  (hk : 0 < κ) (h : G.CP) (ht : ¬G.PPT) :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (t : ℝ),
+        0 ≤ t →
+          t < δ →
+            (D.add (GaussianActivation.Strength.H κ) t).CP ∧
+              (D.add (GaussianActivation.Strength.H κ) t).PPT ∧
+                GaussianActivation.Oscillator.Parallel.Zero GaussianActivation.Oscillator.pairModes
+                    GaussianActivation.Oscillator.pairModes
+                    (GaussianActivation.Oscillator.Parallel.perturbed D κ hk t) ∧
+                  ∀ (E : ℝ),
+                    0 < E →
+                      ∀ (p : GaussianActivation.Oscillator.Purpose),
+                        0 <
+                          GaussianActivation.Oscillator.Parallel.jointCapacity p
+                            (GaussianActivation.Oscillator.finiteModes A) (GaussianActivation.Oscillator.finiteModes B)
+                            GaussianActivation.Oscillator.pairModes GaussianActivation.Oscillator.pairModes
+                            (GaussianActivation.Oscillator.Parallel.optical G h)
+                            (GaussianActivation.Oscillator.Parallel.perturbed D κ hk t) (some E)
+Source   GaussianActivationFull/UniversalCapacity.lean, line 213
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Thermal.thermal_spectrum {X : GaussianActivation.Boson.System}
+  (C : GaussianActivation.Oscillator.Chart X ℂ) {ν : ℝ} (h : 1 ≤ ν) (ρ : ↥(GaussianActivation.Oscillator.Trace C.Space))
+  (hρ : ∀ (x : ℂ), C.symbol ρ (C.test x) = GaussianActivation.Oscillator.Thermal.exponent ν x) :
+  GaussianActivation.Oscillator.Diagonal ρ (GaussianActivation.Oscillator.Thermal.numbers C)
+    (GaussianActivation.Oscillator.Thermal.weight ν)
+Source   GaussianActivationFull/Entropy.lean, line 51
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Chart.implement {X Y : GaussianActivation.Boson.System} {A B : Type}
+  [NormedAddCommGroup A] [InnerProductSpace ℂ A] [NormedAddCommGroup B] [InnerProductSpace ℂ B]
+  (C : GaussianActivation.Oscillator.Chart X A) (D : GaussianActivation.Oscillator.Chart Y B) [FiniteDimensional ℝ A]
+  [FiniteDimensional ℝ B] (R : GaussianActivation.Oscillator.Chart.Relabel X Y) :
+  ∃ U, ∀ (x : X.V) (v : C.Space), U ((C.weyl.W x) v) = R.offset x • (D.weyl.W (R.gain x)) (U v)
+Source   GaussianActivationFull/Implementation.lean, line 140
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Information.every_environment {I J H K : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+  {ρ : ↥(GaussianActivation.Oscillator.Trace H)} {s : ℝ} {L : GaussianActivation.Oscillator.Channel H K}
+  (h : GaussianActivation.Oscillator.Information L ρ s) (b : HilbertBasis J ℂ K)
+  (V : H →ₗᵢ[ℂ] ↥(GaussianActivation.Oscillator.Tensor I K)) (hv : (GaussianActivation.Oscillator.marginal V).T = L.T) :
+  ∃ r t,
+    GaussianActivation.Oscillator.HasEntropy (L.T ρ) r ∧
+      GaussianActivation.Oscillator.HasEntropy ((GaussianActivation.Oscillator.complement b V).T ρ) t ∧ s = r - t
+Source   GaussianActivationFull/ExchangeEntropy.lean, line 64
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.information_iff_reference {I H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+  {ρ : ↥(GaussianActivation.Oscillator.Trace H)} {s : ℝ} (T : GaussianActivation.Oscillator.Channel H K)
+  (u : ↥(GaussianActivation.Oscillator.Tensor I H)) (hu : ‖u‖ = 1)
+  (h : GaussianActivation.Oscillator.reduce (GaussianActivation.Oscillator.pure u u) = ρ) :
+  GaussianActivation.Oscillator.Information T ρ s ↔
+    ∃ r t,
+      GaussianActivation.Oscillator.HasEntropy (T.T ρ) r ∧
+        GaussianActivation.Oscillator.HasEntropy ((T.withReference I).T (GaussianActivation.Oscillator.pure u u)) t ∧
+          s = r - t
+Source   GaussianActivationFull/PurifiedInformation.lean, line 134
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Williamson.williamson {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {W J : GaussianActivation.Cross V} [FiniteDimensional ℝ V] (hj : GaussianActivation.Williamson.Canonical J)
+  (h : GaussianActivation.Short.Covers W J) : ∃ k D, ∀ (i : Fin k), 1 ≤ D.ν i
+Source   GaussianActivationFull/Reduction.lean, line 99
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Williamson.entropy_of_reduction {A : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℝ A] {X : GaussianActivation.Boson.System} (C : GaussianActivation.Oscillator.Chart X A) {n : ℕ}
+  {W : GaussianActivation.Cross A}
+  (R : GaussianActivation.Williamson.Reduction W (GaussianActivation.Williamson.omega A) n)
+  (h : ∀ (i : Fin n), 1 ≤ R.ν i) {ρ : ↥(GaussianActivation.Oscillator.Trace C.Space)} {d : A →ₗ[ℝ] ℝ}
+  (hρ : GaussianActivation.Williamson.HasGaussian C W d ρ) :
+  GaussianActivation.Oscillator.HasEntropy ρ (∑ i, GaussianActivation.Oscillator.Thermal.entropy (R.ν i))
+Source   GaussianActivationFull/GaussianSpectrum.lean, line 105
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Williamson.dilation {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  {N : GaussianActivation.Gaussian A B} (h : N.CP) :
+  ∃ n,
+    Nonempty
+      (GaussianActivation.Williamson.Dilation N (GaussianActivation.Williamson.Quad (Module.finrank ℝ B))
+        (GaussianActivation.Williamson.Quad n))
+Source   GaussianActivationFull/GaussianDilation.lean, line 116
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Williamson.Dilation.physical {A B E F : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F]
+  [InnerProductSpace ℂ F] {X Y S T : GaussianActivation.Boson.System} (C : GaussianActivation.Oscillator.Chart X A)
+  (D : GaussianActivation.Oscillator.Chart Y B) (U : GaussianActivation.Oscillator.Chart S E)
+  (G : GaussianActivation.Oscillator.Chart T F) {N : GaussianActivation.Gaussian A B}
+  (P : GaussianActivation.Williamson.Dilation N E F) {L : GaussianActivation.Oscillator.Channel C.Space D.Space}
+  {W : GaussianActivation.Cross A} {d : A →ₗ[ℝ] ℝ} {ρ : ↥(GaussianActivation.Oscillator.Trace C.Space)}
+  [FiniteDimensional ℝ A] [FiniteDimensional ℝ B] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+  (hw : GaussianActivation.Short.Covers W (GaussianActivation.Williamson.omega A))
+  (hl : GaussianActivation.Williamson.Acts C D N L) (h : GaussianActivation.Williamson.HasGaussian C W d ρ) :
+  GaussianActivation.Oscillator.Information L ρ (P.info hw)
+Source   GaussianActivationFull/GaussianInformation.lean, line 82
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Williamson.spectral_integral {A : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [FiniteDimensional ℝ A] {W : GaussianActivation.Cross A}
+  (h : GaussianActivation.Short.Covers W (GaussianActivation.Williamson.omega A)) :
+  GaussianActivation.Williamson.spectralEntropy h =
+    ↑(GaussianActivation.Williamson.count h) * (1 - Real.log 2) +
+      (∫ (t : ℝ) in GaussianActivation.Williamson.interval, Real.log (GaussianActivation.Williamson.discriminant h t)) /
+        2
+Source   GaussianActivationFull/GaussianInformation.lean, line 41
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.GaussianInputs.gaussian_monotonicity {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {N : GaussianActivation.Gaussian A B}
+  {X Y : GaussianActivation.Boson.System} (C : GaussianActivation.Oscillator.Chart X A)
+  (D : GaussianActivation.Oscillator.Chart Y B) [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  {L : GaussianActivation.Oscillator.Channel C.Space D.Space} {W W' : GaussianActivation.Cross A}
+  {ρ σ : ↥(GaussianActivation.Oscillator.Trace C.Space)} {d d' : A →ₗ[ℝ] ℝ}
+  (h : GaussianActivation.GaussianInputs.Factors N) (hl : GaussianActivation.Williamson.Acts C D N L)
+  (hw : GaussianActivation.Short.Symmetric W) (hv : GaussianActivation.Short.Symmetric W')
+  (hρ : GaussianActivation.Williamson.HasGaussian C W d ρ) (hσ : GaussianActivation.Williamson.HasGaussian C W' d' σ)
+  (hle : ∀ (x : A), (W x) x ≤ (W' x) x) {s t : ℝ} (hs : GaussianActivation.Oscillator.Information L ρ s)
+  (ht : GaussianActivation.Oscillator.Information L σ t) : t ≤ s
+Source   GaussianActivationFull/GaussianInputs.lean, line 84
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.GaussianInputs.gaussian_nonpositive {A B : Type} [NormedAddCommGroup A] [InnerProductSpace ℂ A]
+  [NormedAddCommGroup B] [InnerProductSpace ℂ B] {N : GaussianActivation.Gaussian A B}
+  {X Y : GaussianActivation.Boson.System} (C : GaussianActivation.Oscillator.Chart X A)
+  (D : GaussianActivation.Oscillator.Chart Y B) [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+  {L : GaussianActivation.Oscillator.Channel C.Space D.Space} {W : GaussianActivation.Cross A}
+  {ρ : ↥(GaussianActivation.Oscillator.Trace C.Space)} {d : A →ₗ[ℝ] ℝ} (h : GaussianActivation.GaussianInputs.Factors N)
+  (hl : GaussianActivation.Williamson.Acts C D N L) (hw : GaussianActivation.Short.Symmetric W)
+  (hρ : GaussianActivation.Williamson.HasGaussian C W d ρ) :
+  ∃ s, GaussianActivation.Oscillator.Information L ρ s ∧ s ≤ 0
+Source   GaussianActivationFull/GaussianInputs.lean, line 96
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.GaussianInputs.Ordered.physical {X Y : GaussianActivation.Boson.System}
+  (C : GaussianActivation.Oscillator.Modes X) (D : GaussianActivation.Oscillator.Modes Y)
+  {L : GaussianActivation.Oscillator.Parallel.Process C D} (h : GaussianActivation.GaussianInputs.Ordered C D L)
+  {ρ σ : ↥(GaussianActivation.Oscillator.Trace C.chart.Space)} {W V : GaussianActivation.Cross C.A} {a b : C.A →ₗ[ℝ] ℝ}
+  (hρ : GaussianActivation.Oscillator.Quadrature.GaussianLaw C.chart ρ)
+  (hσ : GaussianActivation.Oscillator.Quadrature.GaussianLaw C.chart σ)
+  (hw : GaussianActivation.Oscillator.Quadrature.Moments C.chart ρ W a)
+  (hv : GaussianActivation.Oscillator.Quadrature.Moments C.chart σ V b) (hle : ∀ (x : C.A), (W x) x ≤ (V x) x) :
+  ∃ s t,
+    GaussianActivation.Oscillator.Information L ρ s ∧ GaussianActivation.Oscillator.Information L σ t ∧ t ≤ s ∧ s ≤ 0
+Source   GaussianActivationFull/ZooObstruction.lean, line 26
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.GaussianInputs.finite_product {X Y : GaussianActivation.Boson.System}
+  (C : GaussianActivation.Oscillator.Modes X) (D : GaussianActivation.Oscillator.Modes Y)
+  {R : GaussianActivation.Gaussian C.A D.A} (h : GaussianActivation.GaussianInputs.Factors R) :
+  ∃! L,
+    GaussianActivation.Williamson.Acts C.chart D.chart R L ∧
+      GaussianActivation.GaussianInputs.Ordered C D L ∧
+        ∀ (n : ℕ),
+          ∃! J,
+            GaussianActivation.Oscillator.Parallel.Power C D L n J ∧
+              GaussianActivation.GaussianInputs.Ordered (GaussianActivation.Oscillator.Parallel.modes C n)
+                (GaussianActivation.Oscillator.Parallel.modes D n) J
+Source   GaussianActivationFull/ManyUses.lean, line 111
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.GaussianInputs.zoo {κ τ y E : ℝ} (hk : 0 < κ) (ht : 1 ≤ τ) (hy : τ ≤ y) (hu : y < 1 + τ)
+  (he : 0 < E) :
+  let U := GaussianActivation.Oscillator.finiteModes ℂ;
+  have L := GaussianActivation.Oscillator.Parallel.optical (GaussianActivation.phase τ y) ⋯;
+  ∀
+    (S :
+      GaussianActivation.Oscillator.Parallel.Process GaussianActivation.Oscillator.pairModes
+        GaussianActivation.Oscillator.pairModes),
+    S = GaussianActivation.Oscillator.Parallel.helper κ hk ∨ S = GaussianActivation.Oscillator.Parallel.ssy →
+      GaussianActivation.Oscillator.Parallel.Activates U U GaussianActivation.Oscillator.pairModes
+          GaussianActivation.Oscillator.pairModes L S E ∧
+        GaussianActivation.GaussianInputs.AllPowers (U.prod GaussianActivation.Oscillator.pairModes)
+          (U.prod GaussianActivation.Oscillator.pairModes)
+          (GaussianActivation.Oscillator.Parallel.tensor U U GaussianActivation.Oscillator.pairModes
+            GaussianActivation.Oscillator.pairModes L S)
+Source   GaussianActivationFull/ZooObstruction.lean, line 97
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Loss.tensor_device {κ η : ℝ} (hk : 0 < κ) (h : 0 < η) (hu : η < 1) :
+  GaussianActivation.Williamson.Acts GaussianActivation.Loss.chart GaussianActivation.Loss.chart
+    (GaussianActivation.Loss.device κ η)
+    (GaussianActivation.Oscillator.Parallel.tensor GaussianActivation.Oscillator.pairModes
+      GaussianActivation.Oscillator.pairModes GaussianActivation.Oscillator.Parallel.single
+      GaussianActivation.Oscillator.Parallel.single (GaussianActivation.Oscillator.Parallel.helper κ hk)
+      (GaussianActivation.Oscillator.Parallel.attenuator η h hu))
+Source   GaussianActivationFull/LossExamples.lean, line 15
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Loss.example_state {r : ℝ} (T : GaussianActivation.Loss.Triad) (hr : 1 ≤ r) :
+  ∃! ρ,
+    GaussianActivation.Williamson.HasGaussian GaussianActivation.Loss.chart (GaussianActivation.Loss.exampleInput T r) 0
+        ρ ∧
+      GaussianActivation.Loss.chart.Mean ρ (r - 3 / 2 + 1 / (2 * r))
+Source   GaussianActivationFull/ThreeModes.lean, line 221
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Loss.reduced_determinant {D : GaussianActivation.Loss.Data}
+  {M Z : GaussianActivation.Loss.Three →ₗ[ℝ] GaussianActivation.Loss.Three} (g : GaussianActivation.Loss.UnitGain D M Z)
+  (b : Fin 3 → GaussianActivation.Loss.Vec) {W : GaussianActivation.Cross GaussianActivation.Loss.Three}
+  (h : GaussianActivation.Short.Symmetric W)
+  (hc :
+    ∀ (x y : GaussianActivation.Loss.Vec),
+      (W (GaussianActivation.Loss.join x 0)) (GaussianActivation.Loss.join 0 y) = 0)
+  (hp :
+    GaussianActivation.Short.Covers (GaussianActivation.Williamson.output M Z W)
+      (GaussianActivation.Williamson.omega GaussianActivation.Loss.Three))
+  (t : ℝ) :
+  GaussianActivation.Loss.sextic (GaussianActivation.Loss.QQ D b W) (GaussianActivation.Loss.PP D b W)
+      (GaussianActivation.Loss.LR D b) t =
+    (GaussianActivation.Loss.LR D b).det ^ 2 * GaussianActivation.Williamson.discriminant hp t
+Source   GaussianActivationFull/RealPencil.lean, line 217
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Loss.half_loss_first :
+  GaussianActivation.Loss.VerifiedExample (1 / 2) (3 / 5) 4 2.625 5154e-5 5156e-5
+Source   GaussianActivationFull/HalfLoss.lean, line 153
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Loss.half_loss_second :
+  GaussianActivation.Loss.VerifiedExample (1 / 2) (20 / 29) 8 6.5625 9068e-5 9069e-5
+Source   GaussianActivationFull/HalfLoss.lean, line 159
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Loss.half_loss_original : GaussianActivation.Loss.VerifiedExample 1 (7 / 25) 8 6.5625 2231e-5 2233e-5
+Source   GaussianActivationFull/HalfLoss.lean, line 165
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Loss.half_loss_operators :
+  GaussianActivation.Loss.HalfLoss (1 / 2) (3 / 5) 4 2.625 5154e-5 5156e-5 GaussianActivation.Loss.HalfLoss._proof_1 ∧
+    GaussianActivation.Loss.HalfLoss (1 / 2) (20 / 29) 8 6.5625 9068e-5 9069e-5
+        GaussianActivation.Loss.HalfLoss._proof_1 ∧
+      GaussianActivation.Loss.HalfLoss 1 (7 / 25) 8 6.5625 2231e-5 2233e-5 ⋯
+Source   GaussianActivationFull/LossExamples.lean, line 45
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Loss.rate_limit {κ η δ : ℝ} (hk : 0 < κ) (h : 0 < η) (h' : η < 1) (hd : 0 ≤ δ) :
+  Filter.Tendsto (GaussianActivation.Loss.rate κ η (GaussianActivation.Loss.rateTriad hk) δ) Filter.atTop
+    (nhds
+      (GaussianActivation.Loss.logRate (GaussianActivation.Loss.limitB κ η δ) (GaussianActivation.Loss.limitC κ η δ)))
+Source   GaussianActivationFull/RateLimit.lean, line 110
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Loss.quantitative_input {κ η : ℝ} (hk : 1 / 2 ≤ κ) (hk' : κ ≤ 1) (h : 0 < η) (hu : η ≤ 1 / 2)
+  {L : GaussianActivation.Oscillator.Channel GaussianActivation.Loss.chart.Space GaussianActivation.Loss.chart.Space}
+  (hl :
+    GaussianActivation.Williamson.Acts GaussianActivation.Loss.chart GaussianActivation.Loss.chart
+      (GaussianActivation.Loss.device κ η) L) :
+  ∃ (hp : 0 < κ),
+    ∃ δ r ρ s,
+      0 < δ ∧
+        1 < r ∧
+          GaussianActivation.Williamson.HasGaussian GaussianActivation.Loss.chart
+              (GaussianActivation.Loss.input (GaussianActivation.Loss.rateTriad hp) r δ) 0 ρ ∧
+            GaussianActivation.Loss.chart.Mean ρ ((3 * r + 3 * r⁻¹ + δ - 6) / 4) ∧
+              GaussianActivation.Oscillator.Information L ρ s ∧ GaussianActivation.Loss.target κ η < s
+Source   GaussianActivationFull/FiniteParameters.lean, line 219
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Truncation.spectral_gate {X : GaussianActivation.Boson.System} {F : Type} [NormedAddCommGroup F]
+  [InnerProductSpace ℂ F] (C : GaussianActivation.Oscillator.Chart X F) (ax : GaussianActivation.Oscillator.Axes C)
+  {Y : GaussianActivation.Boson.System} {G : Type} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+  [FiniteDimensional ℝ G] (D : GaussianActivation.Oscillator.Chart Y G) {N : GaussianActivation.Boson.Wire X Y}
+  {L : GaussianActivation.Oscillator.Channel C.Space D.Space} {A B : Type} [Fintype A] [Fintype B] [DecidableEq A]
+  [DecidableEq B] [Nonempty A] (hL : GaussianActivation.Oscillator.IsAction C D N L.T) (u : A → C.Space)
+  (hu : Orthonormal ℂ u) (he : ∀ (i : A), GaussianActivation.Truncation.bounded C (u i))
+  (R : GaussianActivation.Oscillator.Readout D.Space B) :
+  ∃ P,
+    ∃ (hP : ∑ i, (P i).conjTranspose * P i = 1),
+      ∃ c,
+        GaussianActivation.Boson.Gate N (GaussianActivation.Truncation.device P hP) c ∧
+          ∀ (i j : A) (b e : B),
+            GaussianActivation.choi P (i, b) (j, e) = R.D (L.T (GaussianActivation.Oscillator.pure (u i) (u j))) e b
+Source   GaussianActivationFull/SpectralGate.lean, line 35
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Truncation.exchange_estimate {I J H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] {E : Type} [Fintype E]
+  [DecidableEq E] {a : HilbertBasis I ℂ H} {b : HilbertBasis J ℂ K} {p : I → ℝ}
+  {ρ : ↥(GaussianActivation.Oscillator.Trace H)} {u : Finset I} {s : Finset J}
+  {L : GaussianActivation.Oscillator.Channel H K} {P : E → Matrix (Option ↥s) ↥u ℂ} {R T : Type}
+  (V : H →ₗᵢ[ℂ] ↥(GaussianActivation.Oscillator.Tensor R K))
+  {c : HilbertBasis T ℂ ↥(GaussianActivation.Oscillator.Tensor R ℂ)} {e : T → ℝ} [DecidableEq I] [DecidableEq J]
+  (h : GaussianActivation.Truncation.Records L a b P) (ht : ∑ i, (P i).conjTranspose * P i = 1)
+  (hρ : GaussianActivation.Oscillator.State ρ) (ha : GaussianActivation.Oscillator.Diagonal ρ a p)
+  (hl : (GaussianActivation.Oscillator.marginal V).T = L.T) (hd : (Variance.Entropy.diag fun i => p ↑i).PosSemidef)
+  (he : GaussianActivation.Oscillator.State ((GaussianActivation.Oscillator.complement b V).T ρ))
+  (hc : GaussianActivation.Oscillator.Diagonal ((GaussianActivation.Oscillator.complement b V).T ρ) c e) {t : ℝ}
+  (hs : HasSum (fun k => (e k).negMulLog) t) (hm : ∑ i ∈ u, p i ≤ 1) :
+  Variance.Entropy.entropy ⋯ ≤
+    t + (1 - ∑ i ∈ u, p i) +
+      ∑ i ∈ u,
+        ((GaussianActivation.Truncation.fail L a b p s i).negMulLog + GaussianActivation.Truncation.fail L a b p s i)
+Source   GaussianActivationFull/ExchangeBound.lean, line 115
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Truncation.finite_rate {X : GaussianActivation.Boson.System} {F : Type} [NormedAddCommGroup F]
+  [InnerProductSpace ℂ F] (C : GaussianActivation.Oscillator.Chart X F) (ax : GaussianActivation.Oscillator.Axes C)
+  {Y : GaussianActivation.Boson.System} {G : Type} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+  [FiniteDimensional ℝ G] (D : GaussianActivation.Oscillator.Chart Y G) {N : GaussianActivation.Boson.Wire X Y}
+  {L : GaussianActivation.Oscillator.Channel C.Space D.Space} (hL : GaussianActivation.Oscillator.IsAction C D N L.T)
+  {ρ : ↥(GaussianActivation.Oscillator.Trace C.Space)} {z x r y : ℝ} (hm : C.Mean ρ z)
+  (hS : GaussianActivation.Oscillator.HasEntropy ρ x) (hI : GaussianActivation.Oscillator.Information L ρ y)
+  (hr : 0 < r) (hgap : r * Real.log 2 < y) :
+  ∃ E, 0 < E ∧ GaussianActivation.Boson.Rate (@GaussianActivation.Boson.QuantumCode) N E r
+Source   GaussianActivationFull/QuantitativeLoss.lean, line 49
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Loss.loss_rate {κ η : ℝ} (hk : 1 / 2 ≤ κ) (hk' : κ ≤ 1) (h : 0 < η) (hu : η ≤ 1 / 2) :
+  ∃ r E,
+    0 < E ∧
+      GaussianActivation.Loss.target κ η / Real.log 2 < r ∧
+        GaussianActivation.Boson.Rate (@GaussianActivation.Boson.QuantumCode) (GaussianActivation.Loss.wire κ η) E r
+Source   GaussianActivationFull/QuantitativeLoss.lean, line 97
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.quantitative_loss {κ η : ℝ} (hk : 1 / 2 ≤ κ) (hk' : κ ≤ 1) (h : 0 < η)
+  (hu : η ≤ 1 / 2) :
+  ENNReal.ofReal (Real.exp (-1 - 1 / η - κ ^ 2 * (1 - η ^ 2) / (2 * η)) / Real.log 2) <
+    GaussianActivation.Oscillator.Parallel.finite GaussianActivation.Oscillator.Purpose.quantum
+      (GaussianActivation.Oscillator.pairModes.prod GaussianActivation.Oscillator.Parallel.single)
+      (GaussianActivation.Oscillator.pairModes.prod GaussianActivation.Oscillator.Parallel.single)
+      (GaussianActivation.Oscillator.Parallel.tensor GaussianActivation.Oscillator.pairModes
+        GaussianActivation.Oscillator.pairModes GaussianActivation.Oscillator.Parallel.single
+        GaussianActivation.Oscillator.Parallel.single (GaussianActivation.Oscillator.Parallel.helper κ ⋯)
+        (GaussianActivation.Oscillator.Parallel.attenuator η h ⋯))
+Source   GaussianActivationFull/UniversalCapacity.lean, line 236
+Axioms   Classical.choice, Quot.sound, propext
+
+GaussianActivation.Oscillator.Parallel.quantitative_ssy {η : ℝ} (h : 0 < η) (hu : η ≤ 1 / 2) :
+  ENNReal.ofReal (Real.exp (-1 - 3 / (2 * η) + η / 2) / Real.log 2) <
+    GaussianActivation.Oscillator.Parallel.finite GaussianActivation.Oscillator.Purpose.quantum
+      (GaussianActivation.Oscillator.Parallel.single.prod GaussianActivation.Oscillator.pairModes)
+      (GaussianActivation.Oscillator.Parallel.single.prod GaussianActivation.Oscillator.pairModes)
+      (GaussianActivation.Oscillator.Parallel.tensor GaussianActivation.Oscillator.Parallel.single
+        GaussianActivation.Oscillator.Parallel.single GaussianActivation.Oscillator.pairModes
+        GaussianActivation.Oscillator.pairModes (GaussianActivation.Oscillator.Parallel.attenuator η h ⋯)
+        GaussianActivation.Oscillator.Parallel.ssy)
+Source   GaussianActivationFull/ExchangeFactors.lean, line 99
+Axioms   Classical.choice, Quot.sound, propext
