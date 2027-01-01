@@ -1,0 +1,243 @@
+FTQC.Flagship.Unified.installed :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ (l r : ℕ),
+        1 ≤ l →
+          1 ≤ r →
+            ∃ n,
+              1 ≤ n ∧
+                l * r ≤ C * n ∧
+                  n ≤ C * l * r ∧
+                    ∃ m,
+                      m.Simulates FTQC.Row.cliffordT C (FTQC.Flagship.stages l r) ∧
+                        FTQC.Joint.Extra m FTQC.Row.cliffordT C ∧
+                          (∃ p,
+                              FTQC.Flagship.Converse.Peak m FTQC.Row.cliffordT p ∧
+                                1 ≤ p ∧
+                                  FTQC.Flagship.stages l r ≤ 10 * FTQC.Flagship.Converse.price C * C * p ∧
+                                    p ≤ C * 2 * FTQC.Flagship.stages l r) ∧
+                            ∀ (d : ℕ),
+                              (∃ us,
+                                  FTQC.Flagship.Converse.Online.Good FTQC.Row.cliffordT us ∧
+                                    (FTQC.Flagship.Converse.Online.circuit us).depth = d ∧
+                                      FTQC.Flagship.Converse.Online.Paid l n C d
+                                          (m.strategy.compile m.strategy.start
+                                              (FTQC.Flagship.Converse.Online.circuit us)).depth ∧
+                                        (m.strategy.compile m.strategy.start
+                                              (FTQC.Flagship.Converse.Online.circuit us)).depth ≤
+                                          C * (1 + d) * FTQC.Flagship.stages l r) ∧
+                                FTQC.Flagship.Converse.Offline.Covers m d (C * (1 + d) * FTQC.Flagship.stages l r) ∧
+                                  FTQC.Flagship.Converse.Precision.Covers m d (C * (1 + d) * FTQC.Flagship.stages l r) ∧
+                                    (1 ≤ d →
+                                        ∀ (t : ℕ),
+                                          FTQC.Flagship.Converse.Offline.Covers m d t →
+                                            ∀ (h : ℕ),
+                                              2 * h ≤ l →
+                                                h.factorial ^ max 1 (d / 3) ≤
+                                                  2 ^ (FTQC.Flagship.Converse.price C * n * t)) ∧
+                                      (32 ≤ l →
+                                          1 ≤ d →
+                                            ∀ (t : ℕ),
+                                              FTQC.Flagship.Converse.Offline.Covers m d t →
+                                                d * (l * FTQC.Flagship.digits l) ≤
+                                                  50 * FTQC.Flagship.Converse.price C * n * t) ∧
+                                        (1024 ≤ l →
+                                          1 ≤ d →
+                                            d ≤ 2 ^ (l / 8) →
+                                              ∀ (t : ℕ),
+                                                FTQC.Flagship.Converse.Precision.Covers m d t →
+                                                  d * (l * FTQC.Flagship.digits l) ≤
+                                                    32768 * (FTQC.Flagship.Converse.price C * n * t))
+'FTQC.Flagship.Unified.installed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Flagship.Converse.Online.optimal_online :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ (l r : ℕ),
+        1 ≤ l →
+          1 ≤ r →
+            ∃ n,
+              1 ≤ n ∧
+                l * r ≤ C * n ∧
+                  n ≤ C * l * r ∧
+                    ∃ m,
+                      m.Simulates FTQC.Row.cliffordT C (FTQC.Flagship.stages l r) ∧
+                        FTQC.Joint.Extra m FTQC.Row.cliffordT C ∧
+                          (∃ d,
+                              FTQC.Flagship.Converse.Peak m FTQC.Row.cliffordT d ∧
+                                1 ≤ d ∧
+                                  FTQC.Flagship.stages l r ≤ 10 * FTQC.Flagship.Converse.price C * C * d ∧
+                                    d ≤ C * 2 * FTQC.Flagship.stages l r) ∧
+                            ∀ (d : ℕ),
+                              ∃ us,
+                                FTQC.Flagship.Converse.Online.Good FTQC.Row.cliffordT us ∧
+                                  (FTQC.Flagship.Converse.Online.circuit us).depth = d ∧
+                                    FTQC.Flagship.Converse.Online.Paid l n C d
+                                      (m.strategy.compile m.strategy.start
+                                          (FTQC.Flagship.Converse.Online.circuit us)).depth
+'FTQC.Flagship.Converse.Online.optimal_online' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Flagship.Converse.Offline.all_depths {l n t C : ℕ} {m : FTQC.Installation l n} (hl : 32 ≤ l)
+  (bd : m.graph.bounded C) {D : ℕ} (pos : 1 ≤ D) (all : FTQC.Flagship.Converse.Offline.Covers m D t) :
+  D * (l * FTQC.Flagship.digits l) ≤ 50 * FTQC.Flagship.Converse.price C * n * t
+'FTQC.Flagship.Converse.Offline.all_depths' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Flagship.Converse.Precision.exponential {l n t C : ℕ} {M : FTQC.Installation l n} {d : ℕ} (hl : 1024 ≤ l)
+  (bd : M.graph.bounded C) (pos : 1 ≤ d) (limit : d ≤ 2 ^ (l / 8))
+  (all : FTQC.Flagship.Converse.Precision.Covers M d t) :
+  d * (l * FTQC.Flagship.digits l) ≤ 32768 * (FTQC.Flagship.Converse.price C * n * t)
+'FTQC.Flagship.Converse.Precision.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Outputs.F_close {W R : Type} [Fintype W] [Fintype R] [Nonempty W] [DecidableEq W] {F : R → FTQC.Mat W}
+  {U : FTQC.Mat W} (tp : FTQC.Complete F) (iso : U * Matrix.conjTranspose U = 1)
+  (error : FTQC.Outputs.halfTrace ⋯ ≤ 1 / 16) : FTQC.Flagship.Converse.Precision.Close F U
+'FTQC.Outputs.F_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Lowering.lookup {L n w : ℕ} (room : n + w + 5 ≤ L) :
+  ∃ e S,
+    FTQC.Lowering.ZeroSlice e S ∧
+      (∀ (f : FTQC.Bits n → FTQC.Bits w),
+          FTQC.Flagship.Converse.Precision.Cost (FTQC.Lowering.slow ((n + 1) / 2) w) (FTQC.Lowering.xorMap e f)) ∧
+        (1024 ≤ n →
+          1 ≤ w →
+            (∃ d,
+                d * Capacity.Lookup.weight n ≤ Capacity.Lookup.tariff w * 2 ^ n ∧
+                  ∀ (f : FTQC.Bits n → FTQC.Bits w),
+                    FTQC.Flagship.Converse.Precision.Cost d (FTQC.Lowering.xorMap e f)) ∧
+              ∀ {d : ℕ},
+                Capacity.Lookup.tariff w * 2 ^ n ≤ d * Capacity.Lookup.weight n →
+                  ∀ (f : FTQC.Bits n → FTQC.Bits w), FTQC.Flagship.Converse.Precision.Cost d (FTQC.Lowering.xorMap e f))
+'FTQC.Lowering.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Lowering.numberTable {L n w d r : ℕ} (p : FTQC.Lowering.ArrayWire n w r ≃ Fin L) (f : FTQC.Bits n → FTQC.Bits w)
+  (z : FTQC.Lowering.Runs d (FTQC.Lowering.table f)) :
+  FTQC.Flagship.Converse.Precision.Cost d (FTQC.Lowering.xorMap (FTQC.Lowering.registers p) f)
+'FTQC.Lowering.numberTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Lowering.optimalFive {n w B : ℕ} (hn : 1024 ≤ n) (hw : 1 ≤ w) (cap : w ≤ B * n) :
+  ∃ e S D,
+    FTQC.Lowering.ZeroSlice e S ∧
+      FTQC.Lowering.Universal e D ∧
+        (∃ f, ∀ (k : ℕ), FTQC.Flagship.Converse.Precision.Cost k (FTQC.Lowering.xorMap e f) → D ≤ k) ∧
+          w * 2 ^ n ≤ FTQC.Lowering.factorWidth (B + 2) * (D * Capacity.Lookup.weight n) ∧
+            D * Capacity.Lookup.weight n ≤ Capacity.Lookup.tariff w * 2 ^ n
+'FTQC.Lowering.optimalFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQCParallel.Entropy.saturation_laws {ε : ℝ} (he : 0 < ε) (hlt : ε < 1) :
+  ∃ c C L₀,
+    0 < c ∧
+      0 < C ∧
+        ∀ L ≥ L₀,
+          ∀ d ≥ 1,
+            c * FTQCParallel.Entropy.stateScale L d ≤
+                FTQCParallel.Entropy.entropy (FTQCParallel.Entropy.States L (d + 1)) ε ∧
+              FTQCParallel.Entropy.entropy (FTQCParallel.Entropy.States L (d + 1)) ε ≤
+                  C * FTQCParallel.Entropy.stateScale L d ∧
+                c * FTQCParallel.Entropy.reversibleScale L d ≤
+                    FTQCParallel.Entropy.entropy (FTQCParallel.Entropy.Permutations L d) ε ∧
+                  FTQCParallel.Entropy.entropy (FTQCParallel.Entropy.Permutations L d) ε ≤
+                    C * FTQCParallel.Entropy.reversibleScale L d
+'FTQCParallel.Entropy.saturation_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Outputs.physical_G {ε : ℝ} (nn : 0 ≤ ε) (lt : ε < 1) :
+  ∃ p,
+    Capacity.tol p ≤ 1 - ε ∧
+      ∀ (L d : ℕ),
+        max 2 (FTQCParallel.Entropy.threshold p) ≤ L →
+          1 ≤ d →
+            FTQC.Outputs.TestedFamily (FTQCParallel.Entropy.States L (d + 1)) p (FTQCParallel.Entropy.stateRate L d)
+                (FTQCParallel.Entropy.baseC p) ε ∧
+              FTQC.Outputs.TestedFamily (FTQCParallel.Entropy.Permutations L d) p (FTQCParallel.Entropy.permRate L d)
+                  (FTQCParallel.Entropy.permC p) ε ∧
+                FTQCParallel.Entropy.scale L d (2 ^ L) ≤ 2 * ↑(FTQCParallel.Entropy.stateRate L d) ∧
+                  FTQCParallel.Entropy.scale L d (L * 2 ^ L) ≤ 2 * ↑(FTQCParallel.Entropy.permRate L d)
+'FTQC.Outputs.physical_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Instruments.corollaryH {ε : ℝ} (eps : ε < 1) :
+  ∃ p C L₀,
+    0 < C ∧
+      Capacity.tol p ≤ 1 - ε ∧
+        ∀ (L d : ℕ),
+          L₀ ≤ L →
+            1 ≤ d →
+              (∃ E,
+                  FTQCParallel.Entropy.InFamily E (FTQCParallel.Entropy.States L (d + 1)) ∧
+                    FTQCParallel.Entropy.Budget E.F p E.k ∧
+                      FTQCParallel.Entropy.stateRate L d ≤ FTQCParallel.Entropy.baseC p * E.k ∧
+                        FTQC.Instruments.Guarantee L d (2 ^ L) C ε E) ∧
+                ∃ E,
+                  FTQCParallel.Entropy.InFamily E (FTQCParallel.Entropy.Permutations L d) ∧
+                    FTQCParallel.Entropy.Budget E.F p E.k ∧
+                      FTQCParallel.Entropy.permRate L d ≤ FTQCParallel.Entropy.permC p * E.k ∧
+                        FTQC.Instruments.Guarantee L d (L * 2 ^ L) C ε E
+'FTQC.Instruments.corollaryH' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FTQC.Instruments.Guarantee : {W : Type} →
+  [Fintype W] → ℕ → ℕ → ℕ → ℕ → ℝ → FTQCParallel.Entropy.Ensemble W → Prop :=
+fun {W} [Fintype W] L d S C ε E =>
+  FTQC.Instruments.scaleK L d S ≤ 4 * ↑C * ↑(E.k - 1) ∧
+    ∀ (n q r A : ℕ),
+      n ≤ L ^ A →
+        ∀ (H R : Type) [Fintype H] [inst_2 : Fintype R] (v : FTQC.Instruments.Ket n q H)
+          (D : FTQC.Instruments.Readout n q H W R),
+          ∃ bad,
+            bad.card * 2 ^ (E.k - 1) ≤ Fintype.card E.T ∧
+              ∀ t ∉ bad,
+                ∀ (P : FTQC.Instruments.Plan n q r),
+                  FTQC.Instruments.accurate v D P (FTQC.Outputs.graph E.e (E.F t)) ε →
+                    have g := FTQC.Instruments.operations v D P;
+                    FTQC.Instruments.scaleK L d S ≤
+                        2 * ↑(C * FTQC.Instruments.coefficient A q r) * (↑g * FTQC.Instruments.lg (2 + L * g)) ∧
+                      ∀ (a : ℕ),
+                        2 ^ (2 * (a + 2)) ≤ L →
+                          d ≤ L ^ a → d * L ≤ (1 + C * FTQC.Instruments.coefficient A q r * (2 * (a + 3))) * g
+'FTQC.Instruments.Guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FTQC.Outputs.PhysicalLaw : {W : Type} →
+  [Fintype W] → [DecidableEq W] → FTQCParallel.Entropy.Ensemble W → ℕ → ℕ → ℝ → Prop :=
+fun {W} [Fintype W] [DecidableEq W] E K c ε =>
+  ∀ (n C : ℕ) (G : FTQC.Hardware (Fin n)),
+    G.bounded C →
+      1 ≤ n →
+        ∀ (row : FTQC.Row) (R : Type) [inst_2 : Fintype R] (out : FTQC.Mat (FTQC.Bits n × Unit) → W → R → ℂ),
+          out 0 = 0 →
+            ∃ S,
+              S.card * 2 ^ E.k ≤ Fintype.card E.T ∧
+                ∀ t ∉ S,
+                  ∀ (Z : Type) [inst_3 : Fintype Z] (π : FTQC.Program (Fin n) Z),
+                    FTQC.Program.Every (FTQC.Layer.physical row G) π →
+                      ∀ (z : Z),
+                        let I := π.execute (FTQC.Flagship.Converse.quiet n) [];
+                        have u := fun i => out (I.K z i);
+                        FTQC.Outputs.Accurate u (FTQC.Outputs.graph E.e (E.F t)) ε →
+                          0 < (1 - ε) / (1 + ε) ∧
+                            (1 - ε) / (1 + ε) ≤
+                              FTQC.Outputs.share u fun i =>
+                                K < (c + 1) * (FTQC.Flagship.Converse.price C * n * FTQC.Outputs.ticks π [] z i)
+'FTQC.Outputs.PhysicalLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FTQC.Outputs.MenuLaw : {W : Type} →
+  [Fintype W] → [DecidableEq W] → FTQCParallel.Entropy.Ensemble W → ℕ → ℕ → ℝ → Prop :=
+fun {W} [Fintype W] [DecidableEq W] E K c ε =>
+  ∀ (n C radius r : ℕ) (G : FTQC.Hardware (Fin n)),
+    G.bounded C →
+      1 ≤ n →
+        ∀ (A R : Type) [inst_2 : Fintype A] [inst_3 : Fintype R]
+          (run : List (FTQC.Outputs.Tick G A radius r) → W → R → ℂ),
+          ∃ S,
+            S.card * 2 ^ E.k ≤ Fintype.card E.T ∧
+              ∀ t ∉ S,
+                ∀ (B : Type) [inst_4 : Fintype B] (hist : B → List (FTQC.Outputs.Tick G A radius r)) (coinAmp : B → ℂ),
+                  have u := fun i => FTQC.Outputs.coin (coinAmp i) (run (hist i));
+                  FTQC.Outputs.Accurate u (FTQC.Outputs.graph E.e (E.F t)) ε →
+                    0 < (1 - ε) / (1 + ε) ∧
+                      (1 - ε) / (1 + ε) ≤
+                        FTQC.Outputs.share u fun i =>
+                          K < (c + 1) * ((FTQC.Outputs.symbols C radius r A + 1) * n * (hist i).length)
+'FTQC.Outputs.MenuLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FTQCParallel.Entropy.States : (L : ℕ) → ℕ → Set (FTQC.Bits L → ℂ) :=
+fun L D =>
+  {x |
+    ∃ us,
+      FTQC.Flagship.Converse.Online.Good FTQC.Row.cliffordT us ∧
+        us.length ≤ D ∧ (fun i => FTQC.Flagship.Converse.Online.target us i 0) = x}
+'FTQCParallel.Entropy.States' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FTQCParallel.Entropy.Permutations : (L : ℕ) → ℕ → Set (FTQC.Bits L × FTQC.Bits L → ℂ) :=
+fun L d =>
+  {x |
+    ∃ us,
+      FTQC.Flagship.Converse.Online.Good FTQC.Row.cliffordT us ∧
+        us.length ≤ d ∧
+          (∃ f, FTQC.Flagship.Converse.Online.target us = FTQC.wire ⇑f) ∧
+            FTQC.Outputs.choi (FTQC.Flagship.Converse.Online.target us) = x}
+'FTQCParallel.Entropy.Permutations' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FTQCParallel.Entropy.entropy : {W : Type} → [Fintype W] → [DecidableEq W] → Set (W → ℂ) → ℝ → ℝ :=
+fun {W} [Fintype W] [DecidableEq W] P ε => Real.logb 2 ↑(FTQCParallel.Entropy.number P ε)
+'FTQCParallel.Entropy.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]

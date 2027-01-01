@@ -1,0 +1,94 @@
+FTQC.Monograph.discard_complete (A B : Type) [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B] :
+  FTQC.Complete fun b => Matrix.conjTranspose (FTQC.attach A b)
+'FTQC.Monograph.discard_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Monograph.ends_complete {l n : ℕ} (m : FTQC.Installation l n) : FTQC.Complete (FTQC.Flagship.Converse.post m)
+'FTQC.Monograph.ends_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Monograph.decoded_complete {l n : ℕ} (m : FTQC.Installation l n)
+  (I : FTQC.Instrument (FTQC.Bits n × Unit) (FTQC.Bits n × Unit) Unit) :
+  FTQC.Complete fun a => FTQC.Flagship.Converse.decoded m (I.K () a.1) a.2
+'FTQC.Monograph.decoded_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Monograph.trace_exponential {l n C d t : ℕ} {m : FTQC.Installation l n} (wide : 1024 ≤ l) (bd : m.graph.bounded C)
+  (pos : 1 ≤ d) (lim : d ≤ 2 ^ (l / 8))
+  (covers :
+    ∀ (us : List (FTQC.Flagship.Converse.Request l)),
+      FTQC.Flagship.Converse.Online.Good FTQC.Row.cliffordT us →
+        us.length = d →
+          ∃ π,
+            FTQC.Program.Every (FTQC.Layer.physical FTQC.Row.cliffordT m.graph) π ∧
+              π.depth ≤ t ∧
+                have I := π.execute (FTQC.Flagship.Converse.quiet n) [];
+                FTQC.Outputs.halfTrace ⋯ ≤ 1 / 16) :
+  d * (l * FTQC.Flagship.digits l) ≤ 32768 * (FTQC.Flagship.Converse.price C * n * t)
+'FTQC.Monograph.trace_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Monograph.same_ensembles {ε : ℝ} (nn : 0 ≤ ε) (lt : ε < 1) :
+  ∃ p C L₀,
+    0 < C ∧
+      Capacity.tol p ≤ 1 - ε ∧
+        ∀ (L d : ℕ),
+          L₀ ≤ L →
+            1 ≤ d →
+              (∃ E,
+                  FTQCParallel.Entropy.InFamily E (FTQCParallel.Entropy.States L (d + 1)) ∧
+                    FTQCParallel.Entropy.Budget E.F p E.k ∧
+                      FTQCParallel.Entropy.stateRate L d ≤ FTQCParallel.Entropy.baseC p * E.k ∧
+                        FTQC.Outputs.PhysicalLaw E (FTQCParallel.Entropy.stateRate L d) (FTQCParallel.Entropy.baseC p)
+                            ε ∧
+                          FTQC.Outputs.MenuLaw E (FTQCParallel.Entropy.stateRate L d) (FTQCParallel.Entropy.baseC p) ε ∧
+                            FTQC.Instruments.Guarantee L d (2 ^ L) C ε E) ∧
+                ∃ E,
+                  FTQCParallel.Entropy.InFamily E (FTQCParallel.Entropy.Permutations L d) ∧
+                    FTQCParallel.Entropy.Budget E.F p E.k ∧
+                      FTQCParallel.Entropy.permRate L d ≤ FTQCParallel.Entropy.permC p * E.k ∧
+                        FTQC.Outputs.PhysicalLaw E (FTQCParallel.Entropy.permRate L d) (FTQCParallel.Entropy.permC p)
+                            ε ∧
+                          FTQC.Outputs.MenuLaw E (FTQCParallel.Entropy.permRate L d) (FTQCParallel.Entropy.permC p) ε ∧
+                            FTQC.Instruments.Guarantee L d (L * 2 ^ L) C ε E
+'FTQC.Monograph.same_ensembles' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FTQC.Monograph.finalChoi : {l n : ℕ} →
+  FTQC.Installation l n → FTQC.Program (Fin n) Unit → FTQC.Mat (FTQC.Bits l × FTQC.Bits l) :=
+fun {l n} m π =>
+  have I := π.execute (FTQC.Flagship.Converse.quiet n) [];
+  ∑ a, FTQC.Outputs.pure (FTQC.Outputs.choi (FTQC.Flagship.Converse.decoded m (I.K () a.1) a.2))
+'FTQC.Monograph.finalChoi' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Monograph.accurate_of_final {l n : ℕ} {ε : ℝ} (m : FTQC.Installation l n) (π : FTQC.Program (Fin n) Unit)
+  (v : FTQC.Bits l × FTQC.Bits l → ℂ)
+  (h : FTQCParallel.Entropy.Within (FTQC.Monograph.finalChoi m π) (FTQC.Outputs.pure v) ε) :
+  have I := π.execute (FTQC.Flagship.Converse.quiet n) [];
+  FTQC.Outputs.Accurate (fun i => FTQC.Outputs.channelOut m (I.K () i)) v ε
+'FTQC.Monograph.accurate_of_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FTQC.Monograph.PermutationCoverage : {l n : ℕ} → FTQC.Installation l n → ℕ → ℕ → ℝ → Prop :=
+fun {l n} m d t ε =>
+  ∀ (us : List (FTQC.Flagship.Converse.Request l)),
+    FTQC.Flagship.Converse.Online.Good FTQC.Row.cliffordT us →
+      us.length = d →
+        (∃ f, FTQC.Flagship.Converse.Online.target us = FTQC.wire ⇑f) →
+          ∃ π,
+            FTQC.Program.Every (FTQC.Layer.physical FTQC.Row.cliffordT m.graph) π ∧
+              π.depth ≤ t ∧
+                FTQCParallel.Entropy.Within (FTQC.Monograph.finalChoi m π)
+                  (FTQC.Outputs.pure (FTQC.Outputs.choi (FTQC.Flagship.Converse.Online.target us))) ε
+'FTQC.Monograph.PermutationCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Monograph.cover_member {l n d t : ℕ} {ε : ℝ} {m : FTQC.Installation l n}
+  (all : FTQC.Monograph.PermutationCoverage m d t ε) {v : FTQC.Bits l × FTQC.Bits l → ℂ}
+  (member : v ∈ FTQCParallel.Entropy.Permutations l d) :
+  ∃ π,
+    FTQC.Program.Every (FTQC.Layer.physical FTQC.Row.cliffordT m.graph) π ∧
+      π.depth ≤ t ∧ FTQCParallel.Entropy.Within (FTQC.Monograph.finalChoi m π) (FTQC.Outputs.pure v) ε
+'FTQC.Monograph.cover_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Monograph.depth_of_share {n t : ℕ} {W R : Type} [Fintype W] [Fintype R] (π : FTQC.Program (Fin n) Unit)
+  (u : (π.execute (FTQC.Flagship.Converse.quiet n) []).priv () → W → R → ℂ) {K b c : ℕ} (depth : π.depth ≤ t)
+  (live : 0 < FTQC.Outputs.share u fun i => K < c * (b * FTQC.Outputs.ticks π [] () i)) : K < c * (b * t)
+'FTQC.Monograph.depth_of_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+FTQC.Monograph.trace_saturation {ε : ℝ} (nn : 0 ≤ ε) (lt : ε < 1) :
+  ∃ B L₀,
+    0 < B ∧
+      ∀ (l d : ℕ),
+        L₀ ≤ l →
+          1 ≤ d →
+            ∀ (n C t : ℕ),
+              1 ≤ n →
+                ∀ (m : FTQC.Installation l n),
+                  m.graph.bounded C →
+                    FTQC.Monograph.PermutationCoverage m d t ε →
+                      min (d * l * Nat.log 2 l) (l * 2 ^ l) ≤ B * (FTQC.Flagship.Converse.price C * n * t)
+'FTQC.Monograph.trace_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
